@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart'; // Ajouté pour kIsWeb
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
 import 'ad_helper.dart';
 import 'undercover/undercover.dart';
 import 'action_verite/action_verite.dart';
@@ -17,7 +17,12 @@ import 'defi_ou_lautre/defi_ou_lautre.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await MobileAds.instance.initialize();
+  
+  // Initialise AdMob UNIQUEMENT si l'application ne tourne pas sur le Web
+  if (!kIsWeb) {
+    await MobileAds.instance.initialize();
+  }
+  
   runApp(const FiestaBoxApp());
 }
 
@@ -61,14 +66,17 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     _loadPremiumStatus();
-    _loadAds();
+    if (!kIsWeb) {
+      _loadAds();
+    }
   }
 
   // 1. CHARGEMENT DE LA SAUVEGARDE LOCALE VIP
   Future<void> _loadPremiumStatus() async {
     final prefs = await SharedPreferences.getInstance();
     setState(() {
-      _isPremium = prefs.getBool('is_premium') ?? false;
+      // Déverrouille automatiquement le VIP si on est sur le Web (Vercel)
+      _isPremium = kIsWeb || (prefs.getBool('is_premium') ?? false);
     });
   }
 
@@ -86,7 +94,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _loadAds() {
-    if (_isPremium) return;
+    if (_isPremium || kIsWeb) return;
 
     // BANNIÈRE EN BAS
     _bannerAd = BannerAd(
@@ -123,7 +131,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _showInterstitialAd() {
-    if (!_isPremium && _interstitialAd != null) {
+    if (!_isPremium && _interstitialAd != null && !kIsWeb) {
       _interstitialAd!.show();
       _interstitialAd = null;
       _loadAds(); // Recharger une pub pour la fois suivante
@@ -200,7 +208,6 @@ class _HomeScreenState extends State<HomeScreen> {
               },
             ),
             const SizedBox(height: 8),
-
             // GÉRER MON ABONNEMENT
             ListTile(
               contentPadding: const EdgeInsets.symmetric(horizontal: 12),
@@ -570,7 +577,6 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ),
                     ),
-
                     // BOUTON PARAMÈTRES (⚙️)
                     IconButton(
                       icon: const Icon(Icons.settings_rounded, color: Colors.white70, size: 26),
@@ -578,7 +584,6 @@ class _HomeScreenState extends State<HomeScreen> {
                       tooltip: 'Paramètres',
                     ),
                     const SizedBox(width: 4),
-
                     // BADGE VIP / DÉBLOQUER
                     InkWell(
                       onTap: () => _openPaywall(context),
@@ -736,9 +741,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   },
                 ),
               ),
-
-              // BANNIÈRE ADMOB EN BAS (UNIQUEMENT SI NON VIP)
-              if (!_isPremium && _isBannerLoaded && _bannerAd != null)
+              // BANNIÈRE ADMOB EN BAS (UNIQUEMENT SI NON VIP ET PAS SUR LE WEB)
+              if (!_isPremium && _isBannerLoaded && _bannerAd != null && !kIsWeb)
                 Container(
                   alignment: Alignment.center,
                   width: double.infinity,
@@ -759,6 +763,7 @@ class _HomeScreenState extends State<HomeScreen> {
 class PaywallBottomSheet extends StatefulWidget {
   final String lang;
   final VoidCallback onSuccessUnlock;
+
   const PaywallBottomSheet({super.key, required this.lang, required this.onSuccessUnlock});
 
   @override
@@ -820,7 +825,6 @@ class _PaywallBottomSheetState extends State<PaywallBottomSheet> {
               children: List.generate(plans.length, (index) {
                 final plan = plans[index];
                 final isSelected = _selectedPlanIndex == index;
-
                 return GestureDetector(
                   onTap: () => setState(() => _selectedPlanIndex = index),
                   child: Container(
@@ -852,8 +856,7 @@ class _PaywallBottomSheetState extends State<PaywallBottomSheet> {
                                   ]
                                 ],
                               ),
-                              if (plan['savings'] != null)
-                                Text(plan['savings'], style: const TextStyle(color: Color(0xFF10B981), fontSize: 11, fontWeight: FontWeight.w600)),
+                              if (plan['savings'] != null) Text(plan['savings'], style: const TextStyle(color: Color(0xFF10B981), fontSize: 11, fontWeight: FontWeight.w600)),
                             ],
                           ),
                         ),
