@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart'; // Ajouté pour kIsWeb
+import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'ad_helper.dart';
@@ -17,12 +17,9 @@ import 'defi_ou_lautre/defi_ou_lautre.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
-  // Initialise AdMob UNIQUEMENT si l'application ne tourne pas sur le Web
   if (!kIsWeb) {
     await MobileAds.instance.initialize();
   }
-  
   runApp(const FiestaBoxApp());
 }
 
@@ -35,10 +32,10 @@ class FiestaBoxApp extends StatelessWidget {
       title: 'FiestaBox',
       debugShowCheckedModeBanner: false,
       theme: ThemeData.dark().copyWith(
-        scaffoldBackgroundColor: const Color(0xFF090717),
+        scaffoldBackgroundColor: const Color(0xFF090614),
         colorScheme: const ColorScheme.dark(
-          primary: Color(0xFFFF2A75),
-          secondary: Color(0xFF00F0FF),
+          primary: Color(0xFFFF00A0),
+          secondary: Color(0xFF00E5FF),
         ),
       ),
       home: const HomeScreen(),
@@ -55,9 +52,8 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   bool _isPremium = false;
-  final String _currentLang = 'FR'; // Fixé sur 'FR' pour la V1
+  final String _currentLang = 'FR';
 
-  // PUBLICITÉ BANNIÈRE ET INTERSTITIEL
   BannerAd? _bannerAd;
   bool _isBannerLoaded = false;
   InterstitialAd? _interstitialAd;
@@ -71,16 +67,13 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  // 1. CHARGEMENT DE LA SAUVEGARDE LOCALE VIP
   Future<void> _loadPremiumStatus() async {
     final prefs = await SharedPreferences.getInstance();
     setState(() {
-      // Déverrouille automatiquement le VIP si on est sur le Web (Vercel)
       _isPremium = kIsWeb || (prefs.getBool('is_premium') ?? false);
     });
   }
 
-  // 2. SAUVEGARDE DE L'ACHAT VIP
   Future<void> _setPremiumStatus(bool value) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('is_premium', value);
@@ -96,7 +89,6 @@ class _HomeScreenState extends State<HomeScreen> {
   void _loadAds() {
     if (_isPremium || kIsWeb) return;
 
-    // BANNIÈRE EN BAS
     _bannerAd = BannerAd(
       adUnitId: AdHelper.bannerAdUnitId,
       request: const AdRequest(),
@@ -115,7 +107,6 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     )..load();
 
-    // PUB PLEIN ÉCRAN
     InterstitialAd.load(
       adUnitId: AdHelper.interstitialAdUnitId,
       request: const AdRequest(),
@@ -134,7 +125,7 @@ class _HomeScreenState extends State<HomeScreen> {
     if (!_isPremium && _interstitialAd != null && !kIsWeb) {
       _interstitialAd!.show();
       _interstitialAd = null;
-      _loadAds(); // Recharger une pub pour la fois suivante
+      _loadAds();
     }
   }
 
@@ -172,11 +163,14 @@ class _HomeScreenState extends State<HomeScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: const Color(0xFF13102B),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        backgroundColor: const Color(0xFF160F2D),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(28),
+          side: const BorderSide(color: Color(0xFF332059), width: 2),
+        ),
         title: const Row(
           children: [
-            Icon(Icons.settings_rounded, color: Color(0xFFFF2A75)),
+            Icon(Icons.settings_rounded, color: Color(0xFFFF00A0)),
             SizedBox(width: 10),
             Text(
               'Paramètres',
@@ -187,10 +181,9 @@ class _HomeScreenState extends State<HomeScreen> {
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // RESTAURER MES ACHATS
             ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 12),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
               tileColor: Colors.white.withValues(alpha: 0.05),
               leading: const Icon(Icons.restore_rounded, color: Color(0xFFFFB800)),
               title: const Text(
@@ -202,16 +195,15 @@ class _HomeScreenState extends State<HomeScreen> {
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
                     content: Text('Vérification des achats Google Play...'),
-                    backgroundColor: Color(0xFF3B82F6),
+                    backgroundColor: Color(0xFF00E5FF),
                   ),
                 );
               },
             ),
-            const SizedBox(height: 8),
-            // GÉRER MON ABONNEMENT
+            const SizedBox(height: 10),
             ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 12),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
               tileColor: Colors.white.withValues(alpha: 0.05),
               leading: const Icon(Icons.card_membership_rounded, color: Color(0xFF10B981)),
               title: const Text(
@@ -223,11 +215,14 @@ class _HomeScreenState extends State<HomeScreen> {
                 showDialog(
                   context: context,
                   builder: (context) => AlertDialog(
-                    backgroundColor: const Color(0xFF13102B),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                    backgroundColor: const Color(0xFF160F2D),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(24),
+                      side: const BorderSide(color: Color(0xFF332059)),
+                    ),
                     title: const Text(
                       'Abonnement',
-                      style: TextStyle(color: Colors.white),
+                      style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
                     ),
                     content: const Text(
                       'Pour annuler ou modifier votre abonnement, rendez-vous dans les paramètres de votre compte Play Store.',
@@ -236,7 +231,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.pop(context),
-                        child: const Text('OK', style: TextStyle(color: Color(0xFFFF2A75))),
+                        child: const Text('OK', style: TextStyle(color: Color(0xFFFF00A0), fontWeight: FontWeight.bold)),
                       )
                     ],
                   ),
@@ -250,7 +245,7 @@ class _HomeScreenState extends State<HomeScreen> {
             onPressed: () => Navigator.pop(context),
             child: const Text(
               'Fermer',
-              style: TextStyle(color: Color(0xFFFF2A75), fontWeight: FontWeight.bold),
+              style: TextStyle(color: Color(0xFFFF00A0), fontWeight: FontWeight.bold),
             ),
           ),
         ],
@@ -274,12 +269,15 @@ class _HomeScreenState extends State<HomeScreen> {
             width: screenSize.width * 0.88,
             constraints: BoxConstraints(maxHeight: screenSize.height * 0.75),
             decoration: BoxDecoration(
-              color: const Color(0xFF13102B).withValues(alpha: 0.96),
-              borderRadius: BorderRadius.circular(28),
-              border: Border.all(color: themeColor.withValues(alpha: 0.6), width: 1.5),
+              color: const Color(0xFF140D28).withValues(alpha: 0.98),
+              borderRadius: BorderRadius.circular(32),
+              border: Border.all(
+                color: Colors.white,
+                width: 2.5,
+              ),
               boxShadow: [
                 BoxShadow(
-                  color: themeColor.withValues(alpha: 0.25),
+                  color: themeColor.withValues(alpha: 0.5),
                   blurRadius: 30,
                   spreadRadius: 2,
                 ),
@@ -292,24 +290,30 @@ class _HomeScreenState extends State<HomeScreen> {
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
-                      colors: [themeColor.withValues(alpha: 0.25), Colors.transparent],
+                      colors: [themeColor.withValues(alpha: 0.35), Colors.transparent],
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
                     ),
-                    borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+                    borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
                   ),
                   child: Row(
                     children: [
                       Container(
-                        width: 56,
-                        height: 56,
+                        width: 58,
+                        height: 58,
                         decoration: BoxDecoration(
-                          color: const Color(0xFF1E1842),
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: themeColor.withValues(alpha: 0.8), width: 1.5),
+                          color: const Color(0xFF1E143B),
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(color: Colors.white, width: 2),
+                          boxShadow: [
+                            BoxShadow(
+                              color: themeColor.withValues(alpha: 0.6),
+                              blurRadius: 15,
+                            ),
+                          ],
                         ),
                         child: Center(
-                          child: Text(game['icon'], style: const TextStyle(fontSize: 28)),
+                          child: Text(game['icon'], style: const TextStyle(fontSize: 30)),
                         ),
                       ),
                       const SizedBox(width: 16),
@@ -330,8 +334,8 @@ class _HomeScreenState extends State<HomeScreen> {
                               "RÈGLES ET DÉROULEMENT",
                               style: TextStyle(
                                 color: themeColor,
-                                fontSize: 10,
-                                fontWeight: FontWeight.bold,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w900,
                                 letterSpacing: 1.2,
                               ),
                             ),
@@ -351,18 +355,19 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: SingleChildScrollView(
                       physics: const BouncingScrollPhysics(),
                       child: Container(
-                        padding: const EdgeInsets.all(16),
+                        padding: const EdgeInsets.all(18),
                         decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.03),
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
+                          color: Colors.white.withValues(alpha: 0.05),
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(color: Colors.white10),
                         ),
                         child: Text(
                           game['rules'],
                           style: const TextStyle(
                             color: Color(0xFFE2E0F0),
-                            fontSize: 14,
-                            height: 1.5,
+                            fontSize: 14.5,
+                            height: 1.55,
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
                       ),
@@ -373,11 +378,12 @@ class _HomeScreenState extends State<HomeScreen> {
                   padding: const EdgeInsets.all(20.0),
                   child: SizedBox(
                     width: double.infinity,
-                    height: 54,
+                    height: 56,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
                         padding: EdgeInsets.zero,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                        elevation: 8,
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
                       ),
                       onPressed: () {
                         Navigator.of(context).pop();
@@ -395,10 +401,11 @@ class _HomeScreenState extends State<HomeScreen> {
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
                             colors: isLocked
-                                ? [const Color(0xFFFF2A75), const Color(0xFFFF7A00)]
-                                : [themeColor, themeColor.withRed(220)],
+                                ? [const Color(0xFFFF00A0), const Color(0xFFFF7A00)]
+                                : [themeColor, const Color(0xFF00E5FF)],
                           ),
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(color: Colors.white, width: 2),
                         ),
                         child: Container(
                           alignment: Alignment.center,
@@ -409,7 +416,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 isLocked ? 'DÉBLOQUER 3 JOURS GRATUITS' : 'JOUER MAINTENANT',
                                 style: TextStyle(
                                   color: isLocked ? Colors.white : Colors.black,
-                                  fontSize: 14,
+                                  fontSize: 14.5,
                                   fontWeight: FontWeight.w900,
                                   letterSpacing: 1,
                                 ),
@@ -418,7 +425,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               Icon(
                                 isLocked ? Icons.lock_open_rounded : Icons.play_arrow_rounded,
                                 color: isLocked ? Colors.white : Colors.black,
-                                size: 22,
+                                size: 24,
                               ),
                             ],
                           ),
@@ -435,17 +442,18 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  @override
+@override
   Widget build(BuildContext context) {
     final screenSize = MediaQuery.of(context).size;
-    final double logoHeight = screenSize.height * 0.075;
+    final double logoHeight = screenSize.height * 0.08;
 
     final List<Map<String, dynamic>> games = [
       {
         'title': 'Action / Vérité',
         'subtitle': 'Des défis épicés ou des vérités qui font boire.',
         'icon': '🔥',
-        'color': const Color(0xFFFF2A75),
+        'color': const Color(0xFFFF0080),
+        'gradient': [const Color(0xFFFF0080), const Color(0xFF7A00FF)],
         'isPro': false,
         'screen': const TruthOrDareSetupScreen(),
         'rules': 'Chaque joueur choisit entre dire une vérité embarrassante ou faire une action loufoque.'
@@ -455,6 +463,7 @@ class _HomeScreenState extends State<HomeScreen> {
         'subtitle': 'Votez tous ! La minorité doit boire ses gorgées.',
         'icon': '🤷‍♂️',
         'color': const Color(0xFFFFB800),
+        'gradient': [const Color(0xFFFFB800), const Color(0xFFFF5722)],
         'isPro': false,
         'screen': const TuPreferesScreen(),
         'rules': 'Deux dilemmes apparaissent. Pointés du doigt, la minorité prend des gorgées !'
@@ -464,6 +473,7 @@ class _HomeScreenState extends State<HomeScreen> {
         'subtitle': '3 réponses en 5 secondes ou c\'est la sentence !',
         'icon': '⏱️',
         'color': const Color(0xFFA855F7),
+        'gradient': [const Color(0xFFA855F7), const Color(0xFF6366F1)],
         'isPro': false,
         'screen': const ChronoScreen(),
         'rules': 'Cite 3 choses du thème en moins de 5 secondes !'
@@ -473,6 +483,7 @@ class _HomeScreenState extends State<HomeScreen> {
         'subtitle': 'Démasquez l\'imposteur caché parmi les civils !',
         'icon': '🕵️‍♂️',
         'color': const Color(0xFF00F0FF),
+        'gradient': [const Color(0xFF00F0FF), const Color(0xFF0072FF)],
         'isPro': true,
         'screen': const UndercoverSetupScreen(),
         'rules': 'Donnez des indices sans révéler votre mot secret pour trouver l\'imposteur !'
@@ -482,6 +493,7 @@ class _HomeScreenState extends State<HomeScreen> {
         'subtitle': 'Accepte le défi ou prends le risque de tenter l\'autre !',
         'icon': '🎭',
         'color': const Color(0xFFFF5722),
+        'gradient': [const Color(0xFFFF5722), const Color(0xFFFF0055)],
         'isPro': true,
         'screen': const DefiOuLautreSetupScreen(),
         'rules': 'Fais le premier défi ou choisis l\'autre au risque d\'avoir pire !'
@@ -491,6 +503,7 @@ class _HomeScreenState extends State<HomeScreen> {
         'subtitle': 'Le jeu de dés rythmé où la Trémie accumule tout.',
         'icon': '🎲',
         'color': const Color(0xFFFF7A00),
+        'gradient': [const Color(0xFFFF7A00), const Color(0xFFFF0055)],
         'isPro': true,
         'screen': const TremieSetupScreen(),
         'rules': 'Les 1 et 2 remplissent la Trémie, faites un 3 pour tout faire boire !'
@@ -500,6 +513,7 @@ class _HomeScreenState extends State<HomeScreen> {
         'subtitle': 'Dés, règles dynamiques et créations libres.',
         'icon': '🍻',
         'color': const Color(0xFF10B981),
+        'gradient': [const Color(0xFF10B981), const Color(0xFF059669)],
         'isPro': true,
         'screen': const BizkitSetupScreen(),
         'rules': 'Lancez les dés, appliquez les règles des doubles ou créez de nouvelles lois.'
@@ -509,6 +523,7 @@ class _HomeScreenState extends State<HomeScreen> {
         'subtitle': '4 cartes en main, devinettes et bluff pur.',
         'icon': '🃏',
         'color': const Color(0xFFEF4444),
+        'gradient': [const Color(0xFFEF4444), const Color(0xFF9333EA)],
         'isPro': true,
         'screen': const PyramideScreen(),
         'rules': 'Mémorisez vos cartes, donnez des gorgées ou bluffez vos amis !'
@@ -518,6 +533,7 @@ class _HomeScreenState extends State<HomeScreen> {
         'subtitle': 'Prends des risques pour doubler ou prends tout !',
         'icon': '💰',
         'color': const Color(0xFFFACE15),
+        'gradient': [const Color(0xFFFACE15), const Color(0xFFFF8800)],
         'isPro': true,
         'screen': const QuitteOuDoubleScreen(),
         'rules': 'Cumule des gorgées puis choisis de distribuer ou de tout doubler !'
@@ -527,6 +543,7 @@ class _HomeScreenState extends State<HomeScreen> {
         'subtitle': 'Devine plus haut/plus bas sans te crasher.',
         'icon': '🚗',
         'color': const Color(0xFF3B82F6),
+        'gradient': [const Color(0xFF3B82F6), const Color(0xFF1D4ED8)],
         'isPro': true,
         'screen': const AutorouteScreen(),
         'rules': 'Devine 7 cartes d\'affilée. La moindre erreur te renvoie au début !'
@@ -536,6 +553,7 @@ class _HomeScreenState extends State<HomeScreen> {
         'subtitle': 'Le Ring of Fire virtuel et son verre du Roi.',
         'icon': '🔮',
         'color': const Color(0xFF8B5CF6),
+        'gradient': [const Color(0xFF8B5CF6), const Color(0xFFD946EF)],
         'isPro': true,
         'screen': const CercleMauditScreen(),
         'rules': 'Piochez des cartes dans l\'anneau. Le 4ème Roi boit le verre central !'
@@ -545,221 +563,385 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
-          gradient: RadialGradient(
-            center: Alignment(-0.4, -0.8),
-            radius: 1.2,
-            colors: [Color(0xFF1C1346), Color(0xFF090717)],
-          ),
+          color: Color(0xFF07040D),
         ),
-        child: SafeArea(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: 10),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: Image.asset(
-                          'assets/images/FiestaBox.png',
-                          height: logoHeight,
-                          fit: BoxFit.contain,
-                          alignment: Alignment.centerLeft,
-                          errorBuilder: (context, error, stackTrace) {
-                            return const Text(
-                              'FiestaBox',
-                              style: TextStyle(fontSize: 32, fontWeight: FontWeight.w900, color: Colors.white),
-                            );
-                          },
-                        ),
-                      ),
-                    ),
-                    // BOUTON PARAMÈTRES (⚙️)
-                    IconButton(
-                      icon: const Icon(Icons.settings_rounded, color: Colors.white70, size: 26),
-                      onPressed: () => _openSettingsDialog(context),
-                      tooltip: 'Paramètres',
-                    ),
-                    const SizedBox(width: 4),
-                    // BADGE VIP / DÉBLOQUER
-                    InkWell(
-                      onTap: () => _openPaywall(context),
-                      borderRadius: BorderRadius.circular(20),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: _isPremium
-                                ? [const Color(0xFF10B981), const Color(0xFF059669)]
-                                : [const Color(0xFFFF2A75), const Color(0xFFFF7A00)],
-                          ),
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Row(
-                          children: [
-                            Icon(_isPremium ? Icons.verified_rounded : Icons.star_rounded, color: Colors.white, size: 16),
-                            const SizedBox(width: 4),
-                            Text(
-                              _isPremium ? "VIP" : "PRO",
-                              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 11),
-                            ),
-                          ],
-                        ),
-                      ),
+        child: Stack(
+          children: [
+            // Lumière d'ambiance Magenta en haut à gauche
+            Positioned(
+              top: -80,
+              left: -80,
+              child: Container(
+                width: 250,
+                height: 250,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: const Color(0xFFFF0080).withValues(alpha: 0.25),
+                  boxShadow: [
+                    BoxShadow(
+                      color: const Color(0xFFFF0080).withValues(alpha: 0.35),
+                      blurRadius: 120,
+                      spreadRadius: 60,
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 16),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                child: Text(
-                  'MODES DE JEU DISPONIBLES',
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w800,
-                    color: Colors.white.withValues(alpha: 0.4),
-                    letterSpacing: 1.5,
-                  ),
+            ),
+            // Lumière d'ambiance Cyan en bas à droite
+            Positioned(
+              bottom: -80,
+              right: -80,
+              child: Container(
+                width: 250,
+                height: 250,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: const Color(0xFF00F0FF).withValues(alpha: 0.2),
+                  boxShadow: [
+                    BoxShadow(
+                      color: const Color(0xFF00F0FF).withValues(alpha: 0.3),
+                      blurRadius: 120,
+                      spreadRadius: 60,
+                    ),
+                  ],
                 ),
               ),
-              const SizedBox(height: 12),
-              Expanded(
-                child: GridView.builder(
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
-                  physics: const BouncingScrollPhysics(),
-                  itemCount: games.length,
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    crossAxisSpacing: 14,
-                    mainAxisSpacing: 14,
-                    childAspectRatio: 0.82,
-                  ),
-                  itemBuilder: (context, index) {
-                    final game = games[index];
-                    final Color themeColor = game['color'];
-                    final bool isLocked = game['isPro'] == true && !_isPremium;
-
-                    return Material(
-                      color: Colors.transparent,
-                      child: InkWell(
-                        onTap: () {
-                          if (isLocked) {
-                            _openPaywall(context);
-                          } else {
-                            _showRulesDialog(context, game);
-                          }
-                        },
-                        borderRadius: BorderRadius.circular(22),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: const Color(0xFF13102B).withValues(alpha: 0.8),
-                            borderRadius: BorderRadius.circular(22),
-                            border: Border.all(
-                              color: isLocked ? Colors.white24 : themeColor.withValues(alpha: 0.35),
-                              width: 1.2,
+            ),
+            SafeArea(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 10),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 18.0),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: Image.asset(
+                              'assets/images/FiestaBox.png',
+                              height: logoHeight,
+                              fit: BoxFit.contain,
+                              alignment: Alignment.centerLeft,
+                              errorBuilder: (context, error, stackTrace) {
+                                return const Text(
+                                  'FiestaBox',
+                                  style: TextStyle(
+                                    fontSize: 34,
+                                    fontWeight: FontWeight.w900,
+                                    color: Colors.white,
+                                  ),
+                                );
+                              },
                             ),
                           ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Expanded(
-                                flex: 58,
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    gradient: LinearGradient(
-                                      colors: [
-                                        themeColor.withValues(alpha: isLocked ? 0.1 : 0.22),
-                                        themeColor.withValues(alpha: 0.04),
-                                      ],
-                                      begin: Alignment.topCenter,
-                                      end: Alignment.bottomCenter,
-                                    ),
-                                    borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+                        ),
+                        Container(
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.1),
+                            shape: BoxShape.circle,
+                            border: Border.all(color: Colors.white30, width: 1.5),
+                          ),
+                          child: IconButton(
+                            icon: const Icon(Icons.settings_rounded, color: Colors.white, size: 24),
+                            onPressed: () => _openSettingsDialog(context),
+                            tooltip: 'Paramètres',
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        InkWell(
+                          onTap: () => _openPaywall(context),
+                          borderRadius: BorderRadius.circular(22),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                colors: _isPremium
+                                    ? [const Color(0xFF10B981), const Color(0xFF059669)]
+                                    : [const Color(0xFFFF0080), const Color(0xFF00F0FF)],
+                              ),
+                              borderRadius: BorderRadius.circular(22),
+                              border: Border.all(color: Colors.white, width: 2),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: (_isPremium ? const Color(0xFF10B981) : const Color(0xFFFF0080)).withValues(alpha: 0.6),
+                                  blurRadius: 15,
+                                ),
+                              ],
+                            ),
+                            child: Row(
+                              children: [
+                                Icon(
+                                  _isPremium ? Icons.verified_rounded : Icons.star_rounded,
+                                  color: Colors.white,
+                                  size: 16,
+                                ),
+                                const SizedBox(width: 5),
+                                Text(
+                                  _isPremium ? "VIP" : "PRO ✨",
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w900,
+                                    fontSize: 12,
+                                    letterSpacing: 0.8,
                                   ),
-                                  child: Stack(
-                                    children: [
-                                      if (isLocked)
-                                        Positioned(
-                                          top: 10,
-                                          right: 10,
-                                          child: Container(
-                                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                                            decoration: BoxDecoration(
-                                              color: const Color(0xFFFF2A75),
-                                              borderRadius: BorderRadius.circular(10),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 22.0),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 4,
+                          height: 16,
+                          decoration: BoxDecoration(
+                            gradient: const LinearGradient(
+                              colors: [Color(0xFFFF0080), Color(0xFF00F0FF)],
+                            ),
+                            borderRadius: BorderRadius.circular(2),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Text(
+                          'SÉLECTIONNE TON JEU',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w900,
+                            color: Colors.white.withValues(alpha: 0.85),
+                            letterSpacing: 2,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  Expanded(
+                    child: GridView.builder(
+                      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 6.0),
+                      physics: const BouncingScrollPhysics(),
+                      itemCount: games.length,
+                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 2,
+                        crossAxisSpacing: 16,
+                        mainAxisSpacing: 16,
+                        childAspectRatio: 0.78,
+                      ),
+                      itemBuilder: (context, index) {
+                        final game = games[index];
+                        final Color themeColor = game['color'];
+                        final List<Color> gradientColors = game['gradient'];
+                        final bool isLocked = game['isPro'] == true && !_isPremium;
+
+                        return Material(
+                          color: Colors.transparent,
+                          child: InkWell(
+                            onTap: () {
+                              if (isLocked) {
+                                _openPaywall(context);
+                              } else {
+                                _showRulesDialog(context, game);
+                              }
+                            },
+                            borderRadius: BorderRadius.circular(28),
+                            child: Container(
+                              // CADRE DE DÉBORDEMENT STYLE "STICKER" ARGENTÉ
+                              padding: const EdgeInsets.all(2.5),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(28),
+                                gradient: LinearGradient(
+                                  colors: isLocked
+                                      ? [Colors.white24, Colors.white10]
+                                      : [Colors.white, themeColor, Colors.white70],
+                                  begin: Alignment.topLeft,
+                                  end: Alignment.bottomRight,
+                                ),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: (isLocked ? Colors.transparent : themeColor).withValues(alpha: 0.45),
+                                    blurRadius: 18,
+                                    spreadRadius: 1,
+                                    offset: const Offset(0, 6),
+                                  ),
+                                ],
+                              ),
+                              child: Container(
+                                // CORPS DE LA CARTE
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFF110B22),
+                                  borderRadius: BorderRadius.circular(25),
+                                ),
+                                child: Stack(
+                                  children: [
+                                    // FOND COLORÉ ET LUMINEUX EN HAUT
+                                    Positioned.fill(
+                                      child: ClipRRect(
+                                        borderRadius: BorderRadius.circular(25),
+                                        child: Column(
+                                          children: [
+                                            Expanded(
+                                              flex: 62,
+                                              child: Container(
+                                                decoration: BoxDecoration(
+                                                  gradient: LinearGradient(
+                                                    colors: isLocked
+                                                        ? [Colors.white.withValues(alpha: 0.05), Colors.transparent]
+                                                        : [
+                                                            gradientColors[0].withValues(alpha: 0.65),
+                                                            gradientColors[1].withValues(alpha: 0.2),
+                                                            Colors.transparent,
+                                                          ],
+                                                    begin: Alignment.topCenter,
+                                                    end: Alignment.bottomCenter,
+                                                  ),
+                                                ),
+                                              ),
                                             ),
-                                            child: const Row(
+                                            const Expanded(flex: 38, child: SizedBox()),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                    // CONTENU DE LA CARTE
+                                    Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Expanded(
+                                          flex: 60,
+                                          child: Center(
+                                            child: Container(
+                                              width: 72,
+                                              height: 72,
+                                              decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                color: const Color(0xFF1B1233),
+                                                border: Border.all(
+                                                  color: isLocked ? Colors.white24 : Colors.white,
+                                                  width: 2.5,
+                                                ),
+                                                boxShadow: [
+                                                  BoxShadow(
+                                                    color: (isLocked ? Colors.transparent : themeColor).withValues(alpha: 0.7),
+                                                    blurRadius: 20,
+                                                    spreadRadius: 2,
+                                                  ),
+                                                ],
+                                              ),
+                                              child: Center(
+                                                child: Text(
+                                                  game['icon'],
+                                                  style: const TextStyle(fontSize: 36),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                        Expanded(
+                                          flex: 40,
+                                          child: Padding(
+                                            padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 8.0),
+                                            child: Column(
+                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              mainAxisAlignment: MainAxisAlignment.center,
                                               children: [
-                                                Icon(Icons.lock_rounded, color: Colors.white, size: 12),
-                                                SizedBox(width: 3),
-                                                Text('PRO', style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w900)),
+                                                Text(
+                                                  game['title'],
+                                                  maxLines: 1,
+                                                  overflow: TextOverflow.ellipsis,
+                                                  style: const TextStyle(
+                                                    fontSize: 15.5,
+                                                    fontWeight: FontWeight.w900,
+                                                    color: Colors.white,
+                                                    letterSpacing: 0.3,
+                                                  ),
+                                                ),
+                                                const SizedBox(height: 3),
+                                                Text(
+                                                  game['subtitle'],
+                                                  maxLines: 2,
+                                                  overflow: TextOverflow.ellipsis,
+                                                  style: TextStyle(
+                                                    fontSize: 10.5,
+                                                    color: Colors.white.withValues(alpha: 0.7),
+                                                    height: 1.25,
+                                                    fontWeight: FontWeight.w600,
+                                                  ),
+                                                ),
                                               ],
                                             ),
                                           ),
                                         ),
-                                      Center(
-                                        child: Text(game['icon'], style: const TextStyle(fontSize: 42)),
+                                      ],
+                                    ),
+                                    // BADGE PRO SI VERROUILLÉ
+                                    if (isLocked)
+                                      Positioned(
+                                        top: 10,
+                                        right: 10,
+                                        child: Container(
+                                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                          decoration: BoxDecoration(
+                                            gradient: const LinearGradient(
+                                              colors: [Color(0xFFFF0080), Color(0xFFFF7A00)],
+                                            ),
+                                            borderRadius: BorderRadius.circular(10),
+                                            border: Border.all(color: Colors.white, width: 1),
+                                            boxShadow: [
+                                              BoxShadow(
+                                                color: const Color(0xFFFF0080).withValues(alpha: 0.5),
+                                                blurRadius: 8,
+                                              ),
+                                            ],
+                                          ),
+                                          child: const Row(
+                                            children: [
+                                              Icon(Icons.lock_rounded, color: Colors.white, size: 11),
+                                              SizedBox(width: 3),
+                                              Text(
+                                                'PRO',
+                                                style: TextStyle(
+                                                  color: Colors.white,
+                                                  fontSize: 9.5,
+                                                  fontWeight: FontWeight.w900,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
                                       ),
-                                    ],
-                                  ),
+                                  ],
                                 ),
                               ),
-                              Expanded(
-                                flex: 42,
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8.0),
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Text(
-                                        game['title'],
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Colors.white),
-                                      ),
-                                      const SizedBox(height: 2),
-                                      Text(
-                                        game['subtitle'],
-                                        maxLines: 2,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(fontSize: 10.5, color: Colors.white.withValues(alpha: 0.5), height: 1.2),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ],
+                            ),
                           ),
-                        ),
-                      ),
-                    );
-                  },
-                ),
+                        );
+                      },
+                    ),
+                  ),
+                  if (!_isPremium && _isBannerLoaded && _bannerAd != null && !kIsWeb)
+                    Container(
+                      alignment: Alignment.center,
+                      width: double.infinity,
+                      height: _bannerAd!.size.height.toDouble(),
+                      child: AdWidget(ad: _bannerAd!),
+                    ),
+                ],
               ),
-              // BANNIÈRE ADMOB EN BAS (UNIQUEMENT SI NON VIP ET PAS SUR LE WEB)
-              if (!_isPremium && _isBannerLoaded && _bannerAd != null && !kIsWeb)
-                Container(
-                  alignment: Alignment.center,
-                  width: double.infinity,
-                  height: _bannerAd!.size.height.toDouble(),
-                  child: AdWidget(ad: _bannerAd!),
-                ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
   }
 }
 
-// ==========================================
-// 📜 PAYWALL
-// ==========================================
 class PaywallBottomSheet extends StatefulWidget {
   final String lang;
   final VoidCallback onSuccessUnlock;
@@ -801,19 +983,35 @@ class _PaywallBottomSheetState extends State<PaywallBottomSheet> {
 
     return Container(
       padding: const EdgeInsets.only(top: 24, left: 20, right: 20, bottom: 30),
-      decoration: const BoxDecoration(
-        color: Color(0xFF0F0B21),
-        borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
+      decoration: BoxDecoration(
+        color: const Color(0xFF100924),
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(36)),
+        border: Border.all(color: Colors.white, width: 2.5),
       ),
       child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(width: 40, height: 4, decoration: BoxDecoration(color: Colors.white24, borderRadius: BorderRadius.circular(2))),
+            Container(
+              width: 42,
+              height: 4,
+              decoration: BoxDecoration(color: Colors.white24, borderRadius: BorderRadius.circular(2)),
+            ),
             const SizedBox(height: 20),
-            const Text('👑 FIESTABOX VIP', style: TextStyle(color: Color(0xFFFF2A75), fontSize: 13, fontWeight: FontWeight.w900, letterSpacing: 2)),
+            const Text(
+              '👑 FIESTABOX VIP',
+              style: TextStyle(
+                color: Color(0xFFFF00A0),
+                fontSize: 13,
+                fontWeight: FontWeight.w900,
+                letterSpacing: 2,
+              ),
+            ),
             const SizedBox(height: 6),
-            const Text('3 Jours Gratuits 🎁', style: TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.w900)),
+            const Text(
+              '3 Jours Gratuits 🎁',
+              style: TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.w900),
+            ),
             const SizedBox(height: 6),
             Text(
               'Accédez à tous les jeux, sans publicité, annulation facile en 1 clic.',
@@ -831,13 +1029,21 @@ class _PaywallBottomSheetState extends State<PaywallBottomSheet> {
                     margin: const EdgeInsets.only(bottom: 12),
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: isSelected ? const Color(0xFFFF2A75).withValues(alpha: 0.12) : Colors.white.withValues(alpha: 0.04),
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: isSelected ? const Color(0xFFFF2A75) : Colors.white12, width: isSelected ? 2 : 1),
+                      color: isSelected
+                          ? const Color(0xFFFF00A0).withValues(alpha: 0.15)
+                          : Colors.white.withValues(alpha: 0.04),
+                      borderRadius: BorderRadius.circular(22),
+                      border: Border.all(
+                        color: isSelected ? const Color(0xFFFF00A0) : Colors.white12,
+                        width: isSelected ? 2 : 1,
+                      ),
                     ),
                     child: Row(
                       children: [
-                        Icon(isSelected ? Icons.radio_button_checked : Icons.radio_button_off, color: isSelected ? const Color(0xFFFF2A75) : Colors.white38),
+                        Icon(
+                          isSelected ? Icons.radio_button_checked : Icons.radio_button_off,
+                          color: isSelected ? const Color(0xFFFF00A0) : Colors.white38,
+                        ),
                         const SizedBox(width: 14),
                         Expanded(
                           child: Column(
@@ -845,22 +1051,54 @@ class _PaywallBottomSheetState extends State<PaywallBottomSheet> {
                             children: [
                               Row(
                                 children: [
-                                  Text(plan['title'], style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
+                                  Text(
+                                    plan['title'],
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 16,
+                                    ),
+                                  ),
                                   if (plan['badge'] != null) ...[
                                     const SizedBox(width: 8),
                                     Container(
                                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                                      decoration: BoxDecoration(color: const Color(0xFFFF2A75), borderRadius: BorderRadius.circular(8)),
-                                      child: Text(plan['badge'], style: const TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.w900)),
+                                      decoration: BoxDecoration(
+                                        color: const Color(0xFFFF00A0),
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: Text(
+                                        plan['badge'],
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 9,
+                                          fontWeight: FontWeight.w900,
+                                        ),
+                                      ),
                                     ),
                                   ]
                                 ],
                               ),
-                              if (plan['savings'] != null) Text(plan['savings'], style: const TextStyle(color: Color(0xFF10B981), fontSize: 11, fontWeight: FontWeight.w600)),
+                              if (plan['savings'] != null)
+                                Text(
+                                  plan['savings'],
+                                  style: const TextStyle(
+                                    color: Color(0xFF10B981),
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
                             ],
                           ),
                         ),
-                        Text(plan['price'], style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w900)),
+                        Text(
+                          plan['price'],
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -872,11 +1110,31 @@ class _PaywallBottomSheetState extends State<PaywallBottomSheet> {
               width: double.infinity,
               height: 56,
               child: ElevatedButton(
-                style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFFF2A75), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18))),
+                style: ElevatedButton.styleFrom(
+                  padding: EdgeInsets.zero,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                ),
                 onPressed: widget.onSuccessUnlock,
-                child: const Text(
-                  'TESTER 3 JOURS GRATUITEMENT 🚀',
-                  style: TextStyle(fontSize: 15, color: Colors.white, fontWeight: FontWeight.w900),
+                child: Ink(
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      colors: [Color(0xFFFF00A0), Color(0xFF00E5FF)],
+                    ),
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: Colors.white, width: 1.5),
+                  ),
+                  child: Container(
+                    alignment: Alignment.center,
+                    child: const Text(
+                      'TESTER 3 JOURS GRATUITEMENT 🚀',
+                      style: TextStyle(
+                        fontSize: 15,
+                        color: Colors.black,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 0.5,
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),
