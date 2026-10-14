@@ -1055,19 +1055,48 @@ final List<Map<String, String>> wordPairs = [
   {'civil': 'Feuille', 'undercover': 'Branche'},
 ];
 
+// Fonction utilitaire globale pour générer une partie
+List<UndercoverPlayer> generateGamePlayers(List<String> playerNames, int undercoverCount) {
+  List<UndercoverPlayer> gamePlayers = playerNames.map((name) => UndercoverPlayer(name: name)).toList();
+  gamePlayers.shuffle();
+
+  final randomPair = wordPairs[Random().nextInt(wordPairs.length)];
+
+  for (int i = 0; i < gamePlayers.length; i++) {
+    if (i < undercoverCount) {
+      gamePlayers[i].role = 'Undercover';
+      gamePlayers[i].secretWord = randomPair['undercover']!;
+    } else {
+      gamePlayers[i].role = 'Civil';
+      gamePlayers[i].secretWord = randomPair['civil']!;
+    }
+  }
+
+  gamePlayers.shuffle();
+  return gamePlayers;
+}
+
 // ==========================================
 // 2. ÉCRAN DE CONFIGURATION DES JOUEURS
 // ==========================================
 class UndercoverSetupScreen extends StatefulWidget {
-  const UndercoverSetupScreen({super.key});
+  final List<String>? initialPlayers;
+  const UndercoverSetupScreen({super.key, this.initialPlayers});
 
   @override
   State<UndercoverSetupScreen> createState() => _UndercoverSetupScreenState();
 }
 
 class _UndercoverSetupScreenState extends State<UndercoverSetupScreen> {
-  final List<String> _players = [];
+  late List<String> _players;
   final TextEditingController _controller = TextEditingController();
+  int _undercoverCount = 1;
+
+  @override
+  void initState() {
+    super.initState();
+    _players = widget.initialPlayers != null ? List.from(widget.initialPlayers!) : [];
+  }
 
   void _addPlayer() {
     if (_controller.text.trim().isNotEmpty) {
@@ -1089,26 +1118,26 @@ class _UndercoverSetupScreenState extends State<UndercoverSetupScreen> {
       return;
     }
 
-    List<UndercoverPlayer> gamePlayers =
-        _players.map((name) => UndercoverPlayer(name: name)).toList();
-    gamePlayers.shuffle();
-
-    final randomPair = wordPairs[Random().nextInt(wordPairs.length)];
-
-    gamePlayers[0].role = 'Undercover';
-    gamePlayers[0].secretWord = randomPair['undercover']!;
-
-    for (int i = 1; i < gamePlayers.length; i++) {
-      gamePlayers[i].role = 'Civil';
-      gamePlayers[i].secretWord = randomPair['civil']!;
+    if (_undercoverCount >= _players.length) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Il doit y avoir au moins autant de Civils que d\'Undercovers !'),
+          backgroundColor: Color(0xFFFF2A75),
+        ),
+      );
+      return;
     }
 
-    gamePlayers.shuffle();
+    List<UndercoverPlayer> gamePlayers = generateGamePlayers(_players, _undercoverCount);
 
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => UndercoverRevealScreen(players: gamePlayers),
+        builder: (context) => UndercoverRevealScreen(
+          players: gamePlayers,
+          originalPlayerNames: _players,
+          undercoverCount: _undercoverCount,
+        ),
       ),
     );
   }
@@ -1118,8 +1147,7 @@ class _UndercoverSetupScreenState extends State<UndercoverSetupScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFF090717),
       appBar: AppBar(
-        title: const Text('🕵️ Setup Undercover',
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        title: const Text('🕵️ Setup Undercover', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         backgroundColor: Colors.transparent,
         elevation: 0,
       ),
@@ -1128,6 +1156,7 @@ class _UndercoverSetupScreenState extends State<UndercoverSetupScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // CHAMP DE SAISIE JOUEUR
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
               decoration: BoxDecoration(
@@ -1156,7 +1185,60 @@ class _UndercoverSetupScreenState extends State<UndercoverSetupScreen> {
                 ],
               ),
             ),
+            const SizedBox(height: 16),
+
+            // CHOIX DU NOMBRE D'IMPOSTEURS (UNDERCOVERS)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.05),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: Colors.white10),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text(
+                    'Nombre d\'imposteurs :',
+                    style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600),
+                  ),
+                  Row(
+                    children: [1, 2, 3].map((count) {
+                      final isSelected = _undercoverCount == count;
+                      return GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            _undercoverCount = count;
+                          });
+                        },
+                        child: Container(
+                          margin: const EdgeInsets.only(left: 8),
+                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                          decoration: BoxDecoration(
+                            color: isSelected ? const Color(0xFFFF2A75) : Colors.white.withValues(alpha: 0.08),
+                            borderRadius: BorderRadius.circular(10),
+                            border: Border.all(
+                              color: isSelected ? Colors.white : Colors.white12,
+                              width: 1.5,
+                            ),
+                          ),
+                          child: Text(
+                            '$count',
+                            style: TextStyle(
+                              color: isSelected ? Colors.white : Colors.white60,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 14,
+                            ),
+                          ),
+                        ),
+                      );
+                    }).toList(),
+                  ),
+                ],
+              ),
+            ),
             const SizedBox(height: 20),
+
             Text(
               'JOUEURS INSCRITS (${_players.length})',
               style: TextStyle(
@@ -1194,8 +1276,7 @@ class _UndercoverSetupScreenState extends State<UndercoverSetupScreen> {
                               ),
                             ),
                             trailing: IconButton(
-                              icon: const Icon(Icons.delete_outline,
-                                  color: Color(0xFFFF2A75)),
+                              icon: const Icon(Icons.delete_outline, color: Color(0xFFFF2A75)),
                               onPressed: () {
                                 setState(() {
                                   _players.removeAt(index);
@@ -1214,7 +1295,8 @@ class _UndercoverSetupScreenState extends State<UndercoverSetupScreen> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF00F0FF),
                   shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16)),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
                 ),
                 onPressed: _startGame,
                 child: const Text(
@@ -1235,38 +1317,44 @@ class _UndercoverSetupScreenState extends State<UndercoverSetupScreen> {
 }
 
 // ==========================================
-// 3. ÉCRAN DE RÉVÉLATION SECRÈTE
+// 3. ÉCRAN DE RÉVÉLATION SECRÈTE (SWIPE + BOUTON)
 // ==========================================
 class UndercoverRevealScreen extends StatefulWidget {
   final List<UndercoverPlayer> players;
-  const UndercoverRevealScreen({super.key, required this.players});
+  final List<String> originalPlayerNames;
+  final int undercoverCount;
+
+  const UndercoverRevealScreen({
+    super.key,
+    required this.players,
+    required this.originalPlayerNames,
+    required this.undercoverCount,
+  });
 
   @override
-  State<UndercoverRevealScreen> createState() =>
-      _UndercoverRevealScreenState();
+  State<UndercoverRevealScreen> createState() => _UndercoverRevealScreenState();
 }
 
 class _UndercoverRevealScreenState extends State<UndercoverRevealScreen> {
   int _currentPlayerIndex = 0;
   bool _isWordRevealed = false;
 
-  void _nextStep() {
+  void _nextPlayer() {
     setState(() {
-      if (!_isWordRevealed) {
-        _isWordRevealed = true;
+      _isWordRevealed = false;
+      if (_currentPlayerIndex < widget.players.length - 1) {
+        _currentPlayerIndex++;
       } else {
-        _isWordRevealed = false;
-        if (_currentPlayerIndex < widget.players.length - 1) {
-          _currentPlayerIndex++;
-        } else {
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(
-              builder: (context) =>
-                  UndercoverGameBoard(players: widget.players),
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (context) => UndercoverGameBoard(
+              players: widget.players,
+              originalPlayerNames: widget.originalPlayerNames,
+              undercoverCount: widget.undercoverCount,
             ),
-          );
-        }
+          ),
+        );
       }
     });
   }
@@ -1274,11 +1362,12 @@ class _UndercoverRevealScreenState extends State<UndercoverRevealScreen> {
   @override
   Widget build(BuildContext context) {
     final currentPlayer = widget.players[_currentPlayerIndex];
+    final bool isLastPlayer = _currentPlayerIndex == widget.players.length - 1;
+
     return Scaffold(
       backgroundColor: const Color(0xFF090717),
       appBar: AppBar(
-        title: const Text('Distribution des Rôles',
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        title: const Text('Distribution des Rôles', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         backgroundColor: Colors.transparent,
         elevation: 0,
         automaticallyImplyLeading: false,
@@ -1286,115 +1375,160 @@ class _UndercoverRevealScreenState extends State<UndercoverRevealScreen> {
       body: Padding(
         padding: const EdgeInsets.all(24.0),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
               'JOUEUR ${_currentPlayerIndex + 1} SUR ${widget.players.length}',
-              style: TextStyle(
-                color: const Color(0xFF00F0FF),
+              style: const TextStyle(
+                color: Color(0xFF00F0FF),
                 fontSize: 12,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 1.5,
               ),
             ),
             const SizedBox(height: 20),
+
+            // CARTE AMOVIBLE / SWIPEABLE
             Expanded(
-              child: GestureDetector(
-                onTap: _nextStep,
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 250),
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    color: _isWordRevealed
-                        ? const Color(0xFF13102B)
-                        : const Color(0xFF00F0FF).withValues(alpha: 0.08),
-                    borderRadius: BorderRadius.circular(28),
-                    border: Border.all(
-                      color: const Color(0xFF00F0FF),
-                      width: 2,
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: const Color(0xFF00F0FF).withValues(alpha: 0.2),
-                        blurRadius: 20,
-                        spreadRadius: 1,
-                      )
-                    ],
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        currentPlayer.name,
-                        style: const TextStyle(
-                          fontSize: 32,
-                          fontWeight: FontWeight.w900,
-                          color: Colors.white,
-                        ),
+              child: Dismissible(
+                key: UniqueKey(),
+                direction: DismissDirection.horizontal,
+                onDismissed: (_) {
+                  // Swipe réinitialise ou montre le mot
+                  setState(() {
+                    _isWordRevealed = !_isWordRevealed;
+                  });
+                },
+                child: GestureDetector(
+                  onTap: () {
+                    setState(() {
+                      _isWordRevealed = !_isWordRevealed;
+                    });
+                  },
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 250),
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      color: _isWordRevealed ? const Color(0xFF13102B) : const Color(0xFF00F0FF).withValues(alpha: 0.08),
+                      borderRadius: BorderRadius.circular(28),
+                      border: Border.all(
+                        color: const Color(0xFF00F0FF),
+                        width: 2.5,
                       ),
-                      const SizedBox(height: 30),
-                      if (!_isWordRevealed) ...[
-                        Container(
-                          width: 80,
-                          height: 80,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFF00F0FF).withValues(alpha: 0.15),
-                            shape: BoxShape.circle,
-                          ),
-                          child: const Icon(Icons.touch_app_rounded,
-                              size: 40, color: Color(0xFF00F0FF)),
-                        ),
-                        const SizedBox(height: 24),
-                        const Text(
-                          'Touche l\'écran pour voir ton mot secret\n(À l\'abri des regards !)',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: Colors.white60,
-                            fontSize: 15,
-                            height: 1.4,
-                          ),
-                        ),
-                      ] else ...[
+                      boxShadow: [
+                        BoxShadow(
+                          color: const Color(0xFF00F0FF).withValues(alpha: 0.25),
+                          blurRadius: 22,
+                          spreadRadius: 2,
+                        )
+                      ],
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
                         Text(
-                          'TON MOT SECRET EST :',
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.5),
-                            fontSize: 12,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: 1,
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          currentPlayer.secretWord,
+                          currentPlayer.name,
                           style: const TextStyle(
-                            fontSize: 38,
+                            fontSize: 34,
                             fontWeight: FontWeight.w900,
-                            color: Color(0xFFFF2A75),
-                            letterSpacing: 1,
+                            color: Colors.white,
                           ),
                         ),
                         const SizedBox(height: 30),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 16, vertical: 8),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.05),
-                            borderRadius: BorderRadius.circular(20),
+                        if (!_isWordRevealed) ...[
+                          Container(
+                            width: 80,
+                            height: 80,
+                            decoration: BoxDecoration(
+                              color: const Color(0xFF00F0FF).withValues(alpha: 0.15),
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(Icons.swipe_rounded, size: 44, color: Color(0xFF00F0FF)),
                           ),
-                          child: const Text(
-                            'Touche à nouveau pour cacher',
-                            style:
-                                TextStyle(color: Colors.white54, fontSize: 13),
+                          const SizedBox(height: 24),
+                          const Text(
+                            'Glisse la carte ou touche-la\npour découvrir ton mot secret !',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: Colors.white60,
+                              fontSize: 15,
+                              height: 1.4,
+                            ),
                           ),
-                        ),
+                        ] else ...[
+                          Text(
+                            'TON MOT SECRET EST :',
+                            style: TextStyle(
+                              color: Colors.white.withValues(alpha: 0.5),
+                              fontSize: 12,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 1,
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          Text(
+                            currentPlayer.secretWord,
+                            style: const TextStyle(
+                              fontSize: 38,
+                              fontWeight: FontWeight.w900,
+                              color: Color(0xFFFF2A75),
+                              letterSpacing: 1,
+                            ),
+                          ),
+                          const SizedBox(height: 30),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withValues(alpha: 0.05),
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: const Text(
+                              'Garde-le secret et passe le téléphone !',
+                              style: TextStyle(color: Colors.white54, fontSize: 13),
+                            ),
+                          ),
+                        ],
                       ],
-                    ],
+                    ),
                   ),
                 ),
               ),
             ),
             const SizedBox(height: 20),
+
+            // BOUTON JOUEUR SUIVANT / LANCER LE JEU
+            SizedBox(
+              width: double.infinity,
+              height: 56,
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: _isWordRevealed ? const Color(0xFF00F0FF) : Colors.white10,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+                ),
+                onPressed: _isWordRevealed ? _nextPlayer : null,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      isLastPlayer ? 'LANCER LE DEBAT 🚀' : 'JOUEUR SUIVANT',
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: _isWordRevealed ? Colors.black : Colors.white24,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 1,
+                      ),
+                    ),
+                    if (!isLastPlayer) ...[
+                      const SizedBox(width: 8),
+                      Icon(
+                        Icons.arrow_forward_rounded,
+                        color: _isWordRevealed ? Colors.black : Colors.white24,
+                        size: 20,
+                      ),
+                    ]
+                  ],
+                ),
+              ),
+            ),
           ],
         ),
       ),
@@ -1407,7 +1541,15 @@ class _UndercoverRevealScreenState extends State<UndercoverRevealScreen> {
 // ==========================================
 class UndercoverGameBoard extends StatefulWidget {
   final List<UndercoverPlayer> players;
-  const UndercoverGameBoard({super.key, required this.players});
+  final List<String> originalPlayerNames;
+  final int undercoverCount;
+
+  const UndercoverGameBoard({
+    super.key,
+    required this.players,
+    required this.originalPlayerNames,
+    required this.undercoverCount,
+  });
 
   @override
   State<UndercoverGameBoard> createState() => _UndercoverGameBoardState();
@@ -1416,7 +1558,6 @@ class UndercoverGameBoard extends StatefulWidget {
 class _UndercoverGameBoardState extends State<UndercoverGameBoard> {
   void _eliminatePlayer(UndercoverPlayer player) {
     if (player.isDead) return;
-
     setState(() {
       player.isDead = true;
     });
@@ -1427,10 +1568,8 @@ class _UndercoverGameBoardState extends State<UndercoverGameBoard> {
       builder: (BuildContext context) {
         return AlertDialog(
           backgroundColor: const Color(0xFF13102B),
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-          title: Text('Élimination de ${player.name}',
-              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+          title: Text('Élimination de ${player.name}', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
           content: Text(
             '${player.name} était un... ${player.role.toUpperCase()} !',
             style: const TextStyle(
@@ -1443,16 +1582,13 @@ class _UndercoverGameBoardState extends State<UndercoverGameBoard> {
             ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFFFF2A75),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
               onPressed: () {
                 Navigator.of(context).pop();
                 _checkGameEnd();
               },
-              child: const Text('OK',
-                  style: TextStyle(
-                      color: Colors.white, fontWeight: FontWeight.bold)),
+              child: const Text('OK', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
             ),
           ],
         );
@@ -1461,18 +1597,38 @@ class _UndercoverGameBoardState extends State<UndercoverGameBoard> {
   }
 
   void _checkGameEnd() {
-    int aliveCivils =
-        widget.players.where((p) => !p.isDead && p.role == 'Civil').length;
-    int aliveUndercovers =
-        widget.players.where((p) => !p.isDead && p.role == 'Undercover').length;
+    int aliveCivils = widget.players.where((p) => !p.isDead && p.role == 'Civil').length;
+    int aliveUndercovers = widget.players.where((p) => !p.isDead && p.role == 'Undercover').length;
 
     if (aliveUndercovers == 0) {
       _showEndGameDialog(
-          "🎉 Victoire des Civils !", "L'Undercover a été démasqué !");
+        "🎉 Victoire des Civils !",
+        "Les imposteurs ont tous été démasqués !",
+      );
     } else if (aliveCivils <= aliveUndercovers) {
       _showEndGameDialog(
-          "🕵️ Victoire de l'Undercover !", "L'intrus a réussi à s'imposer !");
+        "🕵️ Victoire des Undercovers !",
+        "Les imposteurs ont réussi à s'imposer !",
+      );
     }
+  }
+
+  void _replayGame() {
+    List<UndercoverPlayer> newGamePlayers = generateGamePlayers(
+      widget.originalPlayerNames,
+      widget.undercoverCount,
+    );
+
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (context) => UndercoverRevealScreen(
+          players: newGamePlayers,
+          originalPlayerNames: widget.originalPlayerNames,
+          undercoverCount: widget.undercoverCount,
+        ),
+      ),
+    );
   }
 
   void _showEndGameDialog(String title, String message) {
@@ -1482,28 +1638,34 @@ class _UndercoverGameBoardState extends State<UndercoverGameBoard> {
       builder: (BuildContext context) {
         return AlertDialog(
           backgroundColor: const Color(0xFF13102B),
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-          title: Text(title,
-              style: const TextStyle(
-                  color: Color(0xFFFFB800),
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold)),
-          content: Text(message,
-              style: const TextStyle(color: Colors.white, fontSize: 16)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+          title: Text(title, style: const TextStyle(color: Color(0xFFFFB800), fontSize: 22, fontWeight: FontWeight.bold)),
+          content: Text(message, style: const TextStyle(color: Colors.white, fontSize: 16)),
           actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => UndercoverSetupScreen(
+                      initialPlayers: widget.originalPlayerNames,
+                    ),
+                  ),
+                );
+              },
+              child: const Text('Modifier la partie', style: TextStyle(color: Colors.white54)),
+            ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFF00F0FF),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
               onPressed: () {
-                Navigator.of(context).popUntil((route) => route.isFirst);
+                Navigator.of(context).pop();
+                _replayGame();
               },
-              child: const Text('Retour au Menu',
-                  style: TextStyle(
-                      color: Colors.black, fontWeight: FontWeight.bold)),
+              child: const Text('REJOUER 🔄', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
             ),
           ],
         );
@@ -1516,8 +1678,7 @@ class _UndercoverGameBoardState extends State<UndercoverGameBoard> {
     return Scaffold(
       backgroundColor: const Color(0xFF090717),
       appBar: AppBar(
-        title: const Text('Plateau de Vote',
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        title: const Text('Plateau de Vote', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         backgroundColor: Colors.transparent,
         elevation: 0,
         automaticallyImplyLeading: false,
@@ -1554,14 +1715,10 @@ class _UndercoverGameBoardState extends State<UndercoverGameBoard> {
                       opacity: player.isDead ? 0.35 : 1.0,
                       child: Container(
                         decoration: BoxDecoration(
-                          color: player.isDead
-                              ? Colors.white.withValues(alpha: 0.02)
-                              : const Color(0xFF13102B),
+                          color: player.isDead ? Colors.white.withValues(alpha: 0.02) : const Color(0xFF13102B),
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
-                            color: player.isDead
-                                ? Colors.grey.withValues(alpha: 0.3)
-                                : const Color(0xFF00F0FF).withValues(alpha: 0.6),
+                            color: player.isDead ? Colors.grey.withValues(alpha: 0.3) : const Color(0xFF00F0FF).withValues(alpha: 0.6),
                             width: 1.5,
                           ),
                         ),
@@ -1574,22 +1731,16 @@ class _UndercoverGameBoardState extends State<UndercoverGameBoard> {
                                 style: TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,
-                                  color: player.isDead
-                                      ? Colors.grey
-                                      : Colors.white,
-                                  decoration: player.isDead
-                                      ? TextDecoration.lineThrough
-                                      : null,
+                                  color: player.isDead ? Colors.grey : Colors.white,
+                                  decoration: player.isDead ? TextDecoration.lineThrough : null,
                                 ),
                               ),
                               if (player.isDead) ...[
                                 const SizedBox(height: 6),
                                 Container(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 8, vertical: 2),
+                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFFF2A75)
-                                        .withValues(alpha: 0.2),
+                                    color: const Color(0xFFFF2A75).withValues(alpha: 0.2),
                                     borderRadius: BorderRadius.circular(10),
                                   ),
                                   child: Text(
