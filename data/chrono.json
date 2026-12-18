@@ -1,0 +1,2888 @@
+{
+  "themes": [
+    {
+      "id": "ch_1",
+      "text": "Cite 3 films d’horreur",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_2",
+      "text": "Nomme 3 films d’horreur que tu aimes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_3",
+      "text": "Cite 3 films d’horreur connus de tous",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_4",
+      "text": "Donne 3 films d’horreur en moins de 5 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_5",
+      "text": "Cite 3 films d’horreur qui te viennent à l’esprit",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_6",
+      "text": "Nomme 3 films d’horreur que tu n’oublieras jamais",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_7",
+      "text": "Cite 3 capitales d’Europe",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_8",
+      "text": "Nomme 3 capitales d’Europe que tu aimes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_9",
+      "text": "Cite 3 capitales d’Europe connus de tous",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_10",
+      "text": "Donne 3 capitales d’Europe en moins de 5 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_11",
+      "text": "Cite 3 capitales d’Europe qui te viennent à l’esprit",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_12",
+      "text": "Nomme 3 capitales d’Europe que tu n’oublieras jamais",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_13",
+      "text": "Cite 3 plats italiens",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_14",
+      "text": "Nomme 3 plats italiens que tu aimes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_15",
+      "text": "Cite 3 plats italiens connus de tous",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_16",
+      "text": "Donne 3 plats italiens en moins de 5 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_17",
+      "text": "Cite 3 plats italiens qui te viennent à l’esprit",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_18",
+      "text": "Nomme 3 plats italiens que tu n’oublieras jamais",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_19",
+      "text": "Cite 3 excuses pour être en retard",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_20",
+      "text": "Nomme 3 excuses pour être en retard que tu aimes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_21",
+      "text": "Cite 3 excuses pour être en retard connus de tous",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_22",
+      "text": "Donne 3 excuses pour être en retard en moins de 5 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_23",
+      "text": "Cite 3 excuses pour être en retard qui te viennent à l’esprit",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_24",
+      "text": "Nomme 3 excuses pour être en retard que tu n’oublieras jamais",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_25",
+      "text": "Cite 3 chanteurs français",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_26",
+      "text": "Nomme 3 chanteurs français que tu aimes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_27",
+      "text": "Cite 3 chanteurs français connus de tous",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_28",
+      "text": "Donne 3 chanteurs français en moins de 5 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_29",
+      "text": "Cite 3 chanteurs français qui te viennent à l’esprit",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_30",
+      "text": "Nomme 3 chanteurs français que tu n’oublieras jamais",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_31",
+      "text": "Cite 3 marques de voitures",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_32",
+      "text": "Nomme 3 marques de voitures que tu aimes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_33",
+      "text": "Cite 3 marques de voitures connus de tous",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_34",
+      "text": "Donne 3 marques de voitures en moins de 5 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_35",
+      "text": "Cite 3 marques de voitures qui te viennent à l’esprit",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_36",
+      "text": "Nomme 3 marques de voitures que tu n’oublieras jamais",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_37",
+      "text": "Cite 3 sports olympiques",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_38",
+      "text": "Nomme 3 sports olympiques que tu aimes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_39",
+      "text": "Cite 3 sports olympiques connus de tous",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_40",
+      "text": "Donne 3 sports olympiques en moins de 5 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_41",
+      "text": "Cite 3 sports olympiques qui te viennent à l’esprit",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_42",
+      "text": "Nomme 3 sports olympiques que tu n’oublieras jamais",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_43",
+      "text": "Cite 3 fruits rouges",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_44",
+      "text": "Nomme 3 fruits rouges que tu aimes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_45",
+      "text": "Cite 3 fruits rouges connus de tous",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_46",
+      "text": "Donne 3 fruits rouges en moins de 5 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_47",
+      "text": "Cite 3 fruits rouges qui te viennent à l’esprit",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_48",
+      "text": "Nomme 3 fruits rouges que tu n’oublieras jamais",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_49",
+      "text": "Cite 3 animaux de la savane",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_50",
+      "text": "Nomme 3 animaux de la savane que tu aimes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_51",
+      "text": "Cite 3 animaux de la savane connus de tous",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_52",
+      "text": "Donne 3 animaux de la savane en moins de 5 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_53",
+      "text": "Cite 3 animaux de la savane qui te viennent à l’esprit",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_54",
+      "text": "Nomme 3 animaux de la savane que tu n’oublieras jamais",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_55",
+      "text": "Cite 3 super-héros",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_56",
+      "text": "Nomme 3 super-héros que tu aimes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_57",
+      "text": "Cite 3 super-héros connus de tous",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_58",
+      "text": "Donne 3 super-héros en moins de 5 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_59",
+      "text": "Cite 3 super-héros qui te viennent à l’esprit",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_60",
+      "text": "Nomme 3 super-héros que tu n’oublieras jamais",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_61",
+      "text": "Cite 3 séries Netflix",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_62",
+      "text": "Nomme 3 séries Netflix que tu aimes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_63",
+      "text": "Cite 3 séries Netflix connus de tous",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_64",
+      "text": "Donne 3 séries Netflix en moins de 5 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_65",
+      "text": "Cite 3 séries Netflix qui te viennent à l’esprit",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_66",
+      "text": "Nomme 3 séries Netflix que tu n’oublieras jamais",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_67",
+      "text": "Cite 3 choses qu’on trouve dans un frigo",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_68",
+      "text": "Nomme 3 choses qu’on trouve dans un frigo que tu aimes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_69",
+      "text": "Cite 3 choses qu’on trouve dans un frigo connus de tous",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_70",
+      "text": "Donne 3 choses qu’on trouve dans un frigo en moins de 5 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_71",
+      "text": "Cite 3 choses qu’on trouve dans un frigo qui te viennent à l’esprit",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_72",
+      "text": "Nomme 3 choses qu’on trouve dans un frigo que tu n’oublieras jamais",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_73",
+      "text": "Cite 3 villages ou villes de France",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_74",
+      "text": "Nomme 3 villages ou villes de France que tu aimes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_75",
+      "text": "Cite 3 villages ou villes de France connus de tous",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_76",
+      "text": "Donne 3 villages ou villes de France en moins de 5 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_77",
+      "text": "Cite 3 villages ou villes de France qui te viennent à l’esprit",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_78",
+      "text": "Nomme 3 villages ou villes de France que tu n’oublieras jamais",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_79",
+      "text": "Cite 3 jeux de société",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_80",
+      "text": "Nomme 3 jeux de société que tu aimes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_81",
+      "text": "Cite 3 jeux de société connus de tous",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_82",
+      "text": "Donne 3 jeux de société en moins de 5 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_83",
+      "text": "Cite 3 jeux de société qui te viennent à l’esprit",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_84",
+      "text": "Nomme 3 jeux de société que tu n’oublieras jamais",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_85",
+      "text": "Cite 3 couleurs",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_86",
+      "text": "Nomme 3 couleurs que tu aimes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_87",
+      "text": "Cite 3 couleurs connus de tous",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_88",
+      "text": "Donne 3 couleurs en moins de 5 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_89",
+      "text": "Cite 3 couleurs qui te viennent à l’esprit",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_90",
+      "text": "Nomme 3 couleurs que tu n’oublieras jamais",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_91",
+      "text": "Cite 3 légumes verts",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_92",
+      "text": "Nomme 3 légumes verts que tu aimes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_93",
+      "text": "Cite 3 légumes verts connus de tous",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_94",
+      "text": "Donne 3 légumes verts en moins de 5 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_95",
+      "text": "Cite 3 légumes verts qui te viennent à l’esprit",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_96",
+      "text": "Nomme 3 légumes verts que tu n’oublieras jamais",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_97",
+      "text": "Cite 3 choses qui font peur",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_98",
+      "text": "Nomme 3 choses qui font peur que tu aimes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_99",
+      "text": "Cite 3 choses qui font peur connus de tous",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_100",
+      "text": "Donne 3 choses qui font peur en moins de 5 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_101",
+      "text": "Cite 3 choses qui font peur qui te viennent à l’esprit",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_102",
+      "text": "Nomme 3 choses qui font peur que tu n’oublieras jamais",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_103",
+      "text": "Cite 3 objets dans une salle de bain",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_104",
+      "text": "Nomme 3 objets dans une salle de bain que tu aimes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_105",
+      "text": "Cite 3 objets dans une salle de bain connus de tous",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_106",
+      "text": "Donne 3 objets dans une salle de bain en moins de 5 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_107",
+      "text": "Cite 3 objets dans une salle de bain qui te viennent à l’esprit",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_108",
+      "text": "Nomme 3 objets dans une salle de bain que tu n’oublieras jamais",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_109",
+      "text": "Cite 3 prénoms qui commencent par la lettre A",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_110",
+      "text": "Cite 3 villes ou pays qui commencent par la lettre A",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_111",
+      "text": "Cite 3 animaux qui commencent par la lettre A",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_112",
+      "text": "Cite 3 métiers qui commencent par la lettre A",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_113",
+      "text": "Cite 3 aliments qui commencent par la lettre A",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_114",
+      "text": "Cite 3 objets qui commencent par la lettre A",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_115",
+      "text": "Cite 3 marques qui commencent par la lettre A",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_116",
+      "text": "Cite 3 choses rondes qui commencent par la lettre A",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_117",
+      "text": "Cite 3 prénoms qui commencent par la lettre B",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_118",
+      "text": "Cite 3 villes ou pays qui commencent par la lettre B",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_119",
+      "text": "Cite 3 animaux qui commencent par la lettre B",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_120",
+      "text": "Cite 3 métiers qui commencent par la lettre B",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_121",
+      "text": "Cite 3 aliments qui commencent par la lettre B",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_122",
+      "text": "Cite 3 objets qui commencent par la lettre B",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_123",
+      "text": "Cite 3 marques qui commencent par la lettre B",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_124",
+      "text": "Cite 3 choses rondes qui commencent par la lettre B",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_125",
+      "text": "Cite 3 prénoms qui commencent par la lettre C",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_126",
+      "text": "Cite 3 villes ou pays qui commencent par la lettre C",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_127",
+      "text": "Cite 3 animaux qui commencent par la lettre C",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_128",
+      "text": "Cite 3 métiers qui commencent par la lettre C",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_129",
+      "text": "Cite 3 aliments qui commencent par la lettre C",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_130",
+      "text": "Cite 3 objets qui commencent par la lettre C",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_131",
+      "text": "Cite 3 marques qui commencent par la lettre C",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_132",
+      "text": "Cite 3 choses rondes qui commencent par la lettre C",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_133",
+      "text": "Cite 3 prénoms qui commencent par la lettre D",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_134",
+      "text": "Cite 3 villes ou pays qui commencent par la lettre D",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_135",
+      "text": "Cite 3 animaux qui commencent par la lettre D",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_136",
+      "text": "Cite 3 métiers qui commencent par la lettre D",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_137",
+      "text": "Cite 3 aliments qui commencent par la lettre D",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_138",
+      "text": "Cite 3 objets qui commencent par la lettre D",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_139",
+      "text": "Cite 3 marques qui commencent par la lettre D",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_140",
+      "text": "Cite 3 choses rondes qui commencent par la lettre D",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_141",
+      "text": "Cite 3 prénoms qui commencent par la lettre E",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_142",
+      "text": "Cite 3 villes ou pays qui commencent par la lettre E",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_143",
+      "text": "Cite 3 animaux qui commencent par la lettre E",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_144",
+      "text": "Cite 3 métiers qui commencent par la lettre E",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_145",
+      "text": "Cite 3 aliments qui commencent par la lettre E",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_146",
+      "text": "Cite 3 objets qui commencent par la lettre E",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_147",
+      "text": "Cite 3 marques qui commencent par la lettre E",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_148",
+      "text": "Cite 3 choses rondes qui commencent par la lettre E",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_149",
+      "text": "Cite 3 prénoms qui commencent par la lettre F",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_150",
+      "text": "Cite 3 villes ou pays qui commencent par la lettre F",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_151",
+      "text": "Cite 3 animaux qui commencent par la lettre F",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_152",
+      "text": "Cite 3 métiers qui commencent par la lettre F",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_153",
+      "text": "Cite 3 aliments qui commencent par la lettre F",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_154",
+      "text": "Cite 3 objets qui commencent par la lettre F",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_155",
+      "text": "Cite 3 marques qui commencent par la lettre F",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_156",
+      "text": "Cite 3 choses rondes qui commencent par la lettre F",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_157",
+      "text": "Cite 3 prénoms qui commencent par la lettre G",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_158",
+      "text": "Cite 3 villes ou pays qui commencent par la lettre G",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_159",
+      "text": "Cite 3 animaux qui commencent par la lettre G",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_160",
+      "text": "Cite 3 métiers qui commencent par la lettre G",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_161",
+      "text": "Cite 3 aliments qui commencent par la lettre G",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_162",
+      "text": "Cite 3 objets qui commencent par la lettre G",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_163",
+      "text": "Cite 3 marques qui commencent par la lettre G",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_164",
+      "text": "Cite 3 choses rondes qui commencent par la lettre G",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_165",
+      "text": "Cite 3 prénoms qui commencent par la lettre L",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_166",
+      "text": "Cite 3 villes ou pays qui commencent par la lettre L",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_167",
+      "text": "Cite 3 animaux qui commencent par la lettre L",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_168",
+      "text": "Cite 3 métiers qui commencent par la lettre L",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_169",
+      "text": "Cite 3 aliments qui commencent par la lettre L",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_170",
+      "text": "Cite 3 objets qui commencent par la lettre L",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_171",
+      "text": "Cite 3 marques qui commencent par la lettre L",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_172",
+      "text": "Cite 3 choses rondes qui commencent par la lettre L",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_173",
+      "text": "Cite 3 prénoms qui commencent par la lettre M",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_174",
+      "text": "Cite 3 villes ou pays qui commencent par la lettre M",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_175",
+      "text": "Cite 3 animaux qui commencent par la lettre M",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_176",
+      "text": "Cite 3 métiers qui commencent par la lettre M",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_177",
+      "text": "Cite 3 aliments qui commencent par la lettre M",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_178",
+      "text": "Cite 3 objets qui commencent par la lettre M",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_179",
+      "text": "Cite 3 marques qui commencent par la lettre M",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_180",
+      "text": "Cite 3 choses rondes qui commencent par la lettre M",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_181",
+      "text": "Cite 3 prénoms qui commencent par la lettre P",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_182",
+      "text": "Cite 3 villes ou pays qui commencent par la lettre P",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_183",
+      "text": "Cite 3 animaux qui commencent par la lettre P",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_184",
+      "text": "Cite 3 métiers qui commencent par la lettre P",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_185",
+      "text": "Cite 3 aliments qui commencent par la lettre P",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_186",
+      "text": "Cite 3 objets qui commencent par la lettre P",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_187",
+      "text": "Cite 3 marques qui commencent par la lettre P",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_188",
+      "text": "Cite 3 choses rondes qui commencent par la lettre P",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_189",
+      "text": "Cite 3 prénoms qui commencent par la lettre R",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_190",
+      "text": "Cite 3 villes ou pays qui commencent par la lettre R",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_191",
+      "text": "Cite 3 animaux qui commencent par la lettre R",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_192",
+      "text": "Cite 3 métiers qui commencent par la lettre R",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_193",
+      "text": "Cite 3 aliments qui commencent par la lettre R",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_194",
+      "text": "Cite 3 objets qui commencent par la lettre R",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_195",
+      "text": "Cite 3 marques qui commencent par la lettre R",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_196",
+      "text": "Cite 3 choses rondes qui commencent par la lettre R",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_197",
+      "text": "Cite 3 prénoms qui commencent par la lettre S",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_198",
+      "text": "Cite 3 villes ou pays qui commencent par la lettre S",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_199",
+      "text": "Cite 3 animaux qui commencent par la lettre S",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_200",
+      "text": "Cite 3 métiers qui commencent par la lettre S",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_201",
+      "text": "Cite 3 aliments qui commencent par la lettre S",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_202",
+      "text": "Cite 3 objets qui commencent par la lettre S",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_203",
+      "text": "Cite 3 marques qui commencent par la lettre S",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_204",
+      "text": "Cite 3 choses rondes qui commencent par la lettre S",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_205",
+      "text": "Cite 3 prénoms qui commencent par la lettre T",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_206",
+      "text": "Cite 3 villes ou pays qui commencent par la lettre T",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_207",
+      "text": "Cite 3 animaux qui commencent par la lettre T",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_208",
+      "text": "Cite 3 métiers qui commencent par la lettre T",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_209",
+      "text": "Cite 3 aliments qui commencent par la lettre T",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_210",
+      "text": "Cite 3 objets qui commencent par la lettre T",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_211",
+      "text": "Cite 3 marques qui commencent par la lettre T",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_212",
+      "text": "Cite 3 choses rondes qui commencent par la lettre T",
+      "tags": [
+        "lettre"
+      ]
+    },
+    {
+      "id": "ch_213",
+      "text": "Trouve 3 villes commençant par A",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_214",
+      "text": "Donne vite 3 fruits exotiques",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_215",
+      "text": "Nomme 3 prénoms commençant par N",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_216",
+      "text": "Cite 3 prénoms commençant par R",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_217",
+      "text": "Nomme 3 trucs qu’on perd tout le temps",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_218",
+      "text": "Cite 3 choses froides",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_219",
+      "text": "Trouve 3 aliments commençant par J",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_220",
+      "text": "Cite 3 aliments commençant par U",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_221",
+      "text": "Cite 3 villes commençant par A",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_222",
+      "text": "Trouve 3 stars de foot",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_223",
+      "text": "Donne vite 3 aliments commençant par Q",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_224",
+      "text": "Trouve 3 villes commençant par K",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_225",
+      "text": "Nomme 3 films d’action",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_226",
+      "text": "Donne vite 3 aliments commençant par M",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_227",
+      "text": "Cite 3 aliments commençant par X",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_228",
+      "text": "Cite 3 dessins animés",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_229",
+      "text": "Trouve 3 applis de téléphone",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_230",
+      "text": "Nomme 3 villes commençant par L",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_231",
+      "text": "Donne vite 3 villes européennes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_232",
+      "text": "Cite 3 métiers commençant par A",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_233",
+      "text": "Nomme 3 dessins animés",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_234",
+      "text": "Donne vite 3 dessins animés",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_235",
+      "text": "Nomme 3 trucs qui font peur",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_236",
+      "text": "Nomme 3 animaux commençant par G",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_237",
+      "text": "Nomme 3 villes européennes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_238",
+      "text": "Trouve 3 villes européennes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_239",
+      "text": "Donne vite 3 métiers insolites",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_240",
+      "text": "Trouve 3 aliments commençant par M",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_241",
+      "text": "Donne vite 3 films d’action",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_242",
+      "text": "Trouve 3 métiers commençant par S",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_243",
+      "text": "Nomme 3 objets commençant par N",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_244",
+      "text": "Donne vite 3 villes commençant par P",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_245",
+      "text": "Cite 3 métiers commençant par Q",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_246",
+      "text": "Nomme 3 animaux commençant par S",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_247",
+      "text": "Cite 3 villes européennes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_248",
+      "text": "Nomme 3 excuses bidon",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_249",
+      "text": "Donne vite 3 objets commençant par J",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_250",
+      "text": "Donne vite 3 prénoms commençant par I",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_251",
+      "text": "Cite 3 métiers commençant par O",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_252",
+      "text": "Trouve 3 animaux commençant par Q",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_253",
+      "text": "Nomme 3 plats d’hiver",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_254",
+      "text": "Trouve 3 prénoms commençant par M",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_255",
+      "text": "Nomme 3 animaux commençant par U",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_256",
+      "text": "Nomme 3 métiers commençant par X",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_257",
+      "text": "Trouve 3 villes commençant par O",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_258",
+      "text": "Donne vite 3 objets commençant par Q",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_259",
+      "text": "Trouve 3 prénoms commençant par I",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_260",
+      "text": "Cite 3 excuses bidon",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_261",
+      "text": "Donne vite 3 marques de chaussures",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_262",
+      "text": "Cite 3 plats d’hiver",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_263",
+      "text": "Donne vite 3 métiers commençant par D",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_264",
+      "text": "Trouve 3 films d’action",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_265",
+      "text": "Donne vite 3 applis de téléphone",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_266",
+      "text": "Cite 3 prénoms commençant par B",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_267",
+      "text": "Nomme 3 marques de chaussures",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_268",
+      "text": "Trouve 3 animaux commençant par J",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_269",
+      "text": "Donne vite 3 trucs qui font peur",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_270",
+      "text": "Donne vite 3 sports d’eau",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_271",
+      "text": "Nomme 3 prénoms commençant par W",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_272",
+      "text": "Donne vite 3 aliments commençant par N",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_273",
+      "text": "Cite 3 applis de téléphone",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_274",
+      "text": "Trouve 3 objets commençant par X",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_275",
+      "text": "Trouve 3 prénoms commençant par K",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_276",
+      "text": "Trouve 3 animaux commençant par O",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_277",
+      "text": "Nomme 3 métiers commençant par D",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_278",
+      "text": "Donne vite 3 animaux commençant par D",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_279",
+      "text": "Nomme 3 fruits exotiques",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_280",
+      "text": "Nomme 3 métiers insolites",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_281",
+      "text": "Donne vite 3 animaux commençant par V",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_282",
+      "text": "Cite 3 villes commençant par D",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_283",
+      "text": "Trouve 3 animaux commençant par Z",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_284",
+      "text": "Trouve 3 plats d’hiver",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_285",
+      "text": "Cite 3 prénoms commençant par D",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_286",
+      "text": "Donne vite 3 prénoms commençant par F",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_287",
+      "text": "Trouve 3 prénoms commençant par R",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_288",
+      "text": "Donne vite 3 villes commençant par V",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_289",
+      "text": "Nomme 3 stars de foot",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_290",
+      "text": "Trouve 3 sports d’eau",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_291",
+      "text": "Nomme 3 objets commençant par J",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_292",
+      "text": "Cite 3 prénoms commençant par I",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_293",
+      "text": "Trouve 3 fruits exotiques",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_294",
+      "text": "Cite 3 objets commençant par U",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_295",
+      "text": "Cite 3 sports d’eau",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_296",
+      "text": "Donne vite 3 objets commençant par X",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_297",
+      "text": "Cite 3 animaux commençant par M",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_298",
+      "text": "Cite 3 trucs qu’on perd tout le temps",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_299",
+      "text": "Nomme 3 métiers commençant par M",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_300",
+      "text": "Trouve 3 métiers insolites",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_301",
+      "text": "Trouve 3 prénoms commençant par X",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_302",
+      "text": "Trouve 3 prénoms commençant par S",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_303",
+      "text": "Cite 3 métiers insolites",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_304",
+      "text": "Nomme 3 objets rouges",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_305",
+      "text": "Cite 3 aliments commençant par K",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_306",
+      "text": "Donne vite 3 objets commençant par M",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_307",
+      "text": "Nomme 3 villes commençant par C",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_308",
+      "text": "Cite 3 films d’action",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_309",
+      "text": "Cite 3 fruits exotiques",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_310",
+      "text": "Donne vite 3 métiers commençant par V",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_311",
+      "text": "Cite 3 villes commençant par B",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_312",
+      "text": "Trouve 3 prénoms commençant par B",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_313",
+      "text": "Donne vite 3 métiers commençant par G",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_314",
+      "text": "Trouve 3 animaux commençant par R",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_315",
+      "text": "Donne vite 3 aliments commençant par G",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_316",
+      "text": "Trouve 3 choses froides",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_317",
+      "text": "Donne vite 3 objets commençant par O",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_318",
+      "text": "Donne vite 3 aliments commençant par F",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_319",
+      "text": "Donne vite 3 prénoms commençant par T",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_320",
+      "text": "Cite 3 villes commençant par O",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_321",
+      "text": "Donne vite 3 choses froides",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_322",
+      "text": "Nomme 3 choses froides",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_323",
+      "text": "Nomme 3 animaux commençant par V",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_324",
+      "text": "Trouve 3 objets commençant par M",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_325",
+      "text": "Trouve 3 animaux commençant par K",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_326",
+      "text": "Cite 3 villes commençant par H",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_327",
+      "text": "Donne vite 3 aliments commençant par T",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_328",
+      "text": "Donne vite 3 métiers commençant par B",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_329",
+      "text": "Cite 3 animaux commençant par K",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_330",
+      "text": "Cite 3 métiers commençant par U",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_331",
+      "text": "Cite 3 prénoms commençant par T",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_332",
+      "text": "Donne vite 3 animaux commençant par K",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_333",
+      "text": "Cite 3 stars de foot",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_334",
+      "text": "Nomme 3 prénoms commençant par T",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_335",
+      "text": "Donne vite 3 excuses bidon",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_336",
+      "text": "Cite 3 prénoms commençant par W",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_337",
+      "text": "Nomme 3 villes commençant par D",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_338",
+      "text": "Donne vite 3 animaux commençant par B",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_339",
+      "text": "Trouve 3 animaux commençant par F",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_340",
+      "text": "Donne vite 3 plats d’hiver",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_341",
+      "text": "Cite 3 métiers commençant par X",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_342",
+      "text": "Donne vite 3 métiers commençant par Q",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_343",
+      "text": "Donne vite 3 stars de foot",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_344",
+      "text": "Cite 3 objets commençant par Y",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_345",
+      "text": "Donne vite 3 objets commençant par V",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_346",
+      "text": "Trouve 3 prénoms commençant par C",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_347",
+      "text": "Nomme 3 aliments commençant par F",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_348",
+      "text": "Cite 3 métiers commençant par W",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_349",
+      "text": "Nomme 3 animaux commençant par X",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_350",
+      "text": "Cite 3 aliments commençant par F",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_351",
+      "text": "Nomme 3 villes commençant par V",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_352",
+      "text": "Trouve 3 prénoms commençant par O",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_353",
+      "text": "Donne vite 3 trucs qu’on perd tout le temps",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_354",
+      "text": "Trouve 3 aliments commençant par R",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_355",
+      "text": "Trouve 3 métiers commençant par R",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_356",
+      "text": "Donne vite 3 villes commençant par S",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_357",
+      "text": "Donne vite 3 métiers commençant par W",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_358",
+      "text": "Cite 3 trucs qui font peur",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_359",
+      "text": "Donne vite 3 villes commençant par A",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_360",
+      "text": "Trouve 3 prénoms commençant par D",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_361",
+      "text": "Cite 3 animaux commençant par T",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_362",
+      "text": "Trouve 3 trucs qui font peur",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_363",
+      "text": "Trouve 3 animaux commençant par M",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_364",
+      "text": "Cite 3 marques de chaussures",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_365",
+      "text": "Trouve 3 objets commençant par Z",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_366",
+      "text": "Nomme 3 objets commençant par X",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_367",
+      "text": "Nomme 3 aliments commençant par P",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_368",
+      "text": "Donne vite 3 aliments commençant par Z",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_369",
+      "text": "Trouve 3 prénoms commençant par U",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_370",
+      "text": "Donne vite 3 prénoms commençant par R",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_371",
+      "text": "Nomme 3 métiers commençant par C",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_372",
+      "text": "Cite 3 prénoms commençant par C",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_373",
+      "text": "Trouve 3 marques de chaussures",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_374",
+      "text": "Nomme 3 prénoms commençant par Z",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_375",
+      "text": "Nomme 3 sports d’eau",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_376",
+      "text": "Cite 3 villes commençant par L",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_377",
+      "text": "Trouve 3 métiers commençant par Q",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_378",
+      "text": "Cite 3 villes commençant par S",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_379",
+      "text": "Cite 3 prénoms commençant par J",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_380",
+      "text": "Nomme 3 aliments commençant par S",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_381",
+      "text": "Nomme 3 animaux commençant par H",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_382",
+      "text": "Trouve 3 objets rouges",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_383",
+      "text": "Trouve 3 dessins animés",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_384",
+      "text": "Cite 3 villes commençant par Z",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_385",
+      "text": "Donne vite 3 métiers commençant par H",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_386",
+      "text": "Nomme 3 applis de téléphone",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_387",
+      "text": "Nomme 3 prénoms commençant par D",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_388",
+      "text": "Trouve 3 métiers commençant par A",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_389",
+      "text": "Cite 3 objets commençant par E",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_390",
+      "text": "Donne vite 3 prénoms commençant par M",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_391",
+      "text": "Trouve 3 trucs qu’on perd tout le temps",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_392",
+      "text": "Nomme 3 villes commençant par S",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_393",
+      "text": "Nomme 3 prénoms commençant par P",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_394",
+      "text": "Trouve 3 métiers commençant par J",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_395",
+      "text": "Cite 3 aliments commençant par H",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_396",
+      "text": "Trouve 3 métiers commençant par W",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_397",
+      "text": "Donne vite 3 animaux commençant par M",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_398",
+      "text": "Donne vite 3 objets commençant par Z",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_399",
+      "text": "Cite 3 aliments commençant par N",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_400",
+      "text": "Nomme 3 métiers commençant par L",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_401",
+      "text": "Trouve 3 objets commençant par R",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_402",
+      "text": "Nomme 3 animaux commençant par O",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_403",
+      "text": "Nomme 3 animaux commençant par K",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_404",
+      "text": "Nomme 3 objets commençant par Q",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_405",
+      "text": "Donne vite 3 animaux commençant par W",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_406",
+      "text": "Cite 3 aliments commençant par Q",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_407",
+      "text": "Donne vite 3 prénoms commençant par D",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_408",
+      "text": "Cite 3 animaux commençant par L",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_409",
+      "text": "Cite 3 objets commençant par C",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_410",
+      "text": "Donne vite 3 villes commençant par J",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_411",
+      "text": "Trouve 3 métiers commençant par D",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ch_412",
+      "text": "Donne vite 3 prénoms commençant par U",
+      "tags": [
+        "classique"
+      ]
+    }
+  ]
+}

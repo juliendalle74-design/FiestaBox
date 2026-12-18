@@ -1,0 +1,32 @@
+{
+  "events": {
+    "noel": {
+      "title": "Événement : Soirée du Réveillon",
+      "badge": "SPÉCIAL NOËL",
+      "rule_bonus": "Cadeau du Père Noël : à chaque défi refusé, tout le monde trinquera avec le perdant !",
+      "multiplier": 1,
+      "boost_tags": ["noel", "hiver", "famille"]
+    },
+    "halloween_nuit": {
+      "title": "Événement : Nuit Maudite",
+      "badge": "SPÉCIAL HALLOWEEN",
+      "rule_bonus": "Sortilège : toutes les 5 manches, une pénalité mystère tombe au hasard.",
+      "multiplier": 2,
+      "boost_tags": ["halloween", "frisson", "bluff"]
+    },
+    "nouvel_an": {
+      "title": "Événement : Compte à Rebours",
+      "badge": "SPÉCIAL RÉVEILLON",
+      "rule_bonus": "Les 3 dernières minutes avant minuit : tous les défis comptent double !",
+      "multiplier": 2,
+      "boost_tags": ["fete", "soiree", "chrono"]
+    },
+    "ete_plage": {
+      "title": "Événement : Apéro Sunset",
+      "badge": "SPÉCIAL ÉTÉ",
+      "rule_bonus": "Mode détente : les gorgées distribuées peuvent être partagées en duo.",
+      "multiplier": 1,
+      "boost_tags": ["ete", "plage", "apero"]
+    }
+  }
+}
