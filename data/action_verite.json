@@ -2236,6 +2236,846 @@
       "tags": [
         "classique"
       ]
+    },
+    {
+      "id": "act_320",
+      "text": "Échange ta place avec la personne la plus grande pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_321",
+      "text": "Parle avec un accent commentateur sportif pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_322",
+      "text": "Fais 7 sauts sur place.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_323",
+      "text": "Imite la personne la plus jeune pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_324",
+      "text": "Chante le refrain d’une chanson choisie par la personne en face de toi pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_325",
+      "text": "Fais 5 tours sur toi-même.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_326",
+      "text": "Fais 6 sauts sur place.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_327",
+      "text": "Imite ton voisin pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_328",
+      "text": "Échange ta place avec ton voisin pendant la manche.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_329",
+      "text": "Parle avec un accent robot pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_330",
+      "text": "Mime un serveur en panique pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_331",
+      "text": "Parle avec un accent belge pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_332",
+      "text": "Chante le refrain d’une chanson choisie par le joueur à ta droite pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_333",
+      "text": "Parle avec un accent québécois pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_334",
+      "text": "Échange ta place avec le joueur à ta droite pendant 3 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_335",
+      "text": "Échange ta place avec le joueur à ta droite pendant la manche.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_336",
+      "text": "Mime un astronaute pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_337",
+      "text": "Regarde la personne en face de toi dans les yeux sans rire pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_338",
+      "text": "Fais 11 tours sur toi-même.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_339",
+      "text": "Regarde le joueur à ta gauche dans les yeux sans rire pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_340",
+      "text": "Chante le refrain d’une chanson choisie par ton voisin pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_341",
+      "text": "Mime un astronaute pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_342",
+      "text": "Imite le joueur à ta gauche pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_343",
+      "text": "Mime un pingouin pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_344",
+      "text": "Imite la personne la plus jeune pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_345",
+      "text": "Fais 12 sauts sur place.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_346",
+      "text": "Mime un zombie pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_347",
+      "text": "Imite le joueur à ta gauche pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_348",
+      "text": "Chante le refrain d’une chanson choisie par la personne en face de toi pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_349",
+      "text": "Parle avec un accent québécois pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_350",
+      "text": "Parle avec un accent italien pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_351",
+      "text": "Imite la personne la plus grande pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_352",
+      "text": "Parle avec un accent commentateur sportif pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_353",
+      "text": "Parle avec un accent anglais pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_354",
+      "text": "Parle avec un accent commentateur sportif pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_355",
+      "text": "Regarde le joueur à ta gauche dans les yeux sans rire pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_356",
+      "text": "Mime un astronaute pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_357",
+      "text": "Mime un pingouin pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_358",
+      "text": "Mime un astronaute pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_359",
+      "text": "Imite la personne en face de toi pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_360",
+      "text": "Regarde la personne la plus grande dans les yeux sans rire pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_361",
+      "text": "Imite le joueur à ta gauche pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_362",
+      "text": "Regarde la personne en face de toi dans les yeux sans rire pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_363",
+      "text": "Chante le refrain d’une chanson choisie par le joueur à ta droite pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_364",
+      "text": "Fais 13 tours sur toi-même.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_365",
+      "text": "Imite ton voisin pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_366",
+      "text": "Échange ta place avec la personne la plus jeune pendant 3 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_367",
+      "text": "Regarde le joueur à ta gauche dans les yeux sans rire pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_368",
+      "text": "Mime un pingouin pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_369",
+      "text": "Parle avec un accent robot pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_370",
+      "text": "Fais 16 pompes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_371",
+      "text": "Regarde la personne la plus jeune dans les yeux sans rire pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_372",
+      "text": "Parle avec un accent pirate pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_373",
+      "text": "Parle avec un accent robot pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_374",
+      "text": "Regarde le joueur à ta droite dans les yeux sans rire pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_375",
+      "text": "Imite le joueur à ta gauche pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_376",
+      "text": "Fais 8 pompes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_377",
+      "text": "Fais 17 pompes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_378",
+      "text": "Fais 14 sauts sur place.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_379",
+      "text": "Fais 8 sauts sur place.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_380",
+      "text": "Parle avec un accent italien pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_381",
+      "text": "Fais 18 squats.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_382",
+      "text": "Regarde la personne la plus jeune dans les yeux sans rire pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_383",
+      "text": "Fais 12 pompes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_384",
+      "text": "Chante le refrain d’une chanson choisie par le joueur à ta gauche pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_385",
+      "text": "Parle avec un accent commentateur sportif pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_386",
+      "text": "Parle avec un accent italien pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_387",
+      "text": "Parle avec un accent québécois pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_388",
+      "text": "Fais 13 squats.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_389",
+      "text": "Regarde la personne en face de toi dans les yeux sans rire pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_390",
+      "text": "Fais 15 pompes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_391",
+      "text": "Fais 15 tours sur toi-même.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_392",
+      "text": "Regarde la personne la plus grande dans les yeux sans rire pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_393",
+      "text": "Mime un astronaute pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_394",
+      "text": "Fais 14 tours sur toi-même.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_395",
+      "text": "Imite la personne la plus jeune pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_396",
+      "text": "Imite la personne la plus jeune pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_397",
+      "text": "Chante le refrain d’une chanson choisie par le joueur à ta gauche pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_398",
+      "text": "Fais 19 sauts sur place.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_399",
+      "text": "Parle avec un accent pirate pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_400",
+      "text": "Parle avec un accent québécois pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_401",
+      "text": "Chante le refrain d’une chanson choisie par ton voisin pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_402",
+      "text": "Chante le refrain d’une chanson choisie par la personne la plus jeune pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_403",
+      "text": "Mime un robot en panne pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_404",
+      "text": "Parle avec un accent robot pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_405",
+      "text": "Imite la personne la plus grande pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_406",
+      "text": "Chante le refrain d’une chanson choisie par le joueur à ta gauche pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_407",
+      "text": "Fais 15 squats.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_408",
+      "text": "Regarde ton voisin dans les yeux sans rire pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_409",
+      "text": "Fais 11 pompes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_410",
+      "text": "Parle avec un accent anglais pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_411",
+      "text": "Parle avec un accent anglais pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_412",
+      "text": "Regarde la personne la plus grande dans les yeux sans rire pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_413",
+      "text": "Fais 6 pompes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_414",
+      "text": "Parle avec un accent québécois pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_415",
+      "text": "Regarde le joueur à ta droite dans les yeux sans rire pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_416",
+      "text": "Imite la personne en face de toi pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_417",
+      "text": "Fais 5 squats.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_418",
+      "text": "Imite la personne en face de toi pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_419",
+      "text": "Regarde la personne la plus grande dans les yeux sans rire pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_420",
+      "text": "Chante le refrain d’une chanson choisie par la personne la plus grande pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_421",
+      "text": "Parle avec un accent belge pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_422",
+      "text": "Fais 17 sauts sur place.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_423",
+      "text": "Mime un robot en panne pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_424",
+      "text": "Mime un serveur en panique pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_425",
+      "text": "Fais 6 tours sur toi-même.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_426",
+      "text": "Regarde ton voisin dans les yeux sans rire pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_427",
+      "text": "Mime un zombie pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_428",
+      "text": "Chante le refrain d’une chanson choisie par la personne la plus jeune pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_429",
+      "text": "Imite la personne la plus grande pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_430",
+      "text": "Chante le refrain d’une chanson choisie par la personne la plus grande pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_431",
+      "text": "Regarde ton voisin dans les yeux sans rire pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_432",
+      "text": "Fais 16 squats.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_433",
+      "text": "Fais 10 sauts sur place.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_434",
+      "text": "Fais 13 sauts sur place.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_435",
+      "text": "Fais 8 squats.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_436",
+      "text": "Imite la personne la plus grande pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_437",
+      "text": "Fais 7 squats.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_438",
+      "text": "Fais 7 tours sur toi-même.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_439",
+      "text": "Fais 19 pompes.",
+      "tags": [
+        "classique"
+      ]
     }
   ],
   "verites": [

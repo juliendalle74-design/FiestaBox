@@ -2,2754 +2,3602 @@
   "dilemmes": [
     {
       "id": "tp_1",
-      "a": "ne plus jamais manger de pizza",
-      "b": "ne plus jamais manger de burgers",
+      "a": "découvrir un secret choquant sur ton meilleur ami",
+      "b": "que ton meilleur ami découvre ton plus grand secret",
+      "sips": 4,
       "tags": [
-        "classique"
+        "secrets"
       ]
     },
     {
       "id": "tp_2",
-      "a": "ne plus jamais manger de pizza",
-      "b": "ne plus jamais regarder de films/séries",
+      "a": "savoir ce que tous tes amis pensent vraiment de toi",
+      "b": "savoir ce que tous tes collègues ou camarades pensent de toi",
+      "sips": 3,
       "tags": [
-        "classique"
+        "secrets"
       ]
     },
     {
       "id": "tp_3",
-      "a": "ne plus jamais manger de pizza",
-      "b": "devoir chuchoter à vie",
+      "a": "devoir avouer ton pire mensonge à toute ta famille",
+      "b": "devoir publier ton historique bancaire complet sur les réseaux",
+      "sips": 4,
       "tags": [
-        "classique"
+        "secrets"
       ]
     },
     {
       "id": "tp_4",
-      "a": "ne plus jamais manger de pizza",
-      "b": "ne plus jamais sortir le week-end",
+      "a": "être trahi par ton meilleur ami",
+      "b": "trahir ton meilleur ami sans qu'il ne sache que c'est toi",
+      "sips": 5,
       "tags": [
-        "classique"
+        "secrets"
       ]
     },
     {
       "id": "tp_5",
-      "a": "ne plus jamais manger de pizza",
-      "b": "entendre les pensées de tes voisins",
+      "a": "pouvoir poser une question et obtenir la vérité absolue",
+      "b": "pouvoir effacer un mensonge que tu as dit par le passé",
+      "sips": 3,
       "tags": [
-        "classique"
+        "secrets"
       ]
     },
     {
       "id": "tp_6",
-      "a": "ne plus jamais manger de pizza",
-      "b": "ne plus jamais voyager",
+      "a": "ne plus jamais pouvoir cacher tes émotions sur ton visage",
+      "b": "avoir un visage totalement inexpressif quoi qu'il arrive",
+      "sips": 2,
       "tags": [
-        "classique"
+        "psychologie"
       ]
     },
     {
       "id": "tp_7",
-      "a": "ne plus jamais manger de pizza",
-      "b": "être toujours en avance de 2 heures",
+      "a": "savoir exactement quand tu vas mourir",
+      "b": "savoir exactement comment tu vas mourir",
+      "sips": 4,
       "tags": [
-        "classique"
+        "psychologie"
       ]
     },
     {
       "id": "tp_8",
-      "a": "ne plus jamais manger de pizza",
-      "b": "ne plus jamais reconnaître les visages",
+      "a": "avoir un ami fidèle mais très ennuyeux",
+      "b": "avoir un ami hilarant mais auquel tu ne peux pas faire confiance",
+      "sips": 3,
       "tags": [
-        "classique"
+        "social"
       ]
     },
     {
       "id": "tp_9",
-      "a": "ne plus jamais manger de pizza",
-      "b": "devoir danser en marchant",
+      "a": "être forcé de dire oui à toutes les questions pendant 24h",
+      "b": "être forcé de dire non à tout pendant 24h",
+      "sips": 3,
       "tags": [
-        "classique"
+        "fun"
       ]
     },
     {
       "id": "tp_10",
-      "a": "ne plus jamais manger de pizza",
-      "b": "ne manger que du salé toute ta vie",
+      "a": "lire les journaux intimes de tous tes ex",
+      "b": "que tous tes ex lisent tes conversations privées actuelles",
+      "sips": 4,
       "tags": [
-        "classique"
+        "amour"
       ]
     },
     {
       "id": "tp_11",
-      "a": "ne plus jamais manger de pizza",
-      "b": "ne plus jamais avoir de vacances",
+      "a": "savoir qui a parlé dans ton dos la semaine dernière",
+      "b": "savoir qui est secrètement amoureux de toi en ce moment",
+      "sips": 3,
       "tags": [
-        "classique"
+        "social"
       ]
     },
     {
       "id": "tp_12",
-      "a": "ne plus jamais manger de pizza",
-      "b": "vivre dans un désert à 45°C",
+      "a": "être incapable d'éprouver de la colère",
+      "b": "être incapable d'éprouver de la peur",
+      "sips": 2,
       "tags": [
-        "classique"
+        "psychologie"
       ]
     },
     {
       "id": "tp_13",
-      "a": "ne plus jamais écouter de musique",
-      "b": "ne plus jamais manger de burgers",
+      "a": "que tout le monde te croie riche alors que tu es pauvre",
+      "b": "être immensément riche mais que tout le monde te croie fauché",
+      "sips": 2,
       "tags": [
-        "classique"
+        "argent"
       ]
     },
     {
       "id": "tp_14",
-      "a": "ne plus jamais écouter de musique",
-      "b": "ne plus jamais regarder de films/séries",
+      "a": "pardonner à quelqu'un qui ne s'est jamais excusé",
+      "b": "t'excuser auprès de quelqu'un alors que tu n'as rien fait de mal",
+      "sips": 3,
       "tags": [
-        "classique"
+        "psychologie"
       ]
     },
     {
       "id": "tp_15",
-      "a": "ne plus jamais écouter de musique",
-      "b": "devoir chuchoter à vie",
+      "a": "voir le fantôme d'un inconnu chaque soir chez toi",
+      "b": "entendre des voix qui chuchotent ton prénom dans le noir",
+      "sips": 4,
       "tags": [
-        "classique"
+        "horreur"
       ]
     },
     {
       "id": "tp_16",
-      "a": "ne plus jamais écouter de musique",
-      "b": "ne plus jamais sortir le week-end",
+      "a": "savoir ce que réserve ton avenir professionnel",
+      "b": "savoir ce que réserve ton avenir amoureux",
+      "sips": 2,
       "tags": [
-        "classique"
+        "avenir"
       ]
     },
     {
       "id": "tp_17",
-      "a": "ne plus jamais écouter de musique",
-      "b": "entendre les pensées de tes voisins",
+      "a": "être propulsé dans le monde de GTA avec 5 étoiles",
+      "b": "être propulsé dans le monde de Dark Souls sans armes",
+      "sips": 4,
       "tags": [
-        "classique"
+        "gaming"
       ]
     },
     {
       "id": "tp_18",
-      "a": "ne plus jamais écouter de musique",
-      "b": "ne plus jamais voyager",
+      "a": "passer une journée dans le corps de Spider-Man",
+      "b": "passer une journée dans le corps d'Iron Man",
+      "sips": 2,
       "tags": [
-        "classique"
+        "popculture"
       ]
     },
     {
       "id": "tp_19",
-      "a": "ne plus jamais écouter de musique",
-      "b": "être toujours en avance de 2 heures",
+      "a": "devoir regarder le même film 100 fois d'affilée",
+      "b": "ne plus jamais pouvoir regarder de film de ta vie",
+      "sips": 3,
       "tags": [
-        "classique"
+        "cinema"
       ]
     },
     {
       "id": "tp_20",
-      "a": "ne plus jamais écouter de musique",
-      "b": "ne plus jamais reconnaître les visages",
+      "a": "remplacer le héros dans Squid Game",
+      "b": "remplacer un tribut dans Hunger Games",
+      "sips": 5,
       "tags": [
-        "classique"
+        "cinema"
       ]
     },
     {
       "id": "tp_21",
-      "a": "ne plus jamais écouter de musique",
-      "b": "devoir danser en marchant",
+      "a": "avoir le pouvoir de la Force dans Star Wars",
+      "b": "avoir la baguette magique d'un sorcier à Poudlard",
+      "sips": 2,
       "tags": [
-        "classique"
+        "popculture"
       ]
     },
     {
       "id": "tp_22",
-      "a": "ne plus jamais écouter de musique",
-      "b": "ne manger que du salé toute ta vie",
+      "a": "manger un repas préparé par le chef Ratatouille",
+      "b": "manger un festin servi dans la Grande Salle de Poudlard",
+      "sips": 2,
       "tags": [
-        "classique"
+        "popculture"
       ]
     },
     {
       "id": "tp_23",
-      "a": "ne plus jamais écouter de musique",
-      "b": "ne plus jamais avoir de vacances",
+      "a": "être coincé dans le jeu Jumanji",
+      "b": "être coincé dans Minecraft en mode survie",
+      "sips": 3,
       "tags": [
-        "classique"
+        "gaming"
       ]
     },
     {
       "id": "tp_24",
-      "a": "ne plus jamais écouter de musique",
-      "b": "vivre dans un désert à 45°C",
+      "a": "devoir porter l'Anneau Unique jusqu'au Mordor",
+      "b": "devoir affronter Thanos à mains nues",
+      "sips": 4,
       "tags": [
-        "classique"
+        "cinema"
       ]
     },
     {
       "id": "tp_25",
-      "a": "parler tout le temps en criant",
-      "b": "ne plus jamais manger de burgers",
+      "a": "avoir Jarvis comme assistant vocal personnel",
+      "b": "avoir un Pokémon compagnon dans la vraie vie",
+      "sips": 2,
       "tags": [
-        "classique"
+        "popculture"
       ]
     },
     {
       "id": "tp_26",
-      "a": "parler tout le temps en criant",
-      "b": "ne plus jamais regarder de films/séries",
+      "a": "posséder la DeLorean de Retour vers le Futur",
+      "b": "posséder la Batmobile de Batman",
+      "sips": 2,
       "tags": [
-        "classique"
+        "cinema"
       ]
     },
     {
       "id": "tp_27",
-      "a": "parler tout le temps en criant",
-      "b": "devoir chuchoter à vie",
+      "a": "devoir parler avec la voix de Mickey Mouse pendant 24h",
+      "b": "devoir parler avec la voix de Donald Duck pendant 24h",
+      "sips": 3,
       "tags": [
-        "classique"
+        "fun"
       ]
     },
     {
       "id": "tp_28",
-      "a": "parler tout le temps en criant",
-      "b": "ne plus jamais sortir le week-end",
+      "a": "participer à une course Mario Kart dans la vraie vie",
+      "b": "participer à un tournoi Pokémon grandeur nature",
+      "sips": 2,
       "tags": [
-        "classique"
+        "gaming"
       ]
     },
     {
       "id": "tp_29",
-      "a": "parler tout le temps en criant",
-      "b": "entendre les pensées de tes voisins",
+      "a": "connaître tous les spoilers d'un film avant de le voir",
+      "b": "oublier complètement le film 1 heure après l'avoir vu",
+      "sips": 3,
       "tags": [
-        "classique"
+        "cinema"
       ]
     },
     {
       "id": "tp_30",
-      "a": "parler tout le temps en criant",
-      "b": "ne plus jamais voyager",
+      "a": "posséder la cape d'invisibilité de Harry Potter",
+      "b": "posséder la carte du Maraudeur",
+      "sips": 2,
       "tags": [
-        "classique"
+        "popculture"
       ]
     },
     {
       "id": "tp_31",
-      "a": "parler tout le temps en criant",
-      "b": "être toujours en avance de 2 heures",
+      "a": "avoir des yeux de chat qui brillent dans le noir",
+      "b": "avoir une langue de serpent fourchue",
+      "sips": 2,
       "tags": [
-        "classique"
+        "absurde"
       ]
     },
     {
       "id": "tp_32",
-      "a": "parler tout le temps en criant",
-      "b": "ne plus jamais reconnaître les visages",
+      "a": "péter de la fumée colorée",
+      "b": "roter avec un bruit d'instrument de musique",
+      "sips": 2,
       "tags": [
-        "classique"
+        "absurde"
       ]
     },
     {
       "id": "tp_33",
-      "a": "parler tout le temps en criant",
-      "b": "devoir danser en marchant",
+      "a": "avoir des pieds qui chaussent du 52",
+      "b": "avoir des mains deux fois trop grandes",
+      "sips": 3,
       "tags": [
-        "classique"
+        "absurde"
       ]
     },
     {
       "id": "tp_34",
-      "a": "parler tout le temps en criant",
-      "b": "ne manger que du salé toute ta vie",
+      "a": "avoir des cheveux qui changent de couleur selon la météo",
+      "b": "avoir la peau qui brille au soleil comme un diamant",
+      "sips": 2,
       "tags": [
-        "classique"
+        "absurde"
       ]
     },
     {
       "id": "tp_35",
-      "a": "parler tout le temps en criant",
-      "b": "ne plus jamais avoir de vacances",
+      "a": "sentir constamment l'odeur du popcorn",
+      "b": "sentir constamment l'odeur de la peinture fraîche",
+      "sips": 2,
       "tags": [
-        "classique"
+        "absurde"
       ]
     },
     {
       "id": "tp_36",
-      "a": "parler tout le temps en criant",
-      "b": "vivre dans un désert à 45°C",
+      "a": "transpirer du jus de tomate",
+      "b": "pleurer du Coca-Cola",
+      "sips": 3,
       "tags": [
-        "classique"
+        "absurde"
       ]
     },
     {
       "id": "tp_37",
-      "a": "ne plus jamais utiliser de téléphone",
-      "b": "ne plus jamais manger de burgers",
+      "a": "avoir un corps super musclé sans jamais faire de sport",
+      "b": "ne jamais tomber malade mais rester très faible",
+      "sips": 2,
       "tags": [
-        "classique"
+        "corps"
       ]
     },
     {
       "id": "tp_38",
-      "a": "ne plus jamais utiliser de téléphone",
-      "b": "ne plus jamais regarder de films/séries",
+      "a": "n'avoir que 4 doigts à chaque main",
+      "b": "avoir 6 orteils à chaque pied",
+      "sips": 2,
       "tags": [
-        "classique"
+        "corps"
       ]
     },
     {
       "id": "tp_39",
-      "a": "ne plus jamais utiliser de téléphone",
-      "b": "devoir chuchoter à vie",
+      "a": "travailler pour un patron tyran mais très bien payé",
+      "b": "travailler pour un patron adorable mais au SMIC",
+      "sips": 2,
       "tags": [
-        "classique"
+        "travail"
       ]
     },
     {
       "id": "tp_40",
-      "a": "ne plus jamais utiliser de téléphone",
-      "b": "ne plus jamais sortir le week-end",
+      "a": "travailler uniquement la nuit toute ta vie",
+      "b": "travailler tous les samedis et dimanches sans exception",
+      "sips": 3,
       "tags": [
-        "classique"
+        "travail"
       ]
     },
     {
       "id": "tp_41",
-      "a": "ne plus jamais utiliser de téléphone",
-      "b": "entendre les pensées de tes voisins",
+      "a": "n'avoir que 15 jours de vacances par an",
+      "b": "avoir 3 mois de vacances mais interdiction de voyager",
+      "sips": 3,
       "tags": [
-        "classique"
+        "travail"
       ]
     },
     {
       "id": "tp_42",
-      "a": "ne plus jamais utiliser de téléphone",
-      "b": "ne plus jamais voyager",
+      "a": "passer 1 mois dans une station en Antarctique",
+      "b": "passer 1 mois dans un bunker sans lumière du jour",
+      "sips": 3,
       "tags": [
-        "classique"
+        "aventure"
       ]
     },
     {
       "id": "tp_43",
-      "a": "ne plus jamais utiliser de téléphone",
-      "b": "être toujours en avance de 2 heures",
+      "a": "vivre dans une cabane perchée dans les arbres",
+      "b": "vivre dans une péniche sur un canal",
+      "sips": 2,
       "tags": [
-        "classique"
+        "lifestyle"
       ]
     },
     {
       "id": "tp_44",
-      "a": "ne plus jamais utiliser de téléphone",
-      "b": "ne plus jamais reconnaître les visages",
+      "a": "monter au sommet de l'Everest",
+      "b": "descendre au fond de la fosse des Mariannes",
+      "sips": 4,
       "tags": [
-        "classique"
+        "aventure"
       ]
     },
     {
       "id": "tp_45",
-      "a": "ne plus jamais utiliser de téléphone",
-      "b": "devoir danser en marchant",
+      "a": "partir en vacances sans aucune réservation à l'impro",
+      "b": "avoir un planning chronométré minute par minute",
+      "sips": 2,
       "tags": [
-        "classique"
+        "voyage"
       ]
     },
     {
       "id": "tp_46",
-      "a": "ne plus jamais utiliser de téléphone",
-      "b": "ne manger que du salé toute ta vie",
+      "a": "ne plus jamais voir la mer de ta vie",
+      "b": "ne plus jamais voir la montagne de ta vie",
+      "sips": 2,
       "tags": [
-        "classique"
+        "voyage"
       ]
     },
     {
       "id": "tp_47",
-      "a": "ne plus jamais utiliser de téléphone",
-      "b": "ne plus jamais avoir de vacances",
+      "a": "parler toutes les langues humaines parfaitement",
+      "b": "parler et comprendre tous les animaux",
+      "sips": 2,
       "tags": [
-        "classique"
+        "pouvoirs"
       ]
     },
     {
       "id": "tp_48",
-      "a": "ne plus jamais utiliser de téléphone",
-      "b": "vivre dans un désert à 45°C",
+      "a": "pouvoir remonter le temps de 10 secondes",
+      "b": "pouvoir stopper le temps pendant 10 secondes",
+      "sips": 3,
       "tags": [
-        "classique"
+        "pouvoirs"
       ]
     },
     {
       "id": "tp_49",
-      "a": "avoir des mains à la place des pieds",
-      "b": "ne plus jamais manger de burgers",
+      "a": "ne plus jamais manger de fromage",
+      "b": "ne plus jamais manger de chocolat",
+      "sips": 3,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_50",
-      "a": "avoir des mains à la place des pieds",
-      "b": "ne plus jamais regarder de films/séries",
+      "a": "marcher sur un Lego chaque matin au réveil",
+      "b": "te cogner le petit orteil contre un meuble chaque soir",
+      "sips": 3,
       "tags": [
-        "classique"
+        "absurde"
       ]
     },
     {
       "id": "tp_51",
-      "a": "avoir des mains à la place des pieds",
-      "b": "devoir chuchoter à vie",
+      "a": "être bloqué sur une île déserte avec ton ex",
+      "b": "être bloqué sur une île déserte tout seul",
+      "sips": 3,
       "tags": [
-        "classique"
+        "amour"
       ]
     },
     {
       "id": "tp_52",
-      "a": "avoir des mains à la place des pieds",
-      "b": "ne plus jamais sortir le week-end",
+      "a": "avoir 10 millions mais ne pouvoir les dépenser que pour les autres",
+      "b": "avoir 100 000 euros uniquement pour toi",
+      "sips": 3,
       "tags": [
-        "classique"
+        "argent"
       ]
     },
     {
       "id": "tp_53",
-      "a": "avoir des mains à la place des pieds",
-      "b": "entendre les pensées de tes voisins",
+      "a": "ne plus jamais manger de frites",
+      "b": "ne plus jamais manger de pâtes",
+      "sips": 3,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_54",
-      "a": "avoir des mains à la place des pieds",
-      "b": "ne plus jamais voyager",
+      "a": "pouvoir traverser les murs",
+      "b": "pouvoir marcher sur l'eau",
+      "sips": 2,
       "tags": [
-        "classique"
+        "pouvoirs"
       ]
     },
     {
       "id": "tp_55",
-      "a": "avoir des mains à la place des pieds",
-      "b": "être toujours en avance de 2 heures",
+      "a": "devoir mettre du ketchup sur tout ce que tu manges",
+      "b": "devoir mettre de la mayonnaise sur tout ce que tu manges",
+      "sips": 3,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_56",
-      "a": "avoir des mains à la place des pieds",
-      "b": "ne plus jamais reconnaître les visages",
+      "a": "avoir un sabre laser opérationnel",
+      "b": "avoir un hoverboard comme dans Retour vers le Futur",
+      "sips": 2,
       "tags": [
-        "classique"
+        "popculture"
       ]
     },
     {
       "id": "tp_57",
-      "a": "avoir des mains à la place des pieds",
-      "b": "devoir danser en marchant",
+      "a": "être attaqué par 100 canards de la taille d'un cheval",
+      "b": "être attaqué par 1 cheval de la taille d'un canard",
+      "sips": 3,
       "tags": [
-        "classique"
+        "absurde"
       ]
     },
     {
       "id": "tp_58",
-      "a": "avoir des mains à la place des pieds",
-      "b": "ne manger que du salé toute ta vie",
+      "a": "te faire prendre en train de chanter comme un fou sous la douche",
+      "b": "te faire prendre en train de danser bizarrement devant ton miroir",
+      "sips": 2,
       "tags": [
-        "classique"
+        "genant"
       ]
     },
     {
       "id": "tp_59",
-      "a": "avoir des mains à la place des pieds",
-      "b": "ne plus jamais avoir de vacances",
+      "a": "appeler ton patron ou prof maman par erreur",
+      "b": "trébucher et tomber devant 50 personnes",
+      "sips": 3,
       "tags": [
-        "classique"
+        "genant"
       ]
     },
     {
       "id": "tp_60",
-      "a": "avoir des mains à la place des pieds",
-      "b": "vivre dans un désert à 45°C",
+      "a": "finir cette partie en buvant 3 gorgées tout de suite",
+      "b": "donner 2 gorgées au joueur de ton choix",
+      "sips": 3,
       "tags": [
-        "classique"
+        "soiree"
       ]
     },
     {
       "id": "tp_61",
-      "a": "vivre sans Internet",
-      "b": "ne plus jamais manger de burgers",
+      "a": "être propulsé dans GTA avec 5 étoiles",
+      "b": "être propulsé dans Dark Souls sans armes",
+      "sips": 4,
       "tags": [
-        "classique"
+        "gaming"
       ]
     },
     {
       "id": "tp_62",
-      "a": "vivre sans Internet",
-      "b": "ne plus jamais regarder de films/séries",
+      "a": "toujours arriver 1 heure en avance",
+      "b": "toujours arriver 15 minutes en retard",
+      "sips": 2,
       "tags": [
-        "classique"
+        "quotidien"
       ]
     },
     {
       "id": "tp_63",
-      "a": "vivre sans Internet",
-      "b": "devoir chuchoter à vie",
+      "a": "vivre sans chauffage en hiver",
+      "b": "vivre sans clim ni ventilateur en été",
+      "sips": 2,
       "tags": [
-        "classique"
+        "quotidien"
       ]
     },
     {
       "id": "tp_64",
-      "a": "vivre sans Internet",
-      "b": "ne plus jamais sortir le week-end",
+      "a": "avoir une batterie toujours bloquée à 10%",
+      "b": "avoir un écran de téléphone fissuré à vie",
+      "sips": 2,
       "tags": [
-        "classique"
+        "tech"
       ]
     },
     {
       "id": "tp_65",
-      "a": "vivre sans Internet",
-      "b": "entendre les pensées de tes voisins",
+      "a": "découvrir que tu as un jumeau maléfique caché",
+      "b": "découvrir que tu es le clone d'une personne célèbre",
+      "sips": 4,
       "tags": [
-        "classique"
+        "secrets"
       ]
     },
     {
       "id": "tp_66",
-      "a": "vivre sans Internet",
-      "b": "ne plus jamais voyager",
+      "a": "devoir avouer ton premier crush devant tout le monde",
+      "b": "devoir montrer la note la plus gênante de ton téléphone",
+      "sips": 3,
       "tags": [
-        "classique"
+        "secrets"
       ]
     },
     {
       "id": "tp_67",
-      "a": "vivre sans Internet",
-      "b": "être toujours en avance de 2 heures",
+      "a": "ne plus jamais pouvoir utiliser de réseaux sociaux",
+      "b": "ne plus jamais pouvoir écouter de podcasts ni de vidéos YouTube",
+      "sips": 3,
       "tags": [
-        "classique"
+        "tech"
       ]
     },
     {
       "id": "tp_68",
-      "a": "vivre sans Internet",
-      "b": "ne plus jamais reconnaître les visages",
+      "a": "avoir un bouton de téléportation utilisable une fois par an",
+      "b": "avoir un bouton de pause temporelle utilisable une fois par semaine",
+      "sips": 2,
       "tags": [
-        "classique"
+        "pouvoirs"
       ]
     },
     {
       "id": "tp_69",
-      "a": "vivre sans Internet",
-      "b": "devoir danser en marchant",
+      "a": "ne manger que de la cuisine italienne toute ta vie",
+      "b": "ne manger que de la cuisine japonaise toute ta vie",
+      "sips": 2,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_70",
-      "a": "vivre sans Internet",
-      "b": "ne manger que du salé toute ta vie",
+      "a": "ne plus jamais boire de café",
+      "b": "ne plus jamais boire de soda",
+      "sips": 2,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_71",
-      "a": "vivre sans Internet",
-      "b": "ne plus jamais avoir de vacances",
+      "a": "devoir toujours porter des lunettes de soleil même la nuit",
+      "b": "devoir toujours porter des gants même en plein été",
+      "sips": 3,
       "tags": [
-        "classique"
+        "absurde"
       ]
     },
     {
       "id": "tp_72",
-      "a": "vivre sans Internet",
-      "b": "vivre dans un désert à 45°C",
+      "a": "avoir un perroquet qui répète tes pires blagues",
+      "b": "avoir un chien qui aboie chaque fois que tu mens",
+      "sips": 3,
       "tags": [
-        "classique"
+        "animaux"
       ]
     },
     {
       "id": "tp_73",
-      "a": "être toujours en retard de 30 min",
-      "b": "ne plus jamais manger de burgers",
+      "a": "vivre dans un chalet isolé sous la neige",
+      "b": "vivre dans un bungalow sur une plage déserte",
+      "sips": 2,
       "tags": [
-        "classique"
+        "lifestyle"
       ]
     },
     {
       "id": "tp_74",
-      "a": "être toujours en retard de 30 min",
-      "b": "ne plus jamais regarder de films/séries",
+      "a": "perdre tous tes souvenirs de vacances",
+      "b": "perdre toutes tes photos enregistrées sur ton téléphone",
+      "sips": 3,
       "tags": [
-        "classique"
+        "psychologie"
       ]
     },
     {
       "id": "tp_75",
-      "a": "être toujours en retard de 30 min",
-      "b": "devoir chuchoter à vie",
+      "a": "être célèbre pour une gaffe monumentale",
+      "b": "être anonyme alors que tu as sauvé le monde",
+      "sips": 3,
       "tags": [
-        "classique"
+        "social"
       ]
     },
     {
       "id": "tp_76",
-      "a": "être toujours en retard de 30 min",
-      "b": "ne plus jamais sortir le week-end",
+      "a": "devoir courir 5 km chaque matin avant de travailler",
+      "b": "devoir prendre une douche froide de 3 minutes chaque soir",
+      "sips": 2,
       "tags": [
-        "classique"
+        "quotidien"
       ]
     },
     {
       "id": "tp_77",
-      "a": "être toujours en retard de 30 min",
-      "b": "entendre les pensées de tes voisins",
+      "a": "n'avoir droit qu'à 3 tenues différentes pour toute l'année",
+      "b": "n'avoir droit qu'à une seule paire de chaussures pour toute la vie",
+      "sips": 2,
       "tags": [
-        "classique"
+        "style"
       ]
     },
     {
       "id": "tp_78",
-      "a": "être toujours en retard de 30 min",
-      "b": "ne plus jamais voyager",
+      "a": "savoir jouer du piano comme un virtuose",
+      "b": "savoir cuisiner comme un chef 3 étoiles",
+      "sips": 2,
       "tags": [
-        "classique"
+        "talents"
       ]
     },
     {
       "id": "tp_79",
-      "a": "être toujours en retard de 30 min",
-      "b": "être toujours en avance de 2 heures",
+      "a": "partir en voyage spatial vers Mars sans retour",
+      "b": "explorer une ville sous-marine inconnue",
+      "sips": 4,
       "tags": [
-        "classique"
+        "aventure"
       ]
     },
     {
       "id": "tp_80",
-      "a": "être toujours en retard de 30 min",
-      "b": "ne plus jamais reconnaître les visages",
+      "a": "être coincé dans un ascenseur avec un inconnu très bavard",
+      "b": "être coincé dans un ascenseur dans le noir complet",
+      "sips": 3,
       "tags": [
-        "classique"
+        "quotidien"
       ]
     },
     {
       "id": "tp_81",
-      "a": "être toujours en retard de 30 min",
-      "b": "devoir danser en marchant",
+      "a": "devoir toujours parler en rimes pendant les réunions",
+      "b": "devoir toujours applaudir après avoir terminé une phrase",
+      "sips": 3,
       "tags": [
-        "classique"
+        "fun"
       ]
     },
     {
       "id": "tp_82",
-      "a": "être toujours en retard de 30 min",
-      "b": "ne manger que du salé toute ta vie",
+      "a": "ne plus jamais manger de sucré au petit-déjeuner",
+      "b": "ne plus jamais manger de pain ni de viennoiseries",
+      "sips": 2,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_83",
-      "a": "être toujours en retard de 30 min",
-      "b": "ne plus jamais avoir de vacances",
+      "a": "avoir un réveil qui hurle ton prénom à fond",
+      "b": "avoir un téléphone qui lit tes SMS à voix haute quand tu es dehors",
+      "sips": 4,
       "tags": [
-        "classique"
+        "genant"
       ]
     },
     {
       "id": "tp_84",
-      "a": "être toujours en retard de 30 min",
-      "b": "vivre dans un désert à 45°C",
+      "a": "pouvoir voler mais seulement à 5 km/h",
+      "b": "pouvoir courir à 100 km/h mais seulement à reculons",
+      "sips": 2,
       "tags": [
-        "classique"
+        "pouvoirs"
       ]
     },
     {
       "id": "tp_85",
-      "a": "oublier les prénoms de tout le monde",
-      "b": "ne plus jamais manger de burgers",
+      "a": "être un pirate sur les mers des Caraïbes",
+      "b": "être un cow-boy dans le Far West",
+      "sips": 2,
       "tags": [
-        "classique"
+        "histoire"
       ]
     },
     {
       "id": "tp_86",
-      "a": "oublier les prénoms de tout le monde",
-      "b": "ne plus jamais regarder de films/séries",
+      "a": "devoir toujours dire ce que tu penses aux caissiers",
+      "b": "ne jamais pouvoir dire non à un vendeur en magasin",
+      "sips": 3,
       "tags": [
-        "classique"
+        "social"
       ]
     },
     {
       "id": "tp_87",
-      "a": "oublier les prénoms de tout le monde",
-      "b": "devoir chuchoter à vie",
+      "a": "perdre ton permis de conduire pendant 2 ans",
+      "b": "ne plus jamais avoir le droit de prendre l'avion",
+      "sips": 3,
       "tags": [
-        "classique"
+        "voyage"
       ]
     },
     {
       "id": "tp_88",
-      "a": "oublier les prénoms de tout le monde",
-      "b": "ne plus jamais sortir le week-end",
+      "a": "dormir sur un matelas trop dur toute ta vie",
+      "b": "dormir sans oreiller toute ta vie",
+      "sips": 2,
       "tags": [
-        "classique"
+        "quotidien"
       ]
     },
     {
       "id": "tp_89",
-      "a": "oublier les prénoms de tout le monde",
-      "b": "entendre les pensées de tes voisins",
+      "a": "ne pouvoir regarder que des comédies",
+      "b": "ne pouvoir regarder que des thrillers et films d'horreur",
+      "sips": 2,
       "tags": [
-        "classique"
+        "cinema"
       ]
     },
     {
       "id": "tp_90",
-      "a": "oublier les prénoms de tout le monde",
-      "b": "ne plus jamais voyager",
+      "a": "avoir un Wi-Fi ultra lent partout où tu vas",
+      "b": "n'avoir droit qu'à 1 Go de données mobiles par mois",
+      "sips": 3,
       "tags": [
-        "classique"
+        "tech"
       ]
     },
     {
       "id": "tp_91",
-      "a": "oublier les prénoms de tout le monde",
-      "b": "être toujours en avance de 2 heures",
+      "a": "être capable de réparer n'importe quel objet d'un claquement de doigts",
+      "b": "être capable de retrouver n'importe quel objet perdu instantanément",
+      "sips": 2,
       "tags": [
-        "classique"
+        "pouvoirs"
       ]
     },
     {
       "id": "tp_92",
-      "a": "oublier les prénoms de tout le monde",
-      "b": "ne plus jamais reconnaître les visages",
+      "a": "manger des insectes grillés à un dîner chic",
+      "b": "manger un plat ultra pimenté sans avoir le droit de boire",
+      "sips": 4,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_93",
-      "a": "oublier les prénoms de tout le monde",
-      "b": "devoir danser en marchant",
+      "a": "être le seul à savoir qu'une apocalypse zombie arrive demain",
+      "b": "être le dernier survivant sur Terre avec un chien",
+      "sips": 4,
       "tags": [
-        "classique"
+        "horreur"
       ]
     },
     {
       "id": "tp_94",
-      "a": "oublier les prénoms de tout le monde",
-      "b": "ne manger que du salé toute ta vie",
+      "a": "devoir laisser ta porte d'entrée ouverte la nuit",
+      "b": "devoir dormir avec toutes les lumières allumées",
+      "sips": 3,
       "tags": [
-        "classique"
+        "horreur"
       ]
     },
     {
       "id": "tp_95",
-      "a": "oublier les prénoms de tout le monde",
-      "b": "ne plus jamais avoir de vacances",
+      "a": "ne plus jamais pouvoir utiliser d'émojis",
+      "b": "devoir mettre 3 émojis minimum à chaque phrase",
+      "sips": 2,
       "tags": [
-        "classique"
+        "tech"
       ]
     },
     {
       "id": "tp_96",
-      "a": "oublier les prénoms de tout le monde",
-      "b": "vivre dans un désert à 45°C",
+      "a": "avoir un sosie qui fait des bêtises en ton nom",
+      "b": "avoir un homonyme très célèbre qui te vole toutes tes réservations",
+      "sips": 3,
       "tags": [
-        "classique"
+        "social"
       ]
     },
     {
       "id": "tp_97",
-      "a": "devoir chanter au lieu de parler",
-      "b": "ne plus jamais manger de burgers",
+      "a": "vivre dans un quartier ultra bruyant mais hyper central",
+      "b": "vivre en pleine campagne à 1 heure de tout magasin",
+      "sips": 2,
       "tags": [
-        "classique"
+        "lifestyle"
       ]
     },
     {
       "id": "tp_98",
-      "a": "devoir chanter au lieu de parler",
-      "b": "ne plus jamais regarder de films/séries",
+      "a": "devoir toujours porter un casque audio même éteint",
+      "b": "devoir toujours avoir une valise à roulettes avec toi",
+      "sips": 3,
       "tags": [
-        "classique"
+        "absurde"
       ]
     },
     {
       "id": "tp_99",
-      "a": "devoir chanter au lieu de parler",
-      "b": "devoir chuchoter à vie",
+      "a": "pouvoir changer la couleur de tes yeux à volonté",
+      "b": "pouvoir changer la longueur de tes cheveux en 1 seconde",
+      "sips": 2,
       "tags": [
-        "classique"
+        "corps"
       ]
     },
     {
       "id": "tp_100",
-      "a": "devoir chanter au lieu de parler",
-      "b": "ne plus jamais sortir le week-end",
+      "a": "être invité à un mariage sans connaître personne",
+      "b": "organiser ton propre anniversaire mais personne ne vient",
+      "sips": 4,
       "tags": [
-        "classique"
+        "social"
       ]
     },
     {
       "id": "tp_101",
-      "a": "devoir chanter au lieu de parler",
-      "b": "entendre les pensées de tes voisins",
+      "a": "avoir une mémoire photographique parfaite",
+      "b": "avoir une imagination tellement forte que tes rêves sont lucides",
+      "sips": 2,
       "tags": [
-        "classique"
+        "psychologie"
       ]
     },
     {
       "id": "tp_102",
-      "a": "devoir chanter au lieu de parler",
-      "b": "ne plus jamais voyager",
+      "a": "ne plus jamais pouvoir porter de jeans",
+      "b": "ne plus jamais pouvoir porter de baskets",
+      "sips": 2,
       "tags": [
-        "classique"
+        "style"
       ]
     },
     {
       "id": "tp_103",
-      "a": "devoir chanter au lieu de parler",
-      "b": "être toujours en avance de 2 heures",
+      "a": "devoir payer tout en pièces jaunes de 5 centimes",
+      "b": "devoir toujours négocier le prix de ta baguette",
+      "sips": 3,
       "tags": [
-        "classique"
+        "argent"
       ]
     },
     {
       "id": "tp_104",
-      "a": "devoir chanter au lieu de parler",
-      "b": "ne plus jamais reconnaître les visages",
+      "a": "savoir exactement le nombre de personnes qui ont eu un crush sur toi",
+      "b": "savoir exactement le nombre de fois où tu as frôlé la mort",
+      "sips": 3,
       "tags": [
-        "classique"
+        "secrets"
       ]
     },
     {
       "id": "tp_105",
-      "a": "devoir chanter au lieu de parler",
-      "b": "devoir danser en marchant",
+      "a": "être coincé dans un jeu de course sans freins",
+      "b": "être coincé dans un jeu de plateforme au-dessus du vide",
+      "sips": 3,
       "tags": [
-        "classique"
+        "gaming"
       ]
     },
     {
       "id": "tp_106",
-      "a": "devoir chanter au lieu de parler",
-      "b": "ne manger que du salé toute ta vie",
+      "a": "avoir un voisin qui joue de la batterie à 2h du matin",
+      "b": "avoir un voisin qui fait des barbecues qui fument chez toi tous les soirs",
+      "sips": 3,
       "tags": [
-        "classique"
+        "quotidien"
       ]
     },
     {
       "id": "tp_107",
-      "a": "devoir chanter au lieu de parler",
-      "b": "ne plus jamais avoir de vacances",
+      "a": "ne pouvoir boire que de l'eau pétillante",
+      "b": "ne pouvoir boire que de l'eau tiède",
+      "sips": 3,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_108",
-      "a": "devoir chanter au lieu de parler",
-      "b": "vivre dans un désert à 45°C",
+      "a": "devoir faire un discours improvisé de 5 minutes à la radio",
+      "b": "devoir passer dans une émission de télé-réalité pendant 1 semaine",
+      "sips": 4,
       "tags": [
-        "classique"
+        "genant"
       ]
     },
     {
       "id": "tp_109",
-      "a": "ne manger que du sucré toute ta vie",
-      "b": "ne plus jamais manger de burgers",
+      "a": "être allergique au soleil",
+      "b": "être allergique à l'eau froide",
+      "sips": 3,
       "tags": [
-        "classique"
+        "corps"
       ]
     },
     {
       "id": "tp_110",
-      "a": "ne manger que du sucré toute ta vie",
-      "b": "ne plus jamais regarder de films/séries",
+      "a": "posséder une voiture qui parle comme un GPS passif-agressif",
+      "b": "posséder une maison connectée qui te juge quand tu manges tard",
+      "sips": 2,
       "tags": [
-        "classique"
+        "tech"
       ]
     },
     {
       "id": "tp_111",
-      "a": "ne manger que du sucré toute ta vie",
-      "b": "devoir chuchoter à vie",
+      "a": "ne plus jamais manger de glaces en été",
+      "b": "ne plus jamais manger de raclette en hiver",
+      "sips": 3,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_112",
-      "a": "ne manger que du sucré toute ta vie",
-      "b": "ne plus jamais sortir le week-end",
+      "a": "devoir chuchoter pendant les concerts",
+      "b": "devoir crier dans les bibliothèques",
+      "sips": 3,
       "tags": [
-        "classique"
+        "absurde"
       ]
     },
     {
       "id": "tp_113",
-      "a": "ne manger que du sucré toute ta vie",
-      "b": "entendre les pensées de tes voisins",
+      "a": "être poursuivi par un moustique géant invincible",
+      "b": "avoir une mouche qui tourne autour de ta tête chaque été",
+      "sips": 2,
       "tags": [
-        "classique"
+        "animaux"
       ]
     },
     {
       "id": "tp_114",
-      "a": "ne manger que du sucré toute ta vie",
-      "b": "ne plus jamais voyager",
+      "a": "faire un tatouage du prénom de ton ex",
+      "b": "te teindre les cheveux en vert fluo pendant 6 mois",
+      "sips": 4,
       "tags": [
-        "classique"
+        "style"
       ]
     },
     {
       "id": "tp_115",
-      "a": "ne manger que du sucré toute ta vie",
-      "b": "être toujours en avance de 2 heures",
+      "a": "ne pouvoir lire que des dictionnaires",
+      "b": "ne pouvoir lire que des notices de montage de meubles",
+      "sips": 2,
       "tags": [
-        "classique"
+        "fun"
       ]
     },
     {
       "id": "tp_116",
-      "a": "ne manger que du sucré toute ta vie",
-      "b": "ne plus jamais reconnaître les visages",
+      "a": "gagner 1 000 € par mois sans jamais travailler",
+      "b": "gagner 10 000 € par mois en travaillant 70h par semaine",
+      "sips": 2,
       "tags": [
-        "classique"
+        "argent"
       ]
     },
     {
       "id": "tp_117",
-      "a": "ne manger que du sucré toute ta vie",
-      "b": "devoir danser en marchant",
+      "a": "avoir un bouton pour effacer tes 5 dernières minutes",
+      "b": "avoir un bouton pour sauter les 2 heures les plus ennuyeuses de ta journée",
+      "sips": 2,
       "tags": [
-        "classique"
+        "pouvoirs"
       ]
     },
     {
       "id": "tp_118",
-      "a": "ne manger que du sucré toute ta vie",
-      "b": "ne manger que du salé toute ta vie",
+      "a": "devoir toujours manger avec des baguettes",
+      "b": "devoir toujours manger avec une seule cuillère à café",
+      "sips": 2,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_119",
-      "a": "ne manger que du sucré toute ta vie",
-      "b": "ne plus jamais avoir de vacances",
+      "a": "être coincé à la même date pendant 1 mois",
+      "b": "vieillir de 10 ans en une seule nuit",
+      "sips": 4,
       "tags": [
-        "classique"
+        "fantastique"
       ]
     },
     {
       "id": "tp_120",
-      "a": "ne manger que du sucré toute ta vie",
-      "b": "vivre dans un désert à 45°C",
+      "a": "perdre la capacité de siffler et de chanter juste",
+      "b": "perdre la capacité de courir vite",
+      "sips": 2,
       "tags": [
-        "classique"
+        "corps"
       ]
     },
     {
       "id": "tp_121",
-      "a": "voyager uniquement en vélo",
-      "b": "ne plus jamais manger de burgers",
+      "a": "ne plus jamais fêter ton anniversaire",
+      "b": "ne plus jamais fêter Noël ni le Nouvel An",
+      "sips": 3,
       "tags": [
-        "classique"
+        "social"
       ]
     },
     {
       "id": "tp_122",
-      "a": "voyager uniquement en vélo",
-      "b": "ne plus jamais regarder de films/séries",
+      "a": "avoir une voix de robot toute ta vie",
+      "b": "avoir une voix de présentateur de JT toute ta vie",
+      "sips": 2,
       "tags": [
-        "classique"
+        "fun"
       ]
     },
     {
       "id": "tp_123",
-      "a": "voyager uniquement en vélo",
-      "b": "devoir chuchoter à vie",
+      "a": "être un génie incompris",
+      "b": "être une personne ordinaire mais très heureuse",
+      "sips": 2,
       "tags": [
-        "classique"
+        "psychologie"
       ]
     },
     {
       "id": "tp_124",
-      "a": "voyager uniquement en vélo",
-      "b": "ne plus jamais sortir le week-end",
+      "a": "devoir toujours laisser 10 % de pourboire partout",
+      "b": "ne plus jamais pouvoir utiliser de carte bancaire",
+      "sips": 2,
       "tags": [
-        "classique"
+        "argent"
       ]
     },
     {
       "id": "tp_125",
-      "a": "voyager uniquement en vélo",
-      "b": "entendre les pensées de tes voisins",
+      "a": "vivre dans un monde sans saisons (printemps éternel)",
+      "b": "vivre dans un monde où l'hiver et l'été durent 6 mois chacun",
+      "sips": 2,
       "tags": [
-        "classique"
+        "lifestyle"
       ]
     },
     {
       "id": "tp_126",
-      "a": "voyager uniquement en vélo",
-      "b": "ne plus jamais voyager",
+      "a": "envoyer un message vocal de 5 minutes à ton boss par erreur",
+      "b": "liker une photo vieille de 4 ans de ton ex en plein milieu de la nuit",
+      "sips": 4,
       "tags": [
-        "classique"
+        "genant"
       ]
     },
     {
       "id": "tp_127",
-      "a": "voyager uniquement en vélo",
-      "b": "être toujours en avance de 2 heures",
+      "a": "n'avoir droit qu'à des films en noir et blanc",
+      "b": "n'avoir droit qu'à des films muets",
+      "sips": 2,
       "tags": [
-        "classique"
+        "cinema"
       ]
     },
     {
       "id": "tp_128",
-      "a": "voyager uniquement en vélo",
-      "b": "ne plus jamais reconnaître les visages",
+      "a": "devoir dormir sur le ventre à vie",
+      "b": "devoir dormir sur le dos sans bouger à vie",
+      "sips": 2,
       "tags": [
-        "classique"
+        "quotidien"
       ]
     },
     {
       "id": "tp_129",
-      "a": "voyager uniquement en vélo",
-      "b": "devoir danser en marchant",
+      "a": "avoir un chat géant de la taille d'un poney",
+      "b": "avoir un éléphant miniature de la taille d'un hamster",
+      "sips": 2,
       "tags": [
-        "classique"
+        "animaux"
       ]
     },
     {
       "id": "tp_130",
-      "a": "voyager uniquement en vélo",
-      "b": "ne manger que du salé toute ta vie",
+      "a": "être capable de respirer dans l'espace pendant 5 minutes",
+      "b": "être capable de survivre sans manger pendant 1 mois",
+      "sips": 2,
       "tags": [
-        "classique"
+        "pouvoirs"
       ]
     },
     {
       "id": "tp_131",
-      "a": "voyager uniquement en vélo",
-      "b": "ne plus jamais avoir de vacances",
+      "a": "ne plus jamais pouvoir manger épicé",
+      "b": "ne plus jamais pouvoir manger salé",
+      "sips": 3,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_132",
-      "a": "voyager uniquement en vélo",
-      "b": "vivre dans un désert à 45°C",
+      "a": "oublier le code de ton téléphone tous les matins",
+      "b": "oublier où tu as garé ta voiture une fois sur deux",
+      "sips": 3,
       "tags": [
-        "classique"
+        "quotidien"
       ]
     },
     {
       "id": "tp_133",
-      "a": "vivre dans un pays où il pleut tout le temps",
-      "b": "ne plus jamais manger de burgers",
+      "a": "passer une semaine sans électricité",
+      "b": "passer une semaine sans eau chaude",
+      "sips": 3,
       "tags": [
-        "classique"
+        "aventure"
       ]
     },
     {
       "id": "tp_134",
-      "a": "vivre dans un pays où il pleut tout le temps",
-      "b": "ne plus jamais regarder de films/séries",
+      "a": "être le personnage principal d'un dessin animé",
+      "b": "être le méchant charismatique d'une série dramatique",
+      "sips": 2,
       "tags": [
-        "classique"
+        "popculture"
       ]
     },
     {
       "id": "tp_135",
-      "a": "vivre dans un pays où il pleut tout le temps",
-      "b": "devoir chuchoter à vie",
+      "a": "avoir les mains toujours glacées",
+      "b": "avoir les pieds toujours brûlants",
+      "sips": 2,
       "tags": [
-        "classique"
+        "corps"
       ]
     },
     {
       "id": "tp_136",
-      "a": "vivre dans un pays où il pleut tout le temps",
-      "b": "ne plus jamais sortir le week-end",
+      "a": "devoir toujours porter un nœud papillon",
+      "b": "devoir toujours porter une casquette à l'envers",
+      "sips": 2,
       "tags": [
-        "classique"
+        "style"
       ]
     },
     {
       "id": "tp_137",
-      "a": "vivre dans un pays où il pleut tout le temps",
-      "b": "entendre les pensées de tes voisins",
+      "a": "ne pouvoir voyager qu'en bus longue distance",
+      "b": "ne pouvoir voyager qu'en bateau de croisière",
+      "sips": 2,
       "tags": [
-        "classique"
+        "voyage"
       ]
     },
     {
       "id": "tp_138",
-      "a": "vivre dans un pays où il pleut tout le temps",
-      "b": "ne plus jamais voyager",
+      "a": "savoir exactement quel sera ton prochain job",
+      "b": "savoir exactement combien d'argent tu auras à 60 ans",
+      "sips": 2,
       "tags": [
-        "classique"
+        "avenir"
       ]
     },
     {
       "id": "tp_139",
-      "a": "vivre dans un pays où il pleut tout le temps",
-      "b": "être toujours en avance de 2 heures",
+      "a": "être incapable de dire au revoir sans pleurer",
+      "b": "être incapable de ne pas rire dans les moments sérieux",
+      "sips": 3,
       "tags": [
-        "classique"
+        "social"
       ]
     },
     {
       "id": "tp_140",
-      "a": "vivre dans un pays où il pleut tout le temps",
-      "b": "ne plus jamais reconnaître les visages",
+      "a": "ne plus jamais manger de chips ni de biscuits apéro",
+      "b": "ne plus jamais manger de bonbons ni de gâteaux",
+      "sips": 3,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_141",
-      "a": "vivre dans un pays où il pleut tout le temps",
-      "b": "devoir danser en marchant",
+      "a": "avoir une notification sonore ultra gênante impossible à changer",
+      "b": "avoir une sonnerie de téléphone qui joue une comptine pour enfants",
+      "sips": 3,
       "tags": [
-        "classique"
+        "genant"
       ]
     },
     {
       "id": "tp_142",
-      "a": "vivre dans un pays où il pleut tout le temps",
-      "b": "ne manger que du salé toute ta vie",
+      "a": "devoir toujours marcher sur la droite du trottoir en sautillant",
+      "b": "devoir toujours dire bonjour aux arbres que tu croises",
+      "sips": 3,
       "tags": [
-        "classique"
+        "absurde"
       ]
     },
     {
       "id": "tp_143",
-      "a": "vivre dans un pays où il pleut tout le temps",
-      "b": "ne plus jamais avoir de vacances",
+      "a": "posséder une cape qui te fait flotter comme un ballon",
+      "b": "posséder des bottes qui te font glisser comme sur de la glace",
+      "sips": 2,
       "tags": [
-        "classique"
+        "fantastique"
       ]
     },
     {
       "id": "tp_144",
-      "a": "vivre dans un pays où il pleut tout le temps",
-      "b": "vivre dans un désert à 45°C",
+      "a": "vivre dans une ville où tout le monde chante ses commandes",
+      "b": "vivre dans une ville où tout le monde marche à reculons",
+      "sips": 2,
       "tags": [
-        "classique"
+        "absurde"
       ]
     },
     {
       "id": "tp_145",
-      "a": "ne plus jamais écouter de musique",
-      "b": "être toujours en retard de 30 min",
+      "a": "ne plus jamais pouvoir regarder le sport à la télé",
+      "b": "ne plus jamais pouvoir jouer aux jeux vidéo",
+      "sips": 3,
       "tags": [
-        "classique"
+        "loisirs"
       ]
     },
     {
       "id": "tp_146",
-      "a": "être invisible mais tout nu",
-      "b": "vivre dans un désert à 45°C",
+      "a": "avoir un frigo qui se remplit automatiquement de légumes uniquement",
+      "b": "avoir un frigo toujours vide sauf le dimanche soir",
+      "sips": 2,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_147",
-      "a": "vivre sans Internet",
-      "b": "ne plus jamais utiliser de téléphone",
+      "a": "perdre tous tes amis d'enfance",
+      "b": "ne plus jamais pouvoir te faire de nouveaux amis",
+      "sips": 4,
       "tags": [
-        "classique"
+        "social"
       ]
     },
     {
       "id": "tp_148",
-      "a": "ne plus jamais manger de pizza",
-      "b": "perdre le goût",
+      "a": "être bloqué dans un film romantique ultra cliché",
+      "b": "être bloqué dans un film de science-fiction apocalyptique",
+      "sips": 3,
       "tags": [
-        "classique"
+        "cinema"
       ]
     },
     {
       "id": "tp_149",
-      "a": "perdre l’odorat",
-      "b": "avoir un rire de sorcière",
+      "a": "devoir toujours commencer tes phrases par D'ailleurs",
+      "b": "devoir toujours finir tes phrases par C'est évident",
+      "sips": 2,
       "tags": [
-        "classique"
+        "fun"
       ]
     },
     {
       "id": "tp_150",
-      "a": "ne plus jamais utiliser de téléphone",
-      "b": "ne manger que du sucré",
+      "a": "ne plus jamais pouvoir faire de sieste",
+      "b": "ne plus jamais pouvoir faire de grasse matinée",
+      "sips": 3,
       "tags": [
-        "classique"
+        "quotidien"
       ]
     },
     {
       "id": "tp_151",
-      "a": "être poursuivi par un canard toute ta vie",
-      "b": "avoir un rire de sorcière",
+      "a": "avoir un ordinateur qui redémarre au hasard une fois par jour",
+      "b": "avoir un clavier dont les touches sont mélangées chaque matin",
+      "sips": 3,
       "tags": [
-        "classique"
+        "tech"
       ]
     },
     {
       "id": "tp_152",
-      "a": "ne manger que du salé",
-      "b": "vivre sans Internet",
+      "a": "être capable de comprendre les bébés qui pleurent",
+      "b": "être capable de comprendre les pensées des oiseaux",
+      "sips": 2,
       "tags": [
-        "classique"
+        "pouvoirs"
       ]
     },
     {
       "id": "tp_153",
-      "a": "oublier les prénoms de tout le monde",
-      "b": "avoir un rire de sorcière",
+      "a": "manger des sushis tous les midis pendant 6 mois",
+      "b": "manger des tacos tous les soirs pendant 6 mois",
+      "sips": 2,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_154",
-      "a": "vivre dans un désert à 45°C",
-      "b": "perdre l’odorat",
+      "a": "avoir des sourcils qui poussent de 1 cm par semaine",
+      "b": "avoir des ongles qui poussent de 1 cm par jour",
+      "sips": 3,
       "tags": [
-        "classique"
+        "corps"
       ]
     },
     {
       "id": "tp_155",
-      "a": "être invisible mais tout nu",
-      "b": "parler tout le temps en criant",
+      "a": "être poursuivi par un paparazzo partout",
+      "b": "devoir signer un autographe à chaque inconnu qui te croise",
+      "sips": 3,
       "tags": [
-        "classique"
+        "social"
       ]
     },
     {
       "id": "tp_156",
-      "a": "être invisible mais tout nu",
-      "b": "ne plus jamais écouter de musique",
+      "a": "pouvoir effacer une seule honte de ton adolescence",
+      "b": "pouvoir revivre ton meilleur souvenir pendant 24h",
+      "sips": 2,
       "tags": [
-        "classique"
+        "psychologie"
       ]
     },
     {
       "id": "tp_157",
-      "a": "ne jamais pouvoir mentir",
-      "b": "lire dans les pensées mais sans pouvoir arrêter",
+      "a": "devoir toujours porter un parapluie même quand il fait beau",
+      "b": "ne plus jamais pouvoir utiliser de parapluie quand il pleut",
+      "sips": 2,
       "tags": [
-        "classique"
+        "quotidien"
       ]
     },
     {
       "id": "tp_158",
-      "a": "perdre le goût",
-      "b": "parler tout le temps en criant",
+      "a": "travailler dans un zoo avec des lions",
+      "b": "travailler dans un aquarium avec des requins",
+      "sips": 3,
       "tags": [
-        "classique"
+        "travail"
       ]
     },
     {
       "id": "tp_159",
-      "a": "ne plus jamais écouter de musique",
-      "b": "vivre sous la pluie toute l’année",
+      "a": "être capable de ne jamais transpirer",
+      "b": "être capable de ne jamais avoir mauvaise haleine",
+      "sips": 2,
       "tags": [
-        "classique"
+        "corps"
       ]
     },
     {
       "id": "tp_160",
-      "a": "avoir un rire de sorcière",
-      "b": "ne plus jamais manger de pizza",
+      "a": "ne pouvoir écouter qu'un seul artiste musical toute ta vie",
+      "b": "ne pouvoir écouter que des musiques instrumentales sans paroles",
+      "sips": 3,
       "tags": [
-        "classique"
+        "musique"
       ]
     },
     {
       "id": "tp_161",
-      "a": "parler tout le temps en criant",
-      "b": "ne plus jamais écouter de musique",
+      "a": "avoir une voiture de luxe mais interdiction de dépasser 50 km/h",
+      "b": "avoir une vieille voiture rouillée qui peut rouler à 250 km/h",
+      "sips": 2,
       "tags": [
-        "classique"
+        "lifestyle"
       ]
     },
     {
       "id": "tp_162",
-      "a": "devoir danser à chaque fois qu’on t’appelle",
-      "b": "ne plus jamais regarder de séries",
+      "a": "être capable de parler aux objets inanimés",
+      "b": "être capable de voir l'histoire de chaque objet que tu touches",
+      "sips": 2,
       "tags": [
-        "classique"
+        "pouvoirs"
       ]
     },
     {
       "id": "tp_163",
-      "a": "perdre l’odorat",
-      "b": "ne jamais pouvoir mentir",
+      "a": "devoir danser la macarena avant d'entrer dans n'importe quelle pièce",
+      "b": "devoir faire une révérence avant de quitter n'importe quelle pièce",
+      "sips": 3,
       "tags": [
-        "classique"
+        "fun"
       ]
     },
     {
       "id": "tp_164",
-      "a": "ne jamais pouvoir mentir",
-      "b": "être invisible mais tout nu",
+      "a": "oublier le goût de ton plat préféré",
+      "b": "oublier la mélodie de ta chanson préférée",
+      "sips": 2,
       "tags": [
-        "classique"
+        "psychologie"
       ]
     },
     {
       "id": "tp_165",
-      "a": "être toujours en retard de 30 min",
-      "b": "voyager uniquement en vélo",
+      "a": "ne plus jamais pouvoir utiliser d'écouteurs",
+      "b": "ne plus jamais pouvoir regarder de vidéos avec le son",
+      "sips": 2,
       "tags": [
-        "classique"
+        "tech"
       ]
     },
     {
       "id": "tp_166",
-      "a": "ne plus jamais utiliser de téléphone",
-      "b": "ne manger que du salé",
+      "a": "devoir toujours porter des chaussettes dans tes sandales",
+      "b": "ne plus jamais pouvoir porter de chaussettes avec tes baskets",
+      "sips": 3,
       "tags": [
-        "classique"
+        "style"
       ]
     },
     {
       "id": "tp_167",
-      "a": "ne plus jamais regarder de séries",
-      "b": "ne manger que du salé",
+      "a": "être capable de parler uniquement avec des citations de films",
+      "b": "être capable de parler uniquement en chantant de l'opéra",
+      "sips": 3,
       "tags": [
-        "classique"
+        "fun"
       ]
     },
     {
       "id": "tp_168",
-      "a": "ne jamais pouvoir mentir",
-      "b": "ne plus jamais utiliser de téléphone",
+      "a": "avoir un réfrigérateur qui te verrouille la porte après 21h",
+      "b": "avoir un canapé qui s'incline et te réveille toutes les 30 minutes",
+      "sips": 2,
       "tags": [
-        "classique"
+        "quotidien"
       ]
     },
     {
       "id": "tp_169",
-      "a": "être invisible mais tout nu",
-      "b": "ne plus jamais utiliser de téléphone",
+      "a": "vivre dans un pays où il fait nuit 20 heures par jour",
+      "b": "vivre dans un pays où il fait jour 20 heures par jour",
+      "sips": 3,
       "tags": [
-        "classique"
+        "voyage"
       ]
     },
     {
       "id": "tp_170",
-      "a": "parler tout le temps en criant",
-      "b": "avoir un rire de sorcière",
+      "a": "devoir toujours entrer dans une salle de réunion en moonwalk",
+      "b": "devoir toujours quitter un restaurant en faisant un salto arrière",
+      "sips": 4,
       "tags": [
-        "classique"
+        "absurde"
       ]
     },
     {
       "id": "tp_171",
-      "a": "ne manger que du salé",
-      "b": "devoir danser à chaque fois qu’on t’appelle",
+      "a": "perdre tous tes mots de passe internet une fois par mois",
+      "b": "recevoir 100 spams téléphoniques par semaine impossible à bloquer",
+      "sips": 3,
       "tags": [
-        "classique"
+        "tech"
       ]
     },
     {
       "id": "tp_172",
-      "a": "devoir chanter au lieu de parler",
-      "b": "être toujours en retard de 30 min",
+      "a": "manger une crêpe salée au Nutella",
+      "b": "manger une tartine de confiture avec du camembert",
+      "sips": 3,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_173",
-      "a": "devoir danser à chaque fois qu’on t’appelle",
-      "b": "avoir un rire de sorcière",
+      "a": "être capable de sentir les mensonges à l'odeur",
+      "b": "être capable de voir l'humeur des gens sous forme d'aura colorée",
+      "sips": 2,
       "tags": [
-        "classique"
+        "pouvoirs"
       ]
     },
     {
       "id": "tp_174",
-      "a": "devoir chanter au lieu de parler",
-      "b": "ne jamais pouvoir mentir",
+      "a": "avoir un lit tellement confortable que tu mets 2h à te lever",
+      "b": "avoir un lit qui t'éjecte automatiquement à 7h00 précises",
+      "sips": 2,
       "tags": [
-        "classique"
+        "quotidien"
       ]
     },
     {
       "id": "tp_175",
-      "a": "vivre dans un désert à 45°C",
-      "b": "ne jamais pouvoir mentir",
+      "a": "ne plus jamais manger de burger",
+      "b": "ne plus jamais manger de kebab",
+      "sips": 3,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_176",
-      "a": "avoir un rire de sorcière",
-      "b": "être toujours en retard de 30 min",
+      "a": "avoir un chat qui sait ouvrir toutes les portes de chez toi",
+      "b": "avoir un chien qui sait commander de la nourriture sur ton téléphone",
+      "sips": 2,
       "tags": [
-        "classique"
+        "animaux"
       ]
     },
     {
       "id": "tp_177",
-      "a": "ne manger que du sucré",
-      "b": "vivre dans un désert à 45°C",
+      "a": "devoir toujours utiliser un stylo rose fluo à paillettes",
+      "b": "devoir toujours écrire en majuscules sur papier",
+      "sips": 2,
       "tags": [
-        "classique"
+        "travail"
       ]
     },
     {
       "id": "tp_178",
-      "a": "être toujours en retard de 30 min",
-      "b": "ne manger que du sucré",
+      "a": "être coincé dans un embouteillage de 6 heures sans clim",
+      "b": "rater ton train et devoir attendre le suivant toute la nuit en gare",
+      "sips": 3,
       "tags": [
-        "classique"
+        "voyage"
       ]
     },
     {
       "id": "tp_179",
-      "a": "ne plus jamais regarder de séries",
-      "b": "perdre l’odorat",
+      "a": "ne pouvoir regarder que les 5 premières minutes de chaque film",
+      "b": "ne pouvoir regarder que les 10 dernières minutes de chaque film",
+      "sips": 3,
       "tags": [
-        "classique"
+        "cinema"
       ]
     },
     {
       "id": "tp_180",
-      "a": "ne manger que du salé",
-      "b": "perdre le goût",
+      "a": "avoir un bouton pour rendre n'importe quel plat délicieux",
+      "b": "avoir un bouton pour rendre n'importe quelle boisson glacée à l'instant",
+      "sips": 2,
       "tags": [
-        "classique"
+        "pouvoirs"
       ]
     },
     {
       "id": "tp_181",
-      "a": "perdre le goût",
-      "b": "être poursuivi par un canard toute ta vie",
+      "a": "devoir avouer la dernière personne que tu as stalkée sur Insta",
+      "b": "devoir lire à voix haute ton dernier message envoyé à un crush",
+      "sips": 4,
       "tags": [
-        "classique"
+        "secrets"
       ]
     },
     {
       "id": "tp_182",
-      "a": "vivre dans un désert à 45°C",
-      "b": "ne plus jamais regarder de séries",
+      "a": "ne plus jamais avoir besoin de te brosser les dents",
+      "b": "ne plus jamais avoir besoin de te couper les ongles",
+      "sips": 2,
       "tags": [
-        "classique"
+        "corps"
       ]
     },
     {
       "id": "tp_183",
-      "a": "ne plus jamais utiliser de téléphone",
-      "b": "avoir un rire de sorcière",
+      "a": "être capable de faire rire n'importe qui instantanément",
+      "b": "être capable de calmer n'importe qui d'énervé instantanément",
+      "sips": 2,
       "tags": [
-        "classique"
+        "social"
       ]
     },
     {
       "id": "tp_184",
-      "a": "ne plus jamais regarder de séries",
-      "b": "ne plus jamais utiliser de téléphone",
+      "a": "avoir une douche qui alterne entre glacée et brûlante toutes les 20s",
+      "b": "avoir une douche avec presque aucun débit d'eau toute ta vie",
+      "sips": 3,
       "tags": [
-        "classique"
+        "quotidien"
       ]
     },
     {
       "id": "tp_185",
-      "a": "ne plus jamais manger de pizza",
-      "b": "ne jamais pouvoir mentir",
+      "a": "vivre dans le château de Poudlard sans magie",
+      "b": "vivre dans le vaisseau spatial d'Avatar sans combinaison",
+      "sips": 3,
       "tags": [
-        "classique"
+        "popculture"
       ]
     },
     {
       "id": "tp_186",
-      "a": "ne plus jamais écouter de musique",
-      "b": "ne plus jamais regarder de séries",
+      "a": "ne pouvoir porter que des vêtements trop grands de 3 tailles",
+      "b": "ne pouvoir porter que des vêtements moulants fluo",
+      "sips": 3,
       "tags": [
-        "classique"
+        "style"
       ]
     },
     {
       "id": "tp_187",
-      "a": "vivre sous la pluie toute l’année",
-      "b": "être invisible mais tout nu",
+      "a": "être un champion olympique de curling",
+      "b": "être le meilleur joueur mondial de pierre-feuille-ciseaux",
+      "sips": 2,
       "tags": [
-        "classique"
+        "sport"
       ]
     },
     {
       "id": "tp_188",
-      "a": "être toujours en retard de 30 min",
-      "b": "oublier les prénoms de tout le monde",
+      "a": "avoir un moustique invisible dans ta chambre chaque nuit",
+      "b": "avoir une horloge qui fait un tic-tac ultra fort impossible à enlever",
+      "sips": 3,
       "tags": [
-        "classique"
+        "quotidien"
       ]
     },
     {
       "id": "tp_189",
-      "a": "vivre dans un désert à 45°C",
-      "b": "avoir un rire de sorcière",
+      "a": "devoir toujours payer un café à la personne derrière toi dans la file",
+      "b": "devoir toujours laisser ta place assise dans les transports en commun",
+      "sips": 2,
       "tags": [
-        "classique"
+        "social"
       ]
     },
     {
       "id": "tp_190",
-      "a": "être poursuivi par un canard toute ta vie",
-      "b": "lire dans les pensées mais sans pouvoir arrêter",
+      "a": "pouvoir faire apparaître un parapluie dès qu'il pleut",
+      "b": "ne plus jamais avoir de buée sur tes lunettes ou ton pare-brise",
+      "sips": 2,
       "tags": [
-        "classique"
+        "pouvoirs"
       ]
     },
     {
       "id": "tp_191",
-      "a": "perdre le goût",
-      "b": "vivre sous la pluie toute l’année",
+      "a": "être incapable de reconnaître les visages à plus de 2 mètres",
+      "b": "confondre systématiquement les prénoms de tes deux meilleurs amis",
+      "sips": 3,
       "tags": [
-        "classique"
+        "social"
       ]
     },
     {
       "id": "tp_192",
-      "a": "être toujours en retard de 30 min",
-      "b": "devoir danser à chaque fois qu’on t’appelle",
+      "a": "manger des pâtes trop cuites et sans sauce tous les dimanches",
+      "b": "manger une soupe froide en entrée à tous les repas",
+      "sips": 2,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_193",
-      "a": "lire dans les pensées mais sans pouvoir arrêter",
-      "b": "ne plus jamais écouter de musique",
+      "a": "devoir passer un entretien d'embauche en pyjama",
+      "b": "devoir passer un premier rendez-vous amoureux avec un casque de vélo",
+      "sips": 4,
       "tags": [
-        "classique"
+        "genant"
       ]
     },
     {
       "id": "tp_194",
-      "a": "ne manger que du sucré",
-      "b": "voyager uniquement en vélo",
+      "a": "avoir une télécommande universelle pour contrôler la lumière de la rue",
+      "b": "avoir une télécommande qui passe tous les feux au vert devant toi",
+      "sips": 2,
       "tags": [
-        "classique"
+        "pouvoirs"
       ]
     },
     {
       "id": "tp_195",
-      "a": "perdre l’odorat",
-      "b": "ne plus jamais utiliser de téléphone",
+      "a": "ne plus jamais pouvoir utiliser de micro-ondes",
+      "b": "ne plus jamais pouvoir utiliser de grille-pain ni de bouilloire",
+      "sips": 2,
       "tags": [
-        "classique"
+        "quotidien"
       ]
     },
     {
       "id": "tp_196",
-      "a": "ne jamais pouvoir mentir",
-      "b": "être poursuivi par un canard toute ta vie",
+      "a": "être poursuivi par une oie très agressive chaque matin",
+      "b": "avoir un pigeon qui te vise dès que tu sors avec une veste propre",
+      "sips": 3,
       "tags": [
-        "classique"
+        "animaux"
       ]
     },
     {
       "id": "tp_197",
-      "a": "devoir chanter au lieu de parler",
-      "b": "voyager uniquement en vélo",
+      "a": "découvrir une pièce secrète dans ton appartement",
+      "b": "trouver un coffre-fort fermé dans le jardin de tes parents",
+      "sips": 2,
       "tags": [
-        "classique"
+        "aventure"
       ]
     },
     {
       "id": "tp_198",
-      "a": "voyager uniquement en vélo",
-      "b": "être poursuivi par un canard toute ta vie",
+      "a": "ne pouvoir faire du sport qu'à 5h du matin",
+      "b": "ne pouvoir faire du sport qu'à 23h le soir",
+      "sips": 2,
       "tags": [
-        "classique"
+        "sport"
       ]
     },
     {
       "id": "tp_199",
-      "a": "ne plus jamais écouter de musique",
-      "b": "vivre sans Internet",
+      "a": "avoir un rire tellement contagieux que tout le monde s'arrête de parler",
+      "b": "avoir un bâillement tellement communicatif qu'il endort toute une pièce",
+      "sips": 2,
       "tags": [
-        "classique"
+        "fun"
       ]
     },
     {
       "id": "tp_200",
-      "a": "ne plus jamais utiliser de téléphone",
-      "b": "devoir danser à chaque fois qu’on t’appelle",
+      "a": "être le seul humain sur une planète habitée par des chats géants",
+      "b": "être le seul humain sur une planète habitée par des chiens qui parlent",
+      "sips": 2,
       "tags": [
-        "classique"
+        "fantastique"
       ]
     },
     {
       "id": "tp_201",
-      "a": "parler tout le temps en criant",
-      "b": "lire dans les pensées mais sans pouvoir arrêter",
+      "a": "devoir toujours écouter tes propres messages vocaux à fond en public",
+      "b": "devoir toujours lire tes anciens statuts Facebook devant tes amis",
+      "sips": 4,
       "tags": [
-        "classique"
+        "genant"
       ]
     },
     {
       "id": "tp_202",
-      "a": "lire dans les pensées mais sans pouvoir arrêter",
-      "b": "ne plus jamais regarder de séries",
+      "a": "perdre la sensation de fraîcheur quand tu manges une menthe",
+      "b": "perdre la sensation de pétillant quand tu bois un soda",
+      "sips": 2,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_203",
-      "a": "ne plus jamais manger de pizza",
-      "b": "ne manger que du salé",
+      "a": "avoir un parapluie qui s'envole à la moindre brise",
+      "b": "avoir des lacets qui se défont tous les 100 mètres",
+      "sips": 2,
       "tags": [
-        "classique"
+        "quotidien"
       ]
     },
     {
       "id": "tp_204",
-      "a": "vivre sans Internet",
-      "b": "être toujours en retard de 30 min",
+      "a": "être capable de parler couramment à une plante d'intérieur",
+      "b": "être capable de comprendre exactement pourquoi ton chat te fixe",
+      "sips": 2,
       "tags": [
-        "classique"
+        "animaux"
       ]
     },
     {
       "id": "tp_205",
-      "a": "devoir chanter au lieu de parler",
-      "b": "ne plus jamais regarder de séries",
+      "a": "ne plus jamais manger de crêpes ni de gaufres",
+      "b": "ne plus jamais manger de croissants ni de pains au chocolat",
+      "sips": 3,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_206",
-      "a": "ne jamais pouvoir mentir",
-      "b": "ne plus jamais regarder de séries",
+      "a": "devoir toujours dire merci à ton grille-pain après utilisation",
+      "b": "devoir toujours faire un câlin à ton oreiller avant de sortir",
+      "sips": 2,
       "tags": [
-        "classique"
+        "absurde"
       ]
     },
     {
       "id": "tp_207",
-      "a": "vivre dans un désert à 45°C",
-      "b": "devoir danser à chaque fois qu’on t’appelle",
+      "a": "avoir une voiture amphibie qui va sur l'eau",
+      "b": "avoir un vélo électrique qui ne tombe jamais en panne de batterie",
+      "sips": 2,
       "tags": [
-        "classique"
+        "voyage"
       ]
     },
     {
       "id": "tp_208",
-      "a": "vivre sans Internet",
-      "b": "ne plus jamais manger de pizza",
+      "a": "être enfermé dans un IKEA la nuit avec 5 amis",
+      "b": "être enfermé dans un supermarché la nuit tout seul",
+      "sips": 2,
       "tags": [
-        "classique"
+        "aventure"
       ]
     },
     {
       "id": "tp_209",
-      "a": "être invisible mais tout nu",
-      "b": "devoir danser à chaque fois qu’on t’appelle",
+      "a": "ne pouvoir regarder que des documentaires animaliers",
+      "b": "ne pouvoir regarder que des émissions de cuisine",
+      "sips": 2,
       "tags": [
-        "classique"
+        "loisirs"
       ]
     },
     {
       "id": "tp_210",
-      "a": "ne plus jamais écouter de musique",
-      "b": "devoir danser à chaque fois qu’on t’appelle",
+      "a": "avoir un clavier mécanique ultra bruyant au bureau",
+      "b": "avoir une souris sans fil qui bugue toutes les 2 minutes",
+      "sips": 2,
       "tags": [
-        "classique"
+        "tech"
       ]
     },
     {
       "id": "tp_211",
-      "a": "ne plus jamais regarder de séries",
-      "b": "être poursuivi par un canard toute ta vie",
+      "a": "devoir toujours marcher sans plier les genoux en public",
+      "b": "devoir toujours tenir un ballon de baudruche rouge à la main",
+      "sips": 3,
       "tags": [
-        "classique"
+        "absurde"
       ]
     },
     {
       "id": "tp_212",
-      "a": "lire dans les pensées mais sans pouvoir arrêter",
-      "b": "vivre sous la pluie toute l’année",
+      "a": "avoir un bouton pour rendre instantanément ton appart propre",
+      "b": "avoir un bouton pour faire instantanément la vaisselle et la lessive",
+      "sips": 2,
       "tags": [
-        "classique"
+        "quotidien"
       ]
     },
     {
       "id": "tp_213",
-      "a": "être poursuivi par un canard toute ta vie",
-      "b": "vivre sans Internet",
+      "a": "être allergique aux chats et devoir en garder un pendant 1 mois",
+      "b": "être allergique au pollen et devoir camper dans une forêt pendant 2 semaines",
+      "sips": 3,
       "tags": [
-        "classique"
+        "corps"
       ]
     },
     {
       "id": "tp_214",
-      "a": "vivre sous la pluie toute l’année",
-      "b": "ne manger que du salé",
+      "a": "ne plus jamais pouvoir utiliser deGPS en voiture",
+      "b": "ne plus jamais pouvoir utiliser de traducteur en voyage",
+      "sips": 3,
       "tags": [
-        "classique"
+        "voyage"
       ]
     },
     {
       "id": "tp_215",
-      "a": "être invisible mais tout nu",
-      "b": "oublier les prénoms de tout le monde",
+      "a": "avoir un tatouage temporaire qui reste 1 an sur la joue",
+      "b": "avoir une mèche de cheveux impossible à coiffer qui se dresse à la verticale",
+      "sips": 2,
       "tags": [
-        "classique"
+        "style"
       ]
     },
     {
       "id": "tp_216",
-      "a": "lire dans les pensées mais sans pouvoir arrêter",
-      "b": "être toujours en retard de 30 min",
+      "a": "manger une pizza froide tous les matins pendant 1 semaine",
+      "b": "boire un café salé tous les matins pendant 1 semaine",
+      "sips": 3,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_217",
-      "a": "perdre le goût",
-      "b": "ne plus jamais écouter de musique",
+      "a": "être capable de deviner le prix exact de n'importe quel objet",
+      "b": "être capable de deviner l'âge exact de n'importe quel inconnu",
+      "sips": 2,
       "tags": [
-        "classique"
+        "pouvoirs"
       ]
     },
     {
       "id": "tp_218",
-      "a": "vivre sans Internet",
-      "b": "ne manger que du sucré",
+      "a": "devoir toujours attendre 3 minutes avant de répondre à un message",
+      "b": "devoir toujours répondre dans les 5 secondes même en dormant",
+      "sips": 3,
       "tags": [
-        "classique"
+        "tech"
       ]
     },
     {
       "id": "tp_219",
-      "a": "ne manger que du sucré",
-      "b": "être invisible mais tout nu",
+      "a": "être le gardien de phare le plus célèbre du monde",
+      "b": "être le meilleur fabricant de cabanes en bois du pays",
+      "sips": 2,
       "tags": [
-        "classique"
+        "lifestyle"
       ]
     },
     {
       "id": "tp_220",
-      "a": "ne manger que du salé",
-      "b": "voyager uniquement en vélo",
+      "a": "ne pouvoir voyager qu'avec un sac à dos de 20 litres",
+      "b": "devoir toujours voyager avec 4 énormes valises très lourdes",
+      "sips": 2,
       "tags": [
-        "classique"
+        "voyage"
       ]
     },
     {
       "id": "tp_221",
-      "a": "perdre le goût",
-      "b": "ne jamais pouvoir mentir",
+      "a": "avoir une voix ultra grave le matin et ultra aiguë le soir",
+      "b": "avoir l'accent qui change automatiquement toutes les heures",
+      "sips": 2,
       "tags": [
-        "classique"
+        "fun"
       ]
     },
     {
       "id": "tp_222",
-      "a": "ne plus jamais regarder de séries",
-      "b": "perdre le goût",
+      "a": "ne plus jamais pouvoir mettre de beurre dans tes plats",
+      "b": "ne plus jamais pouvoir mettre d'huile d'olive dans tes plats",
+      "sips": 2,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_223",
-      "a": "vivre sous la pluie toute l’année",
-      "b": "devoir danser à chaque fois qu’on t’appelle",
+      "a": "être le dernier à apprendre toutes les nouvelles du groupe",
+      "b": "devoir garder tous les secrets du groupe sans jamais gaffer",
+      "sips": 3,
       "tags": [
-        "classique"
+        "social"
       ]
     },
     {
       "id": "tp_224",
-      "a": "vivre sous la pluie toute l’année",
-      "b": "ne plus jamais utiliser de téléphone",
+      "a": "devoir toujours payer en billets de 500 € chez le boulanger",
+      "b": "devoir toujours demander un reçu même pour un paquet de chewing-gums",
+      "sips": 2,
       "tags": [
-        "classique"
+        "argent"
       ]
     },
     {
       "id": "tp_225",
-      "a": "être invisible mais tout nu",
-      "b": "perdre l’odorat",
+      "a": "vivre dans un sous-marin luxueux",
+      "b": "vivre dans une station spatiale avec vue sur la Terre",
+      "sips": 3,
       "tags": [
-        "classique"
+        "aventure"
       ]
     },
     {
       "id": "tp_226",
-      "a": "ne jamais pouvoir mentir",
-      "b": "ne manger que du sucré",
+      "a": "avoir une plante carnivore de compagnie",
+      "b": "avoir un caméléon qui se perd tout le temps dans ton salon",
+      "sips": 2,
       "tags": [
-        "classique"
+        "animaux"
       ]
     },
     {
       "id": "tp_227",
-      "a": "être toujours en retard de 30 min",
-      "b": "parler tout le temps en criant",
+      "a": "ne pouvoir regarder que des vidéos en vitesse x0.5",
+      "b": "ne pouvoir écouter que de la musique en vitesse x1.5",
+      "sips": 3,
       "tags": [
-        "classique"
+        "tech"
       ]
     },
     {
       "id": "tp_228",
-      "a": "avoir un rire de sorcière",
-      "b": "vivre sans Internet",
+      "a": "avoir des poches de pantalon sans fond où tu ne trouves rien",
+      "b": "n'avoir aucune poche sur tous tes vêtements",
+      "sips": 2,
       "tags": [
-        "classique"
+        "style"
       ]
     },
     {
       "id": "tp_229",
-      "a": "perdre le goût",
-      "b": "être invisible mais tout nu",
+      "a": "devoir toujours faire une pirouette avant d'ouvrir une porte",
+      "b": "devoir toujours dire enchanté en serrant la main de tes amis",
+      "sips": 2,
       "tags": [
-        "classique"
+        "fun"
       ]
     },
     {
       "id": "tp_230",
-      "a": "devoir danser à chaque fois qu’on t’appelle",
-      "b": "ne jamais pouvoir mentir",
+      "a": "être capable de voir 10 minutes dans le futur d'un match de sport",
+      "b": "être capable de prédire exactement la météo de la semaine",
+      "sips": 2,
       "tags": [
-        "classique"
+        "pouvoirs"
       ]
     },
     {
       "id": "tp_231",
-      "a": "parler tout le temps en criant",
-      "b": "ne manger que du sucré",
+      "a": "ne plus jamais manger de lasagnes",
+      "b": "ne plus jamais manger de gratin dauphinois",
+      "sips": 2,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_232",
-      "a": "perdre l’odorat",
-      "b": "être poursuivi par un canard toute ta vie",
+      "a": "devoir toujours dormir avec des chaussettes en laine en été",
+      "b": "ne jamais pouvoir utiliser de couette en hiver",
+      "sips": 3,
       "tags": [
-        "classique"
+        "quotidien"
       ]
     },
     {
       "id": "tp_233",
-      "a": "être toujours en retard de 30 min",
-      "b": "vivre sous la pluie toute l’année",
+      "a": "avoir une montre qui affiche l'heure de manière aléatoire",
+      "b": "avoir une montre qui compte le nombre exact de pas que tu vas faire demain",
+      "sips": 2,
       "tags": [
-        "classique"
+        "tech"
       ]
     },
     {
       "id": "tp_234",
-      "a": "perdre le goût",
-      "b": "ne plus jamais utiliser de téléphone",
+      "a": "être le voisin d'une star mondiale très fêtarde",
+      "b": "être le voisin d'un magicien qui fait disparaître des trucs chez toi",
+      "sips": 3,
       "tags": [
-        "classique"
+        "lifestyle"
       ]
     },
     {
       "id": "tp_235",
-      "a": "parler tout le temps en criant",
-      "b": "ne jamais pouvoir mentir",
+      "a": "devoir toujours commander le plat le plus cher au restaurant",
+      "b": "devoir toujours commander le plat le moins cher au restaurant",
+      "sips": 2,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_236",
-      "a": "voyager uniquement en vélo",
-      "b": "lire dans les pensées mais sans pouvoir arrêter",
+      "a": "être capable de courir sur un fil à 10 mètres du sol",
+      "b": "être capable de jongler avec 6 objets en même temps",
+      "sips": 2,
       "tags": [
-        "classique"
+        "talents"
       ]
     },
     {
       "id": "tp_237",
-      "a": "voyager uniquement en vélo",
-      "b": "ne plus jamais manger de pizza",
+      "a": "perdre ton mot de passe Netflix pendant 1 an",
+      "b": "perdre ton compte Spotify avec toutes tes playlists",
+      "sips": 3,
       "tags": [
-        "classique"
+        "tech"
       ]
     },
     {
       "id": "tp_238",
-      "a": "ne plus jamais utiliser de téléphone",
-      "b": "voyager uniquement en vélo",
+      "a": "avoir un parapluie transparent couvert de canards jaunes",
+      "b": "avoir un sac à dos en forme de grenouille géante",
+      "sips": 2,
       "tags": [
-        "classique"
+        "style"
       ]
     },
     {
       "id": "tp_239",
-      "a": "ne plus jamais regarder de séries",
-      "b": "être toujours en retard de 30 min",
+      "a": "devoir toujours lire le menu à voix haute au serveur",
+      "b": "devoir toujours demander à la table d'à côté de choisir ton plat",
+      "sips": 3,
       "tags": [
-        "classique"
+        "genant"
       ]
     },
     {
       "id": "tp_240",
-      "a": "ne manger que du sucré",
-      "b": "être poursuivi par un canard toute ta vie",
+      "a": "être capable de mémoriser tous les drapeaux du monde en 5 min",
+      "b": "être capable de réciter l'annuaire de ta ville par cœur",
+      "sips": 2,
       "tags": [
-        "classique"
+        "talents"
       ]
     },
     {
       "id": "tp_241",
-      "a": "vivre sans Internet",
-      "b": "lire dans les pensées mais sans pouvoir arrêter",
+      "a": "ne plus jamais manger de fraises",
+      "b": "ne plus jamais manger de mangues",
+      "sips": 2,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_242",
-      "a": "devoir danser à chaque fois qu’on t’appelle",
-      "b": "perdre l’odorat",
+      "a": "avoir un canapé qui te fait des massages mais qui grince horriblement",
+      "b": "avoir un fauteuil ultra silencieux mais en bois brut",
+      "sips": 2,
       "tags": [
-        "classique"
+        "quotidien"
       ]
     },
     {
       "id": "tp_243",
-      "a": "devoir danser à chaque fois qu’on t’appelle",
-      "b": "oublier les prénoms de tout le monde",
+      "a": "devoir toujours envoyer un selfie quand tu arrives au travail",
+      "b": "devoir toujours envoyer une photo de ton assiette à chaque repas",
+      "sips": 2,
       "tags": [
-        "classique"
+        "tech"
       ]
     },
     {
       "id": "tp_244",
-      "a": "devoir danser à chaque fois qu’on t’appelle",
-      "b": "parler tout le temps en criant",
+      "a": "être poursuivi par un robot aspirateur qui veut tes chaussettes",
+      "b": "avoir un réveil qui fuit sous ton lit quand il sonne",
+      "sips": 2,
       "tags": [
-        "classique"
+        "absurde"
       ]
     },
     {
       "id": "tp_245",
-      "a": "oublier les prénoms de tout le monde",
-      "b": "ne manger que du salé",
+      "a": "pouvoir faire pousser n'importe quelle plante en 10 secondes",
+      "b": "pouvoir sécher instantanément tes vêtements après une averse",
+      "sips": 2,
       "tags": [
-        "classique"
+        "pouvoirs"
       ]
     },
     {
       "id": "tp_246",
-      "a": "être invisible mais tout nu",
-      "b": "être poursuivi par un canard toute ta vie",
+      "a": "ne pouvoir jouer qu'à des jeux de société en bois",
+      "b": "ne pouvoir jouer qu'à des jeux de cartes",
+      "sips": 2,
       "tags": [
-        "classique"
+        "loisirs"
       ]
     },
     {
       "id": "tp_247",
-      "a": "être toujours en retard de 30 min",
-      "b": "ne plus jamais utiliser de téléphone",
+      "a": "avoir un chapeau haut-de-forme greffé sur la tête le week-end",
+      "b": "avoir une cravate clignotante obligatoire en soirée",
+      "sips": 3,
       "tags": [
-        "classique"
+        "style"
       ]
     },
     {
       "id": "tp_248",
-      "a": "voyager uniquement en vélo",
-      "b": "devoir danser à chaque fois qu’on t’appelle",
+      "a": "devoir toujours parler à la troisième personne pendant 1 heure",
+      "b": "devoir toujours hocher la tête énergiquement en parlant",
+      "sips": 2,
       "tags": [
-        "classique"
+        "fun"
       ]
     },
     {
       "id": "tp_249",
-      "a": "parler tout le temps en criant",
-      "b": "oublier les prénoms de tout le monde",
+      "a": "ne plus jamais pouvoir regarder de couchers de soleil",
+      "b": "ne plus jamais pouvoir voir d'étoiles la nuit",
+      "sips": 3,
       "tags": [
-        "classique"
+        "lifestyle"
       ]
     },
     {
       "id": "tp_250",
-      "a": "ne manger que du salé",
-      "b": "perdre l’odorat",
+      "a": "avoir une cuisine équipée d'un chef robot mais sans sel",
+      "b": "avoir une cuisine miniature mais avec tous les ingrédients du monde",
+      "sips": 2,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_251",
-      "a": "lire dans les pensées mais sans pouvoir arrêter",
-      "b": "être invisible mais tout nu",
+      "a": "être capable de trouver toujours une place de parking en 10 secondes",
+      "b": "ne jamais attendre plus de 1 minute dans aucune file d'attente",
+      "sips": 2,
       "tags": [
-        "classique"
+        "pouvoirs"
       ]
     },
     {
       "id": "tp_252",
-      "a": "oublier les prénoms de tout le monde",
-      "b": "perdre le goût",
+      "a": "devoir toujours dire ce que tu vas faire avant de le faire",
+      "b": "devoir toujours faire un résumé de ta journée à un inconnu dans le bus",
+      "sips": 3,
       "tags": [
-        "classique"
+        "social"
       ]
     },
     {
       "id": "tp_253",
-      "a": "voyager uniquement en vélo",
-      "b": "vivre sous la pluie toute l’année",
+      "a": "avoir un vélo qui couine à chaque tour de pédale",
+      "b": "avoir une trottinette avec une seule roue carrée",
+      "sips": 2,
       "tags": [
-        "classique"
+        "absurde"
       ]
     },
     {
       "id": "tp_254",
-      "a": "vivre sous la pluie toute l’année",
-      "b": "devoir chanter au lieu de parler",
+      "a": "ne plus jamais pouvoir manger de noix de cajou ni de pistaches",
+      "b": "ne plus jamais pouvoir manger de popcorn au cinéma",
+      "sips": 2,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_255",
-      "a": "avoir un rire de sorcière",
-      "b": "ne jamais pouvoir mentir",
+      "a": "être le seul à ne pas comprendre les blagues de ton groupe d'amis",
+      "b": "être le seul à rire à tes propres blagues dans un silence total",
+      "sips": 3,
       "tags": [
-        "classique"
+        "genant"
       ]
     },
     {
       "id": "tp_256",
-      "a": "vivre sous la pluie toute l’année",
-      "b": "parler tout le temps en criant",
+      "a": "pouvoir charger ton téléphone à 100 % en le serrant dans ta main",
+      "b": "ne plus jamais avoir besoin de câbles pour aucun appareil chez toi",
+      "sips": 2,
       "tags": [
-        "classique"
+        "tech"
       ]
     },
     {
       "id": "tp_257",
-      "a": "être toujours en retard de 30 min",
-      "b": "ne jamais pouvoir mentir",
+      "a": "devoir toujours marcher sur un pied dans les couloirs",
+      "b": "devoir toujours faire semblant de téléphoner quand tu croises un voisin",
+      "sips": 2,
       "tags": [
-        "classique"
+        "absurde"
       ]
     },
     {
       "id": "tp_258",
-      "a": "être poursuivi par un canard toute ta vie",
-      "b": "oublier les prénoms de tout le monde",
+      "a": "vivre dans un film d'aventure façon Indiana Jones",
+      "b": "vivre dans un film de braquage façon Ocean's Eleven",
+      "sips": 2,
       "tags": [
-        "classique"
+        "cinema"
       ]
     },
     {
       "id": "tp_259",
-      "a": "ne plus jamais manger de pizza",
-      "b": "ne plus jamais utiliser de téléphone",
+      "a": "avoir une serviette de bain toujours un peu humide",
+      "b": "avoir un drap-housse qui se décolle du matelas chaque nuit",
+      "sips": 3,
       "tags": [
-        "classique"
+        "quotidien"
       ]
     },
     {
       "id": "tp_260",
-      "a": "ne plus jamais écouter de musique",
-      "b": "ne manger que du sucré",
+      "a": "devoir toujours applaudir à l'atterrissage de l'avion",
+      "b": "devoir toujours faire un signe de la main au chauffeur de bus en sortant",
+      "sips": 2,
       "tags": [
-        "classique"
+        "social"
       ]
     },
     {
       "id": "tp_261",
-      "a": "ne plus jamais manger de pizza",
-      "b": "ne plus jamais regarder de séries",
+      "a": "être capable de parler avec une voix de bande-annonce épique",
+      "b": "être capable d'imiter parfaitement le cri d'une mouette",
+      "sips": 2,
       "tags": [
-        "classique"
+        "fun"
       ]
     },
     {
       "id": "tp_262",
-      "a": "avoir un rire de sorcière",
-      "b": "voyager uniquement en vélo",
+      "a": "ne plus jamais pouvoir utiliser de fourchette",
+      "b": "ne plus jamais pouvoir utiliser de couteau",
+      "sips": 3,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_263",
-      "a": "vivre dans un désert à 45°C",
-      "b": "perdre le goût",
+      "a": "avoir un balcon minuscule en plein soleil",
+      "b": "avoir une grande terrasse toujours à l'ombre",
+      "sips": 2,
       "tags": [
-        "classique"
+        "lifestyle"
       ]
     },
     {
       "id": "tp_264",
-      "a": "vivre sans Internet",
-      "b": "être invisible mais tout nu",
+      "a": "être incapable de retenir le nom des films que tu as vus",
+      "b": "être incapable de retenir les paroles de n'importe quelle chanson",
+      "sips": 2,
       "tags": [
-        "classique"
+        "culture"
       ]
     },
     {
       "id": "tp_265",
-      "a": "être poursuivi par un canard toute ta vie",
-      "b": "ne manger que du salé",
+      "a": "devoir toujours porter un gilet jaune pour faire tes courses",
+      "b": "devoir toujours porter un brassard de capitaine au travail",
+      "sips": 3,
       "tags": [
-        "classique"
+        "style"
       ]
     },
     {
       "id": "tp_266",
-      "a": "ne jamais pouvoir mentir",
-      "b": "ne plus jamais écouter de musique",
+      "a": "avoir une tasse à café qui se renverse une fois par semaine",
+      "b": "avoir une assiette qui glisse toujours sur la table",
+      "sips": 2,
       "tags": [
-        "classique"
+        "quotidien"
       ]
     },
     {
       "id": "tp_267",
-      "a": "vivre sans Internet",
-      "b": "parler tout le temps en criant",
+      "a": "être capable de ne jamais avoir mal au dos",
+      "b": "être capable de ne jamais avoir mal aux dents",
+      "sips": 2,
       "tags": [
-        "classique"
+        "corps"
       ]
     },
     {
       "id": "tp_268",
-      "a": "ne manger que du salé",
-      "b": "être toujours en retard de 30 min",
+      "a": "ne pouvoir voyager qu'en auto-stop",
+      "b": "ne pouvoir voyager qu'en camping-car vintage",
+      "sips": 2,
       "tags": [
-        "classique"
+        "voyage"
       ]
     },
     {
       "id": "tp_269",
-      "a": "ne manger que du sucré",
-      "b": "perdre le goût",
+      "a": "devoir toujours chanter joyeux anniversaire seul devant la table",
+      "b": "devoir toujours ouvrir le bal à tous les mariages",
+      "sips": 3,
       "tags": [
-        "classique"
+        "genant"
       ]
     },
     {
       "id": "tp_270",
-      "a": "ne jamais pouvoir mentir",
-      "b": "voyager uniquement en vélo",
+      "a": "avoir un stylo qui n'écrit que si tu secoues la main pendant 30s",
+      "b": "avoir une paire de ciseaux qui coupe toujours de travers",
+      "sips": 2,
       "tags": [
-        "classique"
+        "quotidien"
       ]
     },
     {
       "id": "tp_271",
-      "a": "avoir un rire de sorcière",
-      "b": "perdre le goût",
+      "a": "être le meilleur ami d'un robot ultra serviable",
+      "b": "être le meilleur ami d'un fantôme très blagueur",
+      "sips": 2,
       "tags": [
-        "classique"
+        "fantastique"
       ]
     },
     {
       "id": "tp_272",
-      "a": "devoir chanter au lieu de parler",
-      "b": "oublier les prénoms de tout le monde",
+      "a": "ne plus jamais manger de crèmes brûlées",
+      "b": "ne plus jamais manger de tiramisu",
+      "sips": 2,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_273",
-      "a": "ne plus jamais manger de pizza",
-      "b": "devoir danser à chaque fois qu’on t’appelle",
+      "a": "devoir toujours porter une écharpe de supporter de foot",
+      "b": "devoir toujours porter des lunettes sans verres",
+      "sips": 2,
       "tags": [
-        "classique"
+        "style"
       ]
     },
     {
       "id": "tp_274",
-      "a": "vivre sous la pluie toute l’année",
-      "b": "ne plus jamais regarder de séries",
+      "a": "avoir une alarme incendie qui se déclenche dès que tu fais des toasts",
+      "b": "avoir un portail électrique qui met 5 minutes à s'ouvrir",
+      "sips": 2,
       "tags": [
-        "classique"
+        "quotidien"
       ]
     },
     {
       "id": "tp_275",
-      "a": "oublier les prénoms de tout le monde",
-      "b": "ne plus jamais regarder de séries",
+      "a": "être capable de parler parfaitement à l'envers",
+      "b": "être capable d'écrire parfaitement de la main gauche et de la droite",
+      "sips": 2,
       "tags": [
-        "classique"
+        "talents"
       ]
     },
     {
       "id": "tp_276",
-      "a": "devoir chanter au lieu de parler",
-      "b": "avoir un rire de sorcière",
+      "a": "ne plus jamais pouvoir utiliser de ventilateur",
+      "b": "ne plus jamais pouvoir ouvrir les fenêtres la nuit",
+      "sips": 2,
       "tags": [
-        "classique"
+        "quotidien"
       ]
     },
     {
       "id": "tp_277",
-      "a": "voyager uniquement en vélo",
-      "b": "oublier les prénoms de tout le monde",
+      "a": "avoir un perroquet qui juge ton look chaque matin",
+      "b": "avoir un poisson rouge qui te fait des bulles dès que tu stresses",
+      "sips": 2,
       "tags": [
-        "classique"
+        "animaux"
       ]
     },
     {
       "id": "tp_278",
-      "a": "être toujours en retard de 30 min",
-      "b": "être invisible mais tout nu",
+      "a": "devoir toujours dire bonjour au soleil le matin par la fenêtre",
+      "b": "devoir toujours éteindre toutes les lumières en marchant à reculons",
+      "sips": 2,
       "tags": [
-        "classique"
+        "absurde"
       ]
     },
     {
       "id": "tp_279",
-      "a": "devoir chanter au lieu de parler",
-      "b": "ne plus jamais manger de pizza",
+      "a": "être bloqué dans un parc d'attractions vide un soir d'orage",
+      "b": "être bloqué dans un musée de cire la nuit",
+      "sips": 4,
       "tags": [
-        "classique"
+        "horreur"
       ]
     },
     {
       "id": "tp_280",
-      "a": "ne manger que du salé",
-      "b": "lire dans les pensées mais sans pouvoir arrêter",
+      "a": "ne pouvoir boire que dans un bocal en verre",
+      "b": "ne pouvoir manger que dans une assiette en carton",
+      "sips": 2,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_281",
-      "a": "être poursuivi par un canard toute ta vie",
-      "b": "devoir danser à chaque fois qu’on t’appelle",
+      "a": "avoir un GPS qui te fait faire des détours de 20 minutes pour le paysage",
+      "b": "avoir un GPS qui te parle uniquement par énigmes",
+      "sips": 2,
       "tags": [
-        "classique"
+        "voyage"
       ]
     },
     {
       "id": "tp_282",
-      "a": "ne manger que du salé",
-      "b": "parler tout le temps en criant",
+      "a": "devoir toujours taper dans les mains avant de boire une gorgée",
+      "b": "devoir toujours lever le petit doigt comme un roi en buvant",
+      "sips": 2,
       "tags": [
-        "classique"
+        "soiree"
       ]
     },
     {
       "id": "tp_283",
-      "a": "perdre le goût",
-      "b": "être toujours en retard de 30 min",
+      "a": "être capable de faire des bulles de savon géantes sur commande",
+      "b": "être capable de faire apparaître un confetti à chaque claquement de doigts",
+      "sips": 2,
       "tags": [
-        "classique"
+        "fun"
       ]
     },
     {
       "id": "tp_284",
-      "a": "être invisible mais tout nu",
-      "b": "devoir chanter au lieu de parler",
+      "a": "ne plus jamais pouvoir mettre de sel sur tes frites",
+      "b": "ne plus jamais pouvoir mettre de poivre sur tes plats",
+      "sips": 2,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_285",
-      "a": "devoir danser à chaque fois qu’on t’appelle",
-      "b": "devoir chanter au lieu de parler",
+      "a": "avoir un ordinateur portable qui pèse 10 kg",
+      "b": "avoir un smartphone grand comme une tablette de 12 pouces",
+      "sips": 2,
       "tags": [
-        "classique"
+        "tech"
       ]
     },
     {
       "id": "tp_286",
-      "a": "devoir danser à chaque fois qu’on t’appelle",
-      "b": "lire dans les pensées mais sans pouvoir arrêter",
+      "a": "devoir toujours payer en ligne avec un code envoyé par courrier postal",
+      "b": "devoir toujours téléphoner pour réserver une place de cinéma",
+      "sips": 3,
       "tags": [
-        "classique"
+        "tech"
       ]
     },
     {
       "id": "tp_287",
-      "a": "ne manger que du sucré",
-      "b": "lire dans les pensées mais sans pouvoir arrêter",
+      "a": "être le sosie officiel d'un personnage de dessin animé",
+      "b": "avoir une voix identique à celle d'un commentateur de documentaires",
+      "sips": 2,
       "tags": [
-        "classique"
+        "fun"
       ]
     },
     {
       "id": "tp_288",
-      "a": "ne manger que du sucré",
-      "b": "avoir un rire de sorcière",
+      "a": "ne pouvoir faire du camping qu'avec une tente minuscule",
+      "b": "ne pouvoir aller à l'hôtel que dans des chambres sans fenêtre",
+      "sips": 2,
       "tags": [
-        "classique"
+        "voyage"
       ]
     },
     {
       "id": "tp_289",
-      "a": "vivre sans Internet",
-      "b": "oublier les prénoms de tout le monde",
+      "a": "devoir toujours porter un bonnet de bain sous la douche",
+      "b": "devoir toujours porter des lunettes de piscine pour couper des oignons",
+      "sips": 2,
       "tags": [
-        "classique"
+        "absurde"
       ]
     },
     {
       "id": "tp_290",
-      "a": "vivre sans Internet",
-      "b": "vivre sous la pluie toute l’année",
+      "a": "avoir une horloge murale qui tourne à l'envers",
+      "b": "avoir un calendrier où tous les jours sont marqués lundi",
+      "sips": 2,
       "tags": [
-        "classique"
+        "absurde"
       ]
     },
     {
       "id": "tp_291",
-      "a": "ne manger que du sucré",
-      "b": "vivre sous la pluie toute l’année",
+      "a": "être capable de trouver des trèfles à 4 feuilles à tous les coups",
+      "b": "être capable de gagner à chaque fois à la machine à pince",
+      "sips": 2,
       "tags": [
-        "classique"
+        "pouvoirs"
       ]
     },
     {
       "id": "tp_292",
-      "a": "vivre sans Internet",
-      "b": "ne plus jamais regarder de séries",
+      "a": "ne plus jamais manger de miel ni de confiture",
+      "b": "ne plus jamais manger de pâte à tartiner",
+      "sips": 3,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_293",
-      "a": "avoir un rire de sorcière",
-      "b": "ne plus jamais regarder de séries",
+      "a": "devoir toujours écouter de la musique d'ascenseur en conduisant",
+      "b": "devoir toujours conduire avec les essuie-glaces allumés",
+      "sips": 2,
       "tags": [
-        "classique"
+        "quotidien"
       ]
     },
     {
       "id": "tp_294",
-      "a": "avoir un rire de sorcière",
-      "b": "ne manger que du salé",
+      "a": "avoir un canari qui chante l'hymne national chaque matin",
+      "b": "avoir un hérisson qui dort toujours dans tes chaussons",
+      "sips": 2,
       "tags": [
-        "classique"
+        "animaux"
       ]
     },
     {
       "id": "tp_295",
-      "a": "devoir chanter au lieu de parler",
-      "b": "ne manger que du sucré",
+      "a": "être coincé sur un télésiège pendant 3 heures au vent",
+      "b": "être coincé sur un pédalo au milieu d'un lac sans rames",
+      "sips": 3,
       "tags": [
-        "classique"
+        "aventure"
       ]
     },
     {
       "id": "tp_296",
-      "a": "voyager uniquement en vélo",
-      "b": "ne plus jamais écouter de musique",
+      "a": "devoir toujours porter un badge avec ton plat préféré écrit dessus",
+      "b": "devoir toujours annoncer ton âge avant de commander au bar",
+      "sips": 2,
       "tags": [
-        "classique"
+        "genant"
       ]
     },
     {
       "id": "tp_297",
-      "a": "ne plus jamais regarder de séries",
-      "b": "ne manger que du sucré",
+      "a": "ne pouvoir regarder que des séries annulées après la saison 1",
+      "b": "devoir toujours regarder la fin d'une série avant le début",
+      "sips": 3,
       "tags": [
-        "classique"
+        "cinema"
       ]
     },
     {
       "id": "tp_298",
-      "a": "lire dans les pensées mais sans pouvoir arrêter",
-      "b": "ne plus jamais utiliser de téléphone",
+      "a": "avoir une lampe de chevet qui s'allume quand tu éternues",
+      "b": "avoir un téléviseur qui change de chaîne quand tu bâilles",
+      "sips": 2,
       "tags": [
-        "classique"
+        "quotidien"
       ]
     },
     {
       "id": "tp_299",
-      "a": "être poursuivi par un canard toute ta vie",
-      "b": "vivre sous la pluie toute l’année",
+      "a": "être capable de faire un nœud de cravate les yeux fermés en 3s",
+      "b": "être capable de plier un drap-housse parfaitement du premier coup",
+      "sips": 2,
       "tags": [
-        "classique"
+        "talents"
       ]
     },
     {
       "id": "tp_300",
-      "a": "vivre sans Internet",
-      "b": "devoir chanter au lieu de parler",
+      "a": "boire 2 gorgées et passer au tour suivant",
+      "b": "distribuer 3 gorgées autour de la table et faire un compliment à chacun",
+      "sips": 3,
       "tags": [
-        "classique"
+        "soiree"
       ]
     },
     {
       "id": "tp_301",
-      "a": "perdre l’odorat",
-      "b": "vivre sous la pluie toute l’année",
+      "a": "découvrir une porte cachée derrière ton armoire qui mène en 1920",
+      "b": "découvrir un miroir qui te montre ta vie dans 20 ans",
+      "sips": 3,
       "tags": [
-        "classique"
+        "fantastique"
       ]
     },
     {
       "id": "tp_302",
-      "a": "vivre dans un désert à 45°C",
-      "b": "ne manger que du salé",
+      "a": "ne plus jamais pouvoir manger de chocolat noir",
+      "b": "ne plus jamais pouvoir manger de chocolat au lait",
+      "sips": 2,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_303",
-      "a": "ne plus jamais utiliser de téléphone",
-      "b": "oublier les prénoms de tout le monde",
+      "a": "avoir un téléphone qui s'éteint automatiquement pendant tes dates",
+      "b": "avoir un téléphone qui vibre très fort toutes les 2 minutes en réunion",
+      "sips": 3,
       "tags": [
-        "classique"
+        "genant"
       ]
     },
     {
       "id": "tp_304",
-      "a": "ne plus jamais regarder de séries",
-      "b": "voyager uniquement en vélo",
+      "a": "être capable de parler avec les chevaux",
+      "b": "être capable de parler avec les dauphins",
+      "sips": 2,
       "tags": [
-        "classique"
+        "animaux"
       ]
     },
     {
       "id": "tp_305",
-      "a": "être toujours en retard de 30 min",
-      "b": "ne plus jamais manger de pizza",
+      "a": "devoir toujours marcher sur la ligne blanche des passages piétons",
+      "b": "ne jamais avoir le droit de marcher sur les fissures du trottoir",
+      "sips": 2,
       "tags": [
-        "classique"
+        "absurde"
       ]
     },
     {
       "id": "tp_306",
-      "a": "ne jamais pouvoir mentir",
-      "b": "vivre sans Internet",
+      "a": "avoir un frigo qui te parle avec une voix de grand-mère",
+      "b": "avoir une balance qui soupire bruyamment quand tu montes dessus",
+      "sips": 3,
       "tags": [
-        "classique"
+        "fun"
       ]
     },
     {
       "id": "tp_307",
-      "a": "devoir chanter au lieu de parler",
-      "b": "perdre le goût",
+      "a": "ne plus jamais pouvoir utiliser d'ascenseur",
+      "b": "ne plus jamais pouvoir utiliser d'escalator",
+      "sips": 2,
       "tags": [
-        "classique"
+        "quotidien"
       ]
     },
     {
       "id": "tp_308",
-      "a": "oublier les prénoms de tout le monde",
-      "b": "ne jamais pouvoir mentir",
+      "a": "être un champion du monde de caché-caché",
+      "b": "être un champion du monde de chaises musicales",
+      "sips": 2,
       "tags": [
-        "classique"
+        "fun"
       ]
     },
     {
       "id": "tp_309",
-      "a": "perdre le goût",
-      "b": "devoir danser à chaque fois qu’on t’appelle",
+      "a": "devoir toujours porter un casque de chantier dans le métro",
+      "b": "devoir toujours porter une bouée autour de la taille à la plage",
+      "sips": 3,
       "tags": [
-        "classique"
+        "style"
       ]
     },
     {
       "id": "tp_310",
-      "a": "voyager uniquement en vélo",
-      "b": "parler tout le temps en criant",
+      "a": "perdre la capacité de sentir l'odeur du pain chaud",
+      "b": "perdre la capacité de sentir l'odeur de la pluie sur le bitume",
+      "sips": 2,
       "tags": [
-        "classique"
+        "psychologie"
       ]
     },
     {
       "id": "tp_311",
-      "a": "avoir un rire de sorcière",
-      "b": "lire dans les pensées mais sans pouvoir arrêter",
+      "a": "vivre dans un appartement où le sol est en trampoline",
+      "b": "vivre dans un appartement où tous les meubles sont au plafond",
+      "sips": 3,
       "tags": [
-        "classique"
+        "absurde"
       ]
     },
     {
       "id": "tp_312",
-      "a": "être invisible mais tout nu",
-      "b": "ne plus jamais regarder de séries",
+      "a": "ne pouvoir boire que dans des pailles en métal ultra fines",
+      "b": "ne pouvoir boire que dans des verres à vin en plastique",
+      "sips": 2,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_313",
-      "a": "ne plus jamais manger de pizza",
-      "b": "lire dans les pensées mais sans pouvoir arrêter",
+      "a": "être obligé de répondre à tous les appels de démarchage en chantant",
+      "b": "être obligé de parler comme un robot à la boulangerie",
+      "sips": 2,
       "tags": [
-        "classique"
+        "fun"
       ]
     },
     {
       "id": "tp_314",
-      "a": "être poursuivi par un canard toute ta vie",
-      "b": "parler tout le temps en criant",
+      "a": "avoir des yeux qui changent de couleur selon ce que tu manges",
+      "b": "avoir des cheveux qui brillent dans le noir comme des néons",
+      "sips": 2,
       "tags": [
-        "classique"
+        "corps"
       ]
     },
     {
       "id": "tp_315",
-      "a": "être poursuivi par un canard toute ta vie",
-      "b": "ne plus jamais écouter de musique",
+      "a": "passer une semaine sur un bateau sans jamais voir la terre",
+      "b": "passer une semaine dans une grotte aménagée sans voir le ciel",
+      "sips": 3,
       "tags": [
-        "classique"
+        "aventure"
       ]
     },
     {
       "id": "tp_316",
-      "a": "être invisible mais tout nu",
-      "b": "avoir un rire de sorcière",
+      "a": "ne plus jamais manger de chips au paprika",
+      "b": "ne plus jamais manger de cacahuètes grillées",
+      "sips": 2,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_317",
-      "a": "ne plus jamais manger de pizza",
-      "b": "ne manger que du sucré",
+      "a": "avoir un parapluie qui diffuse de la musique classique dès qu'il pleut",
+      "b": "avoir un manteau qui clignote quand la température baisse sous 10°C",
+      "sips": 2,
       "tags": [
-        "classique"
+        "tech"
       ]
     },
     {
       "id": "tp_318",
-      "a": "perdre l’odorat",
-      "b": "lire dans les pensées mais sans pouvoir arrêter",
+      "a": "être incapable de s'asseoir sans faire de bruit de vieille chaise",
+      "b": "être incapable de se lever sans dire hop-là à voix haute",
+      "sips": 2,
       "tags": [
-        "classique"
+        "genant"
       ]
     },
     {
       "id": "tp_319",
-      "a": "ne plus jamais écouter de musique",
-      "b": "oublier les prénoms de tout le monde",
+      "a": "posséder une voiture qui klaxonne la Marseillaise",
+      "b": "posséder un vélo avec une sonnette qui aboie comme un chien",
+      "sips": 2,
       "tags": [
-        "classique"
+        "fun"
       ]
     },
     {
       "id": "tp_320",
-      "a": "parler tout le temps en criant",
-      "b": "perdre l’odorat",
+      "a": "devoir toujours raconter une blague nulle avant de commander un verre",
+      "b": "devoir toujours faire un check au videur en arrivant en boîte",
+      "sips": 2,
       "tags": [
-        "classique"
+        "soiree"
       ]
     },
     {
       "id": "tp_321",
-      "a": "être poursuivi par un canard toute ta vie",
-      "b": "être toujours en retard de 30 min",
+      "a": "ne pouvoir lire que les fins de livres",
+      "b": "ne pouvoir lire que les chapitres impairs",
+      "sips": 3,
       "tags": [
-        "classique"
+        "loisirs"
       ]
     },
     {
       "id": "tp_322",
-      "a": "lire dans les pensées mais sans pouvoir arrêter",
-      "b": "devoir chanter au lieu de parler",
+      "a": "avoir un clavier d'ordinateur qui fait un bruit d'accordéon",
+      "b": "avoir une souris qui couine comme un jouet pour chien",
+      "sips": 2,
       "tags": [
-        "classique"
+        "tech"
       ]
     },
     {
       "id": "tp_323",
-      "a": "ne manger que du sucré",
-      "b": "oublier les prénoms de tout le monde",
+      "a": "être capable de voir parfaitement la nuit mais sans voir les couleurs",
+      "b": "être capable de zoomer x10 avec tes yeux mais en flou",
+      "sips": 2,
       "tags": [
-        "classique"
+        "pouvoirs"
       ]
     },
     {
       "id": "tp_324",
-      "a": "vivre sous la pluie toute l’année",
-      "b": "vivre dans un désert à 45°C",
+      "a": "ne plus jamais pouvoir mettre de sauce soja sur tes sushis",
+      "b": "ne plus jamais pouvoir mettre de citron sur ton poisson",
+      "sips": 2,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_325",
-      "a": "ne manger que du salé",
-      "b": "devoir chanter au lieu de parler",
+      "a": "devoir toujours dormir avec une peluche géante dans les bras",
+      "b": "devoir toujours laisser la fenêtre ouverte même quand il neige",
+      "sips": 2,
       "tags": [
-        "classique"
+        "quotidien"
       ]
     },
     {
       "id": "tp_326",
-      "a": "avoir un rire de sorcière",
-      "b": "ne plus jamais écouter de musique",
+      "a": "avoir un sosie qui est un célèbre pickpocket",
+      "b": "avoir un sosie qui est un homme politique très controversé",
+      "sips": 4,
       "tags": [
-        "classique"
+        "social"
       ]
     },
     {
       "id": "tp_327",
-      "a": "perdre l’odorat",
-      "b": "devoir chanter au lieu de parler",
+      "a": "être coincé dans un karaoké avec des chansons que tu détestes",
+      "b": "être coincé dans un cours de zumba de 3 heures sans eau",
+      "sips": 3,
       "tags": [
-        "classique"
+        "fun"
       ]
     },
     {
       "id": "tp_328",
-      "a": "ne plus jamais manger de pizza",
-      "b": "être invisible mais tout nu",
+      "a": "ne pouvoir écouter que des musiques en version acoustique",
+      "b": "ne pouvoir écouter que des remix électro",
+      "sips": 2,
       "tags": [
-        "classique"
+        "musique"
       ]
     },
     {
       "id": "tp_329",
-      "a": "voyager uniquement en vélo",
-      "b": "être invisible mais tout nu",
+      "a": "avoir des poches qui font toujours un bruit de pièces de monnaie",
+      "b": "avoir des chaussures qui grincent à chaque pas sur le carrelage",
+      "sips": 3,
       "tags": [
-        "classique"
+        "genant"
       ]
     },
     {
       "id": "tp_330",
-      "a": "oublier les prénoms de tout le monde",
-      "b": "ne plus jamais manger de pizza",
+      "a": "devoir toujours dire à la vôtre même quand tu bois de l'eau",
+      "b": "devoir toujours trinquer deux fois avant de boire",
+      "sips": 2,
       "tags": [
-        "classique"
+        "soiree"
       ]
     },
     {
       "id": "tp_331",
-      "a": "ne plus jamais utiliser de téléphone",
-      "b": "être poursuivi par un canard toute ta vie",
+      "a": "être capable de parler avec un ventriloque invisible",
+      "b": "être capable d'imiter parfaitement la voix de tes parents",
+      "sips": 2,
       "tags": [
-        "classique"
+        "talents"
       ]
     },
     {
       "id": "tp_332",
-      "a": "parler tout le temps en criant",
-      "b": "devoir chanter au lieu de parler",
+      "a": "ne plus jamais manger de crème chantilly",
+      "b": "ne plus jamais manger de caramel beurre salé",
+      "sips": 2,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_333",
-      "a": "lire dans les pensées mais sans pouvoir arrêter",
-      "b": "perdre le goût",
+      "a": "avoir un miroir qui te dit un compliment différent chaque matin",
+      "b": "avoir un miroir qui te donne la météo du jour en rimes",
+      "sips": 2,
       "tags": [
-        "classique"
+        "quotidien"
       ]
     },
     {
       "id": "tp_334",
-      "a": "ne manger que du sucré",
-      "b": "perdre l’odorat",
+      "a": "devoir toujours porter des lunettes de ski en faisant les courses",
+      "b": "devoir toujours porter des palmes pour aller jusqu'à la boîte aux lettres",
+      "sips": 3,
       "tags": [
-        "classique"
+        "absurde"
       ]
     },
     {
       "id": "tp_335",
-      "a": "ne plus jamais manger de pizza",
-      "b": "perdre l’odorat",
+      "a": "être poursuivi par un groupe de pigeons très organisés",
+      "b": "avoir un écureuil qui te vole toujours ton goûter au parc",
+      "sips": 2,
       "tags": [
-        "classique"
+        "animaux"
       ]
     },
     {
       "id": "tp_336",
-      "a": "ne plus jamais écouter de musique",
-      "b": "perdre l’odorat",
+      "a": "ne pouvoir voyager qu'en mongolfière",
+      "b": "ne pouvoir voyager qu'en side-car",
+      "sips": 2,
       "tags": [
-        "classique"
+        "voyage"
       ]
     },
     {
       "id": "tp_337",
-      "a": "être toujours en retard de 30 min",
-      "b": "perdre l’odorat",
+      "a": "avoir une télécommande qui fonctionne avec le voisin par erreur",
+      "b": "avoir une ampoule connectée qui change de couleur toute seule la nuit",
+      "sips": 2,
       "tags": [
-        "classique"
+        "tech"
       ]
     },
     {
       "id": "tp_338",
-      "a": "perdre l’odorat",
-      "b": "vivre sans Internet",
+      "a": "être le seul à ne pas vieillir pendant 10 ans",
+      "b": "être le seul à pouvoir lire dans le noir complet",
+      "sips": 2,
       "tags": [
-        "classique"
+        "pouvoirs"
       ]
     },
     {
       "id": "tp_339",
-      "a": "perdre l’odorat",
-      "b": "perdre le goût",
+      "a": "devoir toujours manger tes pâtes froides",
+      "b": "devoir toujours manger ta pizza sans fromage",
+      "sips": 3,
       "tags": [
-        "classique"
+        "food"
       ]
     },
     {
       "id": "tp_340",
-      "a": "vivre dans un désert à 45°C",
-      "b": "être poursuivi par un canard toute ta vie",
+      "a": "avoir un chien qui fait la tête dès que tu regardes un autre chien",
+      "b": "avoir un chat qui s'assoit systématiquement sur ton clavier en réunion",
+      "sips": 2,
       "tags": [
-        "classique"
+        "animaux"
       ]
     },
     {
       "id": "tp_341",
-      "a": "perdre l’odorat",
-      "b": "oublier les prénoms de tout le monde",
+      "a": "être bloqué dans un film de zombies avec une cuillère en bois",
+      "b": "être bloqué dans un film de requins sur un matelas gonflable",
+      "sips": 4,
       "tags": [
-        "classique"
+        "horreur"
       ]
     },
     {
       "id": "tp_342",
-      "a": "ne manger que du salé",
-      "b": "être invisible mais tout nu",
+      "a": "ne plus jamais pouvoir utiliser de sèche-cheveux",
+      "b": "ne plus jamais pouvoir utiliser de fer à repasser",
+      "sips": 2,
       "tags": [
-        "classique"
+        "quotidien"
       ]
     },
     {
       "id": "tp_343",
-      "a": "ne plus jamais écouter de musique",
-      "b": "ne plus jamais utiliser de téléphone",
+      "a": "devoir toujours dire exactement le prix que tu as payé pour tes vêtements",
+      "b": "devoir toujours dire exactement combien d'heures tu as dormi la nuit dernière",
+      "sips": 2,
       "tags": [
-        "classique"
+        "social"
       ]
     },
     {
       "id": "tp_344",
-      "a": "ne plus jamais écouter de musique",
-      "b": "ne manger que du salé",
+      "a": "avoir une montre qui sonne une fanfare dès que tu finis une tâche",
+      "b": "avoir une application qui t'applaudit dès que tu bois un verre d'eau",
+      "sips": 2,
       "tags": [
-        "classique"
+        "tech"
+      ]
+    },
+    {
+      "id": "tp_345",
+      "a": "être capable de sauter à 5 mètres de haut mais sans savoir atterrir doucement",
+      "b": "être capable de courir super vite mais sans pouvoir tourner facilement",
+      "sips": 2,
+      "tags": [
+        "pouvoirs"
+      ]
+    },
+    {
+      "id": "tp_346",
+      "a": "ne plus jamais manger de guacamole",
+      "b": "ne plus jamais manger de houmous",
+      "sips": 2,
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "tp_347",
+      "a": "avoir un réveil qui joue des solos de trompette",
+      "b": "avoir une sonnette de porte qui crie qui est là ?",
+      "sips": 2,
+      "tags": [
+        "fun"
+      ]
+    },
+    {
+      "id": "tp_348",
+      "a": "devoir toujours porter un bonnet en laine au mois d'août",
+      "b": "devoir toujours porter un short en jean au mois de janvier",
+      "sips": 3,
+      "tags": [
+        "style"
+      ]
+    },
+    {
+      "id": "tp_349",
+      "a": "être le voisin d'un batteur de métal amateur",
+      "b": "être le voisin d'un apprenti joueur de cornemuse",
+      "sips": 3,
+      "tags": [
+        "lifestyle"
+      ]
+    },
+    {
+      "id": "tp_350",
+      "a": "ne pouvoir regarder que des documentaires sur l'espace",
+      "b": "ne pouvoir regarder que des documentaires sur les volcans",
+      "sips": 2,
+      "tags": [
+        "loisirs"
+      ]
+    },
+    {
+      "id": "tp_351",
+      "a": "avoir un bouton pour oublier un film génial afin de le redécouvrir",
+      "b": "avoir un bouton pour mettre en pause le temps pendant 1 minute par jour",
+      "sips": 2,
+      "tags": [
+        "pouvoirs"
+      ]
+    },
+    {
+      "id": "tp_352",
+      "a": "devoir toujours utiliser un porte-voix pour parler au restaurant",
+      "b": "devoir toujours chuchoter même quand tu es à 10 mètres",
+      "sips": 3,
+      "tags": [
+        "genant"
+      ]
+    },
+    {
+      "id": "tp_353",
+      "a": "ne plus jamais manger de crêpes au sucre",
+      "b": "ne plus jamais manger de pommes d'amour à la fête foraine",
+      "sips": 2,
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "tp_354",
+      "a": "avoir des rideaux impossibles à fermer complètement",
+      "b": "avoir une porte qui grince horriblement à chaque ouverture",
+      "sips": 2,
+      "tags": [
+        "quotidien"
+      ]
+    },
+    {
+      "id": "tp_355",
+      "a": "être capable de faire un salto avant parfait sur commande",
+      "b": "être capable de tenir en équilibre sur les mains pendant 2 minutes",
+      "sips": 2,
+      "tags": [
+        "sport"
+      ]
+    },
+    {
+      "id": "tp_356",
+      "a": "devoir toujours écrire tes messages sans aucune voyelle",
+      "b": "devoir toujours écrire tes messages tout en majuscules",
+      "sips": 3,
+      "tags": [
+        "tech"
+      ]
+    },
+    {
+      "id": "tp_357",
+      "a": "être coincé dans un village où tout le monde te connaît par ton surnom d'enfance",
+      "b": "vivre dans une mégapole où personne ne retient jamais ton prénom",
+      "sips": 2,
+      "tags": [
+        "social"
+      ]
+    },
+    {
+      "id": "tp_358",
+      "a": "ne pouvoir jouer qu'avec une manette sans bouton de saut",
+      "b": "ne pouvoir jouer qu'à des jeux avec la caméra inversée",
+      "sips": 3,
+      "tags": [
+        "gaming"
+      ]
+    },
+    {
+      "id": "tp_359",
+      "a": "avoir une plante verte qui te juge quand tu oublies de l'arroser",
+      "b": "avoir un aspirateur qui se cache dès que tu veux faire le ménage",
+      "sips": 2,
+      "tags": [
+        "absurde"
+      ]
+    },
+    {
+      "id": "tp_360",
+      "a": "boire 1 gorgée de ton verre sans utiliser les mains",
+      "b": "choisir un joueur qui doit faire un compliment à toute la table",
+      "sips": 2,
+      "tags": [
+        "soiree"
+      ]
+    },
+    {
+      "id": "tp_361",
+      "a": "devoir toujours commander un dessert avant ton plat principal",
+      "b": "devoir toujours boire ton café dans une assiette creuse",
+      "sips": 2,
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "tp_362",
+      "a": "être capable de deviner quel plat est dans une boîte fermée",
+      "b": "être capable de deviner qui sonne à la porte sans regarder",
+      "sips": 2,
+      "tags": [
+        "pouvoirs"
+      ]
+    },
+    {
+      "id": "tp_363",
+      "a": "ne plus jamais pouvoir utiliser de stabilo",
+      "b": "ne plus jamais pouvoir utiliser de post-it",
+      "sips": 2,
+      "tags": [
+        "travail"
+      ]
+    },
+    {
+      "id": "tp_364",
+      "a": "avoir une voiture qui n'avance qu'en écoutant de la pop des années 90",
+      "b": "avoir une voiture dont le coffre s'ouvre à chaque dos d'âne",
+      "sips": 2,
+      "tags": [
+        "fun"
+      ]
+    },
+    {
+      "id": "tp_365",
+      "a": "devoir toujours saluer chaque arbre en disant bonjour monsieur l'arbre",
+      "b": "devoir toujours faire une révérence devant chaque boîte aux lettres",
+      "sips": 2,
+      "tags": [
+        "absurde"
+      ]
+    },
+    {
+      "id": "tp_366",
+      "a": "être le seul humain capable de parler aux poulpes",
+      "b": "être le seul humain capable de parler aux koalas",
+      "sips": 2,
+      "tags": [
+        "animaux"
+      ]
+    },
+    {
+      "id": "tp_367",
+      "a": "ne plus jamais manger de raviolis",
+      "b": "ne plus jamais manger de gnocchis",
+      "sips": 2,
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "tp_368",
+      "a": "avoir un ordinateur qui te propose une sieste toutes les heures",
+      "b": "avoir une chaise de bureau qui s'incline légèrement à gauche",
+      "sips": 2,
+      "tags": [
+        "travail"
+      ]
+    },
+    {
+      "id": "tp_369",
+      "a": "devoir toujours porter des lunettes de soleil rondes en soirée",
+      "b": "devoir toujours porter un chapeau de paille au restaurant",
+      "sips": 2,
+      "tags": [
+        "style"
+      ]
+    },
+    {
+      "id": "tp_370",
+      "a": "être capable de faire des ricochets infinis sur l'eau",
+      "b": "être capable de faire un avion en papier qui vole pendant 5 minutes",
+      "sips": 2,
+      "tags": [
+        "talents"
+      ]
+    },
+    {
+      "id": "tp_371",
+      "a": "ne pouvoir regarder que des vidéos en 360p",
+      "b": "devoir attendre 15 secondes de chargement avant chaque vidéo",
+      "sips": 3,
+      "tags": [
+        "tech"
+      ]
+    },
+    {
+      "id": "tp_372",
+      "a": "avoir un voisin qui joue toujours de la flûte à bec le dimanche matin",
+      "b": "avoir un voisin qui tond sa pelouse tous les jours à 7h30",
+      "sips": 3,
+      "tags": [
+        "quotidien"
+      ]
+    },
+    {
+      "id": "tp_373",
+      "a": "devoir toujours dire bien joué quand quelqu'un trébuche",
+      "b": "devoir toujours applaudir quand quelqu'un ferme une porte",
+      "sips": 2,
+      "tags": [
+        "social"
+      ]
+    },
+    {
+      "id": "tp_374",
+      "a": "être bloqué sur un manège qui tourne doucement pendant 4 heures",
+      "b": "être bloqué dans une file d'attente de 4 heures sous la pluie",
+      "sips": 3,
+      "tags": [
+        "voyage"
+      ]
+    },
+    {
+      "id": "tp_375",
+      "a": "ne plus jamais manger de chocolat chaud en hiver",
+      "b": "ne plus jamais boire de limonade fraîche en été",
+      "sips": 2,
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "tp_376",
+      "a": "avoir une paire de baskets qui s'allume à chaque pas comme pour enfants",
+      "b": "avoir un sac de sport qui fait un bruit de trompette quand on l'ouvre",
+      "sips": 2,
+      "tags": [
+        "style"
+      ]
+    },
+    {
+      "id": "tp_377",
+      "a": "être capable de trouver des billets de 5 € par terre une fois par mois",
+      "b": "avoir 5 % de réduction à vie dans tous les supermarchés",
+      "sips": 2,
+      "tags": [
+        "argent"
+      ]
+    },
+    {
+      "id": "tp_378",
+      "a": "devoir toujours parler en murmurant dans les soirées",
+      "b": "devoir toujours parler très fort comme si tu étais loin",
+      "sips": 3,
+      "tags": [
+        "soiree"
+      ]
+    },
+    {
+      "id": "tp_379",
+      "a": "ne pouvoir faire du vélo que sans les mains",
+      "b": "ne pouvoir marcher qu'en sautillant tous les trois pas",
+      "sips": 2,
+      "tags": [
+        "absurde"
+      ]
+    },
+    {
+      "id": "tp_380",
+      "a": "avoir un frigo qui met de la musique de suspense quand tu l'ouvres",
+      "b": "avoir un micro-ondes qui t'envoie un email dès que ton plat est prêt",
+      "sips": 2,
+      "tags": [
+        "tech"
+      ]
+    },
+    {
+      "id": "tp_381",
+      "a": "être le seul à ne jamais attraper le hoquet",
+      "b": "être le seul à ne jamais avoir de crampes",
+      "sips": 2,
+      "tags": [
+        "corps"
+      ]
+    },
+    {
+      "id": "tp_382",
+      "a": "ne plus jamais manger de poires",
+      "b": "ne plus jamais manger de pêches",
+      "sips": 2,
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "tp_383",
+      "a": "devoir toujours faire semblant d'être au téléphone en entrant dans un magasin",
+      "b": "devoir toujours dire enchanté au caissier avant de payer",
+      "sips": 2,
+      "tags": [
+        "genant"
+      ]
+    },
+    {
+      "id": "tp_384",
+      "a": "avoir un oreiller qui ne reste jamais frais plus de 2 minutes",
+      "b": "avoir une couverture trop courte de 20 cm pour couvrir tes pieds",
+      "sips": 3,
+      "tags": [
+        "quotidien"
+      ]
+    },
+    {
+      "id": "tp_385",
+      "a": "être capable de faire un château de cartes géant en 2 minutes",
+      "b": "être capable de résoudre un Rubik's Cube en 15 secondes",
+      "sips": 2,
+      "tags": [
+        "talents"
+      ]
+    },
+    {
+      "id": "tp_386",
+      "a": "ne pouvoir écouter que la radio AM avec des grésillements",
+      "b": "ne pouvoir écouter de la musique que dans ta salle de bain",
+      "sips": 2,
+      "tags": [
+        "musique"
+      ]
+    },
+    {
+      "id": "tp_387",
+      "a": "avoir un chat qui se prend pour un perroquet et monte sur ton épaule",
+      "b": "avoir un lapin qui suit tous tes pas partout dans la maison",
+      "sips": 2,
+      "tags": [
+        "animaux"
+      ]
+    },
+    {
+      "id": "tp_388",
+      "a": "devoir toujours faire un câlin à ton meilleur ami avant de te coucher",
+      "b": "devoir toujours lui envoyer un mème chaque matin au réveil",
+      "sips": 2,
+      "tags": [
+        "social"
+      ]
+    },
+    {
+      "id": "tp_389",
+      "a": "être coincé dans un embouteillage à côté d'un camion de fromage très odorant",
+      "b": "être assis dans le train juste devant un groupe de touristes ultra bruyants",
+      "sips": 3,
+      "tags": [
+        "voyage"
+      ]
+    },
+    {
+      "id": "tp_390",
+      "a": "ne plus jamais manger de muffins",
+      "b": "ne plus jamais manger de cookies",
+      "sips": 2,
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "tp_391",
+      "a": "avoir un GPS qui commente ta conduite comme un moniteur d'auto-école",
+      "b": "avoir une voiture qui refuse de démarrer si la radio est éteinte",
+      "sips": 2,
+      "tags": [
+        "voyage"
+      ]
+    },
+    {
+      "id": "tp_392",
+      "a": "devoir toujours porter des gants en laine pour taper sur ton téléphone",
+      "b": "devoir toujours tenir ton téléphone à deux mains pour écrire un SMS",
+      "sips": 2,
+      "tags": [
+        "tech"
+      ]
+    },
+    {
+      "id": "tp_393",
+      "a": "être capable de parler avec une voix de robot quand tu es fatigué",
+      "b": "être capable de rire comme un méchant de Disney quand tu gagnes",
+      "sips": 2,
+      "tags": [
+        "fun"
+      ]
+    },
+    {
+      "id": "tp_394",
+      "a": "ne plus jamais pouvoir utiliser de coussins sur ton canapé",
+      "b": "ne plus jamais pouvoir avoir de tapis chez toi",
+      "sips": 2,
+      "tags": [
+        "lifestyle"
+      ]
+    },
+    {
+      "id": "tp_395",
+      "a": "avoir une montre qui sonne une sirène de bateau à midi pile",
+      "b": "avoir un téléphone qui te félicite à voix haute après chaque appel",
+      "sips": 2,
+      "tags": [
+        "tech"
+      ]
+    },
+    {
+      "id": "tp_396",
+      "a": "devoir toujours choisir le film au cinéma pour tout le groupe",
+      "b": "devoir toujours laisser les autres choisir ta place dans la salle",
+      "sips": 2,
+      "tags": [
+        "cinema"
+      ]
+    },
+    {
+      "id": "tp_397",
+      "a": "être capable de ne jamais renverser une seule goutte en versant un verre",
+      "b": "être capable d'attraper toujours les objets qui tombent avant qu'ils ne touchent le sol",
+      "sips": 2,
+      "tags": [
+        "talents"
+      ]
+    },
+    {
+      "id": "tp_398",
+      "a": "ne plus jamais manger de soupe de légumes",
+      "b": "ne plus jamais manger de salade composée",
+      "sips": 2,
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "tp_399",
+      "a": "avoir un réveil qui change de chanson tous les jours au hasard",
+      "b": "avoir un réveil qui te pose une devinette pour s'arrêter",
+      "sips": 2,
+      "tags": [
+        "quotidien"
+      ]
+    },
+    {
+      "id": "tp_400",
+      "a": "boire 2 gorgées et choisir le prochain thème de la soirée",
+      "b": "distribuer 4 gorgées à la personne la plus calme de la table",
+      "sips": 3,
+      "tags": [
+        "soiree"
       ]
     }
   ]
