@@ -1,8 +1,43 @@
+import 'dart:async';
+import 'dart:convert';
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
+import '../season_theme.dart';
 
 // ==========================================
-// 1. MODÈLES & DONNÉES
+// 0. UTILITAIRES PARTAGÉS (JOUEURS & THÈME)
+// ==========================================
+class _UndercoverSavedPlayers {
+  static const String _key = 'fiesta_saved_players';
+
+  static Future<List<String>> load() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getStringList(_key) ?? [];
+  }
+
+  static Future<void> save(List<String> players) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList(_key, players);
+  }
+}
+
+Future<SeasonConfig> _loadCurrentSeason() async {
+  final prefs = await SharedPreferences.getInstance();
+  final saved = prefs.getString('selected_season');
+  if (saved != null) {
+    final appSeason = AppSeason.values.firstWhere(
+      (e) => e.name == saved,
+      orElse: () => AppSeason.auto,
+    );
+    return SeasonManager.getSeason(appSeason);
+  }
+  return SeasonManager.getCurrentSeason();
+}
+
+// ==========================================
+// 1. MODÈLES, DÉFIS PERDANTS & SECOURS LOCAL
 // ==========================================
 class UndercoverPlayer {
   final String name;
@@ -18,1057 +53,300 @@ class UndercoverPlayer {
   });
 }
 
-final List<Map<String, String>> wordPairs = [
-// --- Boissons & Alimentation (1 à 50) ---
-  {'civil': 'Café', 'undercover': 'Thé'},
-  {'civil': 'Bière', 'undercover': 'Vin'},
-  {'civil': 'Burger', 'undercover': 'Pizza'},
-  {'civil': 'Coca-Cola', 'undercover': 'Pepsi'},
-  {'civil': 'Chocolat', 'undercover': 'Caramel'},
-  {'civil': 'Frite', 'undercover': 'Chips'},
-  {'civil': 'Pomme', 'undercover': 'Poire'},
-  {'civil': 'Jus d\'orange', 'undercover': 'Limonade'},
-  {'civil': 'Eau gazeuse', 'undercover': 'Eau plate'},
-  {'civil': 'Rhum', 'undercover': 'Vodka'},
-  {'civil': 'Whisky', 'undercover': 'Cognac'},
-  {'civil': 'Cocktail', 'undercover': 'Mocktail'},
-  {'civil': 'Kebab', 'undercover': 'Tacos'},
-  {'civil': 'Sushi', 'undercover': 'Maki'},
-  {'civil': 'Spaghetti', 'undercover': 'Tagliatelles'},
-  {'civil': 'Pain', 'undercover': 'Baguette'},
-  {'civil': 'Croissant', 'undercover': 'Pain au chocolat'},
-  {'civil': 'Fromage', 'undercover': 'Beurre'},
-  {'civil': 'Gâteau', 'undercover': 'Tarte'},
-  {'civil': 'Glace', 'undercover': 'Sorbet'},
-  {'civil': 'Moutarde', 'undercover': 'Ketchup'},
-  {'civil': 'Mayonnaise', 'undercover': 'Sauce samouraï'},
-  {'civil': 'Sel', 'undercover': 'Poivre'},
-  {'civil': 'Fraise', 'undercover': 'Framboise'},
-  {'civil': 'Citron', 'undercover': 'Pamplemousse'},
-  {'civil': 'Pastèque', 'undercover': 'Melon'},
-  {'civil': 'Banane', 'undercover': 'Ananas'},
-  {'civil': 'Pêche', 'undercover': 'Aricot'},
-  {'civil': 'Riz', 'undercover': 'Sémoule'},
-  {'civil': 'Haricot', 'undercover': 'Petit pois'},
-  {'civil': 'Carotte', 'undercover': 'Navet'},
-  {'civil': 'Poivron', 'undercover': 'Piment'},
-  {'civil': 'Champignon', 'undercover': 'Truffe'},
-  {'civil': 'Salade', 'undercover': 'Épinard'},
-  {'civil': 'Soupe', 'undercover': 'Bouillon'},
-  {'civil': 'Oignon', 'undercover': 'Ail'},
-  {'civil': 'Saucisson', 'undercover': 'Jambon'},
-  {'civil': 'Poulet', 'undercover': 'Dinde'},
-  {'civil': 'Bifteck', 'undercover': 'Entrecôte'},
-  {'civil': 'Poisson', 'undercover': 'Crevette'},
-  {'civil': 'Saumon', 'undercover': 'Thon'},
-  {'civil': 'Crêpe', 'undercover': 'Gaufre'},
-  {'civil': 'Beignet', 'undercover': 'Donut'},
-  {'civil': 'Miel', 'undercover': 'Sirop d\'érable'},
-  {'civil': 'Noisette', 'undercover': 'Amande'},
-  {'civil': 'Cacahuète', 'undercover': 'Noix de cajou'},
-  {'civil': 'Pop-corn', 'undercover': 'Chips'},
-  {'civil': 'Sandwich', 'undercover': 'Panini'},
-  {'civil': 'Lait', 'undercover': 'Crème fraîche'},
-  {'civil': 'Tequila', 'undercover': 'Gin'},
+class UndercoverPair {
+  final String id;
+  final String civil;
+  final String undercover;
 
-  // --- Animaux & Nature (51 à 100) ---
-  {'civil': 'Chien', 'undercover': 'Chat'},
-  {'civil': 'Loup', 'undercover': 'Renard'},
-  {'civil': 'Lion', 'undercover': 'Tigre'},
-  {'civil': 'Panthère', 'undercover': 'Léopard'},
-  {'civil': 'Ours', 'undercover': 'Panda'},
-  {'civil': 'Cheval', 'undercover': 'Poney'},
-  {'civil': 'Âne', 'undercover': 'Mulet'},
-  {'civil': 'Vache', 'undercover': 'Taureau'},
-  {'civil': 'Mouton', 'undercover': 'Chèvre'},
-  {'civil': 'Cochon', 'undercover': 'Sanglier'},
-  {'civil': 'Aigle', 'undercover': 'Vautour'},
-  {'civil': 'Faucon', 'undercover': 'Buse'},
-  {'civil': 'Chouette', 'undercover': 'Hibou'},
-  {'civil': 'Pigeon', 'undercover': 'Moineau'},
-  {'civil': 'Dauphin', 'undercover': 'Baleine'},
-  {'civil': 'Requin', 'undercover': 'Espadon'},
-  {'civil': 'Pieuvre', 'undercover': 'Calmar'},
-  {'civil': 'Crocodile', 'undercover': 'Alligator'},
-  {'civil': 'Serpent', 'undercover': 'Lézard'},
-  {'civil': 'Grenouille', 'undercover': 'Crapaud'},
-  {'civil': 'Tortue', 'undercover': 'Escargot'},
-  {'civil': 'Abeille', 'undercover': 'Guêpe'},
-  {'civil': 'Mouche', 'undercover': 'Moustique'},
-  {'civil': 'Papillon', 'undercover': 'Libellule'},
-  {'civil': 'Fourmi', 'undercover': 'Termite'},
-  {'civil': 'Araignée', 'undercover': 'Scorpion'},
-  {'civil': 'Singes', 'undercover': 'Gorille'},
-  {'civil': 'Chimpanzé', 'undercover': 'Orang-outan'},
-  {'civil': 'Kangourou', 'undercover': 'Koala'},
-  {'civil': 'Éléphant', 'undercover': 'Rhinocéros'},
-  {'civil': 'Hippopotame', 'undercover': 'Girafe'},
-  {'civil': 'Caméléon', 'undercover': 'Iguane'},
-  {'civil': 'Rat', 'undercover': 'Souris'},
-  {'civil': 'Écureuil', 'undercover': 'Castor'},
-  {'civil': 'Lapin', 'undercover': 'Lièvre'},
-  {'civil': 'Hamster', 'undercover': 'Cochon d\'Inde'},
-  {'civil': 'Flamant rose', 'undercover': 'Cygne'},
-  {'civil': 'Canard', 'undercover': 'Oie'},
-  {'civil': 'Poule', 'undercover': 'Dindon'},
-  {'civil': 'Soleil', 'undercover': 'Lune'},
-  {'civil': 'Étoile', 'undercover': 'Planète'},
-  {'civil': 'Nuage', 'undercover': 'Brouillard'},
-  {'civil': 'Pluie', 'undercover': 'Neige'},
-  {'civil': 'Orage', 'undercover': 'Tempête'},
-  {'civil': 'Rivière', 'undercover': 'Fleuve'},
-  {'civil': 'Lac', 'undercover': 'Étang'},
-  {'civil': 'Mer', 'undercover': 'Océan'},
-  {'civil': 'Montagne', 'undercover': 'Colline'},
-  {'civil': 'Forêt', 'undercover': 'Jungle'},
-  {'civil': 'Désert', 'undercover': 'Savane'},
+  UndercoverPair({
+    required this.id,
+    required this.civil,
+    required this.undercover,
+  });
 
-  // --- Transports & Objets du quotidien (101 à 150) ---
-  {'civil': 'Avion', 'undercover': 'Train'},
-  {'civil': 'Voiture', 'undercover': 'Camion'},
-  {'civil': 'Moto', 'undercover': 'Scooter'},
-  {'civil': 'Vélo', 'undercover': 'Trottinette'},
-  {'civil': 'Bateau', 'undercover': 'Yacht'},
-  {'civil': 'Sous-marin', 'undercover': 'Péniche'},
-  {'civil': 'Hélicoptère', 'undercover': 'Drone'},
-  {'civil': 'Bus', 'undercover': 'Tramway'},
-  {'civil': 'Métro', 'undercover': 'RER'},
-  {'civil': 'Taxi', 'undercover': 'Uber'},
-  {'civil': 'Téléphone', 'undercover': 'Tablette'},
-  {'civil': 'Ordinateur', 'undercover': 'Télévision'},
-  {'civil': 'Souris', 'undercover': 'Clavier'},
-  {'civil': 'Écran', 'undercover': 'Projecteur'},
-  {'civil': 'Casque', 'undercover': 'Écouteurs'},
-  {'civil': 'Enceinte', 'undercover': 'Radio'},
-  {'civil': 'Montre', 'undercover': 'Horloge'},
-  {'civil': 'Lunettes', 'undercover': 'Lentilles'},
-  {'civil': 'Sac à dos', 'undercover': 'Valise'},
-  {'civil': 'Portefeuille', 'undercover': 'Porte-monnaie'},
-  {'civil': 'Clef', 'undercover': 'Badge'},
-  {'civil': 'Stylo', 'undercover': 'Crayon'},
-  {'civil': 'Cahier', 'undercover': 'Carnet'},
-  {'civil': 'Livre', 'undercover': 'Bande dessinée'},
-  {'civil': 'Ciseaux', 'undercover': 'Bistouri'},
-  {'civil': 'Colle', 'undercover': 'Scotch'},
-  {'civil': 'Gomme', 'undercover': 'Tipp-Ex'},
-  {'civil': 'Règle', 'undercover': 'Mètre'},
-  {'civil': 'Chaise', 'undercover': 'Tabouret'},
-  {'civil': 'Fauteuil', 'undercover': 'Canapé'},
-  {'civil': 'Lit', 'undercover': 'Hamac'},
-  {'civil': 'Table', 'undercover': 'Bureau'},
-  {'civil': 'Armoire', 'undercover': 'Commode'},
-  {'civil': 'Miroir', 'undercover': 'Vitre'},
-  {'civil': 'Lampe', 'undercover': 'Bougie'},
-  {'civil': 'Tapis', 'undercover': 'Moquette'},
-  {'civil': 'Coussin', 'undercover': 'Oreiller'},
-  {'civil': 'Couverture', 'undercover': 'Couette'},
-  {'civil': 'Assiette', 'undercover': 'Bol'},
-  {'civil': 'Verre', 'undercover': 'Tasse'},
-  {'civil': 'Fourchette', 'undercover': 'Cuillère'},
-  {'civil': 'Couteau', 'undercover': 'Épée'},
-  {'civil': 'Poêle', 'undercover': 'Casserole'},
-  {'civil': 'Four', 'undercover': 'Micro-ondes'},
-  {'civil': 'Frigo', 'undercover': 'Congélateur'},
-  {'civil': 'Balai', 'undercover': 'Aspirateur'},
-  {'civil': 'Éponge', 'undercover': 'Chiffon'},
-  {'civil': 'Savon', 'undercover': 'Gel douche'},
-  {'civil': 'Shampoing', 'undercover': 'Après-shampoing'},
-  {'civil': 'Serviette', 'undercover': 'Peignoir'},
+  factory UndercoverPair.fromJson(Map<String, dynamic> json) {
+    return UndercoverPair(
+      id: json['id']?.toString() ?? '',
+      civil: json['civil']?.toString() ?? '',
+      undercover: json['undercover']?.toString() ?? '',
+    );
+  }
+}
 
-  // --- Musique, Loisirs & Culture (151 à 200) ---
-  {'civil': 'Guitare', 'undercover': 'Piano'},
-  {'civil': 'Violon', 'undercover': 'Violoncelle'},
-  {'civil': 'Flûte', 'undercover': 'Saxophone'},
-  {'civil': 'Trompette', 'undercover': 'Trombone'},
-  {'civil': 'Batterie', 'undercover': 'Tambour'},
-  {'civil': 'Micro', 'undercover': 'Mégaphone'},
-  {'civil': 'Concert', 'undercover': 'Festival'},
-  {'civil': 'Opéra', 'undercover': 'Théâtre'},
-  {'civil': 'Cinéma', 'undercover': 'Série'},
-  {'civil': 'Film', 'undercover': 'Documentaire'},
-  {'civil': 'Roman', 'undercover': 'Poème'},
-  {'civil': 'Manga', 'undercover': 'Comics'},
-  {'civil': 'Peinture', 'undercover': 'Dessin'},
-  {'civil': 'Sculpture', 'undercover': 'Statue'},
-  {'civil': 'Musée', 'undercover': 'Galerie'},
-  {'civil': 'Football', 'undercover': 'Rugby'},
-  {'civil': 'Basketball', 'undercover': 'Volleyball'},
-  {'civil': 'Tennis', 'undercover': 'Badminton'},
-  {'civil': 'Ping-pong', 'undercover': 'Squash'},
-  {'civil': 'Golf', 'undercover': 'Minigolf'},
-  {'civil': 'Ski', 'undercover': 'Snowboard'},
-  {'civil': 'Patin à glace', 'undercover': 'Roller'},
-  {'civil': 'Natation', 'undercover': 'Plongée'},
-  {'civil': 'Course', 'undercover': 'Marathon'},
-  {'civil': 'Boxe', 'undercover': 'Karaté'},
-  {'civil': 'Judo', 'undercover': 'Lutte'},
-  {'civil': 'Danse', 'undercover': 'Gymnastique'},
-  {'civil': 'Échecs', 'undercover': 'Dames'},
-  {'civil': 'Poker', 'undercover': 'Blackjack'},
-  {'civil': 'Belote', 'undercover': 'Tarot'},
-  {'civil': 'Monopoly', 'undercover': 'Bonne Paye'},
-  {'civil': 'Uno', 'undercover': '8 Américain'},
-  {'civil': 'Puzzle', 'undercover': 'Lego'},
-  {'civil': 'Poupée', 'undercover': 'Peluche'},
-  {'civil': 'Console', 'undercover': 'PC Gamer'},
-  {'civil': 'PlayStation', 'undercover': 'Xbox'},
-  {'civil': 'Nintendo', 'undercover': 'Sega'},
-  {'civil': 'Mario', 'undercover': 'Sonic'},
-  {'civil': 'Zelda', 'undercover': 'Pokemon'},
-  {'civil': 'GTA', 'undercover': 'Call of Duty'},
-  {'civil': 'Minecraft', 'undercover': 'Roblox'},
-  {'civil': 'Fortnite', 'undercover': 'Apex Legends'},
-  {'civil': 'Plage', 'undercover': 'Piscine'},
-  {'civil': 'Camping', 'undercover': 'Hôtel'},
-  {'civil': 'Zoo', 'undercover': 'Aquarium'},
-  {'civil': 'Parc d\'attractions', 'undercover': 'Fête foraine'},
-  {'civil': 'Cirque', 'undercover': 'Cabaret'},
-  {'civil': 'Magie', 'undercover': 'Illusion'},
-  {'civil': 'Bar', 'undercover': 'Boîte de nuit'},
-  {'civil': 'Restaurant', 'undercover': 'Bistrot'},
-
-  // --- Métiers & Lieux (201 à 250) ---
-  {'civil': 'Médecin', 'undercover': 'Infirmier'},
-  {'civil': 'Chirurgien', 'undercover': 'Dentiste'},
-  {'civil': 'Pompier', 'undercover': 'Policier'},
-  {'civil': 'Gendarme', 'undercover': 'Militaire'},
-  {'civil': 'Juge', 'undercover': 'Avocat'},
-  {'civil': 'Professeur', 'undercover': 'Instituteur'},
-  {'civil': 'Élève', 'undercover': 'Étudiant'},
-  {'civil': 'Cuisinier', 'undercover': 'Pâtissier'},
-  {'civil': 'Boucher', 'undercover': 'Charcutier'},
-  {'civil': 'Boulanger', 'undercover': 'Épicier'},
-  {'civil': 'Serveur', 'undercover': 'Barman'},
-  {'civil': 'Pilote', 'undercover': 'Capitaine'},
-  {'civil': 'Astronaute', 'undercover': 'Cosmonaute'},
-  {'civil': 'Acteur', 'undercover': 'Réalisateur'},
-  {'civil': 'Chanteur', 'undercover': 'Musique'},
-  {'civil': 'Écrivain', 'undercover': 'Journaliste'},
-  {'civil': 'Photographe', 'undercover': 'Cinéaste'},
-  {'civil': 'Architecte', 'undercover': 'Ingénieur'},
-  {'civil': 'Mécanicien', 'undercover': 'Garagiste'},
-  {'civil': 'Plombier', 'undercover': 'Électricien'},
-  {'civil': 'Jardinier', 'undercover': 'Paysagiste'},
-  {'civil': 'Agriculteur', 'undercover': 'Éleveur'},
-  {'civil': 'Président', 'undercover': 'Ministre'},
-  {'civil': 'Maire', 'undercover': 'Député'},
-  {'civil': 'Roi', 'undercover': 'Empereur'},
-  {'civil': 'Prince', 'undercover': 'Duc'},
-  {'civil': 'Château', 'undercover': 'Palais'},
-  {'civil': 'Maison', 'undercover': 'Appartement'},
-  {'civil': 'Chambre', 'undercover': 'Salon'},
-  {'civil': 'Cuisine', 'undercover': 'Salle de bain'},
-  {'civil': 'Jardin', 'undercover': 'Balcon'},
-  {'civil': 'Garage', 'undercover': 'Cave'},
-  {'civil': 'Grenier', 'undercover': 'Toit'},
-  {'civil': 'École', 'undercover': 'Université'},
-  {'civil': 'Hôpital', 'undercover': 'Clinique'},
-  {'civil': 'Pharmacie', 'undercover': 'Laboratoire'},
-  {'civil': 'Banque', 'undercover': 'Poste'},
-  {'civil': 'Supermarché', 'undercover': 'Marché'},
-  {'civil': 'Boutique', 'undercover': 'Magasin'},
-  {'civil': 'Gare', 'undercover': 'Aéroport'},
-  {'civil': 'Port', 'undercover': 'Quai'},
-  {'civil': 'Pont', 'undercover': 'Tunnel'},
-  {'civil': 'Rue', 'undercover': 'Avenue'},
-  {'civil': 'Place', 'undercover': 'Boulevard'},
-  {'civil': 'Parc', 'undercover': 'Square'},
-  {'civil': 'Stade', 'undercover': 'Gymnase'},
-  {'civil': 'Église', 'undercover': 'Cathédrale'},
-  {'civil': 'Cimetière', 'undercover': 'Mausolée'},
-  {'civil': 'Prison', 'undercover': 'Commissariat'},
-  {'civil': 'Usine', 'undercover': 'Chantier'},
-  // --- Vêtements & Mode (251 à 300) ---
-  {'civil': 'Pantalon', 'undercover': 'Jean'},
-  {'civil': 'T-shirt', 'undercover': 'Débardeur'},
-  {'civil': 'Chemise', 'undercover': 'Chemisier'},
-  {'civil': 'Pull', 'undercover': 'Sweat'},
-  {'civil': 'Veste', 'undercover': 'Manteau'},
-  {'civil': 'Anorak', 'undercover': 'Doudoune'},
-  {'civil': 'Jupe', 'undercover': 'Robe'},
-  {'civil': 'Short', 'undercover': 'Bermuda'},
-  {'civil': 'Costume', 'undercover': 'Smoking'},
-  {'civil': 'Chaussette', 'undercover': 'Collant'},
-  {'civil': 'Chaussure', 'undercover': 'Baskets'},
-  {'civil': 'Botte', 'undercover': 'Bottine'},
-  {'civil': 'Sandale', 'undercover': 'Tongs'},
-  {'civil': 'Pantoufle', 'undercover': 'Chausson'},
-  {'civil': 'Chapeau', 'undercover': 'Casquette'},
-  {'civil': 'Bonnet', 'undercover': 'Béret'},
-  {'civil': 'Écharpe', 'undercover': 'Foulard'},
-  {'civil': 'Gant', 'undercover': 'Moufle'},
-  {'civil': 'Ceinture', 'undercover': 'Bretelles'},
-  {'civil': 'Cravate', 'undercover': 'Nœud papillon'},
-  {'civil': 'Pyjama', 'undercover': 'Nuisette'},
-  {'civil': 'Maillot de bain', 'undercover': 'Bikini'},
-  {'civil': 'Sous-vêtement', 'undercover': 'Lingerie'},
-  {'civil': 'Bague', 'undercover': 'Alliance'},
-  {'civil': 'Collier', 'undercover': 'Pendentif'},
-  {'civil': 'Bracelet', 'undercover': 'Gourmette'},
-  {'civil': 'Boucle d\'oreille', 'undercover': 'Piercing'},
-  {'civil': 'Parapluie', 'undercover': 'Imperméable'},
-  {'civil': 'Baguette', 'undercover': 'Éventail'},
-  {'civil': 'Montre', 'undercover': 'Chronomètre'},
-  {'civil': 'Lunettes de soleil', 'undercover': 'Masque de ski'},
-  {'civil': 'Baskets', 'undercover': 'Crampons'},
-  {'civil': 'Talons', 'undercover': 'Escarpins'},
-  {'civil': 'Sac à main', 'undercover': 'Pochette'},
-  {'civil': 'Valise', 'undercover': 'Malle'},
-  {'civil': 'Gilet', 'undercover': 'Cardigan'},
-  {'civil': 'Parka', 'undercover': 'K-Way'},
-  {'civil': 'Peignoir', 'undercover': 'Robe de chambre'},
-  {'civil': 'Caleçon', 'undercover': 'Boxer'},
-  {'civil': 'Slip', 'undercover': 'Tangas'},
-  {'civil': 'Tatouage', 'undercover': 'Piercing'},
-  {'civil': 'Bouton de manchette', 'undercover': 'Épingle'},
-  {'civil': 'Bandeau', 'undercover': 'Serre-tête'},
-  {'civil': 'Peigne', 'undercover': 'Brosse'},
-  {'civil': 'Rouge à lèvres', 'undercover': 'Gloss'},
-  {'civil': 'Vernis', 'undercover': 'Dissolvant'},
-  {'civil': 'Mascara', 'undercover': 'Eyeliner'},
-  {'civil': 'Parfum', 'undercover': 'Déodorant'},
-  {'civil': 'Rasoir', 'undercover': 'Tondeuse'},
-  {'civil': 'Savon', 'undercover': 'Gel hydroalcoolique'},
-
-  // --- Maison & Bricolage (301 à 350) ---
-  {'civil': 'Marteau', 'undercover': 'Masse'},
-  {'civil': 'Clou', 'undercover': 'Vis'},
-  {'civil': 'Tournevis', 'undercover': 'Perceuse'},
-  {'civil': 'Pince', 'undercover': 'Tenaille'},
-  {'civil': 'Scie', 'undercover': 'Meuleuse'},
-  {'civil': 'Échelle', 'undercover': 'Escabeau'},
-  {'civil': 'Peinture', 'undercover': 'Vernis'},
-  {'civil': 'Pinceau', 'undercover': 'Rouleau'},
-  {'civil': 'Pelle', 'undercover': 'Râteau'},
-  {'civil': 'Pioche', 'undercover': 'Bêche'},
-  {'civil': 'Brouette', 'undercover': 'Chariot'},
-  {'civil': 'Tondeuse', 'undercover': 'Taille-haie'},
-  {'civil': 'Tuyau d\'arrosage', 'undercover': 'Arroseur'},
-  {'civil': 'Brique', 'undercover': 'Parpaing'},
-  {'civil': 'Ciment', 'undercover': 'Béton'},
-  {'civil': 'Plâtre', 'undercover': 'Enduit'},
-  {'civil': 'Carrelage', 'undercover': 'Parquet'},
-  {'civil': 'Lino', 'undercover': 'Moquette'},
-  {'civil': 'Porte', 'undercover': 'Portail'},
-  {'civil': 'Fenêtre', 'undercover': 'Velux'},
-  {'civil': 'Volet', 'undercover': 'Store'},
-  {'civil': 'Serrure', 'undercover': 'Verrou'},
-  {'civil': 'Cadenas', 'undercover': 'Coffre-fort'},
-  {'civil': 'Interrupteur', 'undercover': 'Prise'},
-  {'civil': 'Ampoule', 'undercover': 'Spot'},
-  {'civil': 'Radiateur', 'undercover': 'Chauffage'},
-  {'civil': 'Ventilateur', 'undercover': 'Climatiseur'},
-  {'civil': 'Cheminée', 'undercover': 'Poêle'},
-  {'civil': 'Toit', 'undercover': 'Trottoir'},
-  {'civil': 'Façade', 'undercover': 'Mur'},
-  {'civil': 'Plafond', 'undercover': 'Plancher'},
-  {'civil': 'Escalier', 'undercover': 'Ascenseur'},
-  {'civil': 'Monte-charge', 'undercover': 'Escalator'},
-  {'civil': 'Siphon', 'undercover': 'Evier'},
-  {'civil': 'Lavabo', 'undercover': 'Vasque'},
-  {'civil': 'Douche', 'undercover': 'Baignoire'},
-  {'civil': 'Toilettes', 'undercover': 'Bidet'},
-  {'civil': 'Poubelle', 'undercover': 'Conteneur'},
-  {'civil': 'Recyclage', 'undercover': 'Compost'},
-  {'civil': 'Sachet', 'undercover': 'Sachet plastique'},
-  {'civil': 'Carton', 'undercover': 'Emballage'},
-  {'civil': 'Corde', 'undercover': 'Ficelle'},
-  {'civil': 'Sangle', 'undercover': 'Câble'},
-  {'civil': 'Scotche', 'undercover': 'Ruban adhésif'},
-  {'civil': 'Mètre ruban', 'undercover': 'Règle'},
-  {'civil': 'Niveau', 'undercover': 'Boussole'},
-  {'civil': 'Boîte à outils', 'undercover': 'Établi'},
-  {'civil': 'Graine', 'undercover': 'Bouture'},
-  {'civil': 'Engrais', 'undercover': 'Terreau'},
-  {'civil': 'Pot de fleurs', 'undercover': 'Jardinière'},
-
-  // --- Géographie & Univers (351 à 400) ---
-  {'civil': 'France', 'undercover': 'Belgique'},
-  {'civil': 'Espagne', 'undercover': 'Italie'},
-  {'civil': 'Allemagne', 'undercover': 'Autriche'},
-  {'civil': 'Angleterre', 'undercover': 'Écosse'},
-  {'civil': 'États-Unis', 'undercover': 'Canada'},
-  {'civil': 'Japon', 'undercover': 'Chine'},
-  {'civil': 'Corée du Sud', 'undercover': 'Corée du Nord'},
-  {'civil': 'Brésil', 'undercover': 'Argentine'},
-  {'civil': 'Australie', 'undercover': 'Nouvelle-Zélande'},
-  {'civil': 'Égypte', 'undercover': 'Maroc'},
-  {'civil': 'Paris', 'undercover': 'Londres'},
-  {'civil': 'New York', 'undercover': 'Los Angeles'},
-  {'civil': 'Tokyo', 'undercover': 'Pékin'},
-  {'civil': 'Rome', 'undercover': 'Athènes'},
-  {'civil': 'Berlin', 'undercover': 'Vienne'},
-  {'civil': 'Madrid', 'undercover': 'Lisbonne'},
-  {'civil': 'Moscou', 'undercover': 'Saint-Pétersbourg'},
-  {'civil': 'Région', 'undercover': 'Département'},
-  {'civil': 'Pays', 'undercover': 'Continent'},
-  {'civil': 'Europe', 'undercover': 'Asie'},
-  {'civil': 'Afrique', 'undercover': 'Amérique'},
-  {'civil': 'Pôle Nord', 'undercover': 'Pôle Sud'},
-  {'civil': 'Arctique', 'undercover': 'Antarctique'},
-  {'civil': 'Volcan', 'undercover': 'Cratère'},
-  {'civil': 'Grotte', 'undercover': 'Caverne'},
-  {'civil': 'Cascade', 'undercover': 'Geyser'},
-  {'civil': 'Île', 'undercover': 'Atoll'},
-  {'civil': 'Presqu\'île', 'undercover': 'Péninsule'},
-  {'civil': 'Plaine', 'undercover': 'Vallée'},
-  {'civil': 'Canyon', 'undercover': 'Gorge'},
-  {'civil': 'Glacier', 'undercover': 'Iceberg'},
-  {'civil': 'Dune', 'undercover': 'Oasis'},
-  {'civil': 'Marais', 'undercover': 'Marécage'},
-  {'civil': 'Terre', 'undercover': 'Mars'},
-  {'civil': 'Jupiter', 'undercover': 'Saturne'},
-  {'civil': 'Lune', 'undercover': 'Satellite'},
-  {'civil': 'Comète', 'undercover': 'Astéroïde'},
-  {'civil': 'Galaxie', 'undercover': 'Voie Lactée'},
-  {'civil': 'Trou noir', 'undercover': 'Supernova'},
-  {'civil': 'Constellation', 'undercover': 'Étoile filante'},
-  {'civil': 'Atmosphère', 'undercover': 'Ozone'},
-  {'civil': 'Équateur', 'undercover': 'Tropique'},
-  {'civil': 'Nord', 'undercover': 'Sud'},
-  {'civil': 'Est', 'undercover': 'Ouest'},
-  {'civil': 'Carte', 'undercover': 'Globe'},
-  {'civil': 'GPS', 'undercover': 'Boussole'},
-  {'civil': 'Frontière', 'undercover': 'Douane'},
-  {'civil': 'Drapeau', 'undercover': 'Hymne'},
-  {'civil': 'Capitale', 'undercover': 'Métropole'},
-  {'civil': 'Village', 'undercover': 'Hameau'},
-
-  // --- Concepts, Émotions & Mots Abstrait (401 à 450) ---
-  {'civil': 'Amour', 'undercover': 'Amitié'},
-  {'civil': 'Haine', 'undercover': 'Colère'},
-  {'civil': 'Joie', 'undercover': 'Bonheur'},
-  {'civil': 'Tristesse', 'undercover': 'Chagrin'},
-  {'civil': 'Peur', 'undercover': 'Angoisse'},
-  {'civil': 'Surprise', 'undercover': 'Stupeur'},
-  {'civil': 'Jalousie', 'undercover': 'Envie'},
-  {'civil': 'Honte', 'undercover': 'Gêne'},
-  {'civil': 'Rire', 'undercover': 'Sourire'},
-  {'civil': 'Pleurer', 'undercover': 'Sangloter'},
-  {'civil': 'Rêve', 'undercover': 'Cauchemar'},
-  {'civil': 'Espoir', 'undercover': 'Désir'},
-  {'civil': 'Vérité', 'undercover': 'Mensonge'},
-  {'civil': 'Secret', 'undercover': 'Mystère'},
-  {'civil': 'Silence', 'undercover': 'Bruit'},
-  {'civil': 'Calme', 'undercover': 'Paix'},
-  {'civil': 'Guerre', 'undercover': 'Combat'},
-  {'civil': 'Vie', 'undercover': 'Mort'},
-  {'civil': 'Naissance', 'undercover': 'Renaissance'},
-  {'civil': 'Jeunesse', 'undercover': 'Enfance'},
-  {'civil': 'Vieillesse', 'undercover': 'Retraite'},
-  {'civil': 'Passé', 'undercover': 'Futur'},
-  {'civil': 'Présent', 'undercover': 'Instant'},
-  {'civil': 'Début', 'undercover': 'Fin'},
-  {'civil': 'Départ', 'undercover': 'Arrivée'},
-  {'civil': 'Victoire', 'undercover': 'Défaite'},
-  {'civil': 'Succès', 'undercover': 'Échec'},
-  {'civil': 'Chance', 'undercover': 'Destin'},
-  {'civil': 'Richesse', 'undercover': 'Fortune'},
-  {'civil': 'Pauvreté', 'undercover': 'Misère'},
-  {'civil': 'Force', 'undercover': 'Puissance'},
-  {'civil': 'Faiblesse', 'undercover': 'Fragilité'},
-  {'civil': 'Courage', 'undercover': 'Bravoure'},
-  {'civil': 'Lâcheté', 'undercover': 'Peur'},
-  {'civil': 'Pardon', 'undercover': 'Pitié'},
-  {'civil': 'Vengeance', 'undercover': 'Justice'},
-  {'civil': 'Loi', 'undercover': 'Règle'},
-  {'civil': 'Crime', 'undercover': 'Délit'},
-  {'civil': 'Liberté', 'undercover': 'Indépendance'},
-  {'civil': 'Égalité', 'undercover': 'Fraternité'},
-  {'civil': 'Sagesse', 'undercover': 'Intelligence'},
-  {'civil': 'Folie', 'undercover': 'Démence'},
-  {'civil': 'Beauté', 'undercover': 'Charmes'},
-  {'civil': 'Odeur', 'undercover': 'Parfum'},
-  {'civil': 'Goût', 'undercover': 'Saveur'},
-  {'civil': 'Lumière', 'undercover': 'Ombre'},
-  {'civil': 'Obscurité', 'undercover': 'Ténèbres'},
-  {'civil': 'Chaleur', 'undercover': 'Canicule'},
-  {'civil': 'Froid', 'undercover': 'Gel'},
-  {'civil': 'Vitesse', 'undercover': 'Énergie'},
-
-  // --- Fantastique & Histoires (451 à 500) ---
-  {'civil': 'Vampire', 'undercover': 'Loup-garou'},
-  {'civil': 'Fantôme', 'undercover': 'Esprit'},
-  {'civil': 'Zombie', 'undercover': 'Squelette'},
-  {'civil': 'Sorcier', 'undercover': 'Mage'},
-  {'civil': 'Sorcière', 'undercover': 'Fée'},
-  {'civil': 'Lutin', 'undercover': 'Gnome'},
-  {'civil': 'Elfe', 'undercover': 'Nain'},
-  {'civil': 'Géant', 'undercover': 'Ogre'},
-  {'civil': 'Dragon', 'undercover': 'Phénix'},
-  {'civil': 'Licorne', 'undercover': 'Pégase'},
-  {'civil': 'Sirene', 'undercover': 'Triton'},
-  {'civil': 'Monstre', 'undercover': 'Démon'},
-  {'civil': 'Ange', 'undercover': 'Chérubin'},
-  {'civil': 'Diable', 'undercover': 'Satan'},
-  {'civil': 'Alien', 'undercover': 'Extraterrestre'},
-  {'civil': 'Robot', 'undercover': 'Cyborg'},
-  {'civil': 'Super-héros', 'undercover': 'Vigilante'},
-  {'civil': 'Super-méchant', 'undercover': 'Rival'},
-  {'civil': 'Ninja', 'undercover': 'Samouraï'},
-  {'civil': 'Pirate', 'undercover': 'Corsaire'},
-  {'civil': 'Chevalier', 'undercover': 'Paladin'},
-  {'civil': 'Viking', 'undercover': 'Barbare'},
-  {'civil': 'Gladiateur', 'undercover': 'Guerrier'},
-  {'civil': 'Cowboy', 'undercover': 'Sheriff'},
-  {'civil': 'Indien', 'undercover': 'Chaman'},
-  {'civil': 'Pharaon', 'undercover': 'Mummie'},
-  {'civil': 'Empereur', 'undercover': 'Roi'},
-  {'civil': 'Trésor', 'undercover': 'Boutin'},
-  {'civil': 'Magie', 'undercover': 'Sortilège'},
-  {'civil': 'Potion', 'undercover': 'Elixir'},
-  {'civil': 'Baguette magique', 'undercover': 'Bâton'},
-  {'civil': 'Grimoire', 'undercover': 'Livre de sorts'},
-  {'civil': 'Château hanté', 'undercover': 'Manoir'},
-  {'civil': 'Labyrinthe', 'undercover': 'Donjon'},
-  {'civil': 'Machine à voyager dans le temps', 'undercover': 'Téléporteur'},
-  {'civil': 'Soucoupe volante', 'undercover': 'Vaisseau spatial'},
-  {'civil': 'Sabre laser', 'undercover': 'Épée enchantée'},
-  {'civil': 'Bouclier', 'undercover': 'Armure'},
-  {'civil': 'Casque', 'undercover': 'Masque'},
-  {'civil': 'Invisibilité', 'undercover': 'Télépathie'},
-  {'civil': 'Voler', 'undercover': 'Téléportation'},
-  {'civil': 'Super force', 'undercover': 'Invulnérabilité'},
-  {'civil': 'Malédiction', 'undercover': 'Enchantement'},
-  {'civil': 'Prophétie', 'undercover': 'Légende'},
-  {'civil': 'Mythologie', 'undercover': 'Folklore'},
-  {'civil': 'Génie', 'undercover': 'Djinn'},
-  {'civil': 'Tapis volant', 'undercover': 'Balai magique'},
-  {'civil': 'Pierre philosophale', 'undercover': 'Cristal magique'},
-  {'civil': 'Portail', 'undercover': 'Vortex'},
-  {'civil': 'Apocalypse', 'undercover': 'Cataclysme'},
-  // --- Objets du Quotidien & High-Tech (501 à 550) ---
-  {'civil': 'Clé USB', 'undercover': 'Disque dur'},
-  {'civil': 'Chargeur', 'undercover': 'Batterie externe'},
-  {'civil': 'Câble', 'undercover': 'Rallonge'},
-  {'civil': 'Prise', 'undercover': 'Multiprise'},
-  {'civil': 'Pile', 'undercover': 'Accumulateur'},
-  {'civil': 'Imprimante', 'undercover': 'Scanner'},
-  {'civil': 'Photocopieuse', 'undercover': 'Fax'},
-  {'civil': 'Routeur', 'undercover': 'Modem'},
-  {'civil': 'Clavier', 'undercover': 'Pavé numérique'},
-  {'civil': 'Souris', 'undercover': 'Trackpad'},
-  {'civil': 'Webcam', 'undercover': 'Caméra'},
-  {'civil': 'Appareil photo', 'undercover': 'Céscope'},
-  {'civil': 'Objectif', 'undercover': 'Zoom'},
-  {'civil': 'Microphone', 'undercover': 'Dictaphone'},
-  {'civil': 'Lecteur DVD', 'undercover': 'Lecteur Blu-ray'},
-  {'civil': 'Cassette', 'undercover': 'Disque vinyl'},
-  {'civil': 'Télécommande', 'undercover': 'Manette'},
-  {'civil': 'Puce', 'undercover': 'Carte SIM'},
-  {'civil': 'Carte mémoire', 'undercover': 'Carte SD'},
-  {'civil': 'Clef', 'undercover': 'Serrure connectée'},
-  {'civil': 'Stylo bille', 'undercover': 'Stylo plume'},
-  {'civil': 'Feutre', 'undercover': 'Surligneur'},
-  {'civil': 'Craie', 'undercover': 'Fusain'},
-  {'civil': 'Ardoise', 'undercover': 'Tableau noir'},
-  {'civil': 'Pinceau', 'undercover': 'Spatule'},
-  {'civil': 'Ciseau', 'undercover': 'Cutter'},
-  {'civil': 'Punaise', 'undercover': 'Trombone'},
-  {'civil': 'Agrafeuse', 'undercover': 'Perforatrice'},
-  {'civil': 'Pochette', 'undercover': 'Chemise cartonné'},
-  {'civil': 'Classeur', 'undercover': 'Registre'},
-  {'civil': 'Calculatrice', 'undercover': 'Abaque'},
-  {'civil': 'Compas', 'undercover': 'Rapporteur'},
-  {'civil': 'Loupe', 'undercover': 'Microscope'},
-  {'civil': 'Télescope', 'undercover': 'Jumelles'},
-  {'civil': 'Thermomètre', 'undercover': 'Baromètre'},
-  {'civil': 'Balance', 'undercover': 'Pèse-personne'},
-  {'civil': 'Chronomètre', 'undercover': 'Sablier'},
-  {'civil': 'Minuteure', 'undercover': 'Réveil'},
-  {'civil': 'Lampe de poche', 'undercover': 'Projecteur'},
-  {'civil': 'Briquet', 'undercover': 'Allumette'},
-  {'civil': 'Cendrier', 'undercover': 'Pipe'},
-  {'civil': 'Gourde', 'undercover': 'Thermos'},
-  {'civil': 'Biberon', 'undercover': 'Tétine'},
-  {'civil': 'Poussette', 'undercover': 'Launderette'},
-  {'civil': 'Berceau', 'undercover': 'Couffin'},
-  {'civil': 'Parasol', 'undercover': 'Parapluie'},
-  {'civil': 'Eventail', 'undercover': 'Ventilateur'},
-  {'civil': 'Valise', 'undercover': 'Sac de voyage'},
-  {'civil': 'Sacoche', 'undercover': 'Besace'},
-  {'civil': 'Cartable', 'undercover': 'Sac à dos'},
-
-  // --- Sports & Jeux (551 à 600) ---
-  {'civil': 'Ballon', 'undercover': 'Balle'},
-  {'civil': 'Filet', 'undercover': 'Ligne'},
-  {'civil': 'Raquette', 'undercover': 'Crosse'},
-  {'civil': 'Putter', 'undercover': 'Club de golf'},
-  {'civil': 'Batte', 'undercover': 'Masse'},
-  {'civil': 'Gant de boxe', 'undercover': 'Muffle'},
-  {'civil': 'Sifflet', 'undercover': 'Chronomètre'},
-  {'civil': 'Maillot', 'undercover': 'Chasuble'},
-  {'civil': 'Crampons', 'undercover': 'Baskets'},
-  {'civil': 'Protège-tibia', 'undercover': 'Genouillère'},
-  {'civil': 'Casque', 'undercover': 'Masque'},
-  {'civil': 'Tapis de sol', 'undercover': 'Matelas'},
-  {'civil': 'Haltère', 'undercover': 'Poids'},
-  {'civil': 'Corde à sauter', 'undercover': 'Élastique'},
-  {'civil': 'Trampoline', 'undercover': 'Balançoire'},
-  {'civil': 'Toboggan', 'undercover': 'Manège'},
-  {'civil': 'Skate', 'undercover': 'Longboard'},
-  {'civil': 'Trottinette', 'undercover': 'Draisienne'},
-  {'civil': 'Kayak', 'undercover': 'Canoë'},
-  {'civil': 'Pédalo', 'undercover': 'Paddle'},
-  {'civil': 'Planche de surf', 'undercover': 'Bodyboard'},
-  {'civil': 'Parachute', 'undercover': 'Parapente'},
-  {'civil': 'Deltaplane', 'undercover': 'ULM'},
-  {'civil': 'Montgolfière', 'undercover': 'Dirigeable'},
-  {'civil': 'Pétanque', 'undercover': 'Bowling'},
-  {'civil': 'Billard', 'undercover': 'Snooker'},
-  {'civil': 'Baby-foot', 'undercover': 'Air hockey'},
-  {'civil': 'Fléchette', 'undercover': 'Cible'},
-  {'civil': 'Cerf-volant', 'undercover': 'Frisbee'},
-  {'civil': 'Yoyo', 'undercover': 'Diabolo'},
-  {'civil': 'Rubik\'s Cube', 'undercover': 'Casse-tête'},
-  {'civil': 'Domino', 'undercover': 'Mahjong'},
-  {'civil': 'Labyrinthe', 'undercover': 'Casse-tête'},
-  {'civil': 'Toupies', 'undercover': 'Billes'},
-  {'civil': 'Dés', 'undercover': 'Jetons'},
-  {'civil': 'Cartes', 'undercover': 'Tarot'},
-  {'civil': 'Croupier', 'undercover': 'Arbitre'},
-  {'civil': 'Podium', 'undercover': 'Médaille'},
-  {'civil': 'Trophée', 'undercover': 'Coupe'},
-  {'civil': 'Championship', 'undercover': 'Tournoi'},
-  {'civil': 'Match', 'undercover': 'Entraînement'},
-  {'civil': 'Gagnant', 'undercover': 'Champion'},
-  {'civil': 'Perdant', 'undercover': 'Finaliste'},
-  {'civil': 'Supporter', 'undercover': 'Ultra'},
-  {'civil': 'Stade', 'undercover': 'Arène'},
-  {'civil': 'Gymnase', 'undercover': 'Salle de sport'},
-  {'civil': 'Vestiaire', 'undercover': 'Douche'},
-  {'civil': 'Ring', 'undercover': 'Tatami'},
-  {'civil': 'Piste', 'undercover': 'Circuit'},
-  {'civil': 'Piscine olympique', 'undercover': 'Bassin'},
-
-  // --- Aliments, Cuisine & Boissons (601 à 650) ---
-  {'civil': 'Limonade', 'undercover': 'Diabolo'},
-  {'civil': 'Sirop', 'undercover': 'Nectar'},
-  {'civil': 'Jus de pomme', 'undercover': 'Cidre'},
-  {'civil': 'Champagne', 'undercover': 'Prosecco'},
-  {'civil': 'Sangria', 'undercover': 'Spritz'},
-  {'civil': 'Mojito', 'undercover': 'Caïpirinha'},
-  {'civil': 'Margarita', 'undercover': 'Daiquiri'},
-  {'civil': 'Espresso', 'undercover': 'Cappuccino'},
-  {'civil': 'Chocolat chaud', 'undercover': 'Mochaccino'},
-  {'civil': 'Thé vert', 'undercover': 'Thé noir'},
-  {'civil': 'Infusion', 'undercover': 'Tisane'},
-  {'civil': 'Brioche', 'undercover': 'Bouton de pain'},
-  {'civil': 'Biscotte', 'undercover': 'Pain grillé'},
-  {'civil': 'Muffin', 'undercover': 'Cupcake'},
-  {'civil': 'Brownie', 'undercover': 'Cookie'},
-  {'civil': 'Éclair', 'undercover': 'Religieuse'},
-  {'civil': 'Mille-feuille', 'undercover': 'Paris-Brest'},
-  {'civil': 'Macaron', 'undercover': 'Meringue'},
-  {'civil': 'Waffle', 'undercover': 'Crêpe'},
-  {'civil': 'Compote', 'undercover': 'Purée'},
-  {'civil': 'Confiture', 'undercover': 'Marmelade'},
-  {'civil': 'Pâte à tartiner', 'undercover': 'Praliné'},
-  {'civil': 'Chocolat au lait', 'undercover': 'Chocolat noir'},
-  {'civil': 'Chocolat blanc', 'undercover': 'Pâte d\'amande'},
-  {'civil': 'Caramel au beurre salé', 'undercover': 'Nugat'},
-  {'civil': 'Chewing-gum', 'undercover': 'Bonbon'},
-  {'civil': 'Sucette', 'undercover': 'Esquimau'},
-  {'civil': 'Couscous', 'undercover': 'Tajine'},
-  {'civil': 'Paëlla', 'undercover': 'Risotto'},
-  {'civil': 'Ravioli', 'undercover': 'Tortellini'},
-  {'civil': 'Gnocchi', 'undercover': 'Polenta'},
-  {'civil': 'Lasagne', 'undercover': 'Hachis parmentier'},
-  {'civil': 'Gratin', 'undercover': 'Fondue'},
-  {'civil': 'Raclette', 'undercover': 'Tartiflette'},
-  {'civil': 'Omelette', 'undercover': 'Œufs brouillés'},
-  {'civil': 'Œuf au plat', 'undercover': 'Œuf poché'},
-  {'civil': 'Mayonnaise', 'undercover': 'Aioli'},
-  {'civil': 'Sauce béarnaise', 'undercover': 'Sauce hollandaise'},
-  {'civil': 'Sauce tomate', 'undercover': 'Pesto'},
-  {'civil': 'Huile de tournesol', 'undercover': 'Huile de colza'},
-  {'civil': 'Vinaigre balsamique', 'undercover': 'Vinaigre de cidre'},
-  {'civil': 'Olives vertes', 'undercover': 'Olives noires'},
-  {'civil': 'Câpres', 'undercover': 'Cornichons'},
-  {'civil': 'Foie gras', 'undercover': 'Pâté'},
-  {'civil': 'Terrine', 'undercover': 'Rillettes'},
-  {'civil': 'Saucisse', 'undercover': 'Merguez'},
-  {'civil': 'Boudin noir', 'undercover': 'Boudin blanc'},
-  {'civil': 'Lardons', 'undercover': 'Bacon'},
-  {'civil': 'Nuggets', 'undercover': 'Tenders'},
-  {'civil': 'Fish and chips', 'undercover': 'Beignet de crevettes'},
-
-  // --- Animaux & Nature (651 à 700) ---
-  {'civil': 'Guepard', 'undercover': 'Jaguar'},
-  {'civil': 'Puma', 'undercover': 'Lynx'},
-  {'civil': 'Hyène', 'undercover': 'Chacal'},
-  {'civil': 'Chien sauvage', 'undercover': 'Dingo'},
-  {'civil': 'Bison', 'undercover': 'Buffule'},
-  {'civil': 'Antilope', 'undercover': 'Gazelle'},
-  {'civil': 'Renne', 'undercover': 'Élan'},
-  {'civil': 'Cerf', 'undercover': 'Chevreuil'},
-  {'civil': 'Lama', 'undercover': 'Alpaga'},
-  {'civil': 'Chameau', 'undercover': 'Dromadaire'},
-  {'civil': 'Oryctérope', 'undercover': 'Pangolin'},
-  {'civil': 'Hérisson', 'undercover': 'Porc-épic'},
-  {'civil': 'Taupe', 'undercover': 'Musaraigne'},
-  {'civil': 'Loutre', 'undercover': 'Castor'},
-  {'civil': 'Phoque', 'undercover': 'Otaries'},
-  {'civil': 'Morse', 'undercover': 'Manatee'},
-  {'civil': 'Manchot', 'undercover': 'Pingouin'},
-  {'civil': 'Pélican', 'undercover': 'Cormoran'},
-  {'civil': 'Mouette', 'undercover': 'Goéland'},
-  {'civil': 'Héron', 'undercover': 'Cogne'},
-  {'civil': 'Colibri', 'undercover': 'Martinet'},
-  {'civil': 'Pic-vert', 'undercover': 'Toucan'},
-  {'civil': 'Perroquet', 'undercover': 'Cacatoès'},
-  {'civil': 'Rospignol', 'undercover': 'Rouge-gorge'},
-  {'civil': 'Corbeau', 'undercover': 'Corneille'},
-  {'civil': 'Pie', 'undercover': 'Geai'},
-  {'civil': 'Autruche', 'undercover': 'Émeu'},
-  {'civil': 'Cobra', 'undercover': 'Vipère'},
-  {'civil': 'Python', 'undercover': 'Boa'},
-  {'civil': 'Anakonda', 'undercover': 'Mamba'},
-  {'civil': 'Caméléon', 'undercover': 'Gecko'},
-  {'civil': 'Salamandre', 'undercover': 'Triton'},
-  {'civil': 'Trilobite', 'undercover': 'Ammonite'},
-  {'civil': 'Tyrannosaure', 'undercover': 'Vélociraptor'},
-  {'civil': 'Tricératops', 'undercover': 'Stégosaure'},
-  {'civil': 'Diplodocus', 'undercover': 'Brachiosaure'},
-  {'civil': 'Ptérodate', 'undercover': 'Ptéranodon'},
-  {'civil': 'Scorpion', 'undercover': 'Tarentule'},
-  {'civil': 'Mante religieuse', 'undercover': 'Sauterelle'},
-  {'civil': 'Cigale', 'undercover': 'Grillon'},
-  {'civil': 'Coccinelle', 'undercover': 'Scarabée'},
-  {'civil': 'Luciole', 'undercover': 'Vers luisant'},
-  {'civil': 'Bousier', 'undercover': 'Hanneton'},
-  {'civil': 'Moustique', 'undercover': 'Taon'},
-  {'civil': 'Chenille', 'undercover': 'Larve'},
-  {'civil': 'Escargot', 'undercover': 'Limace'},
-  {'civil': 'Anémone', 'undercover': 'Coral'},
-  {'civil': 'Méduse', 'undercover': 'Oursin'},
-  {'civil': 'Étoile de mer', 'undercover': 'Concombre de mer'},
-  {'civil': 'Homard', 'undercover': 'Langouste'},
-
-  // --- Culture, Médias & Divertissement (701 à 750) ---
-  {'civil': 'Netflix', 'undercover': 'Amazon Prime'},
-  {'civil': 'Disney+', 'undercover': 'HBO Max'},
-  {'civil': 'YouTube', 'undercover': 'Twitch'},
-  {'civil': 'TikTok', 'undercover': 'Instagram Reels'},
-  {'civil': 'Spotify', 'undercover': 'Deezer'},
-  {'civil': 'Apple Music', 'undercover': 'Tidal'},
-  {'civil': 'Facebook', 'undercover': 'Twitter (X)'},
-  {'civil': 'Snapchat', 'undercover': 'BeReal'},
-  {'civil': 'WhatsApp', 'undercover': 'Telegram'},
-  {'civil': 'Messenger', 'undercover': 'Signal'},
-  {'civil': 'LinkedIn', 'undercover': 'Viadeo'},
-  {'civil': 'Reddit', 'undercover': 'Discord'},
-  {'civil': 'Wikipedia', 'undercover': 'Encarta'},
-  {'civil': 'Google', 'undercover': 'Bing'},
-  {'civil': 'Yahoo', 'undercover': 'DuckDuckGo'},
-  {'civil': 'Amazon', 'undercover': 'eBay'},
-  {'civil': 'AliExpress', 'undercover': 'Temu'},
-  {'civil': 'Vinted', 'undercover': 'Leboncoin'},
-  {'civil': 'Uber Eats', 'undercover': 'Deliveroo'},
-  {'civil': 'Waze', 'undercover': 'Google Maps'},
-  {'civil': 'Shazam', 'undercover': 'SoundCloud'},
-  {'civil': 'Duolingo', 'undercover': 'Babbel'},
-  {'civil': 'Tinder', 'undercover': 'Bumble'},
-  {'civil': 'Hinge', 'undercover': 'Happn'},
-  {'civil': 'Canal+', 'undercover': 'TF1'},
-  {'civil': 'BFMTV', 'undercover': 'CNews'},
-  {'civil': 'France Télévisions', 'undercover': 'ARTE'},
-  {'civil': 'Radio', 'undercover': 'Podcast'},
-  {'civil': 'Journal', 'undercover': 'Magazine'},
-  {'civil': 'Gazette', 'undercover': 'Revue'},
-  {'civil': 'Roman policier', 'undercover': 'Thriller'},
-  {'civil': 'Science-fiction', 'undercover': 'Heroic Fantasy'},
-  {'civil': 'Comédie', 'undercover': 'Parodie'},
-  {'civil': 'Drame', 'undercover': 'Tragédie'},
-  {'civil': 'Choregraphie', 'undercover': 'Ballet'},
-  {'civil': 'Opéra', 'undercover': 'Comédie musicale'},
-  {'civil': 'Cirque', 'undercover': 'Cabaret'},
-  {'civil': 'Stand-up', 'undercover': 'One-man-show'},
-  {'civil': 'Théâtre de boulevard', 'undercover': 'Improvisation'},
-  {'civil': 'Marionnette', 'undercover': 'Ventriloque'},
-  {'civil': 'Festival', 'undercover': 'Salon'},
-  {'civil': 'Exposition', 'undercover': 'Vente aux enchères'},
-  {'civil': 'Galerie d\'art', 'undercover': 'Atelier'},
-  {'civil': 'Fresco', 'undercover': 'Graffiti'},
-  {'civil': 'Symphonie', 'undercover': 'Concerto'},
-  {'civil': 'Partition', 'undercover': 'Solfège'},
-  {'civil': 'Chef d\'orchestre', 'undercover': 'Compositeur'},
-  {'civil': 'Soprano', 'undercover': 'Tenor'},
-  {'civil': 'Chorale', 'undercover': 'Troupe'},
-  {'civil': 'Coulisses', 'undercover': 'Scène'},
-  // --- Lieux, Bâtiments & Environnement (751 à 800) ---
-  {'civil': 'Gratte-ciel', 'undercover': 'Tour'},
-  {'civil': 'Immeuble', 'undercover': 'Résidence'},
-  {'civil': 'Villa', 'undercover': 'Manoir'},
-  {'civil': 'Cabane', 'undercover': 'Chalet'},
-  {'civil': 'Tente', 'undercover': 'Yourte'},
-  {'civil': 'Igloo', 'undercover': 'Grotte'},
-  {'civil': 'Ferme', 'undercover': 'Ranch'},
-  {'civil': 'Moulins', 'undercover': 'Éolienne'},
-  {'civil': 'Phare', 'undercover': 'Balise'},
-  {'civil': 'Port', 'undercover': 'Marina'},
-  {'civil': 'Aérodrome', 'undercover': 'Héliport'},
-  {'civil': 'Péage', 'undercover': 'Borne'},
-  {'civil': 'Parking', 'undercover': 'Garages'},
-  {'civil': 'Carrefour', 'undercover': 'Rond-point'},
-  {'civil': 'Autoroute', 'undercover': 'Nationale'},
-  {'civil': 'Ruelle', 'undercover': 'Impasse'},
-  {'civil': 'Trottoir', 'undercover': 'Chaussée'},
-  {'civil': 'Passage piéton', 'undercover': 'Feu rouge'},
-  {'civil': 'Banc', 'undercover': 'Transat'},
-  {'civil': 'Fontaine', 'undercover': 'Bassin'},
-  {'civil': 'Statue', 'undercover': 'Buste'},
-  {'civil': 'Mémorial', 'undercover': 'Monument'},
-  {'civil': 'Mairie', 'undercover': 'Préfecture'},
-  {'civil': 'Ambassade', 'undercover': 'Consulat'},
-  {'civil': 'Palais de justice', 'undercover': 'Tribunal'},
-  {'civil': 'Caserne', 'undercover': 'Camp militaire'},
-  {'civil': 'Chantier', 'undercover': 'Mine'},
-  {'civil': 'Usine', 'undercover': 'Raffinerie'},
-  {'civil': 'Centrale nucléaire', 'undercover': 'Barra ge'},
-  {'civil': 'Boulangerie', 'undercover': 'Pâtisserie'},
-  {'civil': 'Boucherie', 'undercover': 'Poissonnerie'},
-  {'civil': 'Épicerie', 'undercover': 'Primeur'},
-  {'civil': 'Librairie', 'undercover': 'Bibliothèque'},
-  {'civil': 'Fleuriste', 'undercover': 'Pépinière'},
-  {'civil': 'Pharmacie', 'undercover': 'Parapharmacie'},
-  {'civil': 'Coiffeur', 'undercover': 'Barbier'},
-  {'civil': 'Institut de beauté', 'undercover': 'Spa'},
-  {'civil': 'Pressing', 'undercover': 'Laverie'},
-  {'civil': 'Bijouterie', 'undercover': 'Horlogerie'},
-  {'civil': 'Chocolaterie', 'undercover': 'Confiserie'},
-  {'civil': 'Cave à vin', 'undercover': 'Brasserie'},
-  {'civil': 'Fast-food', 'undercover': 'Food-truck'},
-  {'civil': 'Self-service', 'undercover': 'Cantine'},
-  {'civil': 'Auberge', 'undercover': 'Gîte'},
-  {'civil': 'Camping', 'undercover': 'Bungalow'},
-  {'civil': 'Refuge', 'undercover': 'Bivouac'},
-  {'civil': 'Parc national', 'undercover': 'Réserve naturelle'},
-  {'civil': 'Jardin botanique', 'undercover': 'Serre'},
-  {'civil': 'Labyrinthe végétal', 'undercover': 'Potager'},
-  {'civil': 'Verger', 'undercover': 'Vignoble'},
-
-  // --- Métiers, Statuts & Personnages (801 à 850) ---
-  {'civil': 'Boulanger', 'undercover': 'Pâtissier'},
-  {'civil': 'Cuisinier', 'undercover': 'Chef'},
-  {'civil': 'Plombier', 'undercover': 'Chauffagiste'},
-  {'civil': 'Électricien', 'undercover': 'Électronicien'},
-  {'civil': 'Maçon', 'undercover': 'Charpentier'},
-  {'civil': 'Peintre', 'undercover': 'Décorateur'},
-  {'civil': 'Menuisier', 'undercover': 'Ébéniste'},
-  {'civil': 'Serrurier', 'undercover': 'Horloger'},
-  {'civil': 'Cordonnier', 'undercover': 'Couturier'},
-  {'civil': 'Tailleur', 'undercover': 'Styliste'},
-  {'civil': 'Mannequin', 'undercover': 'Influenceur'},
-  {'civil': 'Coiffeur', 'undercover': 'Visagiste'},
-  {'civil': 'Esthéticienne', 'undercover': 'Masseuse'},
-  {'civil': 'Boucher', 'undercover': 'Charcutier'},
-  {'civil': 'Poissonneuse', 'undercover': 'Écailler'},
-  {'civil': 'Fleuriste', 'undercover': 'Horticulteur'},
-  {'civil': 'Vétérinaire', 'undercover': 'Zoologiste'},
-  {'civil': 'Médecin', 'undercover': 'Généraliste'},
-  {'civil': 'Dentiste', 'undercover': 'Orthodontiste'},
-  {'civil': 'Chirurgien', 'undercover': 'Anesthésiste'},
-  {'civil': 'Pédiatre', 'undercover': 'Pédopsychiatre'},
-  {'civil': 'Psychologue', 'undercover': 'Psychiatre'},
-  {'civil': 'Infirmier', 'undercover': 'Aide-soignant'},
-  {'civil': 'Kinésithérapeute', 'undercover': 'Ostéopathe'},
-  {'civil': 'Opticien', 'undercover': 'Ophtalmologue'},
-  {'civil': 'Pharmacien', 'undercover': 'Biologiste'},
-  {'civil': 'Professeur', 'undercover': 'Formateur'},
-  {'civil': 'Chercheur', 'undercover': 'Scientifique'},
-  {'civil': 'Avocat', 'undercover': 'Notaire'},
-  {'civil': 'Juge', 'undercover': 'Procureur'},
-  {'civil': 'Huissier', 'undercover': 'Expert'},
-  {'civil': 'Policier', 'undercover': 'Détective'},
-  {'civil': 'Agent secret', 'undercover': 'Espion'},
-  {'civil': 'Garde du corps', 'undercover': 'Vigile'},
-  {'civil': 'Pompier', 'undercover': 'Secouriste'},
-  {'civil': 'Militaire', 'undercover': 'Soldat'},
-  {'civil': 'Pilote', 'undercover': 'Co-pilote'},
-  {'civil': 'Steward', 'undercover': 'Hôtesse de l\'air'},
-  {'civil': 'Chauffeur', 'undercover': 'Conducteur'},
-  {'civil': 'Marin', 'undercover': 'Matelot'},
-  {'civil': 'Astronaute', 'undercover': 'Spationaute'},
-  {'civil': 'Journaliste', 'undercover': 'Reporter'},
-  {'civil': 'Présentateur', 'undercover': 'Animateur'},
-  {'civil': 'Photographe', 'undercover': 'Cameraman'},
-  {'civil': 'Comédien', 'undercover': 'Acteur'},
-  {'civil': 'Metteur en scène', 'undercover': 'Producteur'},
-  {'civil': 'Écrivain', 'undercover': 'Romancier'},
-  {'civil': 'Poète', 'undercover': 'Parolier'},
-  {'civil': 'Dessinateur', 'undercover': 'Illustrateur'},
-  {'civil': 'Sculpteur', 'undercover': 'Graveur'},
-
-  // --- Science, Espace & Matières (851 à 900) ---
-  {'civil': 'Atome', 'undercover': 'Molécule'},
-  {'civil': 'Électron', 'undercover': 'Proton'},
-  {'civil': 'Bactérie', 'undercover': 'Virus'},
-  {'civil': 'Microbe', 'undercover': 'Parasite'},
-  {'civil': 'Cellule', 'undercover': 'Tissu'},
-  {'civil': 'ADN', 'undercover': 'Gène'},
-  {'civil': 'Fer', 'undercover': 'Acier'},
-  {'civil': 'Cuivre', 'undercover': 'Bronze'},
-  {'civil': 'Or', 'undercover': 'Argent'},
-  {'civil': 'Platine', 'undercover': 'Titane'},
-  {'civil': 'Diamant', 'undercover': 'Rubis'},
-  {'civil': 'Émeraude', 'undercover': 'Saphir'},
-  {'civil': 'Cristal', 'undercover': 'Verre'},
-  {'civil': 'Marbre', 'undercover': 'Granite'},
-  {'civil': 'Argile', 'undercover': 'Céramique'},
-  {'civil': 'Plastique', 'undercover': 'Caoutchouc'},
-  {'civil': 'Coton', 'undercover': 'Laine'},
-  {'civil': 'Soie', 'undercover': 'Satin'},
-  {'civil': 'Cuir', 'undercover': 'Daim'},
-  {'civil': 'Papier', 'undercover': 'Carton'},
-  {'civil': 'Gravité', 'undercover': 'Apesanteur'},
-  {'civil': 'Magnétisme', 'undercover': 'Électricité'},
-  {'civil': 'Lumière', 'undercover': 'Laser'},
-  {'civil': 'Infrarouge', 'undercover': 'Ultraviolet'},
-  {'civil': 'Rayon X', 'undercover': 'Radioactivité'},
-  {'civil': 'Énergie solaire', 'undercover': 'Énergie éolienne'},
-  {'civil': 'Télescope', 'undercover': 'Microscope'},
-  {'civil': 'Laboratoire', 'undercover': 'Burette'},
-  {'civil': 'Éprouvette', 'undercover': 'Pipette'},
-  {'civil': 'Lentille', 'undercover': 'Prisme'},
-  {'civil': 'Planète', 'undercover': 'Exoplanète'},
-  {'civil': 'Astéroïde', 'undercover': 'Météorite'},
-  {'civil': 'Comète', 'undercover': 'Étoile filante'},
-  {'civil': 'Galaxie', 'undercover': 'Nébuleuse'},
-  {'civil': 'Supernova', 'undercover': 'Trou noir'},
-  {'civil': 'Fusee', 'undercover': 'Navette spetiale'},
-  {'civil': 'Satellite', 'undercover': 'Sonde'},
-  {'civil': 'Rover', 'undercover': 'Robot spatial'},
-  {'civil': 'Station spatiale', 'undercover': 'Base lunaire'},
-  {'civil': 'Éclipse solaire', 'undercover': 'Éclipse lunaire'},
-  {'civil': 'Aurore boréale', 'undercover': 'Arc-en-ciel'},
-  {'civil': 'Volcan', 'undercover': 'Magma'},
-  {'civil': 'Séisme', 'undercover': 'Tsunami'},
-  {'civil': 'Tornade', 'undercover': 'Ouragan'},
-  {'civil': 'Cyclone', 'undercover': 'Typhon'},
-  {'civil': 'Avalanche', 'undercover': 'Glissement de terrain'},
-  {'civil': 'Canicule', 'undercover': 'Sécheresse'},
-  {'civil': 'Inondation', 'undercover': 'Crue'},
-  {'civil': 'Brouillard', 'undercover': 'Smog'},
-  {'civil': 'Givre', 'undercover': 'Grêle'},
-
-  // --- Objets Divers, Événements & Mixte (901 à 1000) ---
-  {'civil': 'Anniversaire', 'undercover': 'Jubilé'},
-  {'civil': 'Mariage', 'undercover': 'Fiançailles'},
-  {'civil': 'Baptême', 'undercover': 'Communion'},
-  {'civil': 'Carnaval', 'undercover': 'Mardi Gras'},
-  {'civil': 'Halloween', 'undercover': 'Toussaint'},
-  {'civil': 'Noël', 'undercover': 'Réveillon'},
-  {'civil': 'Pâques', 'undercover': 'Pentecôte'},
-  {'civil': 'Fête nationale', 'undercover': 'Défilé'},
-  {'civil': 'Feu d\'artifice', 'undercover': 'Pétard'},
-  {'civil': 'Cadeau', 'undercover': 'Offrande'},
-  {'civil': 'Gâteau', 'undercover': 'Pièce montée'},
-  {'civil': 'Bougie', 'undercover': 'Étincelle'},
-  {'civil': 'Confetti', 'undercover': 'Serpentin'},
-  {'civil': 'Ballon de baudruche', 'undercover': 'Lanterne'},
-  {'civil': 'Masque', 'undercover': 'Loup'},
-  {'civil': 'Déguisement', 'undercover': 'Costume'},
-  {'civil': 'Bal costumé', 'undercover': 'Masquerade'},
-  {'civil': 'Tombola', 'undercover': 'Loterie'},
-  {'civil': 'Bingo', 'undercover': 'Loto'},
-  {'civil': 'Billet', 'undercover': 'Ticket'},
-  {'civil': 'Invitation', 'undercover': 'Faire-part'},
-  {'civil': 'Enveloppe', 'undercover': 'Lettre'},
-  {'civil': 'Timbre', 'undercover': 'Tampon'},
-  {'civil': 'Colis', 'undercover': 'Paquet'},
-  {'civil': 'Carton', 'undercover': 'Boîte'},
-  {'civil': 'Sachet', 'undercover': 'Pochette'},
-  {'civil': 'Bouteille', 'undercover': 'Flacon'},
-  {'civil': 'Canette', 'undercover': 'Brique'},
-  {'civil': 'Bocal', 'undercover': 'Conserve'},
-  {'civil': 'Bouchon', 'undercover': 'Capsule'},
-  {'civil': 'Décapsuleur', 'undercover': 'Tire-bouchon'},
-  {'civil': 'Ouvre-boîte', 'undercover': 'Couteau suisse'},
-  {'civil': 'Briquet', 'undercover': 'Allume-gaz'},
-  {'civil': 'Cendrier', 'undercover': 'Pipe'},
-  {'civil': 'Cigarette', 'undercover': 'Cigare'},
-  {'civil': 'Vapoteuse', 'undercover': 'Chicha'},
-  {'civil': 'Valise', 'undercover': 'Malle'},
-  {'civil': 'Cadenas', 'undercover': 'Antivol'},
-  {'civil': 'Clé', 'undercover': 'Pass'},
-  {'civil': 'Sifflet', 'undercover': 'Sirène'},
-  {'civil': 'Drapeau', 'undercover': 'Fanion'},
-  {'civil': 'Pancarte', 'undercover': 'Panneau'},
-  {'civil': 'Affiche', 'undercover': 'Poster'},
-  {'civil': 'Cadre', 'undercover': 'Tableau'},
-  {'civil': 'Statue', 'undercover': 'Figurine'},
-  {'civil': 'Peluche', 'undercover': 'Doudou'},
-  {'civil': 'Marionnette', 'undercover': 'Mannequin'},
-  {'civil': 'Squelette', 'undercover': 'Moulage'},
-  {'civil': 'Trophée', 'undercover': 'Médaille'},
-  {'civil': 'Couronne', 'undercover': 'Diadème'},
-  {'civil': 'Sceptre', 'undercover': 'Bâton'},
-  {'civil': 'Trône', 'undercover': 'Fauteuil'},
-  {'civil': 'Tapis rouge', 'undercover': 'Passerelle'},
-  {'civil': 'Projecteur', 'undercover': 'Spot'},
-  {'civil': 'Scène', 'undercover': 'Estrade'},
-  {'civil': 'Rideau', 'undercover': 'Voilage'},
-  {'civil': 'Coulisses', 'undercover': 'Loge'},
-  {'civil': 'Caméra', 'undercover': 'Appareil photo'},
-  {'civil': 'Objectif', 'undercover': 'Filtre'},
-  {'civil': 'Pellicule', 'undercover': 'Carte SD'},
-  {'civil': 'Album photo', 'undercover': 'Cadre numérique'},
-  {'civil': 'Journée', 'undercover': 'Semaine'},
-  {'civil': 'Mois', 'undercover': 'Année'},
-  {'civil': 'Saison', 'undercover': 'Trimestre'},
-  {'civil': 'Siècle', 'undercover': 'Millénaire'},
-  {'civil': 'Hier', 'undercover': 'Aujourd\'hui'},
-  {'civil': 'Demain', 'undercover': 'Futur'},
-  {'civil': 'Matin', 'undercover': 'Aurore'},
-  {'civil': 'Midi', 'undercover': 'Aprem'},
-  {'civil': 'Soir', 'undercover': 'Crépuscule'},
-  {'civil': 'Nuit', 'undercover': 'Minuit'},
-  {'civil': 'Aube', 'undercover': 'Aurore'},
-  {'civil': 'Chaleur', 'undercover': 'Canicule'},
-  {'civil': 'Froid', 'undercover': 'Gelade'},
-  {'civil': 'Vent', 'undercover': 'Bise'},
-  {'civil': 'Brouillard', 'undercover': 'Brume'},
-  {'civil': 'Rosée', 'undercover': 'Givre'},
-  {'civil': 'Temps', 'undercover': 'Météo'},
-  {'civil': 'Climat', 'undercover': 'Saison'},
-  {'civil': 'Ombre', 'undercover': 'Pénombre'},
-  {'civil': 'Soleil', 'undercover': 'Rayon'},
-  {'civil': 'Lumière', 'undercover': 'Clarté'},
-  {'civil': 'Éclair', 'undercover': 'Foudre'},
-  {'civil': 'Tonnerre', 'undercover': 'Fracas'},
-  {'civil': 'Goutte', 'undercover': 'Averse'},
-  {'civil': 'Flocon', 'undercover': 'Bise'},
-  {'civil': 'Glaçon', 'undercover': 'Sorbet'},
-  {'civil': 'Vague', 'undercover': 'Houle'},
-  {'civil': 'Marée haute', 'undercover': 'Marée basse'},
-  {'civil': 'Écume', 'undercover': 'Mousse'},
-  {'civil': 'Sable', 'undercover': 'Gravier'},
-  {'civil': 'Galet', 'undercover': 'Rocher'},
-  {'civil': 'Falaise', 'undercover': 'Récif'},
-  {'civil': 'Île', 'undercover': 'Isolat'},
-  {'civil': 'Fôret', 'undercover': 'Bois'},
-  {'civil': 'Champs', 'undercover': 'Prairie'},
-  {'civil': 'Jardin', 'undercover': 'Parc'},
-  {'civil': 'Fleur', 'undercover': 'Pétale'},
-  {'civil': 'Arbre', 'undercover': 'Arbuste'},
-  {'civil': 'Feuille', 'undercover': 'Branche'},
+final List<UndercoverPair> _fallbackPairs = [
+  UndercoverPair(id: 'fb_u1', civil: 'Café', undercover: 'Thé'),
+  UndercoverPair(id: 'fb_u2', civil: 'Bière', undercover: 'Vin'),
+  UndercoverPair(id: 'fb_u3', civil: 'Burger', undercover: 'Pizza'),
+  UndercoverPair(id: 'fb_u4', civil: 'Chien', undercover: 'Chat'),
 ];
 
-// Fonction utilitaire globale pour générer une partie
-List<UndercoverPlayer> generateGamePlayers(List<String> playerNames, int undercoverCount) {
-  List<UndercoverPlayer> gamePlayers = playerNames.map((name) => UndercoverPlayer(name: name)).toList();
-  gamePlayers.shuffle();
+// Défis si les CIVILS perdent
+final List<String> _civilsLoseChallenges = [
+  "Les Civils doivent applaudir les Undercovers pendant 20 secondes sans rigoler.",
+  "Chaque Civil doit faire un compliment ultra exagéré aux Undercovers.",
+  "Les Civils parlent en chuchotant jusqu'à la prochaine partie !",
+  "Les Civils avouent comment ils se sont fait avoir et désignent le plus naïf.",
+  "Les Civils font 10 squats chacun en remerciant les Undercovers.",
+  "Les Civils doivent s'incliner devant les Undercovers comme devant la royauté.",
+  "Chaque Civil doit dire 'Je suis désolé d'avoir douté de ton génie' à un Undercover.",
+  "Les Civils n'ont plus le droit de dire 'Oui' ni 'Non' pendant 5 minutes.",
+  "Les Civils doivent chanter 'Joyeux Anniversaire' aux Undercovers en chœur.",
+  "Chaque Civil fait une révérence théâtrale aux gagnants.",
+  "Les Civils doivent parler avec un accent étranger au choix jusqu'à la prochaine manche.",
+  "Chaque Civil doit faire 5 pompes (ou boire 3 gorgées).",
+  "Les Civils doivent garder un sourire figé pendant 30 secondes sans cligner des yeux.",
+  "Les Civils lèvent leur verre et portent un toast officiel au talent des Undercovers.",
+  "Chaque Civil doit avouer son plus gros fail de la soirée.",
+  "Les Civils doivent mimer une défaite dramatique au ralenti pendant 10 secondes.",
+  "Chaque Civil doit échanger sa place avec le joueur à sa gauche.",
+  "Les Civils doivent tenir une jambe en l'air pendant 20 secondes.",
+  "Les Civils n'ont plus le droit d'utiliser leurs prénoms pendant 1 tour : ils s'appellent 'Chef'.",
+  "Chaque Civil doit faire un high-five respectueux à chaque Undercover.",
+  "Les Civils doivent raconter en 1 phrase pourquoi ils étaient persuadés de gagner.",
+  "Chaque Civil doit faire une grimace photo-finish et la tenir 10 secondes.",
+  "Les Civils doivent réciter l'alphabet à l'envers (les 10 dernières lettres) en équipe.",
+  "Chaque Civil doit imiter un chat triste pendant 10 secondes.",
+  "Les Civils doivent tapoter le sommet de leur tête en se frottant le ventre pendant 15 secondes.",
+  "Chaque Civil doit donner un surnom ridicule au groupe des Civils.",
+  "Les Civils doivent rester totalement immobiles comme des statues pendant 25 secondes.",
+  "Chaque Civil doit faire un compliment sincère à la personne en face de lui.",
+  "Les Civils doivent se mettre à l'envers sur leur chaise pendant 1 minute.",
+  "Chaque Civil doit chanter le refrain d'une chanson enfantine.",
+  "Les Civils doivent faire la ola pour célébrer la victoire des Undercovers.",
+  "Chaque Civil doit dire 'Je me suis fait berner' avec une voix de robot.",
+  "Les Civils doivent taper 10 fois dans leurs mains en rythme avant de boire.",
+  "Chaque Civil doit boire sa prochaine gorgée avec la main non dominante.",
+  "Les Civils doivent garder les bras croisés jusqu'au début de la prochaine manche.",
+  "Chaque Civil doit imiter son propre rire de façon ultra exagérée.",
+  "Les Civils doivent remercier les Undercovers pour cette 'leçon de vie'.",
+  "Chaque Civil doit dire un mot compliqué qui décrit sa défaite.",
+  "Les Civils doivent faire un air de chien battu pendant 15 secondes.",
+  "Chaque Civil doit toucher son nez avec son coude (ou essayer sérieusement).",
+  "Les Civils doivent se lever et s'asseoir 5 fois de suite en silence.",
+  "Chaque Civil doit avouer quel joueur il soupçonnait à tort depuis le début.",
+  "Les Civils doivent applaudir avec un seul doigt pendant 10 secondes.",
+  "Chaque Civil doit parler en rimes pendant sa prochaine phrase.",
+  "Les Civils doivent tenir la chaise comme si elle allait s'envoler pendant 15 secondes.",
+  "Chaque Civil doit faire un clin d'œil séducteur à un Undercover.",
+  "Les Civils doivent compter jusqu'à 10 en chœur, mais en chuchotant.",
+  "Chaque Civil doit faire un mini discours d'excuse de 10 secondes.",
+  "Les Civils doivent lever les deux mains en l'air pendant 20 secondes.",
+  "Chaque Civil doit imiter le cri de la poule pour assumer sa défaite.",
+  "Les Civils doivent faire un 'check' secret inventé sur le moment avec les Undercovers.",
+  "Chaque Civil doit citer 3 qualités qu'il admire chez les Undercovers.",
+  "Les Civils doivent garder la bouche fermée et fredonner 'Marseillaise' pendant 10 secondes.",
+  "Chaque Civil doit faire semblant de pleurer comme dans une télénovela.",
+  "Les Civils doivent se serrer la main entre perdants en disant 'On fera mieux la prochaine fois'.",
+  "Chaque Civil doit faire 15 secondes de chaise contre le mur.",
+  "Les Civils doivent applaudir en rythme avec leurs pieds pendant 10 secondes.",
+  "Chaque Civil doit dire une phrase entièrement en anglais (même approximatif).",
+  "Les Civils doivent se mettre d'accord pour élire le 'MVP de la naïveté' parmi eux.",
+  "Chaque Civil doit imiter une statue de la Liberté pendant 15 secondes.",
+  "Les Civils doivent pousser un long soupir dramatique tous en même temps.",
+  "Chaque Civil doit faire tourner ses pouces dans le sens inverse l'un de l'autre.",
+  "Les Civils doivent dire 'Bravo maître' à chaque fois qu'un Undercover parle pendant 2 minutes.",
+  "Chaque Civil doit raconter sa pire excuse pour être arrivé en retard.",
+  "Les Civils doivent chanter une berceuse de 5 secondes pour les Undercovers.",
+  "Chaque Civil doit garder ses lunettes (ou en mimer) façon détective raté.",
+  "Les Civils doivent faire 5 tours sur eux-mêmes (doucement) !",
+  "Chaque Civil doit imiter une vache ou un mouton au choix.",
+  "Les Civils doivent faire une salutation militaire aux Undercovers.",
+  "Chaque Civil doit dire la couleur de ses chaussettes ou avouer qu'il n'en porte pas.",
+  "Les Civils doivent tapoter doucement la table façon tambour de défaite.",
+  "Chaque Civil doit dire 'J'ai tout compris... mais trop tard.'",
+  "Les Civils doivent pointer du doigt le joueur qui s'est fait le plus manipuler.",
+  "Chaque Civil doit faire 10 secondes de danse de la défaite.",
+  "Les Civils doivent garder les coudes collés au corps pendant 1 minute.",
+  "Chaque Civil doit avouer son plus gros mensonge innocent de la semaine.",
+  "Les Civils doivent applaudir les Undercovers sans faire aucun bruit.",
+  "Chaque Civil doit mimer un photographe qui immortalise les gagnants.",
+  "Les Civils doivent dire à l'unisson : 'On a rien vu venir !'",
+  "Chaque Civil doit faire semblant de nager la brasse pendant 10 secondes.",
+  "Les Civils doivent tenir leur verre avec les deux mains comme un bébé pendant 2 minutes.",
+  "Chaque Civil doit choisir un animal qui représente sa prestation de détective.",
+  "Les Civils doivent chanter la gamme musicale du grave à l'aigu.",
+  "Chaque Civil doit faire un compliment sur la coupe de cheveux d'un Undercover.",
+  "Les Civils doivent regarder le plafond pendant 15 secondes en réfléchissant à leurs erreurs.",
+  "Chaque Civil doit faire une voix de narrateur de documentaire pour résumer la partie.",
+  "Les Civils doivent s'auto-décerner un applaudissement d'encouragement.",
+  "Chaque Civil doit dire quel plat il rêverait de manger là tout de suite.",
+  "Les Civils doivent secouer la tête en rythme pendant 10 secondes.",
+  "Chaque Civil doit faire semblant de signer un autographe dans les airs.",
+  "Les Civils doivent dire 3 fois très vite : 'Un Undercover très couvert'.",
+  "Chaque Civil doit imiter un pingouin qui marche sur la glace pendant 10 secondes.",
+  "Les Civils doivent poser leurs mains sur la table et ne plus les bouger pendant 20 secondes.",
+  "Chaque Civil doit faire un cœur avec ses doigts à l'équipe gagnante.",
+  "Les Civils doivent imiter le bruit d'une sirène de police qui arrive trop tard.",
+  "Chaque Civil doit raconter une blague nulle (si personne ne rit, c'est réussi !).",
+  "Les Civils doivent dire 'On demande une revanche !' tous en même temps.",
+  "Chaque Civil doit garder les yeux fermés pendant 15 secondes.",
+  "Les Civils doivent faire une pose de super-héros blessé.",
+  "Chaque Civil doit applaudir la meilleure phrase bluffée par un Undercover.",
+];
 
-  final randomPair = wordPairs[Random().nextInt(wordPairs.length)];
+// Défis si les UNDERCOVERS perdent
+final List<String> _undercoversLoseChallenges = [
+  "Les Undercovers doivent imiter une poule pendant 15 secondes.",
+  "Les Undercovers servent à boire aux Civils avant la prochaine manche.",
+  "Chaque Undercover doit raconter une anecdote gênante.",
+  "Les Undercovers font 10 squats chacun.",
+  "Les Undercovers parlent avec un accent étranger jusqu'à la prochaine partie.",
+  "Chaque Undercover doit expliquer où il s'est trahi pendant le débat.",
+  "Les Undercovers doivent faire une révérence d'excuse aux Civils.",
+  "Chaque Undercover doit avouer son plus gros mensonge récent.",
+  "Les Undercovers n'ont plus le droit de mentir pendant les 5 prochaines minutes.",
+  "Chaque Undercover doit faire 5 pompes (ou 10 jumping jacks).",
+  "Les Undercovers doivent chanter 'On est grillés' sur un air de leur choix.",
+  "Chaque Undercover doit donner son téléphone à un Civil pour qu'il choisisse un fond d'écran (ou boire).",
+  "Les Undercovers doivent rester debout pendant les 2 prochaines minutes.",
+  "Chaque Undercover doit imiter le cri d'un animal choisi par les Civils.",
+  "Les Undercovers doivent applaudir les Civils en disant 'Bien joué Sherlock !'",
+  "Chaque Undercover doit révéler le mot qu'il pensait être celui des Civils.",
+  "Les Undercovers doivent garder les mains derrière le dos pendant 1 minute.",
+  "Chaque Undercover doit faire un compliment sincère à celui qui l'a démasqué.",
+  "Les Undercovers doivent parler en voix très aiguë pendant 30 secondes.",
+  "Chaque Undercover doit faire une grimace tenue pendant 10 secondes.",
+  "Les Undercovers doivent ranger les verres vides de la table.",
+  "Chaque Undercover doit citer 3 de ses pires défauts.",
+  "Les Undercovers doivent imiter un robot en panne pendant 15 secondes.",
+  "Chaque Undercover doit faire le tour de la table en marchant comme un crabe.",
+  "Les Undercovers doivent tenir en équilibre sur un pied pendant 25 secondes.",
+  "Chaque Undercover doit improviser un rap de 4 lignes sur son échec.",
+  "Les Undercovers doivent dire 'Je promets de ne plus être suspect' 3 fois.",
+  "Chaque Undercover doit montrer la dernière photo de sa galerie (sauf photo intime).",
+  "Les Undercovers doivent chuchoter toutes leurs phrases jusqu'à la prochaine partie.",
+  "Chaque Undercover doit imiter une célébrité choisie par le groupe.",
+  "Les Undercovers doivent faire 20 secondes de planche.",
+  "Chaque Undercover doit laisser les Civils lui inventer un surnom pour la soirée.",
+  "Les Undercovers doivent boire leur prochaine gorgée sans utiliser leurs mains (ou avec la main faible).",
+  "Chaque Undercover doit avouer son plus grand guilty pleasure musical.",
+  "Les Undercovers doivent mimer un espion qui se fait attraper par des lasers.",
+  "Chaque Undercover doit dire à voix haute ce qu'il a vraiment pensé du mot secret.",
+  "Les Undercovers doivent rester silencieux pendant 1 minute entière.",
+  "Chaque Undercover doit faire un wink/clin d'œil dramatique à chaque Civil.",
+  "Les Undercovers doivent compter jusqu'à 20 en sautant à chaque chiffre pair.",
+  "Chaque Undercover doit imiter une alarme de voiture pendant 10 secondes.",
+  "Les Undercovers doivent poser pour une 'photo de garde à vue' (mimée).",
+  "Chaque Undercover doit avouer quelle a été sa pire excuse pour sécher un événement.",
+  "Les Undercovers doivent applaudir les mains au-dessus de la tête pendant 15 secondes.",
+  "Chaque Undercover doit parler au ralenti pendant sa prochaine phrase.",
+  "Les Undercovers doivent faire 10 secondes de moonwalk (ou essayer).",
+  "Chaque Undercover doit donner 3 compliments à la personne à sa droite.",
+  "Les Undercovers doivent toucher leurs orteils pendant 15 secondes sans plier les genoux.",
+  "Chaque Undercover doit imiter le rire d'un méchant de film.",
+  "Les Undercovers doivent se frapper la poitrine en disant 'C'était moi !'",
+  "Chaque Undercover doit dire le nom de son crush d'enfance.",
+  "Les Undercovers doivent jouer les serveurs pour remplir les verres d'eau de la table.",
+  "Chaque Undercover doit faire une imitation de dinosaure pendant 10 secondes.",
+  "Les Undercovers doivent réciter une comptine avec un air très sérieux.",
+  "Chaque Undercover doit expliquer sa stratégie secrète en 2 phrases.",
+  "Les Undercovers doivent faire 10 cercles avec les bras tendus.",
+  "Chaque Undercover doit dire un mot en verlan dans chacune de ses 3 prochaines phrases.",
+  "Les Undercovers doivent garder les yeux écarquillés pendant 15 secondes.",
+  "Chaque Undercover doit faire un salut d'honneur au Civil qui a lancé le bon vote.",
+  "Les Undercovers doivent imiter un commentateur sportif qui décrit leur propre défaite.",
+  "Chaque Undercover doit boire 2 gorgées à la santé des détectives.",
+  "Les Undercovers doivent chanter un duo improvisé sur l'air de 'Frère Jacques'.",
+  "Chaque Undercover doit mimer qu'il est menotté pendant 30 secondes.",
+  "Les Undercovers doivent avouer s'ils ont paniqué dès le premier tour.",
+  "Chaque Undercover doit faire 5 talons-fesses très rapides.",
+  "Les Undercovers doivent parler avec une voix très grave façon bande-annonce.",
+  "Chaque Undercover doit citer un film dans lequel il serait un horrible espion.",
+  "Les Undercovers doivent tenir leurs oreilles en même temps pendant 20 secondes.",
+  "Chaque Undercover doit faire une blague (ou lire un jeu de mots nul).",
+  "Les Undercovers doivent lever les bras en l'air et dire 'Je me rends !'",
+  "Chaque Undercover doit imiter une mouche qui tourne autour de la table.",
+  "Les Undercovers doivent tapoter sur la table en rythme pour les Civils.",
+  "Chaque Undercover doit avouer son plus gros achat inutile récent.",
+  "Les Undercovers doivent marcher en arrière sur 3 pas en s'excusant.",
+  "Chaque Undercover doit faire une mimique de surprise totale.",
+  "Les Undercovers doivent rester debout sur la pointe des pieds pendant 15 secondes.",
+  "Chaque Undercover doit remercier les Civils de l'avoir 'libéré de son mensonge'.",
+  "Les Undercovers doivent dire 'Je suis un piètre imposteur' en souriant.",
+  "Chaque Undercover doit mimer qu'il joue de la guitare électrique pendant 10 secondes.",
+  "Les Undercovers doivent faire la chorégraphie de la Macarena (au moins le refrain).",
+  "Chaque Undercover doit avouer quelle personne il a essayé d'accuser à sa place.",
+  "Les Undercovers doivent respirer fort comme Dark Vador pendant 15 secondes.",
+  "Chaque Undercover doit faire une danse improvisée de 10 secondes.",
+  "Les Undercovers doivent secouer leurs mains comme s'ils sortaient de l'eau.",
+  "Chaque Undercover doit citer 3 excuses bidons qu'il aurait pu sortir.",
+  "Les Undercovers doivent faire une pose de mannequin triste.",
+  "Chaque Undercover doit épeler son prénom à l'envers.",
+  "Les Undercovers doivent faire une vague mexicaine de la honte.",
+  "Chaque Undercover doit mimer qu'il ouvre un coffre-fort ultra protégé.",
+  "Les Undercovers doivent dire 3 fois vite : 'Je suis un agent très peu discret'.",
+  "Chaque Undercover doit avouer la dernière recherche embarrassante sur son téléphone.",
+  "Les Undercovers doivent garder le menton levé fièrement pendant 15 secondes.",
+  "Chaque Undercover doit faire un bruit de laser de science-fiction.",
+  "Les Undercovers doivent demander gentiment la permission de s'asseoir.",
+  "Chaque Undercover doit mimer qu'il est pris en flagrant délit par un projecteur.",
+  "Les Undercovers doivent faire un check de respect avec le vainqueur de la manche.",
+  "Chaque Undercover doit résumer son échec en 3 mots exactement.",
+  "Les Undercovers doivent faire 10 secondes de silence religieux.",
+  "Chaque Undercover doit imiter un chef d'orchestre pendant 10 secondes.",
+  "Les Undercovers doivent jurer qu'ils feront mieux la prochaine fois.",
+  "Chaque Undercover doit choisir le premier joueur qui commencera la manche suivante.",
+];
+
+Future<List<UndercoverPair>> _loadWordPairs() async {
+  const jsonUrl =
+      'https://raw.githubusercontent.com/juliendalle74-design/FiestaBox/refs/heads/main/data/undercover.json';
+  final prefs = await SharedPreferences.getInstance();
+  String? rawJson;
+
+  try {
+    final res = await http.get(Uri.parse(jsonUrl)).timeout(const Duration(seconds: 6));
+    if (res.statusCode == 200) {
+      rawJson = res.body;
+      await prefs.setString('cache_undercover', rawJson);
+    }
+  } catch (_) {
+    rawJson = prefs.getString('cache_undercover');
+  }
+
+  if (rawJson != null) {
+    final decoded = jsonDecode(rawJson) as Map<String, dynamic>;
+    final rawPairs = (decoded['paires'] as List? ?? []).whereType();
+    final pairs = rawPairs
+        .map((e) => UndercoverPair.fromJson(Map<String, dynamic>.from(e)))
+        .where((p) => p.civil.isNotEmpty && p.undercover.isNotEmpty)
+        .toList();
+    if (pairs.isNotEmpty) return pairs;
+  }
+
+  return List.from(_fallbackPairs);
+}
+
+Future<List<UndercoverPlayer>> generateGamePlayers(
+  List<String> playerNames,
+  int undercoverCount,
+) async {
+  final pairs = await _loadWordPairs();
+  final prefs = await SharedPreferences.getInstance();
+  const seenKey = 'seen_undercover_pairs';
+  final seen = prefs.getStringList(seenKey) ?? [];
+
+  var available = pairs.where((p) => !seen.contains(p.id)).toList();
+  if (available.isEmpty) {
+    await prefs.remove(seenKey);
+    seen.clear();
+    available = List.from(pairs);
+  }
+
+  final randomPair = available[Random().nextInt(available.length)];
+  seen.add(randomPair.id);
+  await prefs.setStringList(seenKey, seen);
+
+  final gamePlayers = playerNames.map((name) => UndercoverPlayer(name: name)).toList();
+  gamePlayers.shuffle();
 
   for (int i = 0; i < gamePlayers.length; i++) {
     if (i < undercoverCount) {
       gamePlayers[i].role = 'Undercover';
-      gamePlayers[i].secretWord = randomPair['undercover']!;
+      gamePlayers[i].secretWord = randomPair.undercover;
     } else {
       gamePlayers[i].role = 'Civil';
-      gamePlayers[i].secretWord = randomPair['civil']!;
+      gamePlayers[i].secretWord = randomPair.civil;
     }
   }
 
@@ -1088,31 +366,61 @@ class UndercoverSetupScreen extends StatefulWidget {
 }
 
 class _UndercoverSetupScreenState extends State<UndercoverSetupScreen> {
-  late List<String> _players;
+  final List<String> _players = [];
   final TextEditingController _controller = TextEditingController();
+  SeasonConfig _season = SeasonManager.getCurrentSeason();
   int _undercoverCount = 1;
+  int? _debateSeconds = 60; // null = Illimité
+  bool _isLoadingPlayers = true;
+  bool _isStarting = false;
 
   @override
   void initState() {
     super.initState();
-    _players = widget.initialPlayers != null ? List.from(widget.initialPlayers!) : [];
+    _init();
   }
 
-  void _addPlayer() {
-    if (_controller.text.trim().isNotEmpty) {
+  Future<void> _init() async {
+    final season = await _loadCurrentSeason();
+    final saved = widget.initialPlayers ?? await _UndercoverSavedPlayers.load();
+    if (!mounted) return;
+    setState(() {
+      _season = season;
+      _players.addAll(saved);
+      _isLoadingPlayers = false;
+    });
+  }
+
+  Future<void> _addPlayer() async {
+    final name = _controller.text.trim();
+    if (name.isNotEmpty && !_players.contains(name)) {
       setState(() {
-        _players.add(_controller.text.trim());
+        _players.add(name);
         _controller.clear();
       });
+      await _UndercoverSavedPlayers.save(_players);
     }
   }
 
-  void _startGame() {
+  Future<void> _removePlayer(int index) async {
+    setState(() => _players.removeAt(index));
+    await _UndercoverSavedPlayers.save(_players);
+  }
+
+  Future<void> _clearAllPlayers() async {
+    setState(() => _players.clear());
+    await _UndercoverSavedPlayers.save(_players);
+  }
+
+  Future<void> _startGame() async {
+    if (_isStarting) return;
     if (_players.length < 3) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Il faut au moins 3 joueurs pour jouer à Undercover !'),
-          backgroundColor: Color(0xFFFF2A75),
+        SnackBar(
+          content: const Text('Il faut au moins 3 joueurs pour jouer à Undercover !'),
+          backgroundColor: _season.primary,
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         ),
       );
       return;
@@ -1120,23 +428,31 @@ class _UndercoverSetupScreenState extends State<UndercoverSetupScreen> {
 
     if (_undercoverCount >= _players.length) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Il doit y avoir au moins autant de Civils que d\'Undercovers !'),
-          backgroundColor: Color(0xFFFF2A75),
+        SnackBar(
+          content: const Text('Il doit y avoir au moins autant de Civils que d\'Undercovers !'),
+          backgroundColor: const Color(0xFFFF2A75),
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         ),
       );
       return;
     }
 
-    List<UndercoverPlayer> gamePlayers = generateGamePlayers(_players, _undercoverCount);
+    setState(() => _isStarting = true);
+    await _UndercoverSavedPlayers.save(_players);
+    final gamePlayers = await generateGamePlayers(_players, _undercoverCount);
+    if (!mounted) return;
+    setState(() => _isStarting = false);
 
     Navigator.push(
       context,
       MaterialPageRoute(
         builder: (context) => UndercoverRevealScreen(
           players: gamePlayers,
-          originalPlayerNames: _players,
+          originalPlayerNames: List.from(_players),
           undercoverCount: _undercoverCount,
+          debateSeconds: _debateSeconds,
+          season: _season,
         ),
       ),
     );
@@ -1144,191 +460,295 @@ class _UndercoverSetupScreenState extends State<UndercoverSetupScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final s = _season;
     return Scaffold(
-      backgroundColor: const Color(0xFF090717),
-      appBar: AppBar(
-        title: const Text('🕵️ Setup Undercover', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(20.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // CHAMP DE SAISIE JOUEUR
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      backgroundColor: s.background,
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: Image.asset(
+              s.backgroundAsset,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+            ),
+          ),
+          Positioned.fill(
+            child: Container(
               decoration: BoxDecoration(
-                color: const Color(0xFF13102B),
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: const Color(0xFF00F0FF).withValues(alpha: 0.5)),
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      controller: _controller,
-                      style: const TextStyle(color: Colors.white),
-                      decoration: const InputDecoration(
-                        hintText: "Nom du joueur...",
-                        hintStyle: TextStyle(color: Colors.white38),
-                        border: InputBorder.none,
-                      ),
-                      onSubmitted: (_) => _addPlayer(),
-                    ),
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.add_circle, color: Color(0xFF00F0FF), size: 32),
-                    onPressed: _addPlayer,
-                  ),
-                ],
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    s.background.withValues(alpha: 0.65),
+                    s.backgroundBottom.withValues(alpha: 0.92),
+                  ],
+                ),
               ),
             ),
-            const SizedBox(height: 16),
-
-            // CHOIX DU NOMBRE D'IMPOSTEURS (UNDERCOVERS)
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.05),
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: Colors.white10),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          ),
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 10, 20, 22),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Nombre d\'imposteurs :',
-                    style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600),
-                  ),
                   Row(
-                    children: [1, 2, 3].map((count) {
-                      final isSelected = _undercoverCount == count;
-                      return GestureDetector(
-                        onTap: () {
-                          setState(() {
-                            _undercoverCount = count;
-                          });
-                        },
-                        child: Container(
-                          margin: const EdgeInsets.only(left: 8),
-                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                          decoration: BoxDecoration(
-                            color: isSelected ? const Color(0xFFFF2A75) : Colors.white.withValues(alpha: 0.08),
-                            borderRadius: BorderRadius.circular(10),
-                            border: Border.all(
-                              color: isSelected ? Colors.white : Colors.white12,
-                              width: 1.5,
-                            ),
-                          ),
-                          child: Text(
-                            '$count',
-                            style: TextStyle(
-                              color: isSelected ? Colors.white : Colors.white60,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 14,
-                            ),
+                    children: [
+                      IconButton(
+                        onPressed: () => Navigator.pop(context),
+                        icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+                        style: IconButton.styleFrom(
+                          backgroundColor: Colors.black.withValues(alpha: 0.4),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                            side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
                           ),
                         ),
-                      );
-                    }).toList(),
+                      ),
+                      const SizedBox(width: 12),
+                      const Expanded(
+                        child: Text(
+                          '🕵️ Undercover',
+                          style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900),
+                        ),
+                      ),
+                      if (_players.isNotEmpty)
+                        IconButton(
+                          icon: const Icon(Icons.delete_sweep_rounded, color: Colors.white70),
+                          tooltip: 'Vider la liste',
+                          onPressed: _clearAllPlayers,
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 14),
+                  Text(
+                    'JOUEURS SAUVEGARDÉS',
+                    style: TextStyle(color: s.primary, fontSize: 11, fontWeight: FontWeight.w900, letterSpacing: 1.4),
+                  ),
+                  const SizedBox(height: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: s.surface.withValues(alpha: 0.92),
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(color: s.primary.withValues(alpha: 0.55)),
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: TextField(
+                            controller: _controller,
+                            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
+                            textCapitalization: TextCapitalization.words,
+                            decoration: const InputDecoration(
+                              hintText: "Ajouter un prénom...",
+                              hintStyle: TextStyle(color: Colors.white38),
+                              border: InputBorder.none,
+                            ),
+                            onSubmitted: (_) => _addPlayer(),
+                          ),
+                        ),
+                        GestureDetector(
+                          onTap: _addPlayer,
+                          child: Container(
+                            width: 38,
+                            height: 38,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              gradient: LinearGradient(colors: [s.primary, s.secondary]),
+                            ),
+                            child: const Icon(Icons.add_rounded, color: Colors.black, size: 24),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+
+                  // CHOIX DU NOMBRE D'IMPOSTEURS
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: s.surface.withValues(alpha: 0.88),
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        const Text(
+                          'Imposteurs :',
+                          style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w700),
+                        ),
+                        Row(
+                          children: [1, 2, 3].map((count) {
+                            final isSelected = _undercoverCount == count;
+                            return GestureDetector(
+                              onTap: () => setState(() => _undercoverCount = count),
+                              child: Container(
+                                margin: const EdgeInsets.only(left: 8),
+                                width: 38,
+                                height: 34,
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  color: isSelected ? const Color(0xFFFF2A75) : Colors.white.withValues(alpha: 0.08),
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(
+                                    color: isSelected ? Colors.white : Colors.white12,
+                                    width: 1.5,
+                                  ),
+                                ),
+                                child: Text(
+                                  '$count',
+                                  style: TextStyle(
+                                    color: isSelected ? Colors.white : Colors.white60,
+                                    fontWeight: FontWeight.w900,
+                                    fontSize: 15,
+                                  ),
+                                ),
+                              ),
+                            );
+                          }).toList(),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+
+                  // CHOIX DU TEMPS DE DÉBAT
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: s.surface.withValues(alpha: 0.88),
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        const Text(
+                          'Débat :',
+                          style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w700),
+                        ),
+                        Row(
+                          children: [30, 60, 90, null].map((sec) {
+                            final isSelected = _debateSeconds == sec;
+                            return GestureDetector(
+                              onTap: () => setState(() => _debateSeconds = sec),
+                              child: Container(
+                                margin: const EdgeInsets.only(left: 6),
+                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                                decoration: BoxDecoration(
+                                  color: isSelected ? s.primary : Colors.white.withValues(alpha: 0.08),
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(
+                                    color: isSelected ? Colors.white : Colors.white12,
+                                    width: 1.3,
+                                  ),
+                                ),
+                                child: Text(
+                                  sec == null ? '∞' : '${sec}s',
+                                  style: TextStyle(
+                                    color: isSelected ? Colors.black : Colors.white60,
+                                    fontWeight: FontWeight.w900,
+                                    fontSize: 13,
+                                  ),
+                                ),
+                              ),
+                            );
+                          }).toList(),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+
+                  Expanded(
+                    child: _isLoadingPlayers
+                        ? Center(child: CircularProgressIndicator(color: s.primary))
+                        : _players.isEmpty
+                            ? Center(
+                                child: Text(
+                                  'Ajoutez au moins 3 joueurs.\nIls seront mémorisés pour vos prochaines parties !',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(color: Colors.white.withValues(alpha: 0.55), height: 1.4),
+                                ),
+                              )
+                            : ListView.builder(
+                                itemCount: _players.length,
+                                itemBuilder: (context, index) {
+                                  final name = _players[index];
+                                  final initial = name.isNotEmpty ? name[0].toUpperCase() : '?';
+                                  return Container(
+                                    margin: const EdgeInsets.only(bottom: 8),
+                                    decoration: BoxDecoration(
+                                      color: s.surface.withValues(alpha: 0.88),
+                                      borderRadius: BorderRadius.circular(16),
+                                      border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
+                                    ),
+                                    child: ListTile(
+                                      dense: true,
+                                      leading: Container(
+                                        width: 34,
+                                        height: 34,
+                                        decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          gradient: LinearGradient(colors: [s.primary, s.secondary]),
+                                        ),
+                                        child: Center(
+                                          child: Text(
+                                            initial,
+                                            style: const TextStyle(color: Colors.black, fontWeight: FontWeight.w900, fontSize: 15),
+                                          ),
+                                        ),
+                                      ),
+                                      title: Text(
+                                        name,
+                                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 16),
+                                      ),
+                                      trailing: IconButton(
+                                        icon: const Icon(Icons.close_rounded, color: Colors.white54),
+                                        onPressed: () => _removePlayer(index),
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+                  ),
+                  const SizedBox(height: 12),
+                  _UndercoverButton3D(
+                    label: _isStarting ? 'CHARGEMENT...' : 'DISTRIBUER LES RÔLES 🎲',
+                    color: s.primary,
+                    textColor: Colors.black,
+                    onTap: _startGame,
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: 20),
-
-            Text(
-              'JOUEURS INSCRITS (${_players.length})',
-              style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.4),
-                fontSize: 11,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 1.2,
-              ),
-            ),
-            const SizedBox(height: 10),
-            Expanded(
-              child: _players.isEmpty
-                  ? Center(
-                      child: Text(
-                        'Ajoutez au moins 3 joueurs',
-                        style: TextStyle(color: Colors.white.withValues(alpha: 0.3)),
-                      ),
-                    )
-                  : ListView.builder(
-                      itemCount: _players.length,
-                      itemBuilder: (context, index) {
-                        return Container(
-                          margin: const EdgeInsets.only(bottom: 8),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.04),
-                            borderRadius: BorderRadius.circular(14),
-                            border: Border.all(color: Colors.white10),
-                          ),
-                          child: ListTile(
-                            title: Text(
-                              _players[index],
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                            trailing: IconButton(
-                              icon: const Icon(Icons.delete_outline, color: Color(0xFFFF2A75)),
-                              onPressed: () {
-                                setState(() {
-                                  _players.removeAt(index);
-                                });
-                              },
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-            ),
-            SizedBox(
-              width: double.infinity,
-              height: 54,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF00F0FF),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                ),
-                onPressed: _startGame,
-                child: const Text(
-                  'DISTRIBUER LES RÔLES 🎲',
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.black,
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
 }
 
 // ==========================================
-// 3. ÉCRAN DE RÉVÉLATION SECRÈTE (SWIPE + BOUTON)
+// 3. ÉCRAN DE RÉVÉLATION SECRÈTE (CARTE 3D FLIP)
 // ==========================================
 class UndercoverRevealScreen extends StatefulWidget {
   final List<UndercoverPlayer> players;
   final List<String> originalPlayerNames;
   final int undercoverCount;
+  final int? debateSeconds;
+  final SeasonConfig? season;
 
   const UndercoverRevealScreen({
     super.key,
     required this.players,
     required this.originalPlayerNames,
     required this.undercoverCount,
+    this.debateSeconds,
+    this.season,
   });
 
   @override
@@ -1336,8 +756,18 @@ class UndercoverRevealScreen extends StatefulWidget {
 }
 
 class _UndercoverRevealScreenState extends State<UndercoverRevealScreen> {
+  late SeasonConfig _season;
   int _currentPlayerIndex = 0;
   bool _isWordRevealed = false;
+
+  double _rotateX = 0.0;
+  double _rotateY = 0.0;
+
+  @override
+  void initState() {
+    super.initState();
+    _season = widget.season ?? SeasonManager.getCurrentSeason();
+  }
 
   void _nextPlayer() {
     setState(() {
@@ -1352,6 +782,8 @@ class _UndercoverRevealScreenState extends State<UndercoverRevealScreen> {
               players: widget.players,
               originalPlayerNames: widget.originalPlayerNames,
               undercoverCount: widget.undercoverCount,
+              debateSeconds: widget.debateSeconds,
+              season: _season,
             ),
           ),
         );
@@ -1359,196 +791,344 @@ class _UndercoverRevealScreenState extends State<UndercoverRevealScreen> {
     });
   }
 
+  void _updateTilt(Offset localPosition, Size size) {
+    final dx = (localPosition.dx / size.width) - 0.5;
+    final dy = (localPosition.dy / size.height) - 0.5;
+    setState(() {
+      _rotateY = dx * 0.16;
+      _rotateX = -dy * 0.16;
+    });
+  }
+
+  void _resetTilt() {
+    setState(() {
+      _rotateX = 0.0;
+      _rotateY = 0.0;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
+    final s = _season;
     final currentPlayer = widget.players[_currentPlayerIndex];
     final bool isLastPlayer = _currentPlayerIndex == widget.players.length - 1;
+    final Color cardColor = _isWordRevealed ? const Color(0xFFFF2A75) : const Color(0xFF00F0FF);
 
     return Scaffold(
-      backgroundColor: const Color(0xFF090717),
-      appBar: AppBar(
-        title: const Text('Distribution des Rôles', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        automaticallyImplyLeading: false,
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(24.0),
-        child: Column(
-          children: [
-            Text(
-              'JOUEUR ${_currentPlayerIndex + 1} SUR ${widget.players.length}',
-              style: const TextStyle(
-                color: Color(0xFF00F0FF),
-                fontSize: 12,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 1.5,
-              ),
+      backgroundColor: s.background,
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: Image.asset(
+              s.backgroundAsset,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
             ),
-            const SizedBox(height: 20),
-
-            // CARTE AMOVIBLE / SWIPEABLE
-            Expanded(
-              child: Dismissible(
-                key: UniqueKey(),
-                direction: DismissDirection.horizontal,
-                onDismissed: (_) {
-                  // Swipe réinitialise ou montre le mot
-                  setState(() {
-                    _isWordRevealed = !_isWordRevealed;
-                  });
-                },
-                child: GestureDetector(
-                  onTap: () {
-                    setState(() {
-                      _isWordRevealed = !_isWordRevealed;
-                    });
-                  },
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 250),
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                      color: _isWordRevealed ? const Color(0xFF13102B) : const Color(0xFF00F0FF).withValues(alpha: 0.08),
-                      borderRadius: BorderRadius.circular(28),
-                      border: Border.all(
-                        color: const Color(0xFF00F0FF),
-                        width: 2.5,
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: const Color(0xFF00F0FF).withValues(alpha: 0.25),
-                          blurRadius: 22,
-                          spreadRadius: 2,
-                        )
-                      ],
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          currentPlayer.name,
-                          style: const TextStyle(
-                            fontSize: 34,
-                            fontWeight: FontWeight.w900,
-                            color: Colors.white,
-                          ),
-                        ),
-                        const SizedBox(height: 30),
-                        if (!_isWordRevealed) ...[
-                          Container(
-                            width: 80,
-                            height: 80,
-                            decoration: BoxDecoration(
-                              color: const Color(0xFF00F0FF).withValues(alpha: 0.15),
-                              shape: BoxShape.circle,
-                            ),
-                            child: const Icon(Icons.swipe_rounded, size: 44, color: Color(0xFF00F0FF)),
-                          ),
-                          const SizedBox(height: 24),
-                          const Text(
-                            'Glisse la carte ou touche-la\npour découvrir ton mot secret !',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: Colors.white60,
-                              fontSize: 15,
-                              height: 1.4,
-                            ),
-                          ),
-                        ] else ...[
-                          Text(
-                            'TON MOT SECRET EST :',
-                            style: TextStyle(
-                              color: Colors.white.withValues(alpha: 0.5),
-                              fontSize: 12,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: 1,
-                            ),
-                          ),
-                          const SizedBox(height: 12),
-                          Text(
-                            currentPlayer.secretWord,
-                            style: const TextStyle(
-                              fontSize: 38,
-                              fontWeight: FontWeight.w900,
-                              color: Color(0xFFFF2A75),
-                              letterSpacing: 1,
-                            ),
-                          ),
-                          const SizedBox(height: 30),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                            decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: 0.05),
-                              borderRadius: BorderRadius.circular(20),
-                            ),
-                            child: const Text(
-                              'Garde-le secret et passe le téléphone !',
-                              style: TextStyle(color: Colors.white54, fontSize: 13),
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: 20),
-
-            // BOUTON JOUEUR SUIVANT / LANCER LE JEU
-            SizedBox(
-              width: double.infinity,
-              height: 56,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: _isWordRevealed ? const Color(0xFF00F0FF) : Colors.white10,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-                ),
-                onPressed: _isWordRevealed ? _nextPlayer : null,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      isLastPlayer ? 'LANCER LE DEBAT 🚀' : 'JOUEUR SUIVANT',
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: _isWordRevealed ? Colors.black : Colors.white24,
-                        fontWeight: FontWeight.w900,
-                        letterSpacing: 1,
-                      ),
-                    ),
-                    if (!isLastPlayer) ...[
-                      const SizedBox(width: 8),
-                      Icon(
-                        Icons.arrow_forward_rounded,
-                        color: _isWordRevealed ? Colors.black : Colors.white24,
-                        size: 20,
-                      ),
-                    ]
+          ),
+          Positioned.fill(
+            child: Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.black.withValues(alpha: 0.25),
+                    s.backgroundBottom.withValues(alpha: 0.85),
                   ],
                 ),
               ),
             ),
-          ],
-        ),
+          ),
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 22),
+              child: Column(
+                children: [
+                  Row(
+                    children: [
+                      const Expanded(
+                        child: Text(
+                          '🕵️ Distribution des Rôles',
+                          style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w900),
+                        ),
+                      ),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                        decoration: BoxDecoration(
+                          color: s.surface.withValues(alpha: 0.9),
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(color: s.primary.withValues(alpha: 0.5)),
+                        ),
+                        child: Text(
+                          '${_currentPlayerIndex + 1} / ${widget.players.length}',
+                          style: TextStyle(color: s.primary, fontWeight: FontWeight.w900, fontSize: 13),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 18),
+
+                  Expanded(
+                    child: LayoutBuilder(
+                      builder: (context, constraints) {
+                        final size = Size(constraints.maxWidth, constraints.maxHeight);
+                        final tiltMatrix = Matrix4.identity()
+                          ..setEntry(3, 2, 0.0014)
+                          ..rotateX(_rotateX)
+                          ..rotateY(_rotateY);
+
+                        return MouseRegion(
+                          onHover: (e) => _updateTilt(e.localPosition, size),
+                          onExit: (_) => _resetTilt(),
+                          child: GestureDetector(
+                            onTap: () => setState(() => _isWordRevealed = !_isWordRevealed),
+                            onPanUpdate: (d) => _updateTilt(d.localPosition, size),
+                            onPanEnd: (_) => _resetTilt(),
+                            onTapCancel: _resetTilt,
+                            child: TweenAnimationBuilder<Matrix4>(
+                              duration: const Duration(milliseconds: 160),
+                              curve: Curves.easeOutCubic,
+                              tween: Matrix4Tween(begin: tiltMatrix, end: tiltMatrix),
+                              builder: (context, matrix, child) => Transform(
+                                alignment: Alignment.center,
+                                transform: matrix,
+                                child: child,
+                              ),
+                              child: AnimatedSwitcher(
+                                duration: const Duration(milliseconds: 420),
+                                transitionBuilder: (child, animation) {
+                                  final rotate = Tween(begin: pi / 2, end: 0.0).animate(
+                                    CurvedAnimation(parent: animation, curve: Curves.easeOutBack),
+                                  );
+                                  return AnimatedBuilder(
+                                    animation: rotate,
+                                    child: child,
+                                    builder: (context, child) {
+                                      return Transform(
+                                        alignment: Alignment.center,
+                                        transform: Matrix4.identity()
+                                          ..setEntry(3, 2, 0.0014)
+                                          ..rotateY(rotate.value),
+                                        child: child,
+                                      );
+                                    },
+                                  );
+                                },
+                                child: _buildRevealCard(
+                                  key: ValueKey('$_currentPlayerIndex-$_isWordRevealed'),
+                                  player: currentPlayer,
+                                  cardColor: cardColor,
+                                  season: s,
+                                ),
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                  const SizedBox(height: 18),
+
+                  Opacity(
+                    opacity: _isWordRevealed ? 1.0 : 0.45,
+                    child: _UndercoverButton3D(
+                      label: isLastPlayer ? 'LANCER LE DÉBAT 🚀' : 'JOUEUR SUIVANT ➡️',
+                      color: _isWordRevealed ? const Color(0xFF00F0FF) : Colors.grey.shade700,
+                      textColor: Colors.black,
+                      onTap: () {
+                        if (!_isWordRevealed) return;
+                        _nextPlayer();
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
+    );
+  }
+
+  Widget _buildRevealCard({
+    required Key key,
+    required UndercoverPlayer player,
+    required Color cardColor,
+    required SeasonConfig season,
+  }) {
+    const double depth = 8.0;
+    return Stack(
+      key: key,
+      children: [
+        Positioned(
+          top: depth,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          child: Container(
+            decoration: BoxDecoration(
+              color: cardColor.withValues(alpha: 0.45),
+              borderRadius: BorderRadius.circular(28),
+            ),
+          ),
+        ),
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: depth,
+          child: Container(
+            decoration: BoxDecoration(
+              gradient: RadialGradient(
+                center: const Alignment(0, -0.3),
+                radius: 1.1,
+                colors: [
+                  cardColor.withValues(alpha: _isWordRevealed ? 0.35 : 0.22),
+                  season.surface,
+                  const Color(0xFF090717),
+                ],
+              ),
+              borderRadius: BorderRadius.circular(28),
+              border: Border.all(color: cardColor.withValues(alpha: 0.85), width: 2.2),
+              boxShadow: [
+                BoxShadow(color: cardColor.withValues(alpha: 0.35), blurRadius: 24, spreadRadius: 1),
+              ],
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  if (!_isWordRevealed) ...[
+                    Flexible(
+                      flex: 5,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(20),
+                        child: Image.asset(
+                          'assets/images/games/undercover.png',
+                          fit: BoxFit.contain,
+                          errorBuilder: (_, _, _) => const Text('🕵️', style: TextStyle(fontSize: 80)),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 22),
+                    Text(
+                      'PASSE LE TÉLÉPHONE À',
+                      style: TextStyle(
+                        color: cardColor,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 1.6,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      player.name.toUpperCase(),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 38,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 1.5,
+                        shadows: [
+                          Shadow(color: cardColor.withValues(alpha: 0.9), blurRadius: 20),
+                          const Shadow(color: Colors.black, blurRadius: 8),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                      decoration: BoxDecoration(
+                        color: cardColor.withValues(alpha: 0.16),
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(color: cardColor.withValues(alpha: 0.6)),
+                      ),
+                      child: const Text(
+                        'Touche la carte pour voir ton mot secret',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: Colors.white, fontSize: 13.5, fontWeight: FontWeight.w700),
+                      ),
+                    ),
+                  ] else ...[
+                    Text(
+                      player.name.toUpperCase(),
+                      style: TextStyle(
+                        color: Colors.white.withValues(alpha: 0.65),
+                        fontSize: 16,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 1.4,
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                    const Text('🔐', style: TextStyle(fontSize: 64)),
+                    const SizedBox(height: 16),
+                    Text(
+                      'TON MOT SECRET EST :',
+                      style: TextStyle(
+                        color: cardColor,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 1.6,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      player.secretWord.toUpperCase(),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 40,
+                        fontWeight: FontWeight.w900,
+                        color: Colors.white,
+                        letterSpacing: 1.2,
+                        shadows: [
+                          Shadow(color: cardColor.withValues(alpha: 0.9), blurRadius: 22),
+                          const Shadow(color: Colors.black, blurRadius: 10),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withValues(alpha: 0.55),
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(color: Colors.white24),
+                      ),
+                      child: const Text(
+                        'Mémorise-le puis touche pour masquer',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: Colors.white70, fontSize: 13, fontWeight: FontWeight.w600),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
 
 // ==========================================
-// 4. PLATEAU DE JEU (VOTE & ÉLIMINATION)
+// 4. PLATEAU DE JEU (CHRONO DÉBAT + VOTE)
 // ==========================================
 class UndercoverGameBoard extends StatefulWidget {
   final List<UndercoverPlayer> players;
   final List<String> originalPlayerNames;
   final int undercoverCount;
+  final int? debateSeconds;
+  final SeasonConfig? season;
 
   const UndercoverGameBoard({
     super.key,
     required this.players,
     required this.originalPlayerNames,
     required this.undercoverCount,
+    this.debateSeconds,
+    this.season,
   });
 
   @override
@@ -1556,69 +1136,431 @@ class UndercoverGameBoard extends StatefulWidget {
 }
 
 class _UndercoverGameBoardState extends State<UndercoverGameBoard> {
+  late SeasonConfig _season;
+  Timer? _debateTimer;
+  int _secondsLeft = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _season = widget.season ?? SeasonManager.getCurrentSeason();
+    if (widget.debateSeconds != null) {
+      _secondsLeft = widget.debateSeconds!;
+      _startDebateTimer();
+    }
+  }
+
+  @override
+  void dispose() {
+    _debateTimer?.cancel();
+    super.dispose();
+  }
+
+  void _startDebateTimer() {
+    if (widget.debateSeconds == null || _secondsLeft <= 0) return;
+    _debateTimer?.cancel();
+    _debateTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (!mounted) {
+        timer.cancel();
+        return;
+      }
+      if (_secondsLeft > 1) {
+        setState(() => _secondsLeft--);
+      } else {
+        timer.cancel();
+        setState(() => _secondsLeft = 0);
+      }
+    });
+  }
+
+  String _formatTime(int totalSeconds) {
+    final m = totalSeconds ~/ 60;
+    final s = totalSeconds % 60;
+    return '${m.toString().padLeft(2, '0')}:${s.toString().padLeft(2, '0')}';
+  }
+
   void _eliminatePlayer(UndercoverPlayer player) {
     if (player.isDead) return;
-    setState(() {
-      player.isDead = true;
-    });
+    _debateTimer?.cancel();
+    setState(() => player.isDead = true);
 
-    showDialog(
+    final bool isUndercover = player.role == 'Undercover';
+    final Color accent = isUndercover ? const Color(0xFF10B981) : const Color(0xFFFF2A75);
+
+    showGeneralDialog(
       context: context,
       barrierDismissible: false,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          backgroundColor: const Color(0xFF13102B),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-          title: Text('Élimination de ${player.name}', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-          content: Text(
-            '${player.name} était un... ${player.role.toUpperCase()} !',
-            style: const TextStyle(
-              color: Color(0xFF00F0FF),
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
+      barrierLabel: 'Elimination',
+      barrierColor: Colors.black.withValues(alpha: 0.72),
+      transitionDuration: const Duration(milliseconds: 350),
+      pageBuilder: (context, anim1, anim2) => const SizedBox.shrink(),
+      transitionBuilder: (context, animation, secondaryAnimation, child) {
+        final curved = CurvedAnimation(parent: animation, curve: Curves.easeOutBack);
+        return FadeTransition(
+          opacity: animation,
+          child: ScaleTransition(
+            scale: Tween<double>(begin: 0.75, end: 1.0).animate(curved),
+            child: Center(
+              child: Material(
+                color: Colors.transparent,
+                child: Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 24),
+                  constraints: const BoxConstraints(maxWidth: 420),
+                  padding: const EdgeInsets.all(24),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [_season.surface, const Color(0xFF0A0818)],
+                    ),
+                    borderRadius: BorderRadius.circular(28),
+                    border: Border.all(color: accent, width: 2),
+                    boxShadow: [BoxShadow(color: accent.withValues(alpha: 0.35), blurRadius: 30)],
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(isUndercover ? '🕵️' : '💀', style: const TextStyle(fontSize: 54)),
+                      const SizedBox(height: 10),
+                      Text(
+                        '${player.name} éliminé !',
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900),
+                      ),
+                      const SizedBox(height: 10),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                        decoration: BoxDecoration(
+                          color: accent.withValues(alpha: 0.2),
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(color: accent),
+                        ),
+                        child: Text(
+                          'C\'était un ${player.role.toUpperCase()}',
+                          style: TextStyle(color: accent, fontSize: 16, fontWeight: FontWeight.w900),
+                        ),
+                      ),
+                      const SizedBox(height: 22),
+                      _UndercoverButton3D(
+                        label: 'CONTINUER',
+                        color: accent,
+                        textColor: Colors.black,
+                        onTap: () {
+                          Navigator.of(context).pop();
+                          final ended = _checkGameEnd();
+                          if (!ended && widget.debateSeconds != null) {
+                            setState(() => _secondsLeft = widget.debateSeconds!);
+                            _startDebateTimer();
+                          }
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             ),
           ),
-          actions: [
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFFF2A75),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-              ),
-              onPressed: () {
-                Navigator.of(context).pop();
-                _checkGameEnd();
-              },
-              child: const Text('OK', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-            ),
-          ],
         );
       },
     );
   }
 
-  void _checkGameEnd() {
+  bool _checkGameEnd() {
     int aliveCivils = widget.players.where((p) => !p.isDead && p.role == 'Civil').length;
     int aliveUndercovers = widget.players.where((p) => !p.isDead && p.role == 'Undercover').length;
 
     if (aliveUndercovers == 0) {
-      _showEndGameDialog(
-        "🎉 Victoire des Civils !",
-        "Les imposteurs ont tous été démasqués !",
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (context) => UndercoverEndScreen(
+            title: "🎉 Victoire des Civils !",
+            message: "Tous les imposteurs ont été démasqués !",
+            loserLabel: "Gage pour les UNDERCOVERS",
+            challengesPool: _undercoversLoseChallenges,
+            accent: const Color(0xFF10B981),
+            originalPlayerNames: widget.originalPlayerNames,
+            undercoverCount: widget.undercoverCount,
+            debateSeconds: widget.debateSeconds,
+            season: _season,
+          ),
+        ),
       );
+      return true;
     } else if (aliveCivils <= aliveUndercovers) {
-      _showEndGameDialog(
-        "🕵️ Victoire des Undercovers !",
-        "Les imposteurs ont réussi à s'imposer !",
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (context) => UndercoverEndScreen(
+            title: "🕵️ Victoire des Undercovers !",
+            message: "Les imposteurs ont réussi à s'imposer !",
+            loserLabel: "Gage pour les CIVILS",
+            challengesPool: _civilsLoseChallenges,
+            accent: const Color(0xFFFF2A75),
+            originalPlayerNames: widget.originalPlayerNames,
+            undercoverCount: widget.undercoverCount,
+            debateSeconds: widget.debateSeconds,
+            season: _season,
+          ),
+        ),
       );
+      return true;
     }
+    return false;
   }
 
-  void _replayGame() {
-    List<UndercoverPlayer> newGamePlayers = generateGamePlayers(
+  @override
+  Widget build(BuildContext context) {
+    final s = _season;
+    final bool isLowTime = widget.debateSeconds != null && _secondsLeft <= 10;
+    final Color timerColor = isLowTime ? const Color(0xFFFF2A75) : s.primary;
+
+    return Scaffold(
+      backgroundColor: s.background,
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: Image.asset(
+              s.backgroundAsset,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+            ),
+          ),
+          Positioned.fill(
+            child: Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.black.withValues(alpha: 0.25),
+                    s.backgroundBottom.withValues(alpha: 0.85),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      const Expanded(
+                        child: Text(
+                          '🗳️ Plateau de Vote',
+                          style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900),
+                        ),
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.close_rounded, color: Colors.white70),
+                        onPressed: () => Navigator.of(context).popUntil((route) => route.isFirst),
+                      ),
+                    ],
+                  ),
+
+                  // CHRONO DE DÉBAT EN GROS, CENTRÉ, SANS CADRE NI PAUSE/RESET
+                  if (widget.debateSeconds != null) ...[
+                    const SizedBox(height: 10),
+                    Center(
+                      child: Text(
+                        _secondsLeft == 0 ? 'TEMPS ÉCOULÉ ! VOTEZ !' : _formatTime(_secondsLeft),
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: _secondsLeft == 0 ? const Color(0xFFFF2A75) : timerColor,
+                          fontSize: _secondsLeft == 0 ? 24 : 52,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 1.5,
+                          shadows: [
+                            Shadow(color: timerColor.withValues(alpha: 0.9), blurRadius: 20),
+                            const Shadow(color: Colors.black, blurRadius: 10),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                  ],
+
+                  const SizedBox(height: 10),
+                  Text(
+                    'Débattez, puis touchez un suspect pour l\'éliminer :',
+                    style: TextStyle(color: Colors.white.withValues(alpha: 0.78), fontSize: 14.5, fontWeight: FontWeight.w500),
+                  ),
+                  const SizedBox(height: 14),
+                  Expanded(
+                    child: GridView.builder(
+                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 2,
+                        crossAxisSpacing: 14,
+                        mainAxisSpacing: 14,
+                        childAspectRatio: 1.25,
+                      ),
+                      itemCount: widget.players.length,
+                      itemBuilder: (context, index) {
+                        final player = widget.players[index];
+                        final initial = player.name.isNotEmpty ? player.name[0].toUpperCase() : '?';
+                        return GestureDetector(
+                          onTap: () => _eliminatePlayer(player),
+                          child: Opacity(
+                            opacity: player.isDead ? 0.38 : 1.0,
+                            child: Stack(
+                              children: [
+                                Positioned(
+                                  top: 5,
+                                  left: 0,
+                                  right: 0,
+                                  bottom: 0,
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      color: player.isDead
+                                          ? Colors.black54
+                                          : s.primary.withValues(alpha: 0.38),
+                                      borderRadius: BorderRadius.circular(20),
+                                    ),
+                                  ),
+                                ),
+                                Positioned(
+                                  top: 0,
+                                  left: 0,
+                                  right: 0,
+                                  bottom: 5,
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      color: s.surface.withValues(alpha: 0.94),
+                                      borderRadius: BorderRadius.circular(20),
+                                      border: Border.all(
+                                        color: player.isDead
+                                            ? Colors.white12
+                                            : s.primary.withValues(alpha: 0.65),
+                                        width: 1.6,
+                                      ),
+                                    ),
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        Container(
+                                          width: 40,
+                                          height: 40,
+                                          decoration: BoxDecoration(
+                                            shape: BoxShape.circle,
+                                            gradient: LinearGradient(
+                                              colors: player.isDead
+                                                  ? [Colors.grey, Colors.blueGrey]
+                                                  : [s.primary, s.secondary],
+                                            ),
+                                          ),
+                                          child: Center(
+                                            child: Text(
+                                              initial,
+                                              style: const TextStyle(color: Colors.black, fontWeight: FontWeight.w900, fontSize: 18),
+                                            ),
+                                          ),
+                                        ),
+                                        const SizedBox(height: 8),
+                                        Text(
+                                          player.name,
+                                          style: TextStyle(
+                                            fontSize: 17,
+                                            fontWeight: FontWeight.w900,
+                                            color: player.isDead ? Colors.grey : Colors.white,
+                                            decoration: player.isDead ? TextDecoration.lineThrough : null,
+                                          ),
+                                        ),
+                                        if (player.isDead) ...[
+                                          const SizedBox(height: 4),
+                                          Container(
+                                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                                            decoration: BoxDecoration(
+                                              color: const Color(0xFFFF2A75).withValues(alpha: 0.25),
+                                              borderRadius: BorderRadius.circular(10),
+                                            ),
+                                            child: Text(
+                                              player.role,
+                                              style: const TextStyle(
+                                                color: Color(0xFFFF2A75),
+                                                fontSize: 11,
+                                                fontWeight: FontWeight.w900,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ==========================================
+// 5. VRAIE PAGE DE FIN DE PARTIE (DÉFI SANS CARTE)
+// ==========================================
+class UndercoverEndScreen extends StatefulWidget {
+  final String title;
+  final String message;
+  final String loserLabel;
+  final List<String> challengesPool;
+  final Color accent;
+  final List<String> originalPlayerNames;
+  final int undercoverCount;
+  final int? debateSeconds;
+  final SeasonConfig season;
+
+  const UndercoverEndScreen({
+    super.key,
+    required this.title,
+    required this.message,
+    required this.loserLabel,
+    required this.challengesPool,
+    required this.accent,
+    required this.originalPlayerNames,
+    required this.undercoverCount,
+    required this.debateSeconds,
+    required this.season,
+  });
+
+  @override
+  State<UndercoverEndScreen> createState() => _UndercoverEndScreenState();
+}
+
+class _UndercoverEndScreenState extends State<UndercoverEndScreen> {
+  late String _selectedChallenge;
+  bool _isLoading = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _pickChallenge();
+  }
+
+  void _pickChallenge() {
+    _selectedChallenge =
+        widget.challengesPool[Random().nextInt(widget.challengesPool.length)];
+  }
+
+  Future<void> _replayGame() async {
+    if (_isLoading) return;
+    setState(() => _isLoading = true);
+    final newGamePlayers = await generateGamePlayers(
       widget.originalPlayerNames,
       widget.undercoverCount,
     );
-
+    if (!mounted) return;
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
@@ -1626,140 +1568,251 @@ class _UndercoverGameBoardState extends State<UndercoverGameBoard> {
           players: newGamePlayers,
           originalPlayerNames: widget.originalPlayerNames,
           undercoverCount: widget.undercoverCount,
+          debateSeconds: widget.debateSeconds,
+          season: widget.season,
         ),
       ),
     );
   }
 
-  void _showEndGameDialog(String title, String message) {
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          backgroundColor: const Color(0xFF13102B),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-          title: Text(title, style: const TextStyle(color: Color(0xFFFFB800), fontSize: 22, fontWeight: FontWeight.bold)),
-          content: Text(message, style: const TextStyle(color: Colors.white, fontSize: 16)),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-                Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => UndercoverSetupScreen(
-                      initialPlayers: widget.originalPlayerNames,
-                    ),
-                  ),
-                );
-              },
-              child: const Text('Modifier la partie', style: TextStyle(color: Colors.white54)),
-            ),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF00F0FF),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-              ),
-              onPressed: () {
-                Navigator.of(context).pop();
-                _replayGame();
-              },
-              child: const Text('REJOUER 🔄', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
-            ),
-          ],
-        );
-      },
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
+    final s = widget.season;
+    final accent = widget.accent;
+
     return Scaffold(
-      backgroundColor: const Color(0xFF090717),
-      appBar: AppBar(
-        title: const Text('Plateau de Vote', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        automaticallyImplyLeading: false,
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(20.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              'Débattez, puis éliminez un suspect :',
-              style: TextStyle(
-                color: Colors.white70,
-                fontSize: 16,
-                fontWeight: FontWeight.w500,
+      backgroundColor: s.background,
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: Image.asset(
+              s.backgroundAsset,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+            ),
+          ),
+          Positioned.fill(
+            child: Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.black.withValues(alpha: 0.35),
+                    s.backgroundBottom.withValues(alpha: 0.92),
+                  ],
+                ),
               ),
             ),
-            const SizedBox(height: 20),
-            Expanded(
-              child: GridView.builder(
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  crossAxisSpacing: 14,
-                  mainAxisSpacing: 14,
-                  childAspectRatio: 1.3,
-                ),
-                itemCount: widget.players.length,
-                itemBuilder: (context, index) {
-                  final player = widget.players[index];
-                  return InkWell(
-                    onTap: () => _eliminatePlayer(player),
-                    borderRadius: BorderRadius.circular(20),
-                    child: Opacity(
-                      opacity: player.isDead ? 0.35 : 1.0,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: player.isDead ? Colors.white.withValues(alpha: 0.02) : const Color(0xFF13102B),
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(
-                            color: player.isDead ? Colors.grey.withValues(alpha: 0.3) : const Color(0xFF00F0FF).withValues(alpha: 0.6),
-                            width: 1.5,
-                          ),
-                        ),
-                        child: Center(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(
-                                player.name,
-                                style: TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
-                                  color: player.isDead ? Colors.grey : Colors.white,
-                                  decoration: player.isDead ? TextDecoration.lineThrough : null,
-                                ),
-                              ),
-                              if (player.isDead) ...[
-                                const SizedBox(height: 6),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFFFF2A75).withValues(alpha: 0.2),
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                  child: Text(
-                                    player.role,
-                                    style: const TextStyle(
-                                      color: Color(0xFFFF2A75),
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                )
-                              ]
+          ),
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 24, 20, 22),
+              child: Column(
+                children: [
+                  const Text('🏆', style: TextStyle(fontSize: 64)),
+                  const SizedBox(height: 10),
+                  Text(
+                    widget.title,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: accent,
+                      fontSize: 28,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: 0.8,
+                      shadows: const [Shadow(color: Colors.black87, blurRadius: 14)],
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    widget.message,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Colors.white.withValues(alpha: 0.85),
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const Spacer(),
+
+                  // DÉFI EN GROS, CENTRÉ, DIRECTEMENT SUR LE FOND (SANS CARTE)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    child: Column(
+                      children: [
+                        Text(
+                          '🔥 ${widget.loserLabel.toUpperCase()} 🔥',
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            color: Color(0xFFFF2A75),
+                            fontSize: 13,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: 1.5,
+                            shadows: [
+                              Shadow(color: Colors.black, blurRadius: 10),
                             ],
                           ),
                         ),
-                      ),
+                        const SizedBox(height: 18),
+                        Text(
+                          _selectedChallenge,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 30,
+                            fontWeight: FontWeight.w900,
+                            height: 1.25,
+                            shadows: [
+                              Shadow(color: Colors.black, blurRadius: 16),
+                              Shadow(color: Color(0xFFFF2A75), blurRadius: 14),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 22),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 10),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFFF2A75),
+                            borderRadius: BorderRadius.circular(24),
+                            boxShadow: [
+                              BoxShadow(
+                                color: const Color(0xFFFF2A75).withValues(alpha: 0.55),
+                                blurRadius: 18,
+                              ),
+                            ],
+                          ),
+                          child: const Text(
+                            'OU CUL SEC ! 🍺',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 1.2,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                        TextButton.icon(
+                          onPressed: () => setState(_pickChallenge),
+                          icon: const Icon(Icons.refresh_rounded, color: Colors.white, size: 18),
+                          label: const Text(
+                            'Changer de défi',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              shadows: [Shadow(color: Colors.black, blurRadius: 8)],
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                  );
-                },
+                  ),
+
+                  const Spacer(),
+
+                  _UndercoverButton3D(
+                    label: _isLoading ? 'CHARGEMENT...' : 'REJOUER 🔄',
+                    color: accent,
+                    textColor: Colors.black,
+                    onTap: _replayGame,
+                  ),
+                  const SizedBox(height: 10),
+                  _UndercoverButton3D(
+                    label: 'MODIFIER LES JOUEURS',
+                    color: Colors.white.withValues(alpha: 0.14),
+                    textColor: Colors.white,
+                    onTap: () {
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => UndercoverSetupScreen(
+                            initialPlayers: widget.originalPlayerNames,
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ==========================================
+// BOUTON 3D STYLE FIESTABOX
+// ==========================================
+class _UndercoverButton3D extends StatefulWidget {
+  final String label;
+  final Color color;
+  final Color textColor;
+  final VoidCallback onTap;
+
+  const _UndercoverButton3D({
+    required this.label,
+    required this.color,
+    required this.textColor,
+    required this.onTap,
+  });
+
+  @override
+  State<_UndercoverButton3D> createState() => _UndercoverButton3DState();
+}
+
+class _UndercoverButton3DState extends State<_UndercoverButton3D> {
+  bool _pressed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    const double depth = 5.0;
+    return GestureDetector(
+      onTapDown: (_) => setState(() => _pressed = true),
+      onTapUp: (_) {
+        setState(() => _pressed = false);
+        widget.onTap();
+      },
+      onTapCancel: () => setState(() => _pressed = false),
+      child: SizedBox(
+        height: 58,
+        child: Stack(
+          children: [
+            Positioned(
+              top: depth,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: Container(
+                decoration: BoxDecoration(
+                  color: widget.color.withValues(alpha: 0.45),
+                  borderRadius: BorderRadius.circular(18),
+                ),
+              ),
+            ),
+            AnimatedPositioned(
+              duration: const Duration(milliseconds: 70),
+              top: _pressed ? depth : 0,
+              left: 0,
+              right: 0,
+              bottom: _pressed ? 0 : depth,
+              child: Container(
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: widget.color,
+                  borderRadius: BorderRadius.circular(18),
+                ),
+                child: Text(
+                  widget.label,
+                  style: TextStyle(
+                    color: widget.textColor,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 0.5,
+                  ),
+                ),
               ),
             ),
           ],

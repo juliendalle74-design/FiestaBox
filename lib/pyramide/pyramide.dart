@@ -1,5 +1,39 @@
+import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../season_theme.dart';
+import '../game_end_screen.dart';
+
+// ==========================================
+// 0. UTILITAIRES PARTAGÉS (JOUEURS & THÈME)
+// ==========================================
+class _PyramideSavedPlayers {
+  static const String _key = 'fiesta_saved_players';
+
+  static Future<List<String>> load() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getStringList(_key) ?? [];
+  }
+
+  static Future<void> save(List<String> players) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList(_key, players);
+  }
+}
+
+Future<SeasonConfig> _loadCurrentSeason() async {
+  final prefs = await SharedPreferences.getInstance();
+  final saved = prefs.getString('selected_season');
+  if (saved != null) {
+    final appSeason = AppSeason.values.firstWhere(
+      (e) => e.name == saved,
+      orElse: () => AppSeason.auto,
+    );
+    return SeasonManager.getSeason(appSeason);
+  }
+  return SeasonManager.getCurrentSeason();
+}
 
 // ==========================================
 // 1. ÉCRAN DE CONFIGURATION DES JOUEURS
@@ -14,178 +48,246 @@ class PyramideScreen extends StatefulWidget {
 class _PyramideScreenState extends State<PyramideScreen> {
   final List<String> _players = [];
   final TextEditingController _controller = TextEditingController();
+  SeasonConfig _season = SeasonManager.getCurrentSeason();
+  bool _isLoadingPlayers = true;
 
-  void _addPlayer() {
-    if (_controller.text.trim().isNotEmpty) {
+  @override
+  void initState() {
+    super.initState();
+    _init();
+  }
+
+  Future<void> _init() async {
+    final season = await _loadCurrentSeason();
+    final saved = await _PyramideSavedPlayers.load();
+    if (!mounted) return;
+    setState(() {
+      _season = season;
+      _players.addAll(saved);
+      _isLoadingPlayers = false;
+    });
+  }
+
+  Future<void> _addPlayer() async {
+    final name = _controller.text.trim();
+    if (name.isNotEmpty && !_players.contains(name)) {
       setState(() {
-        _players.add(_controller.text.trim());
+        _players.add(name);
         _controller.clear();
       });
+      await _PyramideSavedPlayers.save(_players);
     }
   }
 
-  void _startGame() {
+  Future<void> _removePlayer(int index) async {
+    setState(() => _players.removeAt(index));
+    await _PyramideSavedPlayers.save(_players);
+  }
+
+  Future<void> _clearAllPlayers() async {
+    setState(() => _players.clear());
+    await _PyramideSavedPlayers.save(_players);
+  }
+
+  Future<void> _startGame() async {
     if (_players.length < 2) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: const Text('Il faut au moins 2 joueurs pour jouer à la Pyramide !'),
-          backgroundColor: const Color(0xFFA855F7),
+          backgroundColor: _season.primary,
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         ),
       );
       return;
     }
+    await _PyramideSavedPlayers.save(_players);
+    if (!mounted) return;
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => PyramideGameBoard(initialPlayers: _players),
+        builder: (context) => PyramideGameBoard(
+          initialPlayers: _players,
+          season: _season,
+        ),
       ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final s = _season;
     return Scaffold(
-      backgroundColor: const Color(0xFF0B081C),
-      appBar: AppBar(
-        title: const Text(
-          '📐 Configuration Pyramide',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, letterSpacing: 0.5),
-        ),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-      ),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: RadialGradient(
-            center: Alignment(0, -0.5),
-            radius: 1.2,
-            colors: [Color(0xFF2E1065), Color(0xFF0B081C)],
+      backgroundColor: s.background,
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: Image.asset(
+              s.backgroundAsset,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+            ),
           ),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(20.0),
-          child: Column(
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF1E1B4B).withValues(alpha: 0.7),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFA855F7).withValues(alpha: 0.6), width: 1.5),
-                  boxShadow: [
-                    BoxShadow(
-                      color: const Color(0xFFA855F7).withValues(alpha: 0.2),
-                      blurRadius: 15,
-                    )
-                  ],
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: TextField(
-                        controller: _controller,
-                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
-                        decoration: const InputDecoration(
-                          hintText: "Nom du joueur...",
-                          hintStyle: TextStyle(color: Colors.white38),
-                          border: InputBorder.none,
-                        ),
-                        onSubmitted: (_) => _addPlayer(),
-                      ),
-                    ),
-                    IconButton(
-                      icon: const Icon(Icons.add_circle, color: Color(0xFFA855F7), size: 34),
-                      onPressed: _addPlayer,
-                    ),
+          Positioned.fill(
+            child: Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    s.background.withValues(alpha: 0.65),
+                    s.backgroundBottom.withValues(alpha: 0.92),
                   ],
                 ),
               ),
-              const SizedBox(height: 24),
-              Expanded(
-                child: _players.isEmpty
-                    ? Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: const [
-                            Icon(Icons.style_outlined, color: Colors.white24, size: 64),
-                            SizedBox(height: 12),
-                            Text(
-                              'Ajoutez au moins 2 joueurs pour débuter',
-                              style: TextStyle(color: Colors.white38, fontSize: 15, fontWeight: FontWeight.w600),
-                            ),
-                          ],
+            ),
+          ),
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 10, 20, 22),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      IconButton(
+                        onPressed: () => Navigator.pop(context),
+                        icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+                        style: IconButton.styleFrom(
+                          backgroundColor: Colors.black.withValues(alpha: 0.4),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                            side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
+                          ),
                         ),
-                      )
-                    : ListView.builder(
-                        physics: const BouncingScrollPhysics(),
-                        itemCount: _players.length,
-                        itemBuilder: (context, index) {
-                          return Container(
-                            margin: const EdgeInsets.only(bottom: 10),
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                colors: [Colors.white.withValues(alpha: 0.08), Colors.white.withValues(alpha: 0.03)],
-                              ),
-                              borderRadius: BorderRadius.circular(16),
-                              border: Border.all(color: Colors.white12),
-                            ),
-                            child: ListTile(
-                              leading: CircleAvatar(
-                                backgroundColor: const Color(0xFFA855F7),
-                                child: Text(
-                                  '${index + 1}',
-                                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
-                                ),
-                              ),
-                              title: Text(
-                                _players[index],
-                                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
-                              ),
-                              trailing: IconButton(
-                                icon: const Icon(Icons.delete_outline_rounded, color: Color(0xFFFF2A75)),
-                                onPressed: () => setState(() => _players.removeAt(index)),
-                              ),
-                            ),
-                          );
-                        },
                       ),
-              ),
-              SizedBox(
-                width: double.infinity,
-                height: 56,
-                child: Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(18),
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFFA855F7), Color(0xFFEC4899)],
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: const Color(0xFFA855F7).withValues(alpha: 0.4),
-                        blurRadius: 15,
-                        offset: const Offset(0, 4),
-                      )
+                      const SizedBox(width: 12),
+                      const Expanded(
+                        child: Text(
+                          '📐 La Pyramide',
+                          style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900),
+                        ),
+                      ),
+                      if (_players.isNotEmpty)
+                        IconButton(
+                          icon: const Icon(Icons.delete_sweep_rounded, color: Colors.white70),
+                          tooltip: 'Vider la liste',
+                          onPressed: _clearAllPlayers,
+                        ),
                     ],
                   ),
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.transparent,
-                      shadowColor: Colors.transparent,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-                    ),
-                    onPressed: _startGame,
-                    child: const Text(
-                      'LANCER LA DISTRIBUTION 🎴',
-                      style: TextStyle(fontSize: 16, color: Colors.white, fontWeight: FontWeight.w900, letterSpacing: 1),
+                  const SizedBox(height: 18),
+                  Text(
+                    'JOUEURS SAUVEGARDÉS',
+                    style: TextStyle(
+                      color: s.primary,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: 1.4,
                     ),
                   ),
-                ),
+                  const SizedBox(height: 10),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: s.surface.withValues(alpha: 0.92),
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(color: s.primary.withValues(alpha: 0.55)),
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: TextField(
+                            controller: _controller,
+                            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
+                            textCapitalization: TextCapitalization.words,
+                            decoration: const InputDecoration(
+                              hintText: "Ajouter un prénom...",
+                              hintStyle: TextStyle(color: Colors.white38),
+                              border: InputBorder.none,
+                            ),
+                            onSubmitted: (_) => _addPlayer(),
+                          ),
+                        ),
+                        GestureDetector(
+                          onTap: _addPlayer,
+                          child: Container(
+                            width: 38,
+                            height: 38,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              gradient: LinearGradient(colors: [s.primary, s.secondary]),
+                            ),
+                            child: const Icon(Icons.add_rounded, color: Colors.black, size: 24),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Expanded(
+                    child: _isLoadingPlayers
+                        ? Center(child: CircularProgressIndicator(color: s.primary))
+                        : _players.isEmpty
+                            ? Center(
+                                child: Text(
+                                  'Ajoutez au moins 2 joueurs.\nIls seront mémorisés pour vos prochaines parties !',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(color: Colors.white.withValues(alpha: 0.55), height: 1.4),
+                                ),
+                              )
+                            : ListView.builder(
+                                itemCount: _players.length,
+                                itemBuilder: (context, index) {
+                                  final name = _players[index];
+                                  final initial = name.isNotEmpty ? name[0].toUpperCase() : '?';
+                                  return Container(
+                                    margin: const EdgeInsets.only(bottom: 10),
+                                    decoration: BoxDecoration(
+                                      color: s.surface.withValues(alpha: 0.88),
+                                      borderRadius: BorderRadius.circular(16),
+                                      border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
+                                    ),
+                                    child: ListTile(
+                                      leading: Container(
+                                        width: 38,
+                                        height: 38,
+                                        decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          gradient: LinearGradient(colors: [s.primary, s.secondary]),
+                                        ),
+                                        child: Center(
+                                          child: Text(
+                                            initial,
+                                            style: const TextStyle(color: Colors.black, fontWeight: FontWeight.w900, fontSize: 16),
+                                          ),
+                                        ),
+                                      ),
+                                      title: Text(
+                                        name,
+                                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 16),
+                                      ),
+                                      trailing: IconButton(
+                                        icon: const Icon(Icons.close_rounded, color: Colors.white54),
+                                        onPressed: () => _removePlayer(index),
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+                  ),
+                  const SizedBox(height: 14),
+                  _PyramideButton3D(
+                    label: 'LANCER LA DISTRIBUTION 🎴',
+                    color: s.primary,
+                    textColor: Colors.black,
+                    onTap: _startGame,
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
@@ -221,13 +323,14 @@ class PlayingCard {
 }
 
 // ==========================================
-// 3. WIDGETS CARTES 3D HIGH-END
+// 3. WIDGETS CARTES 3D
 // ==========================================
 class PremiumCardWidget extends StatelessWidget {
   final PlayingCard card;
   final bool isCurrent;
   final double width;
   final double height;
+  final Color accentColor;
 
   const PremiumCardWidget({
     super.key,
@@ -235,12 +338,13 @@ class PremiumCardWidget extends StatelessWidget {
     this.isCurrent = false,
     this.width = 56.0,
     this.height = 80.0,
+    this.accentColor = const Color(0xFF00F0FF),
   });
 
   @override
   Widget build(BuildContext context) {
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 300),
+      duration: const Duration(milliseconds: 280),
       width: width,
       height: height,
       decoration: BoxDecoration(
@@ -248,20 +352,20 @@ class PremiumCardWidget extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: isCurrent
-              ? const Color(0xFF00F0FF)
-              : (card.isFlipped ? Colors.black12 : const Color(0xFF4C1D95)),
-          width: isCurrent ? 3.0 : 1.2,
+              ? accentColor
+              : (card.isFlipped ? Colors.black12 : Colors.white.withValues(alpha: 0.45)),
+          width: isCurrent ? 3.0 : 1.3,
         ),
         boxShadow: [
           if (isCurrent)
-            const BoxShadow(
-              color: Color(0xFF00F0FF),
+            BoxShadow(
+              color: accentColor.withValues(alpha: 0.75),
               blurRadius: 16,
-              spreadRadius: 2,
+              spreadRadius: 1,
             )
           else
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.4),
+              color: Colors.black.withValues(alpha: 0.45),
               blurRadius: 6,
               offset: const Offset(0, 3),
             ),
@@ -334,10 +438,10 @@ class PremiumCardWidget extends StatelessWidget {
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
-                border: Border.all(color: const Color(0xFFA855F7).withValues(alpha: 0.4), width: 1),
+                border: Border.all(color: accentColor.withValues(alpha: 0.4), width: 1),
               ),
               child: CustomPaint(
-                painter: CardPatternPainter(),
+                painter: CardPatternPainter(color: accentColor),
               ),
             ),
     );
@@ -346,8 +450,13 @@ class PremiumCardWidget extends StatelessWidget {
 
 class HeroDistributionCardWidget extends StatelessWidget {
   final PlayingCard? card;
+  final Color accentColor;
 
-  const HeroDistributionCardWidget({super.key, this.card});
+  const HeroDistributionCardWidget({
+    super.key,
+    this.card,
+    required this.accentColor,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -355,16 +464,16 @@ class HeroDistributionCardWidget extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        double cardHeight = constraints.maxHeight > 0 ? min(constraints.maxHeight * 0.88, 420.0) : 340.0;
+        double cardHeight = constraints.maxHeight > 0 ? min(constraints.maxHeight * 0.90, 340.0) : 280.0;
         double cardWidth = cardHeight * 0.68;
 
-        if (cardWidth > constraints.maxWidth * 0.88) {
-          cardWidth = constraints.maxWidth * 0.88;
+        if (cardWidth > constraints.maxWidth * 0.84) {
+          cardWidth = constraints.maxWidth * 0.84;
           cardHeight = cardWidth / 0.68;
         }
 
         return AnimatedSwitcher(
-          duration: const Duration(milliseconds: 400),
+          duration: const Duration(milliseconds: 380),
           transitionBuilder: (Widget child, Animation<double> animation) {
             final rotate = Tween(begin: pi, end: 0.0).animate(animation);
             return AnimatedBuilder(
@@ -372,7 +481,7 @@ class HeroDistributionCardWidget extends StatelessWidget {
               child: child,
               builder: (context, child) {
                 final isBack = ValueKey(isFlipped) != child!.key;
-                var value = isBack ? min(rotate.value, pi / 2) : rotate.value;
+                final value = isBack ? min(rotate.value, pi / 2) : rotate.value;
                 return Transform(
                   transform: Matrix4.rotationY(value),
                   alignment: Alignment.center,
@@ -389,16 +498,14 @@ class HeroDistributionCardWidget extends StatelessWidget {
               color: isFlipped ? const Color(0xFFFAFAFC) : const Color(0xFF1E1B4B),
               borderRadius: BorderRadius.circular(22),
               border: Border.all(
-                color: isFlipped ? const Color(0xFFA855F7) : const Color(0xFF6D28D9),
-                width: 3.5,
+                color: accentColor,
+                width: 3.2,
               ),
               boxShadow: [
                 BoxShadow(
-                  color: isFlipped
-                      ? const Color(0xFFA855F7).withValues(alpha: 0.6)
-                      : const Color(0xFF6D28D9).withValues(alpha: 0.3),
-                  blurRadius: 32,
-                  spreadRadius: 4,
+                  color: accentColor.withValues(alpha: isFlipped ? 0.55 : 0.3),
+                  blurRadius: 28,
+                  spreadRadius: 2,
                   offset: const Offset(0, 10),
                 ),
               ],
@@ -470,13 +577,13 @@ class HeroDistributionCardWidget extends StatelessWidget {
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
-                      border: Border.all(color: const Color(0xFFA855F7).withValues(alpha: 0.4)),
+                      border: Border.all(color: accentColor.withValues(alpha: 0.45)),
                     ),
                     child: Stack(
                       children: [
-                        CustomPaint(painter: CardPatternPainter()),
+                        CustomPaint(painter: CardPatternPainter(color: accentColor)),
                         Center(
-                          child: Icon(Icons.style_rounded, color: const Color(0xFFA855F7), size: cardWidth * 0.38),
+                          child: Icon(Icons.style_rounded, color: accentColor, size: cardWidth * 0.38),
                         ),
                       ],
                     ),
@@ -489,14 +596,17 @@ class HeroDistributionCardWidget extends StatelessWidget {
 }
 
 class CardPatternPainter extends CustomPainter {
+  final Color color;
+  CardPatternPainter({this.color = const Color(0xFFA855F7)});
+
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = const Color(0xFFA855F7).withValues(alpha: 0.2)
+      ..color = color.withValues(alpha: 0.22)
       ..strokeWidth = 1.0
       ..style = PaintingStyle.stroke;
 
-    double step = 8.0;
+    const double step = 8.0;
 
     for (double x = -size.height; x < size.width + size.height; x += step) {
       canvas.drawLine(Offset(x, 0), Offset(x + size.height, size.height), paint);
@@ -509,17 +619,24 @@ class CardPatternPainter extends CustomPainter {
 }
 
 // ==========================================
-// 4. MOTEUR DU JEU LA PYRAMIDE
+// 4. MOTEUR DU JEU LA PYRAMIDE (3D)
 // ==========================================
 class PyramideGameBoard extends StatefulWidget {
   final List<String> initialPlayers;
-  const PyramideGameBoard({super.key, required this.initialPlayers});
+  final SeasonConfig? season;
+
+  const PyramideGameBoard({
+    super.key,
+    required this.initialPlayers,
+    this.season,
+  });
 
   @override
   State<PyramideGameBoard> createState() => _PyramideGameBoardState();
 }
 
 class _PyramideGameBoardState extends State<PyramideGameBoard> {
+  late SeasonConfig _season;
   late List<String> _players;
   final Map<String, int> _sipsTracker = {};
   final Map<String, List<PlayingCard>> _playerHands = {};
@@ -530,6 +647,12 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
 
   PlayingCard? _currentDistribCard;
   bool _showingDistribResult = false;
+  bool _isPlayerIntro = true;
+  Timer? _introTimer;
+
+  String? _toastMessage;
+  Timer? _toastTimer;
+  Timer? _dialogDelayTimer;
 
   late List<List<PlayingCard>> _pyramidLevels;
   int _currentLevel = 0;
@@ -543,12 +666,30 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
   @override
   void initState() {
     super.initState();
+    _season = widget.season ?? SeasonManager.getCurrentSeason();
     _players = List.from(widget.initialPlayers);
     for (var p in _players) {
       _sipsTracker[p] = 0;
       _playerHands[p] = [];
     }
     _initGame();
+  }
+
+  @override
+  void dispose() {
+    _introTimer?.cancel();
+    _toastTimer?.cancel();
+    _dialogDelayTimer?.cancel();
+    super.dispose();
+  }
+
+  void _startIntroTimer() {
+    _introTimer?.cancel();
+    setState(() => _isPlayerIntro = true);
+    _introTimer = Timer(const Duration(seconds: 2), () {
+      if (!mounted) return;
+      setState(() => _isPlayerIntro = false);
+    });
   }
 
   void _initGame() {
@@ -574,55 +715,355 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
     _currentDistribCard = null;
     _showingDistribResult = false;
     _updateDistributionMessage();
+    _startIntroTimer();
+  }
+
+  void _finishGame() {
+    _introTimer?.cancel();
+    _toastTimer?.cancel();
+    _dialogDelayTimer?.cancel();
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (context) => GameEndScreen(
+          gameTitle: '📐 La Pyramide',
+          sipsTracker: Map.from(_sipsTracker),
+          season: _season,
+          onReplay: () {
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(
+                builder: (context) => PyramideGameBoard(
+                  initialPlayers: _players,
+                  season: _season,
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
   }
 
   void _updateDistributionMessage() {
-    String currentPlayer = _players[_distribPlayerIndex];
     switch (_distribQuestionStep) {
       case 0:
-        _actionMessage = "$currentPlayer : Rouge ou Noir ?";
-        _subMessage = "Tour 1/4 — Devine la couleur de ta 1ère carte !";
+        _actionMessage = "Rouge ou Noir ?";
+        _subMessage = "Tour 1/4 — Devine la couleur !";
         break;
       case 1:
-        _actionMessage = "$currentPlayer : Plus (+) ou Moins (-) ?";
-        _subMessage = "Tour 2/4 — Devine la valeur par rapport à ta 1ère carte !";
+        _actionMessage = "Plus (+) ou Moins (-) ?";
+        _subMessage = "Tour 2/4 — Par rapport à ta 1ère carte !";
         break;
       case 2:
-        _actionMessage = "$currentPlayer : Intérieur ou Extérieur ?";
-        _subMessage = "Tour 3/4 — Se situe-t-elle entre ou en dehors de tes 2 cartes ?";
+        _actionMessage = "Intérieur ou Extérieur ?";
+        _subMessage = "Tour 3/4 — Entre ou en dehors de tes 2 cartes ?";
         break;
       case 3:
-        _actionMessage = "$currentPlayer : Quelle Enseigne / Atout ?";
-        _subMessage = "Tour 4/4 — Devine le symbole exact (♠️, ♥️, ♦️, ♣️) !";
+        _actionMessage = "Quelle Enseigne ?";
+        _subMessage = "Tour 4/4 — Devine le symbole exact !";
         break;
     }
   }
 
+  void _showDistributionDialog({
+    required String winner,
+    required int totalSips,
+    required String cardText,
+  }) {
+    final Map<String, int> distribution = {for (var p in _players) p: 0};
+    int remainingSips = totalSips;
+    const Color accent = Color(0xFF10B981);
+
+    showGeneralDialog(
+      context: context,
+      barrierDismissible: false,
+      barrierLabel: 'Distribution',
+      barrierColor: Colors.black.withValues(alpha: 0.72),
+      transitionDuration: const Duration(milliseconds: 350),
+      pageBuilder: (context, anim1, anim2) => const SizedBox.shrink(),
+      transitionBuilder: (context, animation, secondaryAnimation, child) {
+        final curved = CurvedAnimation(parent: animation, curve: Curves.easeOutBack);
+        return FadeTransition(
+          opacity: animation,
+          child: ScaleTransition(
+            scale: Tween<double>(begin: 0.75, end: 1.0).animate(curved),
+            child: StatefulBuilder(
+              builder: (context, setDialogState) {
+                const double depth = 8.0;
+                return Center(
+                  child: Material(
+                    color: Colors.transparent,
+                    child: Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 14, vertical: 24),
+                      constraints: const BoxConstraints(maxWidth: 460),
+                      child: Stack(
+                        children: [
+                          Positioned(
+                            top: depth,
+                            left: 0,
+                            right: 0,
+                            bottom: 0,
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: accent.withValues(alpha: 0.45),
+                                borderRadius: BorderRadius.circular(28),
+                              ),
+                            ),
+                          ),
+                          Container(
+                            margin: const EdgeInsets.only(bottom: depth),
+                            padding: const EdgeInsets.fromLTRB(20, 22, 20, 18),
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
+                                colors: [_season.surface, const Color(0xFF0A0818)],
+                              ),
+                              borderRadius: BorderRadius.circular(28),
+                              border: Border.all(color: accent.withValues(alpha: 0.85), width: 2),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: accent.withValues(alpha: 0.35),
+                                  blurRadius: 30,
+                                  spreadRadius: 1,
+                                ),
+                              ],
+                            ),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Text('🎉', style: TextStyle(fontSize: 42)),
+                                const SizedBox(height: 6),
+                                Text(
+                                  'BRAVO ($cardText) !',
+                                  style: const TextStyle(
+                                    color: accent,
+                                    fontSize: 22,
+                                    fontWeight: FontWeight.w900,
+                                    letterSpacing: 1.0,
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  '$winner distribue $totalSips gorgée(s)',
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 14.5,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                const SizedBox(height: 12),
+                                AnimatedContainer(
+                                  duration: const Duration(milliseconds: 220),
+                                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
+                                  decoration: BoxDecoration(
+                                    color: remainingSips == 0
+                                        ? accent.withValues(alpha: 0.25)
+                                        : const Color(0xFFFFB800).withValues(alpha: 0.16),
+                                    borderRadius: BorderRadius.circular(20),
+                                    border: Border.all(
+                                      color: remainingSips == 0 ? accent : const Color(0xFFFFB800),
+                                      width: 1.2,
+                                    ),
+                                  ),
+                                  child: Text(
+                                    remainingSips == 0
+                                        ? 'Toutes les gorgées sont distribuées ✅'
+                                        : 'Restant à donner : $remainingSips 🍺',
+                                    style: TextStyle(
+                                      color: remainingSips == 0 ? accent : const Color(0xFFFFB800),
+                                      fontWeight: FontWeight.w900,
+                                      fontSize: 13,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(height: 14),
+                                ConstrainedBox(
+                                  constraints: BoxConstraints(
+                                    maxHeight: MediaQuery.of(context).size.height * 0.45,
+                                  ),
+                                  child: ListView.builder(
+                                    shrinkWrap: true,
+                                    itemCount: _players.length,
+                                    itemBuilder: (context, index) {
+                                      final player = _players[index];
+                                      final assigned = distribution[player]!;
+                                      final initial = player.isNotEmpty ? player[0].toUpperCase() : '?';
+
+                                      return Container(
+                                        margin: const EdgeInsets.only(bottom: 8),
+                                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                                        decoration: BoxDecoration(
+                                          color: Colors.white.withValues(alpha: 0.05),
+                                          borderRadius: BorderRadius.circular(16),
+                                          border: Border.all(
+                                            color: assigned > 0
+                                                ? accent.withValues(alpha: 0.65)
+                                                : Colors.white.withValues(alpha: 0.08),
+                                          ),
+                                        ),
+                                        child: Row(
+                                          children: [
+                                            Container(
+                                              width: 34,
+                                              height: 34,
+                                              decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                gradient: LinearGradient(colors: [accent, _season.secondary]),
+                                              ),
+                                              child: Center(
+                                                child: Text(
+                                                  initial,
+                                                  style: const TextStyle(color: Colors.black, fontWeight: FontWeight.w900, fontSize: 15),
+                                                ),
+                                              ),
+                                            ),
+                                            const SizedBox(width: 12),
+                                            Expanded(
+                                              child: Text(
+                                                player,
+                                                style: TextStyle(
+                                                  color: Colors.white,
+                                                  fontSize: 15,
+                                                  fontWeight: assigned > 0 ? FontWeight.w900 : FontWeight.w600,
+                                                ),
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
+                                            ),
+                                            GestureDetector(
+                                              onTap: assigned > 0
+                                                  ? () {
+                                                      setDialogState(() {
+                                                        distribution[player] = assigned - 1;
+                                                        remainingSips++;
+                                                      });
+                                                    }
+                                                  : null,
+                                              child: Container(
+                                                width: 34,
+                                                height: 44,
+                                                decoration: BoxDecoration(
+                                                  color: assigned > 0
+                                                      ? Colors.white.withValues(alpha: 0.14)
+                                                      : Colors.white.withValues(alpha: 0.04),
+                                                  borderRadius: BorderRadius.circular(10),
+                                                  border: Border.all(
+                                                    color: assigned > 0 ? Colors.white38 : Colors.white12,
+                                                  ),
+                                                ),
+                                                child: Icon(
+                                                  Icons.remove_rounded,
+                                                  color: assigned > 0 ? Colors.white : Colors.white24,
+                                                  size: 22,
+                                                ),
+                                              ),
+                                            ),
+                                            SizedBox(
+                                              width: 32,
+                                              child: Text(
+                                                '$assigned',
+                                                textAlign: TextAlign.center,
+                                                style: TextStyle(
+                                                  color: assigned > 0 ? accent : Colors.white54,
+                                                  fontWeight: FontWeight.w900,
+                                                  fontSize: 19,
+                                                ),
+                                              ),
+                                            ),
+                                            GestureDetector(
+                                              onTap: remainingSips > 0
+                                                  ? () {
+                                                      setDialogState(() {
+                                                        distribution[player] = assigned + 1;
+                                                        remainingSips--;
+                                                      });
+                                                    }
+                                                  : null,
+                                              child: Container(
+                                                width: 34,
+                                                height: 44,
+                                                decoration: BoxDecoration(
+                                                  color: remainingSips > 0
+                                                      ? accent
+                                                      : Colors.white.withValues(alpha: 0.06),
+                                                  borderRadius: BorderRadius.circular(10),
+                                                ),
+                                                child: Icon(
+                                                  Icons.add_rounded,
+                                                  color: remainingSips > 0 ? Colors.black : Colors.white24,
+                                                  size: 22,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                ),
+                                const SizedBox(height: 14),
+                                Opacity(
+                                  opacity: remainingSips == 0 ? 1.0 : 0.45,
+                                  child: _PyramideButton3D(
+                                    label: 'VALIDER & SUIVANT 🚀',
+                                    color: remainingSips == 0 ? accent : Colors.grey.shade700,
+                                    textColor: Colors.black,
+                                    onTap: () {
+                                      if (remainingSips != 0) return;
+                                      setState(() {
+                                        distribution.forEach((p, sips) {
+                                          _sipsTracker[p] = (_sipsTracker[p] ?? 0) + sips;
+                                        });
+                                      });
+                                      Navigator.pop(context);
+                                      _nextDistributionPlayer();
+                                    },
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   void _answerDistribution(dynamic answer) {
     final random = Random();
-    String currentPlayer = _players[_distribPlayerIndex];
-    List<PlayingCard> hand = _playerHands[currentPlayer]!;
+    final String currentPlayer = _players[_distribPlayerIndex];
+    final List<PlayingCard> hand = _playerHands[currentPlayer]!;
 
-    PlayingCard newCard = PlayingCard(
+    final PlayingCard newCard = PlayingCard(
       value: random.nextInt(13) + 2,
       suit: _suits[random.nextInt(4)],
       isFlipped: true,
     );
 
     bool isCorrect = false;
-    int sipsPenalty = _distribQuestionStep + 1;
+    final int sipsForThisTurn = _distribQuestionStep + 1;
 
     if (_distribQuestionStep == 0) {
-      bool isRed = newCard.isRed;
+      final bool isRed = newCard.isRed;
       isCorrect = (answer == 'ROUGE' && isRed) || (answer == 'NOIR' && !isRed);
     } else if (_distribQuestionStep == 1) {
-      int firstVal = hand[0].value;
-      isCorrect = (answer == 'PLUS' && newCard.value > firstVal) ||
+      final int firstVal = hand[0].value;
+      isCorrect = (newCard.value == firstVal) ||
+          (answer == 'PLUS' && newCard.value > firstVal) ||
           (answer == 'MOINS' && newCard.value < firstVal);
     } else if (_distribQuestionStep == 2) {
-      int minVal = min(hand[0].value, hand[1].value);
-      int maxVal = max(hand[0].value, hand[1].value);
-      bool isInside = newCard.value > minVal && newCard.value < maxVal;
+      final int minVal = min(hand[0].value, hand[1].value);
+      final int maxVal = max(hand[0].value, hand[1].value);
+      final bool isInside = newCard.value > minVal && newCard.value < maxVal;
       isCorrect = (answer == 'INT' && isInside) || (answer == 'EXT' && !isInside);
     } else if (_distribQuestionStep == 3) {
       isCorrect = (answer == newCard.suit);
@@ -633,16 +1074,34 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
     setState(() {
       _currentDistribCard = newCard;
       _showingDistribResult = true;
-
-      if (!isCorrect) {
-        _sipsTracker[currentPlayer] = (_sipsTracker[currentPlayer] ?? 0) + sipsPenalty;
-        _actionMessage = "🚨 PERDU ! Carte : ${newCard.rankText}${newCard.suit}";
-        _subMessage = "$currentPlayer boit $sipsPenalty gorgée(s) ! 🍺";
-      } else {
-        _actionMessage = "🟢 BRAVO ! Carte : ${newCard.rankText}${newCard.suit}";
-        _subMessage = "Bonne réponse ! Aucune gorgée.";
-      }
     });
+
+    if (!isCorrect) {
+      _sipsTracker[currentPlayer] = (_sipsTracker[currentPlayer] ?? 0) + sipsForThisTurn;
+      setState(() {
+        _toastMessage = "🚨 PERDU (${newCard.rankText}${newCard.suit}) !\n$currentPlayer boit $sipsForThisTurn gorgée(s) 🍺";
+      });
+      _toastTimer?.cancel();
+      _toastTimer = Timer(const Duration(seconds: 2), () {
+        if (!mounted) return;
+        setState(() => _toastMessage = null);
+        _nextDistributionPlayer();
+      });
+    } else {
+      setState(() {
+        _actionMessage = "🟢 BRAVO ! (${newCard.rankText}${newCard.suit})";
+        _subMessage = "Distribue $sipsForThisTurn gorgée(s) !";
+      });
+      _dialogDelayTimer?.cancel();
+      _dialogDelayTimer = Timer(const Duration(milliseconds: 1300), () {
+        if (!mounted) return;
+        _showDistributionDialog(
+          winner: currentPlayer,
+          totalSips: sipsForThisTurn,
+          cardText: '${newCard.rankText}${newCard.suit}',
+        );
+      });
+    }
   }
 
   void _nextDistributionPlayer() {
@@ -659,39 +1118,38 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
 
       if (_distribQuestionStep >= 4) {
         _isDistributionPhase = false;
+        _isPlayerIntro = false;
         _playerHands.forEach((player, hand) {
           for (var c in hand) {
             c.isFlipped = false;
           }
         });
-        _actionMessage = "Touche la première carte pour commencer ! 📐";
+        _actionMessage = "Touche la 1ère carte ! 📐";
         _subMessage = "Étage 1 — Valeur : 1 Gorgée 🍺";
       } else {
         _updateDistributionMessage();
+        _startIntroTimer();
       }
     });
   }
 
   void _flipPyramidCard(int levelIndex, int cardIndex) {
     if (_currentLevel >= 5) return;
+    if (levelIndex != _currentLevel || cardIndex != _currentCardIndexInLevel) return;
 
-    if (levelIndex != _currentLevel || cardIndex != _currentCardIndexInLevel) {
-      return;
-    }
-
-    PlayingCard currentCard = _pyramidLevels[levelIndex][cardIndex];
+    final PlayingCard currentCard = _pyramidLevels[levelIndex][cardIndex];
     if (currentCard.isFlipped) return;
 
-    int sipsForThisLevel = levelIndex + 1;
+    final int sipsForThisLevel = levelIndex + 1;
 
-    List<String> matchingPlayers = [];
+    final List<String> matchingPlayers = [];
     _playerHands.forEach((player, hand) {
       if (hand.any((c) => c.value == currentCard.value)) {
         matchingPlayers.add(player);
       }
     });
 
-    String matchInfo = matchingPlayers.isEmpty
+    final String matchInfo = matchingPlayers.isEmpty
         ? "Personne n'a cette carte ! (Bluff autorisé 🤫)"
         : "Possédé par : ${matchingPlayers.join(', ')}";
 
@@ -706,10 +1164,10 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
 
       if (_currentLevel >= 5) {
         _actionMessage = "🎉 PYRAMIDE COMPLÉTÉE !";
-        _subMessage = "Carte finale : ${currentCard.rankText}${currentCard.suit} ($sipsForThisLevel 🍺) — $matchInfo";
+        _subMessage = "${currentCard.rankText}${currentCard.suit} ($sipsForThisLevel 🍺) — $matchInfo";
       } else {
-        _actionMessage = "🃏 Carte : ${currentCard.rankText}${currentCard.suit} — Étage ${levelIndex + 1} ($sipsForThisLevel 🍺)";
-        _subMessage = "$matchInfo — Donne tes gorgées puis touche la carte suivante !";
+        _actionMessage = "🃏 ${currentCard.rankText}${currentCard.suit} — Étage ${levelIndex + 1} ($sipsForThisLevel 🍺)";
+        _subMessage = matchInfo;
       }
     });
   }
@@ -718,35 +1176,26 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: const Color(0xFF13102B),
+        backgroundColor: _season.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        title: const Text('📜 Règles de la Pyramide', style: TextStyle(color: Color(0xFFA855F7), fontWeight: FontWeight.bold)),
+        title: Text('📜 Règles de la Pyramide', style: TextStyle(color: _season.primary, fontWeight: FontWeight.bold)),
         content: const SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                "1. Phase Distribution : Répondez aux 4 questions (Rouge/Noir, +/- , Int/Ext, Atout) pour recevoir vos 4 cartes.",
-                style: TextStyle(color: Colors.white70, height: 1.4),
-              ),
+              Text("1. Distribution : Répondez aux 4 questions (Rouge/Noir, +/-, Int/Ext, Atout). Tour 1 = 1g, Tour 2 = 2g, Tour 3 = 3g, Tour 4 = 4g (à boire ou à distribuer !).", style: TextStyle(color: Colors.white70, height: 1.4)),
               SizedBox(height: 8),
-              Text(
-                "2. Phase Pyramide : La pyramide est révélée de bas en haut (Étage 1 = 1g, Étage 2 = 2g, ..., Étage 5 = 5g).",
-                style: TextStyle(color: Colors.white70, height: 1.4),
-              ),
+              Text("2. Pyramide : Révélée de bas en haut (Étage 1 = 1g, ..., Étage 5 = 5g).", style: TextStyle(color: Colors.white70, height: 1.4)),
               SizedBox(height: 8),
-              Text(
-                "3. Si vous possédez la carte révélée (ou souhaitez bluffer), donnez vos gorgées aux autres joueurs !",
-                style: TextStyle(color: Colors.white70, height: 1.4),
-              ),
+              Text("3. Si tu as la carte révélée (ou bluffes), distribue tes gorgées !", style: TextStyle(color: Colors.white70, height: 1.4)),
             ],
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Compris !', style: TextStyle(color: Color(0xFFA855F7), fontWeight: FontWeight.bold)),
+            child: Text('Compris !', style: TextStyle(color: _season.primary, fontWeight: FontWeight.bold)),
           )
         ],
       ),
@@ -755,11 +1204,10 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
 
   void _showLeaderboardDialog() {
     var sortedEntries = _sipsTracker.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
-
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: const Color(0xFF13102B),
+        backgroundColor: _season.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
         title: const Text('🏆 Compteur de Gorgées', style: TextStyle(color: Color(0xFFFFB800), fontWeight: FontWeight.bold)),
         content: SizedBox(
@@ -780,11 +1228,8 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      "${index + 1}. ${entry.key}",
-                      style: TextStyle(color: Colors.white, fontWeight: index == 0 ? FontWeight.bold : FontWeight.normal),
-                    ),
-                    Text("${entry.value} 🍺", style: const TextStyle(color: Color(0xFFA855F7), fontWeight: FontWeight.bold)),
+                    Text("${index + 1}. ${entry.key}", style: TextStyle(color: Colors.white, fontWeight: index == 0 ? FontWeight.bold : FontWeight.normal)),
+                    Text("${entry.value} 🍺", style: TextStyle(color: _season.primary, fontWeight: FontWeight.bold)),
                   ],
                 ),
               );
@@ -802,32 +1247,33 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
   }
 
   void _showPlayerHandDialog(String player) {
-    List<PlayingCard> hand = _playerHands[player] ?? [];
+    final List<PlayingCard> hand = _playerHands[player] ?? [];
 
     showDialog(
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setDialogState) {
           return AlertDialog(
-            backgroundColor: const Color(0xFF13102B),
+            backgroundColor: _season.surface,
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-            title: Text('🎴 Cartes de $player', style: const TextStyle(color: Color(0xFFA855F7), fontWeight: FontWeight.bold)),
+            title: Text('🎴 Cartes de $player', style: TextStyle(color: _season.primary, fontWeight: FontWeight.bold)),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 const Text("Touche une carte pour la retourner discrètement.",
-                    style: TextStyle(color: Colors.white38, fontSize: 11)),
-                const SizedBox(height: 12),
+                    style: TextStyle(color: Colors.white54, fontSize: 11.5)),
+                const SizedBox(height: 14),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: hand.map((card) {
                     return GestureDetector(
-                      onTap: () {
-                        setDialogState(() {
-                          card.isFlipped = !card.isFlipped;
-                        });
-                      },
-                      child: PremiumCardWidget(card: card, width: 52, height: 74),
+                      onTap: () => setDialogState(() => card.isFlipped = !card.isFlipped),
+                      child: PremiumCardWidget(
+                        card: card,
+                        width: 52,
+                        height: 74,
+                        accentColor: _season.primary,
+                      ),
                     );
                   }).toList(),
                 ),
@@ -847,239 +1293,342 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
 
   @override
   Widget build(BuildContext context) {
+    final s = _season;
+    final String currentPlayerName = _players[_distribPlayerIndex];
+    final List<PlayingCard> currentPlayerHand = _playerHands[currentPlayerName] ?? [];
+
     return Scaffold(
-      backgroundColor: const Color(0xFF0B081C),
-      appBar: AppBar(
-        title: const Text('📐 La Pyramide', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.help_outline_rounded, color: Color(0xFFA855F7)),
-            tooltip: 'Règles du jeu',
-            onPressed: _showRulesDialog,
+      backgroundColor: s.background,
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: Image.asset(
+              s.backgroundAsset,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+            ),
           ),
-          IconButton(
-            icon: const Icon(Icons.emoji_events_outlined, color: Color(0xFFFFB800)),
-            tooltip: 'Classement Gorgées',
-            onPressed: _showLeaderboardDialog,
-          ),
-          IconButton(
-            icon: const Icon(Icons.close_rounded, color: Colors.white54),
-            onPressed: () => Navigator.of(context).popUntil((route) => route.isFirst),
-          )
-        ],
-      ),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: RadialGradient(
-            center: Alignment(0, -0.2),
-            radius: 1.3,
-            colors: [Color(0xFF2E1065), Color(0xFF0B081C)],
-          ),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-          child: Column(
-            children: [
-              Expanded(
-                child: _isDistributionPhase
-                    ? Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Expanded(
-                            child: Center(
-                              child: HeroDistributionCardWidget(card: _currentDistribCard),
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-                            decoration: BoxDecoration(
-                              color: const Color(0xFFA855F7).withValues(alpha: 0.15),
-                              borderRadius: BorderRadius.circular(16),
-                              border: Border.all(color: const Color(0xFFA855F7)),
-                            ),
-                            child: Text(
-                              "Tour ${_distribQuestionStep + 1} / 4 — Carte de ${_players[_distribPlayerIndex]}",
-                              style: const TextStyle(
-                                color: Color(0xFFA855F7),
-                                fontWeight: FontWeight.w900,
-                                fontSize: 14,
-                                letterSpacing: 0.5,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 12),
-                          _showingDistribResult
-                              ? SizedBox(
-                                  width: double.infinity,
-                                  height: 50,
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(16),
-                                      gradient: const LinearGradient(
-                                        colors: [Color(0xFFA855F7), Color(0xFFEC4899)],
-                                      ),
-                                    ),
-                                    child: ElevatedButton(
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: Colors.transparent,
-                                        shadowColor: Colors.transparent,
-                                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                                      ),
-                                      onPressed: _nextDistributionPlayer,
-                                      child: const Text(
-                                        'JOUEUR SUIVANT ⏩',
-                                        style: TextStyle(fontSize: 15, color: Colors.white, fontWeight: FontWeight.w900),
-                                      ),
-                                    ),
-                                  ),
-                                )
-                              : _buildDistributionButtons(),
-                        ],
-                      )
-                    : LayoutBuilder(
-                        builder: (context, constraints) {
-                          double cardWidth = min((constraints.maxWidth - 48) / 5.2, 58.0);
-                          double cardHeight = cardWidth * 1.42;
-
-                          return Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: List.generate(5, (levelIndex) {
-                              int actualLevel = 4 - levelIndex;
-                              List<PlayingCard> levelCards = _pyramidLevels[actualLevel];
-
-                              return Padding(
-                                padding: const EdgeInsets.symmetric(vertical: 4.0),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    SizedBox(
-                                      width: 32,
-                                      child: Text(
-                                        "${actualLevel + 1}🍺",
-                                        style: const TextStyle(
-                                          color: Color(0xFFA855F7),
-                                          fontWeight: FontWeight.w900,
-                                          fontSize: 12,
-                                        ),
-                                      ),
-                                    ),
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      children: List.generate(levelCards.length, (cardIndex) {
-                                        bool isCurrent = actualLevel == _currentLevel &&
-                                            cardIndex == _currentCardIndexInLevel;
-
-                                        return Padding(
-                                          padding: const EdgeInsets.symmetric(horizontal: 3.5),
-                                          child: GestureDetector(
-                                            onTap: () => _flipPyramidCard(actualLevel, cardIndex),
-                                            child: PremiumCardWidget(
-                                              card: levelCards[cardIndex],
-                                              isCurrent: isCurrent,
-                                              width: cardWidth,
-                                              height: cardHeight,
-                                            ),
-                                          ),
-                                        );
-                                      }),
-                                    ),
-                                  ],
-                                ),
-                              );
-                            }),
-                          );
-                        },
-                      ),
-              ),
-
-              Container(
-                height: 50,
-                margin: const EdgeInsets.symmetric(vertical: 6),
-                child: ListView.builder(
-                  scrollDirection: Axis.horizontal,
-                  physics: const BouncingScrollPhysics(),
-                  itemCount: _players.length,
-                  itemBuilder: (context, index) {
-                    String player = _players[index];
-                    bool isCurrentDistrib = _isDistributionPhase && index == _distribPlayerIndex;
-
-                    return Padding(
-                      padding: const EdgeInsets.only(right: 8.0),
-                      child: ActionChip(
-                        backgroundColor: isCurrentDistrib ? const Color(0xFFA855F7) : const Color(0xFF1E1B4B),
-                        side: BorderSide(
-                          color: isCurrentDistrib ? Colors.white : const Color(0xFFA855F7).withValues(alpha: 0.5),
-                        ),
-                        avatar: CircleAvatar(
-                          backgroundColor: Colors.transparent,
-                          child: Text(
-                            player.isNotEmpty ? player[0].toUpperCase() : '?',
-                            style: TextStyle(
-                              color: isCurrentDistrib ? Colors.white : const Color(0xFFA855F7),
-                              fontWeight: FontWeight.bold,
-                              fontSize: 12,
-                            ),
-                          ),
-                        ),
-                        label: Text(
-                          "$player (${_playerHands[player]?.length ?? 0}/4)",
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 12,
-                            fontWeight: isCurrentDistrib ? FontWeight.bold : FontWeight.normal,
-                          ),
-                        ),
-                        onPressed: () => _showPlayerHandDialog(player),
-                      ),
-                    );
-                  },
-                ),
-              ),
-
-              Container(
-                width: double.infinity,
-                constraints: const BoxConstraints(minHeight: 70),
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF13102B),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: Colors.white12, width: 1.2),
-                ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      _actionMessage,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: Color(0xFFFFB800),
-                        fontSize: 15,
-                        fontWeight: FontWeight.w900,
-                      ),
-                    ),
-                    if (_subMessage.isNotEmpty) ...[
-                      const SizedBox(height: 3),
-                      Text(
-                        _subMessage,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          color: Colors.white70,
-                          fontSize: 11.5,
-                          height: 1.2,
-                        ),
-                      ),
-                    ],
+          Positioned.fill(
+            child: Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.black.withValues(alpha: 0.25),
+                    s.backgroundBottom.withValues(alpha: 0.88),
                   ],
                 ),
               ),
-              const SizedBox(height: 6),
-            ],
+            ),
           ),
-        ),
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 14),
+              child: Column(
+                children: [
+                  Row(
+                    children: [
+                      IconButton(
+                        onPressed: () => Navigator.pop(context),
+                        icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+                        style: IconButton.styleFrom(
+                          backgroundColor: Colors.black.withValues(alpha: 0.4),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                            side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text(
+                              '📐 La Pyramide',
+                              style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            Text(
+                              _isDistributionPhase
+                                  ? 'DISTRIBUTION  •  TOUR ${_distribQuestionStep + 1}/4'
+                                  : 'PYRAMIDE  •  ÉTAGE ${min(_currentLevel + 1, 5)}/5',
+                              style: TextStyle(
+                                color: s.primary,
+                                fontSize: 10.5,
+                                fontWeight: FontWeight.w900,
+                                letterSpacing: 1.0,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      IconButton(icon: Icon(Icons.help_outline_rounded, color: s.primary), onPressed: _showRulesDialog),
+                      IconButton(icon: const Icon(Icons.emoji_events_outlined, color: Color(0xFFFFB800)), onPressed: _showLeaderboardDialog),
+                      IconButton(
+                        icon: const Icon(Icons.stop_circle_outlined, color: Color(0xFFFF2A75)),
+                        tooltip: 'Arrêter la partie',
+                        onPressed: _finishGame,
+                      ),
+                    ],
+                  ),
+
+                  if (_isDistributionPhase && _isPlayerIntro) ...[
+                    Expanded(
+                      child: Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              "TOUR ${_distribQuestionStep + 1} / 4",
+                              style: TextStyle(
+                                color: s.primary,
+                                fontSize: 15,
+                                fontWeight: FontWeight.w900,
+                                letterSpacing: 2.0,
+                                shadows: const [Shadow(color: Colors.black, blurRadius: 10)],
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            Text(
+                              currentPlayerName.toUpperCase(),
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 48,
+                                fontWeight: FontWeight.w900,
+                                letterSpacing: 1.8,
+                                shadows: [
+                                  Shadow(color: s.primary.withValues(alpha: 0.9), blurRadius: 24),
+                                  const Shadow(color: Colors.black, blurRadius: 12),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ] else ...[
+                    Expanded(
+                      child: _isDistributionPhase
+                          ? Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 4, bottom: 6),
+                                  child: Text(
+                                    currentPlayerName.toUpperCase(),
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 28,
+                                      fontWeight: FontWeight.w900,
+                                      letterSpacing: 1.5,
+                                      shadows: [
+                                        Shadow(color: s.primary.withValues(alpha: 0.9), blurRadius: 18),
+                                        const Shadow(color: Colors.black, blurRadius: 8),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+
+                                // CARTES DÉJÀ REÇUES AFFICHÉES DIRECTEMENT AU-DESSUS
+                                if (currentPlayerHand.isNotEmpty) ...[
+                                  const SizedBox(height: 4),
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: currentPlayerHand.map((card) {
+                                      return Padding(
+                                        padding: const EdgeInsets.symmetric(horizontal: 5),
+                                        child: PremiumCardWidget(
+                                          card: PlayingCard(
+                                            value: card.value,
+                                            suit: card.suit,
+                                            isFlipped: true,
+                                          ),
+                                          width: 50,
+                                          height: 70,
+                                          accentColor: s.primary,
+                                        ),
+                                      );
+                                    }).toList(),
+                                  ),
+                                  const SizedBox(height: 8),
+                                ],
+
+                                Expanded(
+                                  child: Center(
+                                    child: HeroDistributionCardWidget(
+                                      card: _currentDistribCard,
+                                      accentColor: s.primary,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(height: 10),
+                                if (!_showingDistribResult) _buildDistributionButtons(),
+                              ],
+                            )
+                          : LayoutBuilder(
+                              builder: (context, constraints) {
+                                final double cardWidth = min((constraints.maxWidth - 48) / 5.2, 58.0);
+                                final double cardHeight = cardWidth * 1.42;
+
+                                return Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: List.generate(5, (levelIndex) {
+                                    final int actualLevel = 4 - levelIndex;
+                                    final List<PlayingCard> levelCards = _pyramidLevels[actualLevel];
+
+                                    return Padding(
+                                      padding: const EdgeInsets.symmetric(vertical: 4.0),
+                                      child: Row(
+                                        mainAxisAlignment: MainAxisAlignment.center,
+                                        children: [
+                                          SizedBox(
+                                            width: 34,
+                                            child: Text(
+                                              "${actualLevel + 1}🍺",
+                                              style: TextStyle(
+                                                color: s.primary,
+                                                fontWeight: FontWeight.w900,
+                                                fontSize: 12,
+                                              ),
+                                            ),
+                                          ),
+                                          Row(
+                                            mainAxisAlignment: MainAxisAlignment.center,
+                                            children: List.generate(levelCards.length, (cardIndex) {
+                                              final bool isCurrent = actualLevel == _currentLevel &&
+                                                  cardIndex == _currentCardIndexInLevel;
+
+                                              return Padding(
+                                                padding: const EdgeInsets.symmetric(horizontal: 3.5),
+                                                child: GestureDetector(
+                                                  onTap: () => _flipPyramidCard(actualLevel, cardIndex),
+                                                  child: PremiumCardWidget(
+                                                    card: levelCards[cardIndex],
+                                                    isCurrent: isCurrent,
+                                                    width: cardWidth,
+                                                    height: cardHeight,
+                                                    accentColor: s.primary,
+                                                  ),
+                                                ),
+                                              );
+                                            }),
+                                          ),
+                                        ],
+                                      ),
+                                    );
+                                  }),
+                                );
+                              },
+                            ),
+                    ),
+
+                    // LISTE DES MAINS DES JOUEURS (UNIQUEMENT PENDANT LA PHASE PYRAMIDE)
+                    if (!_isDistributionPhase)
+                      SizedBox(
+                        height: 46,
+                        child: ListView.builder(
+                          scrollDirection: Axis.horizontal,
+                          physics: const BouncingScrollPhysics(),
+                          itemCount: _players.length,
+                          itemBuilder: (context, index) {
+                            final player = _players[index];
+                            return Padding(
+                              padding: const EdgeInsets.only(right: 8.0),
+                              child: ActionChip(
+                                backgroundColor: s.surface.withValues(alpha: 0.9),
+                                side: BorderSide(color: s.primary.withValues(alpha: 0.5)),
+                                label: Text(
+                                  "$player (${_playerHands[player]?.length ?? 0}/4)",
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                                onPressed: () => _showPlayerHandDialog(player),
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+
+                    // CONSIGNE / RÉSULTAT EN GROS SANS CARTE
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            _actionMessage,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: Color(0xFFFFB800),
+                              fontSize: 18,
+                              fontWeight: FontWeight.w900,
+                              shadows: [Shadow(color: Colors.black, blurRadius: 12)],
+                            ),
+                          ),
+                          if (_subMessage.isNotEmpty) ...[
+                            const SizedBox(height: 2),
+                            Text(
+                              _subMessage,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                                shadows: [Shadow(color: Colors.black, blurRadius: 10)],
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+
+          // BANNIÈRE AUTOMATIQUE PERDU (2 SECONDES)
+          if (_toastMessage != null)
+            Positioned.fill(
+              child: IgnorePointer(
+                child: Container(
+                  color: Colors.black.withValues(alpha: 0.48),
+                  alignment: Alignment.center,
+                  child: Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 28),
+                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFF2A75),
+                      borderRadius: BorderRadius.circular(24),
+                      boxShadow: [
+                        BoxShadow(
+                          color: const Color(0xFFFF2A75).withValues(alpha: 0.6),
+                          blurRadius: 30,
+                          spreadRadius: 2,
+                        ),
+                      ],
+                    ),
+                    child: Text(
+                      _toastMessage!,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 22,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }
@@ -1090,27 +1639,20 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
         return Row(
           children: [
             Expanded(
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFEF4444),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                ),
-                onPressed: () => _answerDistribution('ROUGE'),
-                child: const Text('🔴 ROUGE', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
+              child: _PyramideButton3D(
+                label: '🔴 ROUGE',
+                color: const Color(0xFFEF4444),
+                textColor: Colors.white,
+                onTap: () => _answerDistribution('ROUGE'),
               ),
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF1E293B),
-                  side: const BorderSide(color: Colors.white30),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                ),
-                onPressed: () => _answerDistribution('NOIR'),
-                child: const Text('⚫ NOIR', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
+              child: _PyramideButton3D(
+                label: '⚫ NOIR',
+                color: const Color(0xFF1E293B),
+                textColor: Colors.white,
+                onTap: () => _answerDistribution('NOIR'),
               ),
             ),
           ],
@@ -1119,26 +1661,20 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
         return Row(
           children: [
             Expanded(
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF10B981),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                ),
-                onPressed: () => _answerDistribution('PLUS'),
-                child: const Text('⬆️ PLUS (+)', style: TextStyle(color: Colors.black, fontWeight: FontWeight.w900)),
+              child: _PyramideButton3D(
+                label: '⬆️ PLUS (+)',
+                color: const Color(0xFF10B981),
+                textColor: Colors.black,
+                onTap: () => _answerDistribution('PLUS'),
               ),
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFFF2A75),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                ),
-                onPressed: () => _answerDistribution('MOINS'),
-                child: const Text('⬇️ MOINS (-)', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
+              child: _PyramideButton3D(
+                label: '⬇️ MOINS (-)',
+                color: const Color(0xFFFF2A75),
+                textColor: Colors.white,
+                onTap: () => _answerDistribution('MOINS'),
               ),
             ),
           ],
@@ -1147,48 +1683,122 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
         return Row(
           children: [
             Expanded(
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFA855F7),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                ),
-                onPressed: () => _answerDistribution('INT'),
-                child: const Text('🎯 INTÉRIEUR', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
+              child: _PyramideButton3D(
+                label: '🎯 INTÉRIEUR',
+                color: const Color(0xFFA855F7),
+                textColor: Colors.white,
+                onTap: () => _answerDistribution('INT'),
               ),
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFFF7A00),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                ),
-                onPressed: () => _answerDistribution('EXT'),
-                child: const Text('🚀 EXTÉRIEUR', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
+              child: _PyramideButton3D(
+                label: '🚀 EXTÉRIEUR',
+                color: const Color(0xFFFF7A00),
+                textColor: Colors.black,
+                onTap: () => _answerDistribution('EXT'),
               ),
             ),
           ],
         );
       case 3:
         return Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: _suits.map((suit) {
-            return ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF1E1B4B),
-                side: const BorderSide(color: Color(0xFFA855F7), width: 1.5),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+            return Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                child: _PyramideButton3D(
+                  label: suit,
+                  color: _season.surface,
+                  textColor: Colors.white,
+                  onTap: () => _answerDistribution(suit),
+                ),
               ),
-              onPressed: () => _answerDistribution(suit),
-              child: Text(suit, style: const TextStyle(fontSize: 22)),
             );
           }).toList(),
         );
       default:
         return const SizedBox.shrink();
     }
+  }
+}
+
+// ==========================================
+// BOUTON 3D STYLE FIESTABOX
+// ==========================================
+class _PyramideButton3D extends StatefulWidget {
+  final String label;
+  final Color color;
+  final Color textColor;
+  final VoidCallback onTap;
+
+  const _PyramideButton3D({
+    required this.label,
+    required this.color,
+    required this.textColor,
+    required this.onTap,
+  });
+
+  @override
+  State<_PyramideButton3D> createState() => _PyramideButton3DState();
+}
+
+class _PyramideButton3DState extends State<_PyramideButton3D> {
+  bool _pressed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    const double depth = 5.0;
+    return GestureDetector(
+      onTapDown: (_) => setState(() => _pressed = true),
+      onTapUp: (_) {
+        setState(() => _pressed = false);
+        widget.onTap();
+      },
+      onTapCancel: () => setState(() => _pressed = false),
+      child: SizedBox(
+        height: 54,
+        child: Stack(
+          children: [
+            Positioned(
+              top: depth,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: Container(
+                decoration: BoxDecoration(
+                  color: widget.color.withValues(alpha: 0.45),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+              ),
+            ),
+            AnimatedPositioned(
+              duration: const Duration(milliseconds: 70),
+              top: _pressed ? depth : 0,
+              left: 0,
+              right: 0,
+              bottom: _pressed ? 0 : depth,
+              child: Container(
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: widget.color,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: Colors.white.withValues(alpha: 0.18), width: 1),
+                ),
+                child: Text(
+                  widget.label,
+                  style: TextStyle(
+                    color: widget.textColor,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 0.4,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
