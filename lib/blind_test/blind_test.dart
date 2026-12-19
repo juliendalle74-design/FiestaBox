@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:http/http.dart' as http;
 import '../fiesta_feedback.dart';
 import '../season_theme.dart';
 
@@ -12,7 +13,6 @@ class _BlindTrack {
   final String label;
   final String title;
   final String artist;
-  final String previewUrl;
   final String difficulty;
 
   const _BlindTrack({
@@ -20,7 +20,6 @@ class _BlindTrack {
     required this.label,
     required this.title,
     required this.artist,
-    required this.previewUrl,
     required this.difficulty,
   });
 
@@ -30,7 +29,6 @@ class _BlindTrack {
       label: (json['label'] as String?) ?? 'Musique',
       title: (json['title'] as String?) ?? '',
       artist: (json['artist'] as String?) ?? '',
-      previewUrl: (json['previewUrl'] as String?) ?? '',
       difficulty: (json['difficulty'] as String?) ?? 'Moyen',
     );
   }
@@ -83,17 +81,34 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
 
   bool _loading = false;
   bool _playing = false;
+  bool _hasStartedPlaying = false;
   bool _revealed = false;
   bool _roundAnswered = false;
   String? _error;
 
   _BlindTrack? _currentTrack;
+  String? _currentPreviewUrl;
   Timer? _listenTimer;
   int _secondsLeft = _maxListenSeconds;
 
   @override
   void initState() {
     super.initState();
+    _player.setAudioContext(
+      AudioContext(
+        iOS: AudioContextIOS(
+          category: AVAudioSessionCategory.playback,
+          options: const {
+            AVAudioSessionOptions.defaultToSpeaker,
+          },
+        ),
+        android: const AudioContextAndroid(
+          usageType: AndroidUsageType.media,
+          contentType: AndroidContentType.music,
+          audioFocus: AndroidAudioFocus.gain,
+        ),
+      ),
+    );
     _loadJsonCatalog();
   }
 
@@ -110,7 +125,7 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
       final list = jsonDecode(raw) as List<dynamic>;
       final parsed = list
           .map((e) => _BlindTrack.fromJson(e as Map<String, dynamic>))
-          .where((t) => t.previewUrl.isNotEmpty)
+          .where((t) => t.title.isNotEmpty)
           .toList();
 
       if (!mounted) return;
@@ -129,6 +144,48 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
         _catalogError = 'Fichier assets/data/blind_test.json introuvable ou invalide.';
       });
     }
+  }
+
+  Future<String?> _fetchFreshPreviewUrl(String artist, String title) async {
+    final cleanQuery = '$artist $title'.replaceAll('’', "'").replaceAll('‘', "'").trim();
+
+    // 1. iTunes Search API (store FR)
+    try {
+      final itunesUri = Uri.parse(
+        'https://itunes.apple.com/search?term=${Uri.encodeComponent(cleanQuery)}&country=FR&media=music&entity=song&limit=3',
+      );
+      final res = await http.get(itunesUri).timeout(const Duration(seconds: 6));
+      if (res.statusCode == 200 && res.body.trimLeft().startsWith('{')) {
+        final data = jsonDecode(res.body) as Map<String, dynamic>;
+        final results = (data['results'] as List<dynamic>?) ?? [];
+        for (final item in results) {
+          final preview = (item as Map<String, dynamic>)['previewUrl'] as String?;
+          if (preview != null && preview.isNotEmpty) return preview;
+        }
+      }
+    } catch (e) {
+      debugPrint('ITUNES FETCH ERROR: $e');
+    }
+
+    // 2. Fallback Deezer API direct
+    try {
+      final uri = Uri.parse(
+        'https://api.deezer.com/search?q=${Uri.encodeComponent(cleanQuery)}&limit=1',
+      );
+      final res = await http.get(uri).timeout(const Duration(seconds: 6));
+      if (res.statusCode == 200 && res.body.trimLeft().startsWith('{')) {
+        final data = jsonDecode(res.body) as Map<String, dynamic>;
+        final results = (data['data'] as List<dynamic>?) ?? [];
+        if (results.isNotEmpty) {
+          final preview = (results.first as Map<String, dynamic>)['preview'] as String?;
+          if (preview != null && preview.isNotEmpty) return preview;
+        }
+      }
+    } catch (e) {
+      debugPrint('DEEZER LIVE FETCH ERROR: $e');
+    }
+
+    return null;
   }
 
   int _countForTheme(String themeId) {
@@ -190,25 +247,33 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
     setState(() {
       _loading = true;
       _playing = false;
+      _hasStartedPlaying = false;
       _revealed = false;
       _roundAnswered = false;
       _secondsLeft = _maxListenSeconds;
       _error = null;
       _currentTrack = track;
+      _currentPreviewUrl = null;
     });
 
-    try {
-      await _player.setSource(UrlSource(track.previewUrl));
-    } catch (e) {
-      debugPrint('SET SOURCE ERROR: $e');
+    final freshUrl = await _fetchFreshPreviewUrl(track.artist, track.title);
+    if (!mounted) return;
+
+    if (freshUrl == null) {
+      setState(() {
+        _loading = false;
+        _error = 'Extrait audio indisponible pour ce titre.';
+      });
+      return;
     }
 
-    if (!mounted) return;
+    _currentPreviewUrl = freshUrl;
+
     setState(() => _loading = false);
   }
 
   Future<void> _togglePlay() async {
-    if (_currentTrack == null) return;
+    if (_currentTrack == null || _currentPreviewUrl == null) return;
     if (_playing) {
       _stopTimer();
       await _player.pause();
@@ -217,12 +282,16 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
     }
 
     try {
-      if (_secondsLeft == 0) {
-        setState(() => _secondsLeft = _maxListenSeconds);
-        await _player.seek(Duration.zero);
-      }
       FiestaFeedback.vibrateLight();
-      await _player.resume();
+      if (!_hasStartedPlaying || _secondsLeft == 0) {
+        if (_secondsLeft == 0) {
+          setState(() => _secondsLeft = _maxListenSeconds);
+        }
+        await _player.play(UrlSource(_currentPreviewUrl!));
+        _hasStartedPlaying = true;
+      } else {
+        await _player.resume();
+      }
       setState(() => _playing = true);
 
       _stopTimer();
@@ -246,16 +315,11 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
       });
     } catch (e) {
       debugPrint('PLAY ERROR: $e');
-      try {
-        await _player.play(UrlSource(_currentTrack!.previewUrl));
-        setState(() => _playing = true);
-      } catch (e2) {
-        if (!mounted) return;
-        setState(() {
-          _error = 'Impossible de lire cet extrait.';
-          _playing = false;
-        });
-      }
+      if (!mounted) return;
+      setState(() {
+        _error = 'Erreur audio : $e';
+        _playing = false;
+      });
     }
   }
 
@@ -554,10 +618,13 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                 if (_loading)
                   CircularProgressIndicator(color: primary)
                 else if (_error != null)
-                  Text(
-                    _error!,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(color: Colors.white70, fontSize: 15),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: Text(
+                      _error!,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: Colors.white70, fontSize: 14),
+                    ),
                   )
                 else ...[
                   GestureDetector(
