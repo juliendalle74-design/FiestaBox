@@ -4,7 +4,9 @@ import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'ad_helper.dart';
+import 'fiesta_feedback.dart';
 import 'season_theme.dart';
+import 'settings_page.dart';
 import 'saisons/season_event_game.dart';
 import 'packs_vip/vip_packs.dart';
 import 'undercover/undercover.dart';
@@ -24,6 +26,7 @@ void main() async {
   if (!kIsWeb) {
     await MobileAds.instance.initialize();
   }
+  await FiestaFeedback.applyWakelock();
   runApp(const FiestaBoxApp());
 }
 
@@ -59,8 +62,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateMixin {
   bool _isPremium = false;
-  AppSeason _selectedSeason = AppSeason.auto;
-  SeasonConfig get _season => SeasonManager.getSeason(_selectedSeason);
+  SeasonConfig get _season => SeasonManager.getCurrentSeason();
 
   BannerAd? _bannerAd;
   bool _isBannerLoaded = false;
@@ -72,35 +74,11 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   void initState() {
     super.initState();
     _loadPremiumStatus();
-    _loadThemePreference();
     if (!kIsWeb) _loadAds();
     _ambientController = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 12),
     )..repeat();
-  }
-
-  Future<void> _loadThemePreference() async {
-    final prefs = await SharedPreferences.getInstance();
-    final saved = prefs.getString('selected_season');
-    if (saved != null && mounted) {
-      setState(() {
-        _selectedSeason = AppSeason.values.firstWhere(
-          (e) => e.name == saved,
-          orElse: () => AppSeason.auto,
-        );
-      });
-    }
-  }
-
-  Future<void> _setThemePreference(AppSeason season) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('selected_season', season.name);
-    if (mounted) {
-      setState(() {
-        _selectedSeason = season;
-      });
-    }
   }
 
   Future<void> _loadPremiumStatus() async {
@@ -171,15 +149,13 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
       context,
       MaterialPageRoute(
         builder: (_) => SettingsPage(
-          currentSelection: _selectedSeason,
+          season: _season,
           isPremium: _isPremium,
-          onSelectSeason: (newSeason) {
-            _setThemePreference(newSeason);
-          },
           onRequirePremium: () {
             Navigator.pop(context); // Ferme les paramètres
             _openPaywall();         // Ouvre le Paywall
           },
+          onRestoreSuccess: () => _setPremiumStatus(true),
         ),
       ),
     );
@@ -1286,201 +1262,6 @@ class _SnowPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _SnowPainter oldDelegate) => oldDelegate.progress != progress;
-}
-
-// =======================================================
-// PAGE PARAMÈTRES : SAISONS AUTO + PACKS SPÉCIAUX (VIP)
-// =======================================================
-class SettingsPage extends StatefulWidget {
-  final AppSeason currentSelection;
-  final bool isPremium;
-  final ValueChanged<AppSeason> onSelectSeason;
-  final VoidCallback onRequirePremium;
-
-  const SettingsPage({
-    super.key,
-    required this.currentSelection,
-    required this.isPremium,
-    required this.onSelectSeason,
-    required this.onRequirePremium,
-  });
-
-  @override
-  State<SettingsPage> createState() => _SettingsPageState();
-}
-
-class _SettingsPageState extends State<SettingsPage> {
-  late AppSeason _selected;
-
-  @override
-  void initState() {
-    super.initState();
-    _selected = widget.currentSelection;
-  }
-
-  Widget _buildOptionTile({
-    required AppSeason option,
-    required SeasonConfig s,
-    bool isVipLocked = false,
-  }) {
-    final config = option == AppSeason.auto
-        ? SeasonManager.getCurrentSeason()
-        : SeasonManager.getSeason(option);
-    final isSelected = _selected == option;
-    final label =
-        option == AppSeason.auto ? 'Automatique (${config.name})' : config.name;
-
-    return GestureDetector(
-      onTap: () {
-        if (isVipLocked) {
-          widget.onRequirePremium();
-          return;
-        }
-        setState(() => _selected = option);
-        widget.onSelectSeason(option);
-      },
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 10),
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: isSelected ? config.primary.withValues(alpha: 0.16) : s.surface,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(
-            color: isSelected
-                ? config.primary
-                : Colors.white.withValues(alpha: 0.08),
-            width: isSelected ? 1.5 : 1,
-          ),
-        ),
-        child: Row(
-          children: [
-            Text(config.icon, style: const TextStyle(fontSize: 22)),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Flexible(
-                        child: Text(
-                          label,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700,
-                          ),
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      if (isVipLocked) ...[
-                        const SizedBox(width: 8),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 6,
-                            vertical: 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFFACC15).withValues(alpha: 0.2),
-                            borderRadius: BorderRadius.circular(6),
-                            border: Border.all(
-                              color: const Color(0xFFFACC15).withValues(alpha: 0.6),
-                            ),
-                          ),
-                          child: const Text(
-                            'VIP',
-                            style: TextStyle(
-                              color: Color(0xFFFACC15),
-                              fontSize: 9,
-                              fontWeight: FontWeight.w900,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    option == AppSeason.auto
-                        ? 'Change automatiquement selon la date'
-                        : config.subtitle,
-                    style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.55),
-                      fontSize: 12,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Icon(
-              isVipLocked
-                  ? Icons.lock_rounded
-                  : (isSelected
-                      ? Icons.check_circle_rounded
-                      : Icons.radio_button_unchecked_rounded),
-              color: isVipLocked
-                  ? const Color(0xFFFACC15)
-                  : (isSelected ? config.primary : Colors.white30),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final s = SeasonManager.getSeason(_selected);
-
-    return Scaffold(
-      backgroundColor: s.background,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        title: const Text('Paramètres', style: TextStyle(fontWeight: FontWeight.w700)),
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(20),
-        children: [
-          Text(
-            'PACKS D\'AMBIANCE (VIP)',
-            style: TextStyle(
-              color: const Color(0xFFFACC15).withValues(alpha: 0.85),
-              fontSize: 11,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 1.5,
-            ),
-          ),
-          const SizedBox(height: 12),
-          ...SeasonManager.vipBonusPacks.map(
-            (option) => _buildOptionTile(
-              option: option,
-              s: s,
-              isVipLocked: !widget.isPremium,
-            ),
-          ),
-          const SizedBox(height: 20),
-          Text(
-            'SAISONS & FÊTES',
-            style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.45),
-              fontSize: 11,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 1.5,
-            ),
-          ),
-          const SizedBox(height: 12),
-          ...SeasonManager.calendarSeasons.map(
-            (option) => _buildOptionTile(
-              option: option,
-              s: s,
-              isVipLocked: false,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 }
 
 // =======================================================

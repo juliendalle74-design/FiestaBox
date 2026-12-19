@@ -53,7 +53,7 @@ const List<VipPackConfig> kVipPacks = [
     icon: '🏴‍☠️',
     primary: Color(0xFFEAB308),
     background: Color(0xFF0A1922),
-    bannerAsset: 'assets/images/seasons/aventure_pirate.png',
+    bannerAsset: 'assets/images/packs/aventure_pirate.png',
   ),
   VipPackConfig(
     key: 'football',
@@ -62,7 +62,7 @@ const List<VipPackConfig> kVipPacks = [
     icon: '⚽',
     primary: Color(0xFF22C55E),
     background: Color(0xFF071F12),
-    bannerAsset: 'assets/images/seasons/football.png',
+    bannerAsset: 'assets/images/packs/football.png',
   ),
   VipPackConfig(
     key: 'casino',

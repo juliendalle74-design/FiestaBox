@@ -1,0 +1,24 @@
+{
+  "default": "https://TON-LIEN-DIRECT.mp3",
+  "saisons": {
+    "noel": "https://cdn.pixabay.com/download/audio/2022/11/22/audio_febc508520.mp3",
+    "nouvel_an": "https://cdn.pixabay.com/download/audio/2022/01/18/audio_d0a13f69d2.mp3",
+    "aurore_hivernale": "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3",
+    "sports_d_hiver": "https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9b49c4.mp3",
+    "nouvel_an_chinois": "https://cdn.pixabay.com/download/audio/2022/08/02/audio_884fe92c21.mp3",
+    "saint_valentin": "https://cdn.pixabay.com/download/audio/2022/02/07/audio_d1718ab41b.mp3",
+    "printemps": "https://cdn.pixabay.com/download/audio/2022/03/10/audio_c8c8a73467.mp3",
+    "ete": "https://cdn.pixabay.com/download/audio/2022/10/25/audio_946b0939c8.mp3",
+    "halloween": "https://cdn.pixabay.com/download/audio/2022/01/20/audio_3f8c2a5b6a.mp3"
+  },
+  "packs_vip": {
+    "pirate": "https://cdn.pixabay.com/download/audio/2022/03/10/audio_c8c8a73467.mp3",
+    "football": "https://cdn.pixabay.com/download/audio/2022/10/25/audio_946b0939c8.mp3",
+    "casino": "https://cdn.pixabay.com/download/audio/2022/01/18/audio_d0a13f69d2.mp3",
+    "annees_2000": "https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9b49c4.mp3",
+    "campus": "https://cdn.pixabay.com/download/audio/2022/08/02/audio_884fe92c21.mp3",
+    "cinema": "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3",
+    "voyage": "https://cdn.pixabay.com/download/audio/2022/02/07/audio_d1718ab41b.mp3",
+    "apocalypse": "https://cdn.pixabay.com/download/audio/2022/01/20/audio_3f8c2a5b6a.mp3"
+  }
+}

@@ -15,6 +15,10 @@ dependencies:
   google_mobile_ads: 5.1.0
   shared_preferences: ^2.5.5
   http: ^1.2.2
+  audioplayers: ^6.1.0       # Musique d'ambiance & sons par thème
+  wakelock_plus: ^1.2.8      # Garder l'écran allumé
+  
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -27,3 +31,4 @@ flutter:
     - assets/images/Fiestabox.png
     - assets/images/games/
     - assets/images/seasons/
+    - assets/images/packs/
