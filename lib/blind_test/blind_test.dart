@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
@@ -43,6 +44,8 @@ class BlindTestScreen extends StatefulWidget {
 
 class _BlindTestScreenState extends State<BlindTestScreen> {
   static const int _maxListenSeconds = 10;
+  // TODO: Remplace par ton vrai domaine Vercel
+  static const String _vercelApiUrl = 'https://fiesta-box.vercel.app/';
 
   static const List _difficultyOptions = [
     {'id': 'Tout', 'color': Color(0xFF38BDF8)},
@@ -98,9 +101,6 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
       AudioContext(
         iOS: AudioContextIOS(
           category: AVAudioSessionCategory.playback,
-          options: const {
-            AVAudioSessionOptions.defaultToSpeaker,
-          },
         ),
         android: const AudioContextAndroid(
           usageType: AndroidUsageType.media,
@@ -149,25 +149,22 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
   Future<String?> _fetchFreshPreviewUrl(String artist, String title) async {
     final cleanQuery = '$artist $title'.replaceAll('’', "'").replaceAll('‘', "'").trim();
 
-    // 1. iTunes Search API (store FR)
-    try {
-      final itunesUri = Uri.parse(
-        'https://itunes.apple.com/search?term=${Uri.encodeComponent(cleanQuery)}&country=FR&media=music&entity=song&limit=3',
-      );
-      final res = await http.get(itunesUri).timeout(const Duration(seconds: 6));
-      if (res.statusCode == 200 && res.body.trimLeft().startsWith('{')) {
-        final data = jsonDecode(res.body) as Map<String, dynamic>;
-        final results = (data['results'] as List<dynamic>?) ?? [];
-        for (final item in results) {
-          final preview = (item as Map<String, dynamic>)['previewUrl'] as String?;
+    // 1. Sur le Web (Chrome local + Vercel) : passe par l'API Vercel (zéro CORS)
+    if (kIsWeb && !_vercelApiUrl.contains('TON-SITE')) {
+      try {
+        final uri = Uri.parse('$_vercelApiUrl?q=${Uri.encodeComponent(cleanQuery)}');
+        final res = await http.get(uri).timeout(const Duration(seconds: 8));
+        if (res.statusCode == 200 && res.body.trimLeft().startsWith('{')) {
+          final data = jsonDecode(res.body) as Map<String, dynamic>;
+          final preview = data['previewUrl'] as String?;
           if (preview != null && preview.isNotEmpty) return preview;
         }
+      } catch (e) {
+        debugPrint('VERCEL API ERROR: $e');
       }
-    } catch (e) {
-      debugPrint('ITUNES FETCH ERROR: $e');
     }
 
-    // 2. Fallback Deezer API direct
+    // 2. Appel direct Deezer en priorité (App mobile iOS/Android + fallback local si besoin)
     try {
       final uri = Uri.parse(
         'https://api.deezer.com/search?q=${Uri.encodeComponent(cleanQuery)}&limit=1',
@@ -183,6 +180,24 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
       }
     } catch (e) {
       debugPrint('DEEZER LIVE FETCH ERROR: $e');
+    }
+
+    // 3. Fallback iTunes Search API (store FR)
+    try {
+      final itunesUri = Uri.parse(
+        'https://itunes.apple.com/search?term=${Uri.encodeComponent(cleanQuery)}&country=FR&media=music&entity=song&limit=3',
+      );
+      final res = await http.get(itunesUri).timeout(const Duration(seconds: 6));
+      if (res.statusCode == 200 && res.body.trimLeft().startsWith('{')) {
+        final data = jsonDecode(res.body) as Map<String, dynamic>;
+        final results = (data['results'] as List<dynamic>?) ?? [];
+        for (final item in results) {
+          final preview = (item as Map<String, dynamic>)['previewUrl'] as String?;
+          if (preview != null && preview.isNotEmpty) return preview;
+        }
+      }
+    } catch (e) {
+      debugPrint('ITUNES FETCH ERROR: $e');
     }
 
     return null;
