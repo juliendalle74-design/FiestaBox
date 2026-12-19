@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'game_stats_service.dart';
+import 'player_avatar.dart';
 import 'season_theme.dart';
 
-class GameEndScreen extends StatelessWidget {
+class GameEndScreen extends StatefulWidget {
   final String gameTitle;
+  final String? gameKey;
   final Map<String, int> sipsTracker;
   final SeasonConfig season;
   final VoidCallback onReplay;
@@ -10,10 +13,40 @@ class GameEndScreen extends StatelessWidget {
   const GameEndScreen({
     super.key,
     required this.gameTitle,
+    this.gameKey,
     required this.sipsTracker,
     required this.season,
     required this.onReplay,
   });
+
+  @override
+  State<GameEndScreen> createState() => _GameEndScreenState();
+}
+
+class _GameEndScreenState extends State<GameEndScreen> {
+  int _userRating = 0;
+
+  String get _resolvedGameKey {
+    if (widget.gameKey != null && widget.gameKey!.isNotEmpty) {
+      return widget.gameKey!;
+    }
+    final t = widget.gameTitle.toLowerCase();
+    if (t.contains('action')) return 'action_verite';
+    if (t.contains('préfères') || t.contains('preferes')) return 'tu_preferes';
+    if (t.contains('chrono')) return 'chrono';
+    if (t.contains('undercover')) return 'undercover';
+    if (t.contains('autre')) return 'defi_ou_lautre';
+    if (t.contains('trémie') || t.contains('tremie')) return 'tremie';
+    if (t.contains('bizkit')) return 'bizkit';
+    if (t.contains('pyramide')) return 'pyramide';
+    if (t.contains('quitte')) return 'quitte_ou_double';
+    if (t.contains('autoroute')) return 'autoroute';
+    if (t.contains('cercle')) return 'cercle_maudit';
+    if (t.contains('dealer')) return 'dealer';
+    if (t.contains('paroles')) return 'paroles';
+    if (t.contains('blind')) return 'blind_test';
+    return t.replaceAll(RegExp(r'[^a-z0-9]+'), '_');
+  }
 
   /// Convertit un nombre de gorgées en "X culs secs + Y g." (10 gorgées = 1 cul sec)
   String _formatSips(int sips) {
@@ -30,9 +63,16 @@ class GameEndScreen extends StatelessWidget {
     return '$csLabel + $rest g.';
   }
 
+  Future<void> _rateGame(int stars) async {
+    if (_userRating == stars) return;
+    setState(() => _userRating = stars);
+    await GameStatsService.addRating(_resolvedGameKey, stars);
+  }
+
   @override
   Widget build(BuildContext context) {
-    final sortedEntries = sipsTracker.entries.toList()
+    final season = widget.season;
+    final sortedEntries = widget.sipsTracker.entries.toList()
       ..sort((a, b) => b.value.compareTo(a.value));
 
     final int minSips = sortedEntries.isNotEmpty ? sortedEntries.last.value : 0;
@@ -90,7 +130,7 @@ class GameEndScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    gameTitle,
+                    widget.gameTitle,
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.78),
                       fontSize: 14,
@@ -240,7 +280,13 @@ class GameEndScreen extends StatelessWidget {
                                         ),
                                       ),
                                     ),
-                                    const SizedBox(width: 8),
+                                    const SizedBox(width: 6),
+                                    PlayerAvatar(
+                                      name: entry.key,
+                                      size: 36,
+                                      borderColor: borderColor,
+                                    ),
+                                    const SizedBox(width: 10),
                                     Expanded(
                                       child: Column(
                                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -320,13 +366,59 @@ class GameEndScreen extends StatelessWidget {
                       },
                     ),
                   ),
+                  const SizedBox(height: 10),
+
+                  // NOTATION RAPIDE EN FIN DE PARTIE
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                    decoration: BoxDecoration(
+                      color: season.surface.withValues(alpha: 0.85),
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
+                    ),
+                    child: Column(
+                      children: [
+                        Text(
+                          _userRating == 0
+                              ? 'Tu as aimé ce jeu ? Note-le !'
+                              : 'Merci pour ta note ($_userRating/5) ⭐',
+                          style: const TextStyle(
+                            color: Colors.white70,
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: List.generate(5, (i) {
+                            final star = i + 1;
+                            return GestureDetector(
+                              onTap: () => _rateGame(star),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 4),
+                                child: Icon(
+                                  star <= _userRating
+                                      ? Icons.star_rounded
+                                      : Icons.star_outline_rounded,
+                                  color: const Color(0xFFFACC15),
+                                  size: 30,
+                                ),
+                              ),
+                            );
+                          }),
+                        ),
+                      ],
+                    ),
+                  ),
                   const SizedBox(height: 12),
 
                   _EndButton3D(
                     label: 'REJOUER 🔄',
                     color: season.primary,
                     textColor: Colors.black,
-                    onTap: onReplay,
+                    onTap: widget.onReplay,
                   ),
                   const SizedBox(height: 10),
                   _EndButton3D(

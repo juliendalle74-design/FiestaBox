@@ -5,6 +5,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'ad_helper.dart';
 import 'fiesta_feedback.dart';
+import 'game_stats_service.dart';
 import 'season_theme.dart';
 import 'settings_page.dart';
 import 'saisons/season_event_game.dart';
@@ -105,6 +106,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
 
   Future<void> _loadPremiumStatus() async {
     final prefs = await SharedPreferences.getInstance();
+    await GameStatsService.loadAll();
     if (mounted) {
       setState(() {
         _isPremium = kIsWeb || (prefs.getBool('is_premium') ?? false);
@@ -218,16 +220,21 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         builder: (_) => GameDetailPage(
           season: _season,
           game: game,
-          onPlay: () {
+          onPlay: () async {
+            await GameStatsService.incrementPlay(game['key']);
             _showInterstitialAd();
-            Navigator.push(
+            if (!mounted) return;
+            await Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => game['screen']),
             );
+            if (mounted) setState(() {});
           },
         ),
       ),
-    );
+    ).then((_) {
+      if (mounted) setState(() {});
+    });
   }
 
   @override
@@ -241,7 +248,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'asset': 'assets/images/games/action_verite.png',
         'isPro': false,
         'players': '2+ joueurs',
-        'duration': '10-30 min',
+        'category': 'Défis',
         'screen': const TruthOrDareSetupScreen(),
         'rules':
             'À tour de rôle, chaque joueur choisit entre :\n\n• VÉRITÉ : répondre honnêtement à une question embarrassante ou sans filtre.\n• ACTION : réaliser un défi loufoque ou épicé devant tout le monde.\n\nRefuser un défi ou mentir ? C’est la pénalité immédiate !'
@@ -254,7 +261,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'asset': 'assets/images/games/tu_preferes.png',
         'isPro': false,
         'players': '3+ joueurs',
-        'duration': '10-20 min',
+        'category': 'Dilemmes',
         'screen': const TuPreferesScreen(),
         'rules':
             'Deux dilemmes impossibles s’affichent à l’écran.\n\n1. Au compte de 3, tout le monde vote en levant la main ou en pointant du doigt.\n2. Le groupe en minorité boit le nombre de gorgées indiqué.\n3. En cas d’égalité parfaite, tout le monde trinque et boit !'
@@ -267,7 +274,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'asset': 'assets/images/games/chrono.png',
         'isPro': false,
         'players': '2+ joueurs',
-        'duration': '5-15 min',
+        'category': 'Rapidité',
         'screen': const ChronoScreen(),
         'rules':
             'Un thème s’affiche à l’écran et le chronomètre de 5 secondes démarre.\n\n• Le joueur désigné doit citer 3 réponses valables avant la fin du temps.\n• Si les autres joueurs ne valident pas une réponse ou si le temps est écoulé, c’est perdu !'
@@ -280,7 +287,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'asset': 'assets/images/games/undercover.png',
         'isPro': true,
         'players': '3-12 joueurs',
-        'duration': '15-25 min',
+        'category': 'Bluff',
         'screen': const UndercoverSetupScreen(),
         'rules':
             'Chaque joueur reçoit secrètement un mot sur le téléphone.\n\n• Les Civils ont tous le même mot.\n• L’Undercover a un mot très proche.\n• À tour de rôle, donnez un indice (un seul mot) sans être trop évident.\n• Votez pour éliminer le suspect jusqu’à démasquer l’imposteur !'
@@ -293,7 +300,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'asset': 'assets/images/games/defi_ou_lautre.png',
         'isPro': true,
         'players': '2+ joueurs',
-        'duration': '10-20 min',
+        'category': 'Défis',
         'screen': const DefiOuLautreSetupScreen(),
         'rules':
             'Un premier défi s’affiche à l’écran.\n\n• Soit tu l’acceptes immédiatement et tu gagnes la manche.\n• Soit tu choisis « L’Autre » pour tenter ta chance… mais tu devras obligatoirement faire le deuxième défi (souvent pire) !'
@@ -306,7 +313,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'asset': 'assets/images/games/tremie.png',
         'isPro': true,
         'players': '3+ joueurs',
-        'duration': '15-30 min',
+        'category': 'Dés',
         'screen': const TremieSetupScreen(),
         'rules':
             'Un jeu de dés dynamique où le compteur de la Trémie grimpe à chaque tour.\n\n• Les 1 et les 2 ajoutent des gorgées dans la Trémie.\n• Faites un 3 pour tout déclencher et faire boire la personne de votre choix !\n• Les autres combinaisons imposent des règles spéciales.'
@@ -319,7 +326,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'asset': 'assets/images/games/bizkit.png',
         'isPro': true,
         'players': '3+ joueurs',
-        'duration': '20-45 min',
+        'category': 'Dés',
         'screen': const BizkitSetupScreen(),
         'rules':
             'Lancez les 2 dés à tour de rôle et appliquez la règle affichée.\n\n• Total 7 : tout le monde lève le bras en criant « Bizkit ! », le dernier boit.\n• Doubles : distribuez des gorgées ou inventez une nouvelle règle qui durera toute la partie.\n• Un 3 vous désigne comme le Bizkit.'
@@ -332,7 +339,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'asset': 'assets/images/games/pyramide.png',
         'isPro': true,
         'players': '3+ joueurs',
-        'duration': '15-30 min',
+        'category': 'Cartes',
         'screen': const PyramideScreen(),
         'rules':
             'Chaque joueur mémorise ses 4 cartes face cachée.\n\n• Une pyramide de cartes est retournée étage par étage.\n• Si vous avez la même valeur (ou si vous bluffez), distribuez les gorgées de l’étage !\n• Si quelqu’un crie « Menteur ! », celui qui a tort boit le double.'
@@ -345,7 +352,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'asset': 'assets/images/games/quitte_ou_double.png',
         'isPro': true,
         'players': '2+ joueurs',
-        'duration': '10-20 min',
+        'category': 'Défis',
         'screen': const QuitteOuDoubleScreen(),
         'rules':
             'Tentez de faire grimper votre cagnotte de gorgées.\n\n• À chaque réussite, vous pouvez sécuriser et distribuer vos gorgées.\n• Ou alors tenter le « Quitte ou Double » : si ça passe, la mise double ; si ça échoue, vous buvez tout !'
@@ -358,7 +365,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'asset': 'assets/images/games/autoroute.png',
         'isPro': true,
         'players': '2+ joueurs',
-        'duration': '10-20 min',
+        'category': 'Cartes',
         'screen': const AutorouteScreen(),
         'rules':
             'Traversez une ligne droite de 7 cartes face cachée.\n\n• À chaque étape, devinez si la prochaine carte est Plus Haute ou Plus Basse.\n• Une seule erreur et c’est le crash : vous buvez le nombre de cartes parcourues et vous repartez de zéro !'
@@ -366,15 +373,15 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
       {
         'key': 'cercle_maudit',
         'title': 'Cercle Maudit',
-        'subtitle': 'Le Ring of Fire et le verre du Roi.',
+        'subtitle': '22 cartes en cercle : lance ton jeton !',
         'icon': '🔮',
         'asset': 'assets/images/games/cercle_maudit.png',
         'isPro': true,
-        'players': '3+ joueurs',
-        'duration': '15-30 min',
+        'players': '2+ joueurs',
+        'category': 'Cartes',
         'screen': const CercleMauditScreen(),
         'rules':
-            'Un anneau de cartes entoure le verre du Roi.\n\n• À tour de rôle, piochez une carte et appliquez immédiatement son sort (distributeur, question, mini-jeu, règle…).\n• Les 3 premiers Rois versent dans le verre central. Le 4ème Roi le boit en entier !'
+            '22 cartes sont disposées en cercle sur la table (1 au centre, 7 autour, puis 14 autour).\n\nTouche la zone où tu veux lancer ton jeton ! S’il touche une carte, applique la règle :\n\n• 2 à 5 : tu bois le nombre de gorgées indiqué\n• 6 à 8 : tu distribues le nombre de gorgées\n• 9 : le joueur d’avant boit 2 gorgées\n• 10 : tu bois et tu rejoues\n• Valet : le joueur d’après boit 2 gorgées\n• Dame : tout le monde boit\n• Roi : invente une règle\n• As : cul sec !\n• Aucune carte touchée : tu bois 1 gorgée !'
       },
       {
         'key': 'dealer',
@@ -384,7 +391,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'asset': 'assets/images/games/dealer.png',
         'isPro': false,
         'players': '2+ joueurs',
-        'duration': '10-20 min',
+        'category': 'Cartes',
         'screen': const DealerScreen(),
         'rules':
             'Un joueur joue le rôle du Dealer et tire une carte secrète.\n\n• Chaque joueur a 2 essais pour deviner la valeur de la carte.\n• Après le 1er essai, l’app indique si c’est Plus ou Moins.\n• Trouvé au 1er essai : le Dealer boit 5 gorgées. Au 2e essai : 3 gorgées.\n• Raté : le joueur boit la différence entre son dernier choix et la vraie carte.\n• Après 3 échecs d’affilée, le Dealer passe la main !'
@@ -397,7 +404,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'asset': 'assets/images/games/paroles.png',
         'isPro': false,
         'players': '2+ joueurs',
-        'duration': '10-25 min',
+        'category': 'Musique',
         'screen': const ParolesScreen(),
         'rules':
             'Le début d’une chanson culte s’affiche à l’écran.\n\n• Le joueur désigné doit chanter la suite exacte de mémoire.\n• Appuyez sur « Révéler les paroles » pour vérifier.\n• En cas d’erreur ou de trou de mémoire, il boit le nombre de gorgées indiqué !'
@@ -405,12 +412,12 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
       {
         'key': 'blind_test',
         'title': 'Blind Test',
-        'subtitle': 'Thèmes, chrono 20s et duel d’équipes.',
+        'subtitle': 'Thèmes, chrono 10s et duel d’équipes ou individuel.',
         'icon': '🎧',
         'asset': 'assets/images/games/blind_test.png',
         'isPro': false,
         'players': '2+ joueurs',
-        'duration': '15-30 min',
+        'category': 'Musique',
         'screen': const BlindTestScreen(),
         'rules':
             'Formez deux équipes (A et B).\n\n• Un thème musical s’affiche : lancez un son sur Spotify / YouTube ou fredonnez-le.\n• Appuyez sur « Chrono 20s » : la première équipe qui trouve le titre ou l’artiste marque +1 point.\n• L’équipe qui perd la manche boit 3 gorgées !'
@@ -420,7 +427,15 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     final sortedGames = [...games]..sort((a, b) {
       final aFeatured = _season.featuredGameKeys.contains(a['key']) ? 0 : 1;
       final bFeatured = _season.featuredGameKeys.contains(b['key']) ? 0 : 1;
-      return aFeatured.compareTo(bFeatured);
+      if (aFeatured != bFeatured) return aFeatured.compareTo(bFeatured);
+
+      final aPlays = GameStatsService.getPlayCount(a['key']);
+      final bPlays = GameStatsService.getPlayCount(b['key']);
+      if (aPlays != bPlays) return bPlays.compareTo(aPlays);
+
+      final aRating = GameStatsService.getAverageRating(a['key']);
+      final bRating = GameStatsService.getAverageRating(b['key']);
+      return bRating.compareTo(aRating);
     });
 
     return Scaffold(
@@ -803,6 +818,8 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                           assetPath: game['asset'],
                           isLocked: isLocked,
                           isFeatured: isFeatured,
+                          badge: GameStatsService.getBadge(game['key']),
+                          rating: GameStatsService.getAverageRating(game['key']),
                           onTap: () => _openGameDetail(game),
                         );
                       },
@@ -828,7 +845,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
 // =======================================================
 // PAGE DE DÉTAIL DU JEU (GRANDE IMAGE EN ARRIÈRE-PLAN)
 // =======================================================
-class GameDetailPage extends StatelessWidget {
+class GameDetailPage extends StatefulWidget {
   final SeasonConfig season;
   final Map<String, dynamic> game;
   final VoidCallback onPlay;
@@ -841,7 +858,18 @@ class GameDetailPage extends StatelessWidget {
   });
 
   @override
+  State<GameDetailPage> createState() => _GameDetailPageState();
+}
+
+class _GameDetailPageState extends State<GameDetailPage> {
+  @override
   Widget build(BuildContext context) {
+    final season = widget.season;
+    final game = widget.game;
+    final gameKey = game['key'] as String;
+    final userRating = GameStatsService.getUserRating(gameKey);
+    final playCount = GameStatsService.getPlayCount(gameKey);
+
     return Scaffold(
       backgroundColor: season.background,
       body: Stack(
@@ -930,23 +958,64 @@ class GameDetailPage extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 16),
-                        // INFOS RAPIDES (JOUEURS & DURÉE)
-                        Row(
+                        // INFOS RAPIDES (JOUEURS, CATÉGORIE, PARTIES)
+                        Wrap(
+                          spacing: 10,
+                          runSpacing: 8,
                           children: [
                             _InfoChip(
                               icon: Icons.group_rounded,
                               label: game['players'] ?? '2+ joueurs',
                               color: season.primary,
                             ),
-                            const SizedBox(width: 10),
-                            _InfoChip(
-                              icon: Icons.schedule_rounded,
-                              label: game['duration'] ?? '10-20 min',
-                              color: season.primary,
+                            if (game['category'] != null)
+                              _InfoChip(
+                                icon: Icons.category_rounded,
+                                label: game['category'],
+                                color: season.primary,
+                              ),
+                            if (playCount > 0)
+                              _InfoChip(
+                                icon: Icons.local_fire_department_rounded,
+                                label: '$playCount partie${playCount > 1 ? 's' : ''}',
+                                color: const Color(0xFFFFB800),
+                              ),
+                          ],
+                        ),
+                        const SizedBox(height: 14),
+                        // NOTATION EN ÉTOILES (1 SEUL VOTE PAR JEU, MODIFIABLE)
+                        Row(
+                          children: [
+                            ...List.generate(5, (i) {
+                              final star = i + 1;
+                              return GestureDetector(
+                                onTap: () async {
+                                  await GameStatsService.setUserRating(gameKey, star);
+                                  if (mounted) setState(() {});
+                                },
+                                child: Icon(
+                                  star <= userRating
+                                      ? Icons.star_rounded
+                                      : Icons.star_outline_rounded,
+                                  color: const Color(0xFFFACC15),
+                                  size: 28,
+                                ),
+                              );
+                            }),
+                            const SizedBox(width: 8),
+                            Text(
+                              userRating == 0
+                                  ? 'Noter ce jeu'
+                                  : 'Ta note : $userRating/5',
+                              style: TextStyle(
+                                color: Colors.white.withValues(alpha: 0.75),
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ],
                         ),
-                        const SizedBox(height: 22),
+                        const SizedBox(height: 20),
                         // RÈGLES DÉTAILLÉES
                         Container(
                           width: double.infinity,
@@ -997,7 +1066,7 @@ class GameDetailPage extends StatelessWidget {
                         foregroundColor: Colors.black,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
                       ),
-                      onPressed: onPlay,
+                      onPressed: widget.onPlay,
                       child: const Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -1067,6 +1136,8 @@ class _Card3DModern extends StatefulWidget {
   final String assetPath;
   final bool isLocked;
   final bool isFeatured;
+  final String? badge;
+  final double rating;
   final VoidCallback onTap;
 
   const _Card3DModern({
@@ -1077,6 +1148,8 @@ class _Card3DModern extends StatefulWidget {
     required this.assetPath,
     required this.isLocked,
     required this.isFeatured,
+    this.badge,
+    this.rating = 0,
     required this.onTap,
   });
 
@@ -1198,6 +1271,61 @@ class _Card3DModernState extends State<_Card3DModern> {
                                   ),
                                   if (widget.isLocked)
                                     Container(color: Colors.black.withValues(alpha: 0.45)),
+                                  if (widget.badge != null)
+                                    Positioned(
+                                      top: 8,
+                                      left: 8,
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                                        decoration: BoxDecoration(
+                                          color: Colors.black.withValues(alpha: 0.72),
+                                          borderRadius: BorderRadius.circular(8),
+                                          border: Border.all(color: s.primary.withValues(alpha: 0.7)),
+                                        ),
+                                        child: Text(
+                                          widget.badge!,
+                                          style: const TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 9.5,
+                                            fontWeight: FontWeight.w800,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  if (widget.rating > 0)
+                                    Positioned(
+                                      bottom: 8,
+                                      right: 8,
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                                        decoration: BoxDecoration(
+                                          color: Colors.black.withValues(alpha: 0.78),
+                                          borderRadius: BorderRadius.circular(8),
+                                          border: Border.all(
+                                            color: const Color(0xFFFACC15).withValues(alpha: 0.7),
+                                          ),
+                                        ),
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            const Icon(
+                                              Icons.star_rounded,
+                                              color: Color(0xFFFACC15),
+                                              size: 11,
+                                            ),
+                                            const SizedBox(width: 2),
+                                            Text(
+                                              widget.rating.toStringAsFixed(1),
+                                              style: const TextStyle(
+                                                color: Colors.white,
+                                                fontSize: 9.5,
+                                                fontWeight: FontWeight.w800,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
                                   Positioned(
                                     top: 8,
                                     right: 8,
