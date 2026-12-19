@@ -45,7 +45,7 @@ class BlindTestScreen extends StatefulWidget {
 class _BlindTestScreenState extends State<BlindTestScreen> {
   static const int _maxListenSeconds = 10;
   // TODO: Remplace par ton vrai domaine Vercel
-  static const String _vercelApiUrl = 'https://fiesta-box.vercel.app/';
+  static const String _vercelApiUrl = 'https://fiesta-box.vercel.app/api/preview';
 
   static const List _difficultyOptions = [
     {'id': 'Tout', 'color': Color(0xFF38BDF8)},
