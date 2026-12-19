@@ -61,7 +61,8 @@ class SeasonConfig {
 }
 
 class SeasonManager {
-  static const List<AppSeason> selectableOptions = [
+/// Saisons & fêtes liées au calendrier (gratuit en mode Auto)
+  static const List<AppSeason> calendarSeasons = [
     AppSeason.auto,
     AppSeason.noel,
     AppSeason.nouvelAn,
@@ -81,6 +82,10 @@ class SeasonManager {
     AppSeason.automneCitrouilles,
     AppSeason.halloweenNuit,
     AppSeason.thanksgiving,
+  ];
+
+  /// Packs d'ambiance hors calendrier (réservés aux membres VIP)
+  static const List<AppSeason> vipBonusPacks = [
     AppSeason.aventurePirate,
     AppSeason.football,
   ];

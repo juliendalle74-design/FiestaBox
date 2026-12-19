@@ -5,6 +5,8 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'ad_helper.dart';
 import 'season_theme.dart';
+import 'saisons/season_event_game.dart';
+import 'packs_vip/vip_packs.dart';
 import 'undercover/undercover.dart';
 import 'action_verite/action_verite.dart';
 import 'tu_preferes/tu_preferes.dart';
@@ -170,8 +172,13 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
       MaterialPageRoute(
         builder: (_) => SettingsPage(
           currentSelection: _selectedSeason,
+          isPremium: _isPremium,
           onSelectSeason: (newSeason) {
             _setThemePreference(newSeason);
+          },
+          onRequirePremium: () {
+            Navigator.pop(context); // Ferme les paramètres
+            _openPaywall();         // Ouvre le Paywall
           },
         ),
       ),
@@ -226,7 +233,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
 
   @override
   Widget build(BuildContext context) {
-    final List<Map<String, dynamic>> games = [
+    final List games = [
       {
         'key': 'action_verite',
         'title': 'Action / Vérité',
@@ -496,76 +503,218 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                     ),
                   ),
 
-                  // BANDEAU DE SAISON DYNAMIQUE (.jpg)
+                  // BANDEAU DE SAISON DYNAMIQUE (.jpg) — CLIQUABLE
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(24),
-                      child: Container(
-                        height: 128,
-                        width: double.infinity,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(24),
-                          border: Border.all(color: _season.primary.withValues(alpha: 0.55)),
-                        ),
-                        child: Stack(
-                          fit: StackFit.expand,
-                          children: [
-                            Image.asset(
-                              _season.bannerAsset,
-                              fit: BoxFit.cover,
-                              errorBuilder: (_, _, _) => Container(color: _season.surface),
-                            ),
-                            Container(
-                              decoration: BoxDecoration(
-                                gradient: LinearGradient(
-                                  colors: [
-                                    _season.background.withValues(alpha: 0.88),
-                                    _season.background.withValues(alpha: 0.35),
-                                  ],
-                                  begin: Alignment.centerLeft,
-                                  end: Alignment.centerRight,
+                    child: GestureDetector(
+                      onTap: () {
+                        _showInterstitialAd();
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => SeasonEventSetupScreen(season: _season),
+                          ),
+                        );
+                      },
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(24),
+                        child: Container(
+                          height: 128,
+                          width: double.infinity,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(24),
+                            border: Border.all(color: _season.primary.withValues(alpha: 0.55)),
+                          ),
+                          child: Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              Image.asset(
+                                _season.bannerAsset,
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, _, _) => Container(color: _season.surface),
+                              ),
+                              Container(
+                                decoration: BoxDecoration(
+                                  gradient: LinearGradient(
+                                    colors: [
+                                      _season.background.withValues(alpha: 0.88),
+                                      _season.background.withValues(alpha: 0.35),
+                                    ],
+                                    begin: Alignment.centerLeft,
+                                    end: Alignment.centerRight,
+                                  ),
                                 ),
                               ),
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.all(18),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                                    decoration: BoxDecoration(
-                                      color: _season.primary.withValues(alpha: 0.25),
-                                      borderRadius: BorderRadius.circular(8),
-                                      border: Border.all(color: _season.primary.withValues(alpha: 0.55)),
-                                    ),
-                                    child: Text(
-                                      '${_season.icon}  ${_season.badgeText}',
-                                      style: TextStyle(
-                                        color: _season.accentText,
-                                        fontSize: 10,
-                                        fontWeight: FontWeight.w700,
-                                        letterSpacing: 1,
+                              Padding(
+                                padding: const EdgeInsets.all(18),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                      decoration: BoxDecoration(
+                                        color: _season.primary.withValues(alpha: 0.25),
+                                        borderRadius: BorderRadius.circular(8),
+                                        border: Border.all(color: _season.primary.withValues(alpha: 0.55)),
+                                      ),
+                                      child: Text(
+                                        '${_season.icon}  ${_season.badgeText}',
+                                        style: TextStyle(
+                                          color: _season.accentText,
+                                          fontSize: 10,
+                                          fontWeight: FontWeight.w700,
+                                          letterSpacing: 1,
+                                        ),
                                       ),
                                     ),
+                                    const SizedBox(height: 8),
+                                    Text(
+                                      'Mode ${_season.name}',
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 22,
+                                        fontWeight: FontWeight.w800,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      _season.subtitle,
+                                      style: TextStyle(
+                                        color: Colors.white.withValues(alpha: 0.85),
+                                        fontSize: 12.5,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Positioned(
+                                bottom: 12,
+                                right: 14,
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                                  decoration: BoxDecoration(
+                                    color: _season.primary,
+                                    borderRadius: BorderRadius.circular(12),
                                   ),
-                                  const SizedBox(height: 8),
-                                  Text(
-                                    'Mode ${_season.name}',
-                                    style: const TextStyle(
+                                  child: const Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Text(
+                                        'JOUER',
+                                        style: TextStyle(
+                                          color: Colors.black,
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w900,
+                                          letterSpacing: 0.8,
+                                        ),
+                                      ),
+                                      SizedBox(width: 2),
+                                      Icon(Icons.play_arrow_rounded, color: Colors.black, size: 15),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  // BANDEAU PACKS D'AMBIANCE (VIP)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+                    child: GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => VipPacksPage(
+                              season: _season,
+                              isPremium: _isPremium,
+                              onRequirePremium: _openPaywall,
+                              onBeforeStartGame: _showInterstitialAd,
+                            ),
+                          ),
+                        );
+                      },
+                      child: Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [
+                              const Color(0xFFFACC15).withValues(alpha: 0.18),
+                              _season.surface.withValues(alpha: 0.92),
+                            ],
+                            begin: Alignment.centerLeft,
+                            end: Alignment.centerRight,
+                          ),
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(
+                            color: const Color(0xFFFACC15).withValues(alpha: 0.55),
+                          ),
+                        ),
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 44,
+                              height: 44,
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFFACC15).withValues(alpha: 0.2),
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                              child: const Center(
+                                child: Text('👑', style: TextStyle(fontSize: 22)),
+                              ),
+                            ),
+                            const SizedBox(width: 14),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const Text(
+                                    'Packs d’ambiance',
+                                    style: TextStyle(
                                       color: Colors.white,
-                                      fontSize: 22,
+                                      fontSize: 16,
                                       fontWeight: FontWeight.w800,
                                     ),
                                   ),
                                   const SizedBox(height: 2),
                                   Text(
-                                    _season.subtitle,
+                                    'Pirate, Football, Casino & plus...',
                                     style: TextStyle(
-                                      color: Colors.white.withValues(alpha: 0.85),
-                                      fontSize: 12.5,
+                                      color: Colors.white.withValues(alpha: 0.72),
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFFACC15),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    _isPremium ? Icons.play_arrow_rounded : Icons.lock_rounded,
+                                    color: Colors.black,
+                                    size: 14,
+                                  ),
+                                  const SizedBox(width: 3),
+                                  Text(
+                                    _isPremium ? 'VOIR' : 'VIP',
+                                    style: const TextStyle(
+                                      color: Colors.black,
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w900,
+                                      letterSpacing: 0.6,
                                     ),
                                   ),
                                 ],
@@ -1140,16 +1289,20 @@ class _SnowPainter extends CustomPainter {
 }
 
 // =======================================================
-// PAGE PARAMÈTRES : SÉLECTEUR DE THÈME SAISONNIER
+// PAGE PARAMÈTRES : SAISONS AUTO + PACKS SPÉCIAUX (VIP)
 // =======================================================
 class SettingsPage extends StatefulWidget {
   final AppSeason currentSelection;
+  final bool isPremium;
   final ValueChanged<AppSeason> onSelectSeason;
+  final VoidCallback onRequirePremium;
 
   const SettingsPage({
     super.key,
     required this.currentSelection,
+    required this.isPremium,
     required this.onSelectSeason,
+    required this.onRequirePremium,
   });
 
   @override
@@ -1163,6 +1316,116 @@ class _SettingsPageState extends State<SettingsPage> {
   void initState() {
     super.initState();
     _selected = widget.currentSelection;
+  }
+
+  Widget _buildOptionTile({
+    required AppSeason option,
+    required SeasonConfig s,
+    bool isVipLocked = false,
+  }) {
+    final config = option == AppSeason.auto
+        ? SeasonManager.getCurrentSeason()
+        : SeasonManager.getSeason(option);
+    final isSelected = _selected == option;
+    final label =
+        option == AppSeason.auto ? 'Automatique (${config.name})' : config.name;
+
+    return GestureDetector(
+      onTap: () {
+        if (isVipLocked) {
+          widget.onRequirePremium();
+          return;
+        }
+        setState(() => _selected = option);
+        widget.onSelectSeason(option);
+      },
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: isSelected ? config.primary.withValues(alpha: 0.16) : s.surface,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(
+            color: isSelected
+                ? config.primary
+                : Colors.white.withValues(alpha: 0.08),
+            width: isSelected ? 1.5 : 1,
+          ),
+        ),
+        child: Row(
+          children: [
+            Text(config.icon, style: const TextStyle(fontSize: 22)),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          label,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 15,
+                            fontWeight: FontWeight.w700,
+                          ),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      if (isVipLocked) ...[
+                        const SizedBox(width: 8),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 6,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFFACC15).withValues(alpha: 0.2),
+                            borderRadius: BorderRadius.circular(6),
+                            border: Border.all(
+                              color: const Color(0xFFFACC15).withValues(alpha: 0.6),
+                            ),
+                          ),
+                          child: const Text(
+                            'VIP',
+                            style: TextStyle(
+                              color: Color(0xFFFACC15),
+                              fontSize: 9,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    option == AppSeason.auto
+                        ? 'Change automatiquement selon la date'
+                        : config.subtitle,
+                    style: TextStyle(
+                      color: Colors.white.withValues(alpha: 0.55),
+                      fontSize: 12,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Icon(
+              isVipLocked
+                  ? Icons.lock_rounded
+                  : (isSelected
+                      ? Icons.check_circle_rounded
+                      : Icons.radio_button_unchecked_rounded),
+              color: isVipLocked
+                  ? const Color(0xFFFACC15)
+                  : (isSelected ? config.primary : Colors.white30),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   @override
@@ -1180,7 +1443,25 @@ class _SettingsPageState extends State<SettingsPage> {
         padding: const EdgeInsets.all(20),
         children: [
           Text(
-            'THÈME & SAISON',
+            'PACKS D\'AMBIANCE (VIP)',
+            style: TextStyle(
+              color: const Color(0xFFFACC15).withValues(alpha: 0.85),
+              fontSize: 11,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 1.5,
+            ),
+          ),
+          const SizedBox(height: 12),
+          ...SeasonManager.vipBonusPacks.map(
+            (option) => _buildOptionTile(
+              option: option,
+              s: s,
+              isVipLocked: !widget.isPremium,
+            ),
+          ),
+          const SizedBox(height: 20),
+          Text(
+            'SAISONS & FÊTES',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.45),
               fontSize: 11,
@@ -1189,67 +1470,13 @@ class _SettingsPageState extends State<SettingsPage> {
             ),
           ),
           const SizedBox(height: 12),
-          ...SeasonManager.selectableOptions.map((option) {
-            final config = option == AppSeason.auto
-                ? SeasonManager.getCurrentSeason()
-                : SeasonManager.getSeason(option);
-            final isSelected = _selected == option;
-            final label = option == AppSeason.auto ? 'Automatique (${config.name})' : config.name;
-
-            return GestureDetector(
-              onTap: () {
-                setState(() => _selected = option);
-                widget.onSelectSeason(option);
-              },
-              child: Container(
-                margin: const EdgeInsets.only(bottom: 10),
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: isSelected ? config.primary.withValues(alpha: 0.16) : s.surface,
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(
-                    color: isSelected ? config.primary : Colors.white.withValues(alpha: 0.08),
-                    width: isSelected ? 1.5 : 1,
-                  ),
-                ),
-                child: Row(
-                  children: [
-                    Text(config.icon, style: const TextStyle(fontSize: 22)),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            label,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 15,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            option == AppSeason.auto
-                                ? 'Change automatiquement selon la date'
-                                : config.subtitle,
-                            style: TextStyle(
-                              color: Colors.white.withValues(alpha: 0.55),
-                              fontSize: 12,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Icon(
-                      isSelected ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
-                      color: isSelected ? config.primary : Colors.white30,
-                    ),
-                  ],
-                ),
-              ),
-            );
-          }),
+          ...SeasonManager.calendarSeasons.map(
+            (option) => _buildOptionTile(
+              option: option,
+              s: s,
+              isVipLocked: false,
+            ),
+          ),
         ],
       ),
     );
