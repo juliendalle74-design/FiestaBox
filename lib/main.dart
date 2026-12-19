@@ -20,6 +20,10 @@ import 'quitte_ou_double/quitte_ou_double.dart';
 import 'autoroute/autoroute.dart';
 import 'cercle_maudit/cercle_maudit.dart';
 import 'defi_ou_lautre/defi_ou_lautre.dart';
+import 'vip_purchase_service.dart';
+import 'dealer/dealer.dart';
+import 'noblp/noblp_screen.dart';
+import 'blind_test/blind_test.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -62,6 +66,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateMixin {
   bool _isPremium = false;
+  final VipPurchaseService _vipService = VipPurchaseService();
   SeasonConfig get _season => SeasonManager.getCurrentSeason();
 
   BannerAd? _bannerAd;
@@ -74,7 +79,24 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   void initState() {
     super.initState();
     _loadPremiumStatus();
-    if (!kIsWeb) _loadAds();
+    if (!kIsWeb) {
+      _vipService.initialize(
+        onVipStatusChanged: (isVip) {
+          if (mounted) _setPremiumStatus(isVip);
+        },
+        onMessage: (msg) {
+          if (!mounted) return;
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(msg, style: const TextStyle(fontWeight: FontWeight.w700)),
+              backgroundColor: _season.primary,
+              behavior: SnackBarBehavior.floating,
+            ),
+          );
+        },
+      );
+      _loadAds();
+    }
     _ambientController = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 12),
@@ -138,6 +160,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
 
   @override
   void dispose() {
+    _vipService.dispose();
     _ambientController.dispose();
     _bannerAd?.dispose();
     _interstitialAd?.dispose();
@@ -352,6 +375,45 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'screen': const CercleMauditScreen(),
         'rules':
             'Un anneau de cartes entoure le verre du Roi.\n\n• À tour de rôle, piochez une carte et appliquez immédiatement son sort (distributeur, question, mini-jeu, règle…).\n• Les 3 premiers Rois versent dans le verre central. Le 4ème Roi le boit en entier !'
+      },
+      {
+        'key': 'dealer',
+        'title': 'Le Dealer',
+        'subtitle': 'Plus ou moins en 2 essais.',
+        'icon': '🃏',
+        'asset': 'assets/images/games/dealer.png',
+        'isPro': false,
+        'players': '2+ joueurs',
+        'duration': '10-20 min',
+        'screen': const DealerScreen(),
+        'rules':
+            'Un joueur joue le rôle du Dealer et tire une carte secrète.\n\n• Chaque joueur a 2 essais pour deviner la valeur de la carte.\n• Après le 1er essai, l’app indique si c’est Plus ou Moins.\n• Trouvé au 1er essai : le Dealer boit 5 gorgées. Au 2e essai : 3 gorgées.\n• Raté : le joueur boit la différence entre son dernier choix et la vraie carte.\n• Après 3 échecs d’affilée, le Dealer passe la main !'
+      },
+      {
+        'key': 'paroles',
+        'title': 'N’oubliez pas les paroles',
+        'subtitle': 'Complète le refrain sans te tromper.',
+        'icon': '🎤',
+        'asset': 'assets/images/games/paroles.png',
+        'isPro': false,
+        'players': '2+ joueurs',
+        'duration': '10-25 min',
+        'screen': const ParolesScreen(),
+        'rules':
+            'Le début d’une chanson culte s’affiche à l’écran.\n\n• Le joueur désigné doit chanter la suite exacte de mémoire.\n• Appuyez sur « Révéler les paroles » pour vérifier.\n• En cas d’erreur ou de trou de mémoire, il boit le nombre de gorgées indiqué !'
+      },
+      {
+        'key': 'blind_test',
+        'title': 'Blind Test',
+        'subtitle': 'Thèmes, chrono 20s et duel d’équipes.',
+        'icon': '🎧',
+        'asset': 'assets/images/games/blind_test.png',
+        'isPro': false,
+        'players': '2+ joueurs',
+        'duration': '15-30 min',
+        'screen': const BlindTestScreen(),
+        'rules':
+            'Formez deux équipes (A et B).\n\n• Un thème musical s’affiche : lancez un son sur Spotify / YouTube ou fredonnez-le.\n• Appuyez sur « Chrono 20s » : la première équipe qui trouve le titre ou l’artiste marque +1 point.\n• L’équipe qui perd la manche boit 3 gorgées !'
       },
     ];
 

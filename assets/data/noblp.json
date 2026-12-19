@@ -1,0 +1,422 @@
+[
+  {
+    "artist": "Jean-Jacques Goldman",
+    "title": "Quand la musique est bonne",
+    "start": "Quand la musique est bonne, quand la musique sonne, quand elle ne triche pas...",
+    "missing": "Quand la musique est bonne, quand elle guide mes pas.",
+    "sips": 2
+  },
+  {
+    "artist": "Jean-Jacques Goldman",
+    "title": "Je te donne",
+    "start": "Je te donne toutes mes différences...",
+    "missing": "Tous ces défauts qui sont autant de chances.",
+    "sips": 2
+  },
+  {
+    "artist": "Jean-Jacques Goldman",
+    "title": "Envole-moi",
+    "start": "J’me suis toujours senti seul, perdu dans cette foule...",
+    "missing": "Envole-moi, envole-moi, loin de cette fatalité.",
+    "sips": 2
+  },
+  {
+    "artist": "Indochine",
+    "title": "L’Aventurier",
+    "start": "Et soudain surgit face au vent...",
+    "missing": "Le vrai héros de tous les temps.",
+    "sips": 2
+  },
+  {
+    "artist": "Indochine",
+    "title": "J’ai demandé à la lune",
+    "start": "J’ai demandé à la lune...",
+    "missing": "Si tu voulais encore de moi.",
+    "sips": 2
+  },
+  {
+    "artist": "Stromae",
+    "title": "Papaoutai",
+    "start": "Dites-moi d’où il vient, enfin je saurai...",
+    "missing": "Où je vais.",
+    "sips": 2
+  },
+  {
+    "artist": "Stromae",
+    "title": "Alors on danse",
+    "start": "Et là tu cries et tu pleures, tu te dis que c’est l’heure...",
+    "missing": "Alors on danse.",
+    "sips": 2
+  },
+  {
+    "artist": "Stromae",
+    "title": "Formidable",
+    "start": "Tu étais formidable, j’étais...",
+    "missing": "Fort minable.",
+    "sips": 2
+  },
+  {
+    "artist": "Orelsan",
+    "title": "Basique",
+    "start": "Simple, basique, vous n’avez pas les bases...",
+    "missing": "Vous n’avez pas les bases.",
+    "sips": 2
+  },
+  {
+    "artist": "Aya Nakamura",
+    "title": "Djadja",
+    "start": "Oh Djadja, y a pas moyen Djadja...",
+    "missing": "J’suis pas ta catin Djadja.",
+    "sips": 2
+  },
+  {
+    "artist": "Aya Nakamura",
+    "title": "Pookie",
+    "start": "Ferme la porte, t’as la pookie dans le...",
+    "missing": "Sas.",
+    "sips": 2
+  },
+  {
+    "artist": "Magic System",
+    "title": "1er Gaou",
+    "start": "On dit premier gaou n’est pas gaou oh...",
+    "missing": "C’est deuxième gaou qui est niata oh.",
+    "sips": 2
+  },
+  {
+    "artist": "Magic System",
+    "title": "Magic in the Air",
+    "start": "Feel the magic in the air, allez allez allez...",
+    "missing": "On est tous ensemble, levez les mains en l’air.",
+    "sips": 2
+  },
+  {
+    "artist": "Émile et Images",
+    "title": "Les Démons de minuit",
+    "start": "Ils m’entraînent au bout de la nuit...",
+    "missing": "Les démons de minuit.",
+    "sips": 2
+  },
+  {
+    "artist": "Gilbert Montagné",
+    "title": "Les Sunlights des tropiques",
+    "start": "Sous les sunlights des tropiques, la vie devient...",
+    "missing": "Magnifique.",
+    "sips": 2
+  },
+  {
+    "artist": "Gilbert Montagné",
+    "title": "On va s’aimer",
+    "start": "On va s’aimer sur une étoile ou sur un...",
+    "missing": "Oreiller.",
+    "sips": 2
+  },
+  {
+    "artist": "Claude François",
+    "title": "Alexandrie Alexandra",
+    "start": "Alexandrie, Alexandra, Alexandrie où l’amour a...",
+    "missing": "Déjà la couleur du feu.",
+    "sips": 2
+  },
+  {
+    "artist": "Claude François",
+    "title": "Le Lundi au soleil",
+    "start": "Le lundi au soleil, c’est une chose qu’on n’aura...",
+    "missing": "Jamais.",
+    "sips": 2
+  },
+  {
+    "artist": "Claude François",
+    "title": "Magnolias for Ever",
+    "start": "Il fait beau, il fait gris, mais les magnolias...",
+    "missing": "Sont toujours là.",
+    "sips": 2
+  },
+  {
+    "artist": "Johnny Hallyday",
+    "title": "Allumer le feu",
+    "start": "Tourner le temps à l’orage, revenir à l’état sauvage...",
+    "missing": "Forcer les portes, les barrages.",
+    "sips": 2
+  },
+  {
+    "artist": "Johnny Hallyday",
+    "title": "L’envie",
+    "start": "Qu’on me donne l’envie, l’envie d’avoir...",
+    "missing": "Envie.",
+    "sips": 2
+  },
+  {
+    "artist": "Johnny Hallyday",
+    "title": "Que je t’aime",
+    "start": "Quand tes cheveux s’étalent comme un soleil d’été...",
+    "missing": "Que je t’aime, que je t’aime, que je t’aime.",
+    "sips": 2
+  },
+  {
+    "artist": "Téléphone",
+    "title": "Un autre monde",
+    "start": "Je rêvais d’un autre monde, où la Terre serait ronde...",
+    "missing": "Où la lune serait blonde et la vie serait féconde.",
+    "sips": 2
+  },
+  {
+    "artist": "Téléphone",
+    "title": "Cendrillon",
+    "start": "Cendrillon pour ses vingt ans, est la plus jolie...",
+    "missing": "Des enfants.",
+    "sips": 2
+  },
+  {
+    "artist": "Téléphone",
+    "title": "Ça (c’est vraiment toi)",
+    "start": "Ça, c’est vraiment toi, ça, ça me fait...",
+    "missing": "Aimer la vie.",
+    "sips": 2
+  },
+  {
+    "artist": "Louise Attaque",
+    "title": "J’t’emmène au vent",
+    "start": "Allez viens j’t’emmène au vent, je t’emmène au-dessus des gens...",
+    "missing": "Et je voudrais que tu te rappelles notre amour est éternel.",
+    "sips": 2
+  },
+  {
+    "artist": "Céline Dion",
+    "title": "Pour que tu m’aimes encore",
+    "start": "J’ai compris tous les mots, j’ai bien compris merci...",
+    "missing": "Raisonnable et nouveau, c’est ainsi par ici.",
+    "sips": 2
+  },
+  {
+    "artist": "Céline Dion",
+    "title": "J’irai où tu iras",
+    "start": "J’irai où tu iras, mon pays sera...",
+    "missing": "Toi.",
+    "sips": 2
+  },
+  {
+    "artist": "Gims",
+    "title": "Bella",
+    "start": "Elle répondait au nom de Bella, les gens du coin ne voulaient que la...",
+    "missing": "Chercher.",
+    "sips": 2
+  },
+  {
+    "artist": "Gims",
+    "title": "Sapés comme jamais",
+    "start": "Sapés comme jamais, jamais...",
+    "missing": "Loulou et boutin, cocorico.",
+    "sips": 2
+  },
+  {
+    "artist": "Kyo",
+    "title": "Dernière danse",
+    "start": "J’ai longtemps parcouru son corps, effleuré cent fois son visage...",
+    "missing": "J’ai trouvé de l’or et même quelques étoiles.",
+    "sips": 2
+  },
+  {
+    "artist": "Kyo",
+    "title": "Le Chemin",
+    "start": "Je suis descendu dans la rue, je n’ai plus peur de...",
+    "missing": "Regarder en haut.",
+    "sips": 2
+  },
+  {
+    "artist": "Mylène Farmer",
+    "title": "Désenchantée",
+    "start": "Tout est chaos, à côté, tous mes idéaux...",
+    "missing": "Des mots abîmés.",
+    "sips": 2
+  },
+  {
+    "artist": "Tryo",
+    "title": "L’hymne de nos campagnes",
+    "start": "Si tu es né dans une cité HLM, je te dédicace ce poème...",
+    "missing": "En espérant qu’au fond de tes yeux ternes.",
+    "sips": 2
+  },
+  {
+    "artist": "Manau",
+    "title": "La Tribu de Dana",
+    "start": "Dans la vallée, oh oh, de Dana...",
+    "missing": "Lali lala.",
+    "sips": 2
+  },
+  {
+    "artist": "Michel Sardou",
+    "title": "Les Lacs du Connemara",
+    "start": "Terre brûlée au vent, des landes de pierres, autour des lacs...",
+    "missing": "C’est pour les vivants un peu d’enfer, le Connemara.",
+    "sips": 2
+  },
+  {
+    "artist": "Michel Sardou",
+    "title": "Être une femme",
+    "start": "Femme des années 80, mais femme jusqu’au...",
+    "missing": "Bout des seins.",
+    "sips": 2
+  },
+  {
+    "artist": "Noir Désir",
+    "title": "Le vent nous portera",
+    "start": "Je n’ai pas peur de la route, faut voir, faut qu’on y goûte...",
+    "missing": "Des méandres au creux des reins.",
+    "sips": 2
+  },
+  {
+    "artist": "Disney — La Reine des Neiges",
+    "title": "Libérée, Délivrée",
+    "start": "Libérée, délivrée, je ne mentirai plus jamais...",
+    "missing": "Libérée, délivrée, c’est décidé, je m’en vais.",
+    "sips": 2
+  },
+  {
+    "artist": "Disney — Le Roi Lion",
+    "title": "Hakuna Matata",
+    "start": "Hakuna Matata, mais quelle phrase magnifique...",
+    "missing": "Hakuna Matata, quel chant fantastique.",
+    "sips": 2
+  },
+  {
+    "artist": "Disney — Aladdin",
+    "title": "Ce rêve bleu",
+    "start": "Je voudrais te montrer ce monde...",
+    "missing": "Magnifique.",
+    "sips": 2
+  },
+  {
+    "artist": "Disney — Le Livre de la Jungle",
+    "title": "Il en faut peu pour être heureux",
+    "start": "Il en faut peu pour être heureux, vraiment très peu pour...",
+    "missing": "Être heureux.",
+    "sips": 2
+  },
+  {
+    "artist": "Angèle",
+    "title": "Balance ton quoi",
+    "start": "Ils parlent tous comme des animaux, de toutes les chattes...",
+    "missing": "Et ça te fait rire.",
+    "sips": 2
+  },
+  {
+    "artist": "Angèle",
+    "title": "Tout oublier",
+    "start": "Le spleen n’est plus à la mode, c’est pas compliqué...",
+    "missing": "D’être heureux.",
+    "sips": 2
+  },
+  {
+    "artist": "Soprano",
+    "title": "En feu",
+    "start": "C’est la fête, on est en feu...",
+    "missing": "On est en feu.",
+    "sips": 2
+  },
+  {
+    "artist": "Bigflo & Oli",
+    "title": "Dommage",
+    "start": "Ah, c’est dommage, elle est partie...",
+    "missing": "Avant d’avoir eu le temps.",
+    "sips": 2
+  },
+  {
+    "artist": "Jul",
+    "title": "Bande Organisée",
+    "start": "C’est en bande organisée, y a pas de...",
+    "missing": "Pitié.",
+    "sips": 2
+  },
+  {
+    "artist": "Sexion d’Assaut",
+    "title": "Désolé",
+    "start": "Désolé, maman, si le soir je rentre...",
+    "missing": "Tard.",
+    "sips": 2
+  },
+  {
+    "artist": "M Pokora",
+    "title": "Elle me contrôle",
+    "start": "Elle me contrôle, elle me rend...",
+    "missing": "Fou.",
+    "sips": 2
+  },
+  {
+    "artist": "Amel Bent",
+    "title": "Ma philosophie",
+    "start": "Viser la lune, ça me fait pas peur, même à l’usure...",
+    "missing": "J’y crois encore et en cœur.",
+    "sips": 2
+  },
+  {
+    "artist": "Zaz",
+    "title": "Je veux",
+    "start": "Je veux d’l’amour, d’la joie, de la bonne humeur...",
+    "missing": "Ce n’est pas votre argent qui fera mon bonheur.",
+    "sips": 2
+  },
+  {
+    "artist": "Christophe Maé",
+    "title": "On s’attache",
+    "start": "On s’attache et on s’empoisonne, avec des...",
+    "missing": "Mots qui sonnent.",
+    "sips": 2
+  },
+  {
+    "artist": "Christophe Maé",
+    "title": "Dingue, dingue, dingue",
+    "start": "Je suis dingue, dingue, dingue de...",
+    "missing": "Toi.",
+    "sips": 2
+  },
+  {
+    "artist": "Black M",
+    "title": "Sur ma route",
+    "start": "Sur ma route, oui il y a eu du...",
+    "missing": "Vent.",
+    "sips": 2
+  },
+  {
+    "artist": "Calogero",
+    "title": "En apesanteur",
+    "start": "En apesanteur, pourvu que les secondes...",
+    "missing": "Soient des heures.",
+    "sips": 2
+  },
+  {
+    "artist": "Fatal Bazooka",
+    "title": "Fous ta cagoule",
+    "start": "Fous ta cagoule, fous ta cagoule, t’as pas le choix...",
+    "missing": "Il fait froid, il fait -10.",
+    "sips": 2
+  },
+  {
+    "artist": "Les Charlots",
+    "title": "Merci patron",
+    "start": "Merci patron, merci patron, quel plaisir de travailler...",
+    "missing": "Pour vous.",
+    "sips": 2
+  },
+  {
+    "artist": "Partenaire Particulier",
+    "title": "Partenaire Particulier",
+    "start": "Partenaire particulier, cherche partenaire...",
+    "missing": "Particulière.",
+    "sips": 2
+  },
+  {
+    "artist": "Daniel Balavoine",
+    "title": "Le Chanteur",
+    "start": "J’me présente, je m’appelle Henri, j’voudrais bien...",
+    "missing": "Réussir ma vie, être aimé.",
+    "sips": 2
+  },
+  {
+    "artist": "Renaud",
+    "title": "Mistral gagnant",
+    "start": "À m’asseoir sur un banc cinq minutes avec toi...",
+    "missing": "Et regarder les gens tant qu’y en a.",
+    "sips": 2
+  }
+]

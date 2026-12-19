@@ -14,7 +14,7 @@ dependencies:
   in_app_purchase: ^3.2.0
   google_mobile_ads: 5.1.0
   shared_preferences: ^2.5.5
-  http: ^1.2.2
+  http: ^1.7.0
   audioplayers: ^6.1.0       # Musique d'ambiance & sons par thème
   wakelock_plus: ^1.2.8      # Garder l'écran allumé
   
@@ -32,3 +32,7 @@ flutter:
     - assets/images/games/
     - assets/images/seasons/
     - assets/images/packs/
+    - assets/audio/
+    - assets/data/blind_test.json
+    - assets/data/noblp.json
+    

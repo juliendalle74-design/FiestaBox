@@ -23,7 +23,6 @@ class SettingsPage extends StatefulWidget {
 }
 
 class _SettingsPageState extends State<SettingsPage> {
-  bool _soundEnabled = true;
   bool _hapticsEnabled = true;
   bool _keepAwake = true;
   int? _defaultRounds = 50;
@@ -39,14 +38,12 @@ class _SettingsPageState extends State<SettingsPage> {
   Future<void> _loadPrefs() async {
     final prefs = await SharedPreferences.getInstance();
     final players = prefs.getStringList(FiestaFeedback.playersKey) ?? [];
-    final sound = await FiestaFeedback.getSound();
     final haptics = await FiestaFeedback.getHaptics();
     final awake = await FiestaFeedback.getKeepAwake();
     final rounds = await FiestaFeedback.getDefaultRounds();
 
     if (!mounted) return;
     setState(() {
-      _soundEnabled = sound;
       _hapticsEnabled = haptics;
       _keepAwake = awake;
       _defaultRounds = rounds;
@@ -76,7 +73,6 @@ class _SettingsPageState extends State<SettingsPage> {
         return;
       }
       await InAppPurchase.instance.restorePurchases();
-      // Le résultat réel arrive dans purchaseStream (Google Play / App Store)
       if (mounted) {
         _showToast('Recherche de vos achats en cours...');
       }
@@ -198,20 +194,6 @@ class _SettingsPageState extends State<SettingsPage> {
               children: [
                 _sectionTitle('EXPÉRIENCE DE JEU', s.primary),
                 _cardGroup(s, [
-                  _switchTile(
-                    icon: Icons.music_note_rounded,
-                    color: s.primary,
-                    title: 'Ambiance sonore',
-                    subtitle: 'Musique selon le thème ou le pack choisi',
-                    value: _soundEnabled,
-                    onChanged: (v) async {
-                      setState(() => _soundEnabled = v);
-                      await FiestaFeedback.setSound(v);
-                      if (v) await FiestaFeedback.playThemeMusic(s.name);
-                      await FiestaFeedback.vibrateLight();
-                    },
-                  ),
-                  _divider(),
                   _switchTile(
                     icon: Icons.vibration_rounded,
                     color: const Color(0xFF38BDF8),
