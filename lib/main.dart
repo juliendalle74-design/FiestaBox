@@ -381,7 +381,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'title': 'Le Dealer',
         'subtitle': 'Plus ou moins en 2 essais.',
         'icon': '🃏',
-        'asset': 'assets/images/games/dealer.png',
+        'asset': 'assets/images/games/dealer.jpg',
         'isPro': false,
         'players': '2+ joueurs',
         'duration': '10-20 min',

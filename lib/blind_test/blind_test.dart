@@ -15,6 +15,7 @@ class _BlindTrack {
   final String title;
   final String artist;
   final String difficulty;
+  final String query;
 
   const _BlindTrack({
     required this.theme,
@@ -22,15 +23,19 @@ class _BlindTrack {
     required this.title,
     required this.artist,
     required this.difficulty,
+    required this.query,
   });
 
   factory _BlindTrack.fromJson(Map<String, dynamic> json) {
+    final title = (json['title'] as String?) ?? '';
+    final artist = (json['artist'] as String?) ?? '';
     return _BlindTrack(
       theme: (json['theme'] as String?) ?? 'Musique',
       label: (json['label'] as String?) ?? 'Musique',
-      title: (json['title'] as String?) ?? '',
-      artist: (json['artist'] as String?) ?? '',
+      title: title,
+      artist: artist,
       difficulty: (json['difficulty'] as String?) ?? 'Moyen',
+      query: (json['query'] as String?) ?? '$artist $title',
     );
   }
 }
@@ -44,7 +49,6 @@ class BlindTestScreen extends StatefulWidget {
 
 class _BlindTestScreenState extends State<BlindTestScreen> {
   static const int _maxListenSeconds = 10;
-  // TODO: Remplace par ton vrai domaine Vercel
   static const String _vercelApiUrl = 'https://fiesta-box.vercel.app/api/preview';
 
   static const List _difficultyOptions = [
@@ -81,6 +85,9 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
 
   int _scoreA = 0;
   int _scoreB = 0;
+  int _sipsA = 0;
+  int _sipsB = 0;
+  String? _roundVerdict;
 
   bool _loading = false;
   bool _playing = false;
@@ -146,8 +153,8 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
     }
   }
 
-  Future<String?> _fetchFreshPreviewUrl(String artist, String title) async {
-    final cleanQuery = '$artist $title'.replaceAll('’', "'").replaceAll('‘', "'").trim();
+  Future<String?> _fetchFreshPreviewUrl(String query) async {
+    final cleanQuery = query.replaceAll('’', "'").replaceAll('‘', "'").trim();
 
     // 1. Sur le Web (Chrome local + Vercel) : passe par l'API Vercel (zéro CORS)
     if (kIsWeb && !_vercelApiUrl.contains('TON-SITE')) {
@@ -235,6 +242,9 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
     _index = 0;
     _scoreA = 0;
     _scoreB = 0;
+    _sipsA = 0;
+    _sipsB = 0;
+    _roundVerdict = null;
     setState(() => _gameStarted = true);
     _loadCurrentTrack();
   }
@@ -265,13 +275,14 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
       _hasStartedPlaying = false;
       _revealed = false;
       _roundAnswered = false;
+      _roundVerdict = null;
       _secondsLeft = _maxListenSeconds;
       _error = null;
       _currentTrack = track;
       _currentPreviewUrl = null;
     });
 
-    final freshUrl = await _fetchFreshPreviewUrl(track.artist, track.title);
+    final freshUrl = await _fetchFreshPreviewUrl(track.query);
     if (!mounted) return;
 
     if (freshUrl == null) {
@@ -346,8 +357,19 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
       _playing = false;
       _revealed = true;
       _roundAnswered = true;
-      if (team == 'A') _scoreA++;
-      if (team == 'B') _scoreB++;
+      if (team == 'A') {
+        _scoreA++;
+        _sipsB += 1;
+        _roundVerdict = 'Équipe A gagne ! Équipe B boit 1 gorgée 🍺';
+      } else if (team == 'B') {
+        _scoreB++;
+        _sipsA += 1;
+        _roundVerdict = 'Équipe B gagne ! Équipe A boit 1 gorgées 🍺';
+      } else {
+        _sipsA += 1;
+        _sipsB += 1;
+        _roundVerdict = 'Personne n’a trouvé ! Tout le monde boit 1 gorgées 🍻';
+      }
     });
   }
 
@@ -384,6 +406,9 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                   onPressed: () => setState(() {
                     _scoreA = 0;
                     _scoreB = 0;
+                    _sipsA = 0;
+                    _sipsB = 0;
+                    _roundVerdict = null;
                   }),
                   icon: const Icon(Icons.refresh_rounded),
                 ),
@@ -602,9 +627,23 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
         children: [
           Row(
             children: [
-              Expanded(child: _ScoreCard(label: 'Équipe A', score: _scoreA, color: primary)),
+              Expanded(
+                child: _ScoreCard(
+                  label: 'Équipe A',
+                  score: _scoreA,
+                  sips: _sipsA,
+                  color: primary,
+                ),
+              ),
               const SizedBox(width: 12),
-              Expanded(child: _ScoreCard(label: 'Équipe B', score: _scoreB, color: teamBColor)),
+              Expanded(
+                child: _ScoreCard(
+                  label: 'Équipe B',
+                  score: _scoreB,
+                  sips: _sipsB,
+                  color: teamBColor,
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 16),
@@ -790,7 +829,27 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                 child: const Text('PERSONNE (Révéler)', style: TextStyle(fontWeight: FontWeight.w700)),
               ),
             ),
-          ] else
+          ] else ...[
+            if (_roundVerdict != null)
+              Container(
+                width: double.infinity,
+                margin: const EdgeInsets.only(bottom: 10),
+                padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 14),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF59E0B).withValues(alpha: 0.18),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: const Color(0xFFF59E0B).withValues(alpha: 0.6)),
+                ),
+                child: Text(
+                  _roundVerdict!,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
             SizedBox(
               width: double.infinity,
               height: 54,
@@ -807,6 +866,7 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                 ),
               ),
             ),
+          ],
         ],
       ),
     );
@@ -816,18 +876,20 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
 class _ScoreCard extends StatelessWidget {
   final String label;
   final int score;
+  final int sips;
   final Color color;
 
   const _ScoreCard({
     required this.label,
     required this.score,
+    required this.sips,
     required this.color,
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.16),
         borderRadius: BorderRadius.circular(18),
@@ -837,7 +899,23 @@ class _ScoreCard extends StatelessWidget {
         children: [
           Text(label, style: TextStyle(color: color, fontWeight: FontWeight.w800, fontSize: 12)),
           const SizedBox(height: 2),
-          Text('$score', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 28)),
+          Text('$score', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 26)),
+          const SizedBox(height: 4),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+            decoration: BoxDecoration(
+              color: Colors.black.withValues(alpha: 0.35),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Text(
+              '🍺 $sips ${sips <= 1 ? "gorgée" : "gorgées"}',
+              style: const TextStyle(
+                color: Color(0xFFFCD34D),
+                fontSize: 11,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ),
         ],
       ),
     );
