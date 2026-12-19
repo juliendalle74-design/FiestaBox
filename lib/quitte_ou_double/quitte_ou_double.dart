@@ -6,11 +6,12 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../season_theme.dart';
 import '../game_end_screen.dart';
+import '../player_avatar.dart';
+import '../select_players_screen.dart';
 
 // ==========================================
 // 0. CONFIGURATION & UTILITAIRES PARTAGÉS
 // ==========================================
-// TODO: Remplace TON_USER/TON_REPO par ton vrai dépôt GitHub
 const String kQuitteJsonUrl =
     'https://raw.githubusercontent.com/juliendalle74-design/FiestaBox/refs/heads/main/data/quitte_ou_double.json';
 
@@ -70,7 +71,6 @@ class _QuitteDataRepository {
           addIfNew(e.toString());
         }
       }
-      // On n'ajoute le secours que si le JSON distant et le cache sont vides
       if (result.isEmpty) {
         for (final e in base) {
           addIfNew(e);
@@ -90,28 +90,10 @@ class _QuitteDataRepository {
 class _QuitteSavedPlayers {
   static const String _key = 'fiesta_saved_players';
 
-  static Future<List<String>> load() async {
-    final prefs = await SharedPreferences.getInstance();
-    return prefs.getStringList(_key) ?? [];
-  }
-
   static Future<void> save(List<String> players) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setStringList(_key, players);
   }
-}
-
-Future<SeasonConfig> _loadCurrentSeason() async {
-  final prefs = await SharedPreferences.getInstance();
-  final saved = prefs.getString('selected_season');
-  if (saved != null) {
-    final appSeason = AppSeason.values.firstWhere(
-      (e) => e.name == saved,
-      orElse: () => AppSeason.auto,
-    );
-    return SeasonManager.getSeason(appSeason);
-  }
-  return SeasonManager.getCurrentSeason();
 }
 
 // ==========================================
@@ -136,307 +118,30 @@ const List<String> _fallbackDifficile = [
 ];
 
 // ==========================================
-// 2. ÉCRAN DE CONFIGURATION DES JOUEURS
+// 2. ÉCRAN DE CONFIGURATION (CENTRALISÉ)
 // ==========================================
-class QuitteOuDoubleScreen extends StatefulWidget {
+class QuitteOuDoubleScreen extends StatelessWidget {
   const QuitteOuDoubleScreen({super.key});
 
   @override
-  State<QuitteOuDoubleScreen> createState() => _QuitteOuDoubleScreenState();
-}
-
-class _QuitteOuDoubleScreenState extends State<QuitteOuDoubleScreen> {
-  final List<String> _players = [];
-  final TextEditingController _controller = TextEditingController();
-  SeasonConfig _season = SeasonManager.getCurrentSeason();
-  bool _isLoadingPlayers = true;
-  int? _maxRounds = 50; // null = Illimité
-
-  @override
-  void initState() {
-    super.initState();
-    _init();
-  }
-
-  Future<void> _init() async {
-    final season = await _loadCurrentSeason();
-    final saved = await _QuitteSavedPlayers.load();
-    if (!mounted) return;
-    setState(() {
-      _season = season;
-      _players.addAll(saved);
-      _isLoadingPlayers = false;
-    });
-  }
-
-  Future<void> _addPlayer() async {
-    final name = _controller.text.trim();
-    if (name.isNotEmpty && !_players.contains(name)) {
-      setState(() {
-        _players.add(name);
-        _controller.clear();
-      });
-      await _QuitteSavedPlayers.save(_players);
-    }
-  }
-
-  Future<void> _removePlayer(int index) async {
-    setState(() => _players.removeAt(index));
-    await _QuitteSavedPlayers.save(_players);
-  }
-
-  Future<void> _clearAllPlayers() async {
-    setState(() => _players.clear());
-    await _QuitteSavedPlayers.save(_players);
-  }
-
-  Future<void> _startGame() async {
-    if (_players.length < 2) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Text('Il faut au moins 2 joueurs pour jouer à Quitte ou Double !'),
-          backgroundColor: _season.primary,
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        ),
-      );
-      return;
-    }
-    await _QuitteSavedPlayers.save(_players);
-    if (!mounted) return;
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => QuitteOuDoubleGameBoard(
-          initialPlayers: _players,
-          season: _season,
-          maxRounds: _maxRounds,
-        ),
-      ),
-    );
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final s = _season;
-    return Scaffold(
-      backgroundColor: s.background,
-      body: Stack(
-        children: [
-          Positioned.fill(
-            child: Image.asset(
-              s.backgroundAsset,
-              fit: BoxFit.cover,
-              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+    return SelectPlayersScreen(
+      title: '💰 Quitte ou Double',
+      startButtonLabel: 'LANCER LES DÉFIS 🔥',
+      limitLabel: 'LIMITE DE MANCHES',
+      limitOptions: const [50, 100, 150, null],
+      initialLimit: 50,
+      onStart: (players, limit) {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => QuitteOuDoubleGameBoard(
+              initialPlayers: players,
+              maxRounds: limit,
             ),
           ),
-          Positioned.fill(
-            child: Container(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    s.background.withValues(alpha: 0.65),
-                    s.backgroundBottom.withValues(alpha: 0.92),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 10, 20, 22),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      IconButton(
-                        onPressed: () => Navigator.pop(context),
-                        icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
-                        style: IconButton.styleFrom(
-                          backgroundColor: Colors.black.withValues(alpha: 0.4),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      const Expanded(
-                        child: Text(
-                          '💰 Quitte ou Double',
-                          style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900),
-                        ),
-                      ),
-                      if (_players.isNotEmpty)
-                        IconButton(
-                          icon: const Icon(Icons.delete_sweep_rounded, color: Colors.white70),
-                          tooltip: 'Vider la liste',
-                          onPressed: _clearAllPlayers,
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 18),
-                  Text(
-                    'JOUEURS SAUVEGARDÉS',
-                    style: TextStyle(
-                      color: s.primary,
-                      fontSize: 11,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 1.4,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: s.surface.withValues(alpha: 0.92),
-                      borderRadius: BorderRadius.circular(18),
-                      border: Border.all(color: s.primary.withValues(alpha: 0.55)),
-                    ),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: TextField(
-                            controller: _controller,
-                            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
-                            textCapitalization: TextCapitalization.words,
-                            decoration: const InputDecoration(
-                              hintText: "Ajouter un prénom...",
-                              hintStyle: TextStyle(color: Colors.white38),
-                              border: InputBorder.none,
-                            ),
-                            onSubmitted: (_) => _addPlayer(),
-                          ),
-                        ),
-                        GestureDetector(
-                          onTap: _addPlayer,
-                          child: Container(
-                            width: 38,
-                            height: 38,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              gradient: LinearGradient(colors: [s.primary, s.secondary]),
-                            ),
-                            child: const Icon(Icons.add_rounded, color: Colors.black, size: 24),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Expanded(
-                    child: _isLoadingPlayers
-                        ? Center(child: CircularProgressIndicator(color: s.primary))
-                        : _players.isEmpty
-                            ? Center(
-                                child: Text(
-                                  'Ajoutez au moins 2 joueurs.\nIls seront mémorisés pour vos prochaines parties !',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(color: Colors.white.withValues(alpha: 0.55), height: 1.4),
-                                ),
-                              )
-                            : ListView.builder(
-                                itemCount: _players.length,
-                                itemBuilder: (context, index) {
-                                  final name = _players[index];
-                                  final initial = name.isNotEmpty ? name[0].toUpperCase() : '?';
-                                  return Container(
-                                    margin: const EdgeInsets.only(bottom: 10),
-                                    decoration: BoxDecoration(
-                                      color: s.surface.withValues(alpha: 0.88),
-                                      borderRadius: BorderRadius.circular(16),
-                                      border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
-                                    ),
-                                    child: ListTile(
-                                      leading: Container(
-                                        width: 38,
-                                        height: 38,
-                                        decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          gradient: LinearGradient(colors: [s.primary, s.secondary]),
-                                        ),
-                                        child: Center(
-                                          child: Text(
-                                            initial,
-                                            style: const TextStyle(color: Colors.black, fontWeight: FontWeight.w900, fontSize: 16),
-                                          ),
-                                        ),
-                                      ),
-                                      title: Text(
-                                        name,
-                                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 16),
-                                      ),
-                                      trailing: IconButton(
-                                        icon: const Icon(Icons.close_rounded, color: Colors.white54),
-                                        onPressed: () => _removePlayer(index),
-                                      ),
-                                    ),
-                                  );
-                                },
-                              ),
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    'LIMITE DE MANCHES',
-                    style: TextStyle(
-                      color: s.primary,
-                      fontSize: 11,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 1.4,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      for (final option in [50, 100, 150, null])
-                        Expanded(
-                          child: GestureDetector(
-                            onTap: () => setState(() => _maxRounds = option),
-                            child: Container(
-                              margin: const EdgeInsets.symmetric(horizontal: 4),
-                              padding: const EdgeInsets.symmetric(vertical: 12),
-                              decoration: BoxDecoration(
-                                color: _maxRounds == option
-                                    ? s.primary
-                                    : s.surface.withValues(alpha: 0.9),
-                                borderRadius: BorderRadius.circular(14),
-                                border: Border.all(
-                                  color: _maxRounds == option
-                                      ? Colors.white
-                                      : Colors.white.withValues(alpha: 0.14),
-                                  width: _maxRounds == option ? 1.8 : 1,
-                                ),
-                              ),
-                              child: Text(
-                                option == null ? '∞' : '$option',
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  color: _maxRounds == option ? Colors.black : Colors.white,
-                                  fontWeight: FontWeight.w900,
-                                  fontSize: option == null ? 18 : 15,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 14),
-                  _QuitteButton3D(
-                    label: 'LANCER LES DÉFIS 🔥',
-                    color: s.primary,
-                    textColor: Colors.black,
-                    onTap: _startGame,
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 }
@@ -498,8 +203,14 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
     for (var p in _players) {
       _sipsTracker[p] = 0;
     }
+    _loadAvatars();
     _loadRemoteDefis();
     _startIntroTimer();
+  }
+
+  Future<void> _loadAvatars() async {
+    await PlayerAvatarService.loadAll();
+    if (mounted) setState(() {});
   }
 
   Future<void> _loadRemoteDefis() async {
@@ -711,7 +422,6 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
                                     itemBuilder: (context, index) {
                                       final player = _players[index];
                                       final assigned = distribution[player]!;
-                                      final initial = player.isNotEmpty ? player[0].toUpperCase() : '?';
 
                                       return Container(
                                         margin: const EdgeInsets.only(bottom: 8),
@@ -727,19 +437,10 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
                                         ),
                                         child: Row(
                                           children: [
-                                            Container(
-                                              width: 34,
-                                              height: 34,
-                                              decoration: BoxDecoration(
-                                                shape: BoxShape.circle,
-                                                gradient: LinearGradient(colors: [accent, _season.secondary]),
-                                              ),
-                                              child: Center(
-                                                child: Text(
-                                                  initial,
-                                                  style: const TextStyle(color: Colors.black, fontWeight: FontWeight.w900, fontSize: 15),
-                                                ),
-                                              ),
+                                            PlayerAvatar(
+                                              name: player,
+                                              size: 36,
+                                              borderColor: assigned > 0 ? accent : Colors.white24,
                                             ),
                                             const SizedBox(width: 12),
                                             Expanded(
@@ -935,16 +636,27 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
               var entry = sortedEntries[index];
               return Container(
                 margin: const EdgeInsets.symmetric(vertical: 4),
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                 decoration: BoxDecoration(
                   color: Colors.white.withValues(alpha: 0.05),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(color: index == 0 ? const Color(0xFFFFB800) : Colors.white10),
                 ),
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text("${index + 1}. ${entry.key}", style: TextStyle(color: Colors.white, fontWeight: index == 0 ? FontWeight.bold : FontWeight.normal)),
+                    PlayerAvatar(
+                      name: entry.key,
+                      size: 32,
+                      borderColor: index == 0 ? const Color(0xFFFFB800) : _season.primary,
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        "${index + 1}. ${entry.key}",
+                        style: TextStyle(color: Colors.white, fontWeight: index == 0 ? FontWeight.bold : FontWeight.normal),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
                     Text("${entry.value} 🍺", style: TextStyle(color: _season.primary, fontWeight: FontWeight.bold)),
                   ],
                 ),
@@ -1130,6 +842,12 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
+                            PlayerAvatar(
+                              name: currentPlayerName,
+                              size: 112,
+                              borderColor: s.primary,
+                            ),
+                            const SizedBox(height: 20),
                             Text(
                               "C'EST AU TOUR DE",
                               style: TextStyle(
@@ -1164,22 +882,35 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
                       padding: const EdgeInsets.only(top: 6, bottom: 10),
                       child: Column(
                         children: [
-                          Text(
-                            currentPlayerName.toUpperCase(),
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 28,
-                              fontWeight: FontWeight.w900,
-                              letterSpacing: 1.5,
-                              shadows: [
-                                Shadow(color: levelColor.withValues(alpha: 0.9), blurRadius: 18),
-                                const Shadow(color: Colors.black, blurRadius: 8),
-                              ],
-                            ),
-                            overflow: TextOverflow.ellipsis,
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              PlayerAvatar(
+                                name: currentPlayerName,
+                                size: 46,
+                                borderColor: levelColor,
+                              ),
+                              const SizedBox(width: 12),
+                              Flexible(
+                                child: Text(
+                                  currentPlayerName.toUpperCase(),
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 28,
+                                    fontWeight: FontWeight.w900,
+                                    letterSpacing: 1.5,
+                                    shadows: [
+                                      Shadow(color: levelColor.withValues(alpha: 0.9), blurRadius: 18),
+                                      const Shadow(color: Colors.black, blurRadius: 8),
+                                    ],
+                                  ),
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
                           ),
-                          const SizedBox(height: 4),
+                          const SizedBox(height: 6),
                           Text(
                             "CAGNOTTE : $_currentSips GORGÉE(S) 🍺",
                             style: TextStyle(

@@ -5,18 +5,15 @@ import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../fiesta_feedback.dart';
 import '../game_end_screen.dart';
+import '../player_avatar.dart';
 import '../season_theme.dart';
+import '../select_players_screen.dart';
 
 // ==========================================
-// 0. UTILITAIRES PARTAGÉS (MÊME SYSTÈME QUE DÉFI OU L'AUTRE)
+// 0. UTILITAIRES PARTAGÉS (JOUEURS & THÈME)
 // ==========================================
 class _NoblpSavedPlayers {
   static const String _key = 'fiesta_saved_players';
-
-  static Future<List<String>> load() async {
-    final prefs = await SharedPreferences.getInstance();
-    return prefs.getStringList(_key) ?? [];
-  }
 
   static Future<void> save(List<String> players) async {
     final prefs = await SharedPreferences.getInstance();
@@ -67,30 +64,62 @@ class _LyricCard {
 }
 
 // ==========================================
-// 2. ÉCRAN PRINCIPAL (SETUP + JEU)
+// 2. ÉCRAN DE CONFIGURATION (CENTRALISÉ)
 // ==========================================
-class ParolesScreen extends StatefulWidget {
+class ParolesScreen extends StatelessWidget {
   const ParolesScreen({super.key});
 
   @override
-  State<ParolesScreen> createState() => _ParolesScreenState();
+  Widget build(BuildContext context) {
+    return SelectPlayersScreen(
+      title: '🎤 N’oubliez pas les paroles',
+      startButtonLabel: 'COMMENCER LA SOIRÉE 🎤',
+      limitLabel: 'LIMITE DE CHANSONS',
+      limitOptions: const [20, 40, 60, null],
+      initialLimit: 30,
+      onStart: (players, limit) {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => ParolesGameBoard(
+              initialPlayers: players,
+              maxRounds: limit,
+            ),
+          ),
+        );
+      },
+    );
+  }
 }
 
-class _ParolesScreenState extends State<ParolesScreen> {
+// ==========================================
+// 3. ÉCRAN PRINCIPAL DU JEU
+// ==========================================
+class ParolesGameBoard extends StatefulWidget {
+  final List<String> initialPlayers;
+  final int? maxRounds; // null = Illimité
+
+  const ParolesGameBoard({
+    super.key,
+    required this.initialPlayers,
+    this.maxRounds,
+  });
+
+  @override
+  State<ParolesGameBoard> createState() => _ParolesGameBoardState();
+}
+
+class _ParolesGameBoardState extends State<ParolesGameBoard> {
   final Random _random = Random();
-  final TextEditingController _playerController = TextEditingController();
   SeasonConfig _season = SeasonManager.getCurrentSeason();
 
-  final List<String> _players = [];
+  late List<String> _players;
   final Map<String, int> _sipsTracker = {};
-  bool _isLoadingPlayers = true;
-  int? _maxRounds = 30; // null = Illimité
 
   List<_LyricCard> _queue = [];
   bool _loadingCatalog = true;
   String? _catalogError;
 
-  bool _gameStarted = false;
   int _currentPlayerIndex = 0;
   int _roundsPlayed = 0;
   int _index = 0;
@@ -99,27 +128,19 @@ class _ParolesScreenState extends State<ParolesScreen> {
   @override
   void initState() {
     super.initState();
+    _players = List.from(widget.initialPlayers);
+    for (final p in _players) {
+      _sipsTracker[p] = 0;
+    }
     _init();
   }
 
-  @override
-  void dispose() {
-    _playerController.dispose();
-    super.dispose();
-  }
-
   Future<void> _init() async {
+    await PlayerAvatarService.loadAll();
     final season = await _loadCurrentSeason();
-    final saved = await _NoblpSavedPlayers.load();
     await _loadJsonCatalog();
     if (!mounted) return;
-    setState(() {
-      _season = season;
-      _players
-        ..clear()
-        ..addAll(saved);
-      _isLoadingPlayers = false;
-    });
+    setState(() => _season = season);
   }
 
   Future<void> _loadJsonCatalog() async {
@@ -149,61 +170,6 @@ class _ParolesScreenState extends State<ParolesScreen> {
     }
   }
 
-  Future<void> _addPlayer() async {
-    final name = _playerController.text.trim();
-    if (name.isNotEmpty && !_players.contains(name)) {
-      FiestaFeedback.vibrateLight();
-      setState(() {
-        _players.add(name);
-        _playerController.clear();
-      });
-      await _NoblpSavedPlayers.save(_players);
-    }
-  }
-
-  Future<void> _removePlayer(int index) async {
-    FiestaFeedback.vibrateLight();
-    setState(() => _players.removeAt(index));
-    await _NoblpSavedPlayers.save(_players);
-  }
-
-  Future<void> _clearAllPlayers() async {
-    FiestaFeedback.vibrateLight();
-    setState(() => _players.clear());
-    await _NoblpSavedPlayers.save(_players);
-  }
-
-  Future<void> _startGame() async {
-    if (_players.length < 2) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Text('Il faut au moins 2 joueurs pour jouer !'),
-          backgroundColor: _season.primary,
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        ),
-      );
-      return;
-    }
-    if (_queue.isEmpty) return;
-
-    await _NoblpSavedPlayers.save(_players);
-    FiestaFeedback.vibrateMedium();
-
-    setState(() {
-      _sipsTracker.clear();
-      for (final p in _players) {
-        _sipsTracker[p] = 0;
-      }
-      _queue.shuffle(_random);
-      _index = 0;
-      _roundsPlayed = 0;
-      _currentPlayerIndex = 0;
-      _revealed = false;
-      _gameStarted = true;
-    });
-  }
-
   void _finishGame() {
     Navigator.pushReplacement(
       context,
@@ -215,7 +181,12 @@ class _ParolesScreenState extends State<ParolesScreen> {
           onReplay: () {
             Navigator.pushReplacement(
               context,
-              MaterialPageRoute(builder: (context) => const ParolesScreen()),
+              MaterialPageRoute(
+                builder: (context) => ParolesGameBoard(
+                  initialPlayers: _players,
+                  maxRounds: widget.maxRounds,
+                ),
+              ),
             );
           },
         ),
@@ -235,7 +206,7 @@ class _ParolesScreenState extends State<ParolesScreen> {
     }
 
     _roundsPlayed++;
-    if (_maxRounds != null && _roundsPlayed >= _maxRounds!) {
+    if (widget.maxRounds != null && _roundsPlayed >= widget.maxRounds!) {
       _finishGame();
       return;
     }
@@ -356,7 +327,6 @@ class _ParolesScreenState extends State<ParolesScreen> {
                               itemBuilder: (context, index) {
                                 final player = _players[index];
                                 final assigned = distribution[player]!;
-                                final initial = player.isNotEmpty ? player[0].toUpperCase() : '?';
 
                                 return Container(
                                   margin: const EdgeInsets.only(bottom: 8),
@@ -372,19 +342,10 @@ class _ParolesScreenState extends State<ParolesScreen> {
                                   ),
                                   child: Row(
                                     children: [
-                                      Container(
-                                        width: 34,
-                                        height: 34,
-                                        decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          gradient: LinearGradient(colors: [accent, _season.secondary]),
-                                        ),
-                                        child: Center(
-                                          child: Text(
-                                            initial,
-                                            style: const TextStyle(color: Colors.black, fontWeight: FontWeight.w900, fontSize: 15),
-                                          ),
-                                        ),
+                                      PlayerAvatar(
+                                        name: player,
+                                        size: 36,
+                                        borderColor: assigned > 0 ? accent : Colors.white24,
                                       ),
                                       const SizedBox(width: 12),
                                       Expanded(
@@ -534,7 +495,7 @@ class _ParolesScreenState extends State<ParolesScreen> {
               final entry = sorted[i];
               return Container(
                 margin: const EdgeInsets.symmetric(vertical: 4),
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                 decoration: BoxDecoration(
                   color: Colors.white.withValues(alpha: 0.05),
                   borderRadius: BorderRadius.circular(12),
@@ -543,13 +504,21 @@ class _ParolesScreenState extends State<ParolesScreen> {
                   ),
                 ),
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      '${i + 1}. ${entry.key}',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontWeight: i == 0 ? FontWeight.bold : FontWeight.normal,
+                    PlayerAvatar(
+                      name: entry.key,
+                      size: 32,
+                      borderColor: i == 0 ? const Color(0xFFFFB800) : _season.primary,
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        '${i + 1}. ${entry.key}',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: i == 0 ? FontWeight.bold : FontWeight.normal,
+                        ),
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
                     Text(
@@ -657,244 +626,33 @@ class _ParolesScreenState extends State<ParolesScreen> {
             ),
           ),
           SafeArea(
-            child: _gameStarted ? _buildGameView(s) : _buildPlayersView(s),
+            child: _loadingCatalog
+                ? Center(child: CircularProgressIndicator(color: s.primary))
+                : _catalogError != null
+                    ? Center(
+                        child: Padding(
+                          padding: const EdgeInsets.all(24),
+                          child: Text(
+                            _catalogError!,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(color: Colors.white, fontSize: 16),
+                          ),
+                        ),
+                      )
+                    : _buildGameView(s),
           ),
         ],
       ),
     );
   }
 
-  // ==========================================
-  // ÉCRAN DE CONFIGURATION (MÊME DESIGN QUE DÉFI OU L'AUTRE)
-  // ==========================================
-  Widget _buildPlayersView(SeasonConfig s) {
-    if (_loadingCatalog || _isLoadingPlayers) {
-      return Center(child: CircularProgressIndicator(color: s.primary));
-    }
-
-    if (_catalogError != null) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Text(
-            _catalogError!,
-            textAlign: TextAlign.center,
-            style: const TextStyle(color: Colors.white, fontSize: 16),
-          ),
-        ),
-      );
-    }
-
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 10, 20, 22),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              IconButton(
-                onPressed: () => Navigator.pop(context),
-                icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
-                style: IconButton.styleFrom(
-                  backgroundColor: Colors.black.withValues(alpha: 0.4),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                    side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 12),
-              const Expanded(
-                child: Text(
-                  '🎤 N’oubliez pas les paroles',
-                  style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w900),
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-              if (_players.isNotEmpty)
-                IconButton(
-                  icon: const Icon(Icons.delete_sweep_rounded, color: Colors.white70),
-                  tooltip: 'Vider la liste',
-                  onPressed: _clearAllPlayers,
-                ),
-            ],
-          ),
-          const SizedBox(height: 18),
-          Text(
-            'JOUEURS SAUVEGARDÉS',
-            style: TextStyle(
-              color: s.primary,
-              fontSize: 11,
-              fontWeight: FontWeight.w900,
-              letterSpacing: 1.4,
-            ),
-          ),
-          const SizedBox(height: 10),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-            decoration: BoxDecoration(
-              color: s.surface.withValues(alpha: 0.92),
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: s.primary.withValues(alpha: 0.55)),
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    controller: _playerController,
-                    style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
-                    textCapitalization: TextCapitalization.words,
-                    decoration: const InputDecoration(
-                      hintText: 'Ajouter un prénom...',
-                      hintStyle: TextStyle(color: Colors.white38),
-                      border: InputBorder.none,
-                    ),
-                    onSubmitted: (_) => _addPlayer(),
-                  ),
-                ),
-                GestureDetector(
-                  onTap: _addPlayer,
-                  child: Container(
-                    width: 38,
-                    height: 38,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: LinearGradient(colors: [s.primary, s.secondary]),
-                    ),
-                    child: const Icon(Icons.add_rounded, color: Colors.black, size: 24),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 16),
-          Expanded(
-            child: _players.isEmpty
-                ? Center(
-                    child: Text(
-                      'Ajoutez au moins 2 joueurs.\nIls seront mémorisés pour vos prochaines parties !',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.white.withValues(alpha: 0.55), height: 1.4),
-                    ),
-                  )
-                : ListView.builder(
-                    itemCount: _players.length,
-                    itemBuilder: (context, index) {
-                      final name = _players[index];
-                      final initial = name.isNotEmpty ? name[0].toUpperCase() : '?';
-                      return Container(
-                        margin: const EdgeInsets.only(bottom: 10),
-                        decoration: BoxDecoration(
-                          color: s.surface.withValues(alpha: 0.88),
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
-                        ),
-                        child: ListTile(
-                          leading: Container(
-                            width: 38,
-                            height: 38,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              gradient: LinearGradient(colors: [s.primary, s.secondary]),
-                            ),
-                            child: Center(
-                              child: Text(
-                                initial,
-                                style: const TextStyle(color: Colors.black, fontWeight: FontWeight.w900, fontSize: 16),
-                              ),
-                            ),
-                          ),
-                          title: Text(
-                            name,
-                            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 16),
-                          ),
-                          trailing: IconButton(
-                            icon: const Icon(Icons.close_rounded, color: Colors.white54),
-                            onPressed: () => _removePlayer(index),
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            'LIMITE DE CHANSONS (${_queue.length} DISPONIBLES)',
-            style: TextStyle(
-              color: s.primary,
-              fontSize: 11,
-              fontWeight: FontWeight.w900,
-              letterSpacing: 1.4,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              for (final option in [20, 40, 60, null])
-                Expanded(
-                  child: GestureDetector(
-                    onTap: () => setState(() => _maxRounds = option),
-                    child: Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 4),
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      decoration: BoxDecoration(
-                        color: _maxRounds == option
-                            ? s.primary
-                            : s.surface.withValues(alpha: 0.9),
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(
-                          color: _maxRounds == option
-                              ? Colors.white
-                              : Colors.white.withValues(alpha: 0.14),
-                          width: _maxRounds == option ? 1.8 : 1,
-                        ),
-                      ),
-                      child: Text(
-                        option == null ? '∞' : '$option',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: _maxRounds == option ? Colors.black : Colors.white,
-                          fontWeight: FontWeight.w900,
-                          fontSize: option == null ? 18 : 15,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-          const SizedBox(height: 14),
-          SizedBox(
-            width: double.infinity,
-            height: 56,
-            child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: s.primary,
-                foregroundColor: Colors.black,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-              ),
-              onPressed: _startGame,
-              child: const Text(
-                'COMMENCER LA SOIRÉE 🎤',
-                style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w900, letterSpacing: 0.6),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  // ==========================================
-  // ÉCRAN DE JEU
-  // ==========================================
   Widget _buildGameView(SeasonConfig s) {
     final primary = s.primary;
     final card = _queue[_index];
     final currentPlayer = _players[_currentPlayerIndex];
-    final roundText = _maxRounds == null
+    final roundText = widget.maxRounds == null
         ? 'TOUR ${_roundsPlayed + 1} • ∞'
-        : 'TOUR ${_roundsPlayed + 1} / $_maxRounds';
+        : 'TOUR ${_roundsPlayed + 1} / ${widget.maxRounds}';
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 22),
@@ -903,7 +661,7 @@ class _ParolesScreenState extends State<ParolesScreen> {
           Row(
             children: [
               IconButton(
-                onPressed: () => setState(() => _gameStarted = false),
+                onPressed: () => Navigator.pop(context),
                 icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
                 style: IconButton.styleFrom(
                   backgroundColor: Colors.black.withValues(alpha: 0.4),
@@ -951,23 +709,36 @@ class _ParolesScreenState extends State<ParolesScreen> {
             ],
           ),
 
-          // PRÉNOM EN HAUT
+          // AVATAR + PRÉNOM EN HAUT
           Padding(
             padding: const EdgeInsets.only(top: 12, bottom: 8),
-            child: Text(
-              currentPlayer.toUpperCase(),
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 28,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 1.5,
-                shadows: [
-                  Shadow(color: primary.withValues(alpha: 0.9), blurRadius: 18),
-                  const Shadow(color: Colors.black, blurRadius: 8),
-                ],
-              ),
-              overflow: TextOverflow.ellipsis,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                PlayerAvatar(
+                  name: currentPlayer,
+                  size: 46,
+                  borderColor: primary,
+                ),
+                const SizedBox(width: 12),
+                Flexible(
+                  child: Text(
+                    currentPlayer.toUpperCase(),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 28,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: 1.5,
+                      shadows: [
+                        Shadow(color: primary.withValues(alpha: 0.9), blurRadius: 18),
+                        const Shadow(color: Colors.black, blurRadius: 8),
+                      ],
+                    ),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
             ),
           ),
 

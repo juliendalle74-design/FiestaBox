@@ -5,6 +5,8 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../season_theme.dart';
 import '../game_end_screen.dart';
+import '../player_avatar.dart';
+import '../select_players_screen.dart';
 
 // ==========================================
 // 0. UTILITAIRES PARTAGÉS (JOUEURS & THÈME)
@@ -12,28 +14,10 @@ import '../game_end_screen.dart';
 class _TuPreferesSavedPlayers {
   static const String _key = 'fiesta_saved_players';
 
-  static Future<List<String>> load() async {
-    final prefs = await SharedPreferences.getInstance();
-    return prefs.getStringList(_key) ?? [];
-  }
-
   static Future<void> save(List<String> players) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setStringList(_key, players);
   }
-}
-
-Future<SeasonConfig> _loadCurrentSeason() async {
-  final prefs = await SharedPreferences.getInstance();
-  final saved = prefs.getString('selected_season');
-  if (saved != null) {
-    final appSeason = AppSeason.values.firstWhere(
-      (e) => e.name == saved,
-      orElse: () => AppSeason.auto,
-    );
-    return SeasonManager.getSeason(appSeason);
-  }
-  return SeasonManager.getCurrentSeason();
 }
 
 // ==========================================
@@ -66,7 +50,7 @@ class Dilemma {
 
     final int sips = (json['sips'] is int)
         ? json['sips'] as int
-        : (2 + (index % 3)); // 2, 3 ou 4 gorgées si absent du JSON
+        : (2 + (index % 3));
 
     final List<String> tags = (json['tags'] is List)
         ? (json['tags'] as List).map((e) => e.toString()).toList()
@@ -135,365 +119,57 @@ class _TuPreferesRepository {
   static Future<List<Dilemma>> load() async {
     final prefs = await SharedPreferences.getInstance();
 
-    // 1. Essaie de charger la dernière version depuis GitHub
     try {
       final response = await http
           .get(Uri.parse(_url))
           .timeout(const Duration(seconds: 6));
-      debugPrint('TuPreferes HTTP status: ${response.statusCode}');
       if (response.statusCode == 200) {
         final body = utf8.decode(response.bodyBytes);
         final parsed = _parse(body);
-        debugPrint('TuPreferes loaded from GitHub: ${parsed.length}');
         if (parsed.isNotEmpty) {
           await prefs.setString(_cacheKey, body);
           return parsed;
         }
       }
-    } catch (e) {
-      debugPrint('TuPreferes HTTP error: $e');
-    }
+    } catch (_) {}
 
-    // 2. Essaie le cache local
     final cached = prefs.getString(_cacheKey);
     if (cached != null && cached.isNotEmpty) {
       try {
         final parsed = _parse(cached);
-        debugPrint('TuPreferes loaded from cache: ${parsed.length}');
         if (parsed.isNotEmpty) return parsed;
       } catch (_) {}
     }
 
-    // 3. Secours hors ligne
-    debugPrint('TuPreferes using FALLBACK (3 items)');
     return _fallback;
   }
 }
 
 // ==========================================
-// 2. ÉCRAN DE CONFIGURATION DES JOUEURS
+// 2. CONFIGURATION INITIALE (CENTRALISÉE)
 // ==========================================
-class TuPreferesScreen extends StatefulWidget {
+class TuPreferesScreen extends StatelessWidget {
   const TuPreferesScreen({super.key});
 
   @override
-  State<TuPreferesScreen> createState() => _TuPreferesScreenState();
-}
-
-class _TuPreferesScreenState extends State<TuPreferesScreen> {
-  final List<String> _players = [];
-  final TextEditingController _controller = TextEditingController();
-  SeasonConfig _season = SeasonManager.getCurrentSeason();
-  bool _isLoadingPlayers = true;
-  bool _isLoadingDilemmas = true;
-  List<Dilemma> _dilemmas = [];
-  int? _maxRounds = 50; // null = Illimité
-
-  @override
-  void initState() {
-    super.initState();
-    _init();
-  }
-
-  Future<void> _init() async {
-    final season = await _loadCurrentSeason();
-    final saved = await _TuPreferesSavedPlayers.load();
-    final loadedDilemmas = await _TuPreferesRepository.load();
-    if (!mounted) return;
-    setState(() {
-      _season = season;
-      _players.addAll(saved);
-      _dilemmas = loadedDilemmas;
-      _isLoadingPlayers = false;
-      _isLoadingDilemmas = false;
-    });
-  }
-
-  Future<void> _addPlayer() async {
-    final name = _controller.text.trim();
-    if (name.isNotEmpty && !_players.contains(name)) {
-      setState(() {
-        _players.add(name);
-        _controller.clear();
-      });
-      await _TuPreferesSavedPlayers.save(_players);
-    }
-  }
-
-  Future<void> _removePlayer(int index) async {
-    setState(() => _players.removeAt(index));
-    await _TuPreferesSavedPlayers.save(_players);
-  }
-
-  Future<void> _clearAllPlayers() async {
-    setState(() => _players.clear());
-    await _TuPreferesSavedPlayers.save(_players);
-  }
-
-  Future<void> _startGame() async {
-    if (_players.length < 2) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Text('Il faut au moins 2 joueurs pour jouer à Tu Préfères !'),
-          backgroundColor: _season.primary,
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        ),
-      );
-      return;
-    }
-    if (_dilemmas.isEmpty) return;
-
-    await _TuPreferesSavedPlayers.save(_players);
-    if (!mounted) return;
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => TuPreferesGameBoard(
-          initialPlayers: _players,
-          dilemmas: _dilemmas,
-          season: _season,
-          maxRounds: _maxRounds,
-        ),
-      ),
-    );
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final s = _season;
-    return Scaffold(
-      backgroundColor: s.background,
-      body: Stack(
-        children: [
-          Positioned.fill(
-            child: Image.asset(
-              s.backgroundAsset,
-              fit: BoxFit.cover,
-              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+    return SelectPlayersScreen(
+      title: '🤷‍♂️ Tu Préfères',
+      startButtonLabel: 'LANCER LES DILEMMES 🚀',
+      limitLabel: 'LIMITE DE DILEMMES',
+      limitOptions: const [50, 100, 150, null],
+      initialLimit: 50,
+      onStart: (players, limit) {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => TuPreferesGameBoard(
+              initialPlayers: players,
+              maxRounds: limit,
             ),
           ),
-          Positioned.fill(
-            child: Container(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    s.background.withValues(alpha: 0.65),
-                    s.backgroundBottom.withValues(alpha: 0.92),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 10, 20, 22),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      IconButton(
-                        onPressed: () => Navigator.pop(context),
-                        icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
-                        style: IconButton.styleFrom(
-                          backgroundColor: Colors.black.withValues(alpha: 0.4),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              '🤷‍♂️ Tu Préfères',
-                              style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900),
-                            ),
-                            if (!_isLoadingDilemmas)
-                              Text(
-                                '${_dilemmas.length} dilemmes chargés',
-                                style: TextStyle(
-                                  color: s.primary,
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                      if (_players.isNotEmpty)
-                        IconButton(
-                          icon: const Icon(Icons.delete_sweep_rounded, color: Colors.white70),
-                          tooltip: 'Vider la liste',
-                          onPressed: _clearAllPlayers,
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 18),
-                  Text(
-                    'JOUEURS SAUVEGARDÉS',
-                    style: TextStyle(
-                      color: s.primary,
-                      fontSize: 11,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 1.4,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: s.surface.withValues(alpha: 0.92),
-                      borderRadius: BorderRadius.circular(18),
-                      border: Border.all(color: s.primary.withValues(alpha: 0.55)),
-                    ),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: TextField(
-                            controller: _controller,
-                            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
-                            textCapitalization: TextCapitalization.words,
-                            decoration: const InputDecoration(
-                              hintText: "Ajouter un prénom...",
-                              hintStyle: TextStyle(color: Colors.white38),
-                              border: InputBorder.none,
-                            ),
-                            onSubmitted: (_) => _addPlayer(),
-                          ),
-                        ),
-                        GestureDetector(
-                          onTap: _addPlayer,
-                          child: Container(
-                            width: 38,
-                            height: 38,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              gradient: LinearGradient(colors: [s.primary, s.secondary]),
-                            ),
-                            child: const Icon(Icons.add_rounded, color: Colors.black, size: 24),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Expanded(
-                    child: _isLoadingPlayers
-                        ? Center(child: CircularProgressIndicator(color: s.primary))
-                        : _players.isEmpty
-                            ? Center(
-                                child: Text(
-                                  'Ajoutez au moins 2 joueurs.\nIls seront mémorisés pour vos prochaines parties !',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(color: Colors.white.withValues(alpha: 0.55), height: 1.4),
-                                ),
-                              )
-                            : ListView.builder(
-                                itemCount: _players.length,
-                                itemBuilder: (context, index) {
-                                  final name = _players[index];
-                                  final initial = name.isNotEmpty ? name[0].toUpperCase() : '?';
-                                  return Container(
-                                    margin: const EdgeInsets.only(bottom: 10),
-                                    decoration: BoxDecoration(
-                                      color: s.surface.withValues(alpha: 0.88),
-                                      borderRadius: BorderRadius.circular(16),
-                                      border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
-                                    ),
-                                    child: ListTile(
-                                      leading: Container(
-                                        width: 38,
-                                        height: 38,
-                                        decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          gradient: LinearGradient(colors: [s.primary, s.secondary]),
-                                        ),
-                                        child: Center(
-                                          child: Text(
-                                            initial,
-                                            style: const TextStyle(color: Colors.black, fontWeight: FontWeight.w900, fontSize: 16),
-                                          ),
-                                        ),
-                                      ),
-                                      title: Text(
-                                        name,
-                                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 16),
-                                      ),
-                                      trailing: IconButton(
-                                        icon: const Icon(Icons.close_rounded, color: Colors.white54),
-                                        onPressed: () => _removePlayer(index),
-                                      ),
-                                    ),
-                                  );
-                                },
-                              ),
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    'LIMITE DE DILEMMES',
-                    style: TextStyle(
-                      color: s.primary,
-                      fontSize: 11,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 1.4,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      for (final option in [50, 100, 150, null])
-                        Expanded(
-                          child: GestureDetector(
-                            onTap: () => setState(() => _maxRounds = option),
-                            child: Container(
-                              margin: const EdgeInsets.symmetric(horizontal: 4),
-                              padding: const EdgeInsets.symmetric(vertical: 12),
-                              decoration: BoxDecoration(
-                                color: _maxRounds == option
-                                    ? s.primary
-                                    : s.surface.withValues(alpha: 0.9),
-                                borderRadius: BorderRadius.circular(14),
-                                border: Border.all(
-                                  color: _maxRounds == option
-                                      ? Colors.white
-                                      : Colors.white.withValues(alpha: 0.14),
-                                  width: _maxRounds == option ? 1.8 : 1,
-                                ),
-                              ),
-                              child: Text(
-                                option == null ? '∞' : '$option',
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  color: _maxRounds == option ? Colors.black : Colors.white,
-                                  fontWeight: FontWeight.w900,
-                                  fontSize: option == null ? 18 : 15,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 14),
-                  _TuPreferesButton3D(
-                    label: _isLoadingDilemmas ? 'CHARGEMENT...' : 'LANCER LES DILEMMES 🚀',
-                    color: _isLoadingDilemmas ? Colors.grey.shade700 : s.primary,
-                    textColor: Colors.black,
-                    onTap: _isLoadingDilemmas ? () {} : _startGame,
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 }
@@ -503,14 +179,14 @@ class _TuPreferesScreenState extends State<TuPreferesScreen> {
 // ==========================================
 class TuPreferesGameBoard extends StatefulWidget {
   final List<String> initialPlayers;
-  final List<Dilemma> dilemmas;
+  final List<Dilemma>? dilemmas;
   final SeasonConfig? season;
   final int? maxRounds; // null = Illimité
 
   const TuPreferesGameBoard({
     super.key,
     required this.initialPlayers,
-    required this.dilemmas,
+    this.dilemmas,
     this.season,
     this.maxRounds,
   });
@@ -522,13 +198,14 @@ class TuPreferesGameBoard extends StatefulWidget {
 class _TuPreferesGameBoardState extends State<TuPreferesGameBoard> {
   late SeasonConfig _season;
   late List<String> _players;
-  late List<Dilemma> _pool;
+  List<Dilemma> _pool = [];
   int _poolIndex = 0;
   final Map<String, int> _sipsTracker = {};
 
+  bool _isLoading = true;
   int _currentPlayerIndex = 0;
   int _roundsPlayed = 0;
-  late Dilemma _currentDilemma;
+  Dilemma? _currentDilemma;
   String? _selectedOption; // 'A' ou 'B'
 
   @override
@@ -536,12 +213,22 @@ class _TuPreferesGameBoardState extends State<TuPreferesGameBoard> {
     super.initState();
     _season = widget.season ?? SeasonManager.getCurrentSeason();
     _players = List.from(widget.initialPlayers);
-    _pool = List.from(widget.dilemmas)..shuffle(Random());
-    _poolIndex = 0;
     for (var p in _players) {
       _sipsTracker[p] = 0;
     }
-    _nextDilemma();
+    _init();
+  }
+
+  Future<void> _init() async {
+    await PlayerAvatarService.loadAll();
+    final loaded = widget.dilemmas ?? await _TuPreferesRepository.load();
+    if (!mounted) return;
+    _pool = List.from(loaded)..shuffle(Random());
+    _poolIndex = 0;
+    setState(() {
+      _isLoading = false;
+      _nextDilemma();
+    });
   }
 
   void _finishGame() {
@@ -558,7 +245,7 @@ class _TuPreferesGameBoardState extends State<TuPreferesGameBoard> {
               MaterialPageRoute(
                 builder: (context) => TuPreferesGameBoard(
                   initialPlayers: _players,
-                  dilemmas: widget.dilemmas,
+                  dilemmas: _pool,
                   season: _season,
                   maxRounds: widget.maxRounds,
                 ),
@@ -571,6 +258,7 @@ class _TuPreferesGameBoardState extends State<TuPreferesGameBoard> {
   }
 
   void _nextDilemma() {
+    if (_pool.isEmpty) return;
     if (_poolIndex >= _pool.length) {
       _pool.shuffle(Random());
       _poolIndex = 0;
@@ -594,7 +282,8 @@ class _TuPreferesGameBoardState extends State<TuPreferesGameBoard> {
   }
 
   void _showDistributionDialog() {
-    final int sips = _currentDilemma.sips;
+    if (_currentDilemma == null) return;
+    final int sips = _currentDilemma!.sips;
     final Map<String, int> sipsAssigned = {for (var p in _players) p: 0};
     const Color accent = Color(0xFFFFB800);
 
@@ -672,7 +361,6 @@ class _TuPreferesGameBoardState extends State<TuPreferesGameBoard> {
                                     itemBuilder: (context, index) {
                                       final player = _players[index];
                                       final count = sipsAssigned[player]!;
-                                      final initial = player.isNotEmpty ? player[0].toUpperCase() : '?';
 
                                       return Container(
                                         margin: const EdgeInsets.only(bottom: 8),
@@ -688,19 +376,10 @@ class _TuPreferesGameBoardState extends State<TuPreferesGameBoard> {
                                         ),
                                         child: Row(
                                           children: [
-                                            Container(
-                                              width: 34,
-                                              height: 34,
-                                              decoration: BoxDecoration(
-                                                shape: BoxShape.circle,
-                                                gradient: LinearGradient(colors: [accent, _season.secondary]),
-                                              ),
-                                              child: Center(
-                                                child: Text(
-                                                  initial,
-                                                  style: const TextStyle(color: Colors.black, fontWeight: FontWeight.w900, fontSize: 15),
-                                                ),
-                                              ),
+                                            PlayerAvatar(
+                                              name: player,
+                                              size: 36,
+                                              borderColor: count > 0 ? accent : Colors.white24,
                                             ),
                                             const SizedBox(width: 12),
                                             Expanded(
@@ -859,16 +538,27 @@ class _TuPreferesGameBoardState extends State<TuPreferesGameBoard> {
               var entry = sortedEntries[index];
               return Container(
                 margin: const EdgeInsets.symmetric(vertical: 4),
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                 decoration: BoxDecoration(
                   color: Colors.white.withValues(alpha: 0.05),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(color: index == 0 ? const Color(0xFFFFB800) : Colors.white10),
                 ),
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text("${index + 1}. ${entry.key}", style: TextStyle(color: Colors.white, fontWeight: index == 0 ? FontWeight.bold : FontWeight.normal)),
+                    PlayerAvatar(
+                      name: entry.key,
+                      size: 32,
+                      borderColor: index == 0 ? const Color(0xFFFFB800) : _season.primary,
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        "${index + 1}. ${entry.key}",
+                        style: TextStyle(color: Colors.white, fontWeight: index == 0 ? FontWeight.bold : FontWeight.normal),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
                     Text("${entry.value} 🍺", style: TextStyle(color: _season.primary, fontWeight: FontWeight.bold)),
                   ],
                 ),
@@ -935,6 +625,14 @@ class _TuPreferesGameBoardState extends State<TuPreferesGameBoard> {
   @override
   Widget build(BuildContext context) {
     final s = _season;
+    if (_isLoading || _currentDilemma == null) {
+      return Scaffold(
+        backgroundColor: s.background,
+        body: Center(child: CircularProgressIndicator(color: s.primary)),
+      );
+    }
+
+    final currentDilemma = _currentDilemma!;
     final String currentPlayerName = _players[_currentPlayerIndex];
     final String roundText = widget.maxRounds == null
         ? 'TOUR ${_roundsPlayed + 1} • ∞'
@@ -994,7 +692,7 @@ class _TuPreferesGameBoardState extends State<TuPreferesGameBoard> {
                               overflow: TextOverflow.ellipsis,
                             ),
                             Text(
-                              '$roundText  •  🍺 ${_currentDilemma.sips} G.',
+                              '$roundText  •  🍺 ${currentDilemma.sips} G.',
                               style: TextStyle(
                                 color: s.primary,
                                 fontSize: 10.5,
@@ -1016,30 +714,43 @@ class _TuPreferesGameBoardState extends State<TuPreferesGameBoard> {
                     ],
                   ),
 
-                  // PRÉNOM EN GROS EN HAUT
+                  // AVATAR + PRÉNOM EN GROS EN HAUT
                   Padding(
                     padding: const EdgeInsets.only(top: 6, bottom: 12),
-                    child: Text(
-                      currentPlayerName.toUpperCase(),
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 28,
-                        fontWeight: FontWeight.w900,
-                        letterSpacing: 1.5,
-                        shadows: [
-                          Shadow(color: s.primary.withValues(alpha: 0.9), blurRadius: 18),
-                          const Shadow(color: Colors.black, blurRadius: 8),
-                        ],
-                      ),
-                      overflow: TextOverflow.ellipsis,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        PlayerAvatar(
+                          name: currentPlayerName,
+                          size: 46,
+                          borderColor: s.primary,
+                        ),
+                        const SizedBox(width: 12),
+                        Flexible(
+                          child: Text(
+                            currentPlayerName.toUpperCase(),
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 28,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 1.5,
+                              shadows: [
+                                Shadow(color: s.primary.withValues(alpha: 0.9), blurRadius: 18),
+                                const Shadow(color: Colors.black, blurRadius: 8),
+                              ],
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
 
                   // OPTION A (3D CYAN)
                   Expanded(
                     child: _OptionCard3D(
-                      text: _currentDilemma.optionA,
+                      text: currentDilemma.optionA,
                       accentColor: const Color(0xFF00F0FF),
                       surfaceColor: s.surface,
                       isSelected: _selectedOption == 'A',
@@ -1064,7 +775,7 @@ class _TuPreferesGameBoardState extends State<TuPreferesGameBoard> {
                   // OPTION B (3D ROSE)
                   Expanded(
                     child: _OptionCard3D(
-                      text: _currentDilemma.optionB,
+                      text: currentDilemma.optionB,
                       accentColor: const Color(0xFFFF2A75),
                       surfaceColor: s.surface,
                       isSelected: _selectedOption == 'B',
@@ -1076,7 +787,7 @@ class _TuPreferesGameBoardState extends State<TuPreferesGameBoard> {
 
                   if (_selectedOption != null)
                     _TuPreferesButton3D(
-                      label: 'DISTRIBUER LES GORGÉES (${_currentDilemma.sips} 🍺)',
+                      label: 'DISTRIBUER LES GORGÉES (${currentDilemma.sips} 🍺)',
                       color: s.primary,
                       textColor: Colors.black,
                       onTap: _showDistributionDialog,

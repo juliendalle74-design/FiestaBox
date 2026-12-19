@@ -4,25 +4,13 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import '../player_avatar.dart';
 import '../season_theme.dart';
+import '../select_players_screen.dart';
 
 // ==========================================
 // 0. UTILITAIRES PARTAGÉS (JOUEURS & THÈME)
 // ==========================================
-class _UndercoverSavedPlayers {
-  static const String _key = 'fiesta_saved_players';
-
-  static Future<List<String>> load() async {
-    final prefs = await SharedPreferences.getInstance();
-    return prefs.getStringList(_key) ?? [];
-  }
-
-  static Future<void> save(List<String> players) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setStringList(_key, players);
-  }
-}
-
 Future<SeasonConfig> _loadCurrentSeason() async {
   final prefs = await SharedPreferences.getInstance();
   final saved = prefs.getString('selected_season');
@@ -355,7 +343,7 @@ Future<List<UndercoverPlayer>> generateGamePlayers(
 }
 
 // ==========================================
-// 2. ÉCRAN DE CONFIGURATION DES JOUEURS
+// 2. ÉCRAN DE CONFIGURATION (PARAMÈTRES + SELECT PLAYERS)
 // ==========================================
 class UndercoverSetupScreen extends StatefulWidget {
   final List<String>? initialPlayers;
@@ -366,12 +354,11 @@ class UndercoverSetupScreen extends StatefulWidget {
 }
 
 class _UndercoverSetupScreenState extends State<UndercoverSetupScreen> {
-  final List<String> _players = [];
-  final TextEditingController _controller = TextEditingController();
+  List<String> _players = [];
   SeasonConfig _season = SeasonManager.getCurrentSeason();
   int _undercoverCount = 1;
   int? _debateSeconds = 60; // null = Illimité
-  bool _isLoadingPlayers = true;
+  bool _isLoading = true;
   bool _isStarting = false;
 
   @override
@@ -382,47 +369,38 @@ class _UndercoverSetupScreenState extends State<UndercoverSetupScreen> {
 
   Future<void> _init() async {
     final season = await _loadCurrentSeason();
-    final saved = widget.initialPlayers ?? await _UndercoverSavedPlayers.load();
+    final prefs = await SharedPreferences.getInstance();
+    final saved = widget.initialPlayers ?? prefs.getStringList('fiesta_saved_players') ?? [];
+    await PlayerAvatarService.loadAll();
     if (!mounted) return;
     setState(() {
       _season = season;
-      _players.addAll(saved);
-      _isLoadingPlayers = false;
+      _players = List.from(saved);
+      _isLoading = false;
     });
   }
 
-  Future<void> _addPlayer() async {
-    final name = _controller.text.trim();
-    if (name.isNotEmpty && !_players.contains(name)) {
-      setState(() {
-        _players.add(name);
-        _controller.clear();
-      });
-      await _UndercoverSavedPlayers.save(_players);
-    }
-  }
-
-  Future<void> _removePlayer(int index) async {
-    setState(() => _players.removeAt(index));
-    await _UndercoverSavedPlayers.save(_players);
-  }
-
-  Future<void> _clearAllPlayers() async {
-    setState(() => _players.clear());
-    await _UndercoverSavedPlayers.save(_players);
+  void _openPlayerSelector() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => SelectPlayersScreen(
+          title: '🕵️ Joueurs Undercover',
+          startButtonLabel: 'VALIDER LES JOUEURS ✅',
+          minPlayers: 3,
+          onStart: (players, _) {
+            setState(() => _players = List.from(players));
+            Navigator.pop(context);
+          },
+        ),
+      ),
+    );
   }
 
   Future<void> _startGame() async {
     if (_isStarting) return;
     if (_players.length < 3) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Text('Il faut au moins 3 joueurs pour jouer à Undercover !'),
-          backgroundColor: _season.primary,
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        ),
-      );
+      _openPlayerSelector();
       return;
     }
 
@@ -439,7 +417,6 @@ class _UndercoverSetupScreenState extends State<UndercoverSetupScreen> {
     }
 
     setState(() => _isStarting = true);
-    await _UndercoverSavedPlayers.save(_players);
     final gamePlayers = await generateGamePlayers(_players, _undercoverCount);
     if (!mounted) return;
     setState(() => _isStarting = false);
@@ -487,244 +464,209 @@ class _UndercoverSetupScreenState extends State<UndercoverSetupScreen> {
             ),
           ),
           SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 10, 20, 22),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      IconButton(
-                        onPressed: () => Navigator.pop(context),
-                        icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
-                        style: IconButton.styleFrom(
-                          backgroundColor: Colors.black.withValues(alpha: 0.4),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      const Expanded(
-                        child: Text(
-                          '🕵️ Undercover',
-                          style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900),
-                        ),
-                      ),
-                      if (_players.isNotEmpty)
-                        IconButton(
-                          icon: const Icon(Icons.delete_sweep_rounded, color: Colors.white70),
-                          tooltip: 'Vider la liste',
-                          onPressed: _clearAllPlayers,
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 14),
-                  Text(
-                    'JOUEURS SAUVEGARDÉS',
-                    style: TextStyle(color: s.primary, fontSize: 11, fontWeight: FontWeight.w900, letterSpacing: 1.4),
-                  ),
-                  const SizedBox(height: 8),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: s.surface.withValues(alpha: 0.92),
-                      borderRadius: BorderRadius.circular(18),
-                      border: Border.all(color: s.primary.withValues(alpha: 0.55)),
-                    ),
-                    child: Row(
+            child: _isLoading
+                ? Center(child: CircularProgressIndicator(color: s.primary))
+                : Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 10, 20, 22),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Expanded(
-                          child: TextField(
-                            controller: _controller,
-                            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
-                            textCapitalization: TextCapitalization.words,
-                            decoration: const InputDecoration(
-                              hintText: "Ajouter un prénom...",
-                              hintStyle: TextStyle(color: Colors.white38),
-                              border: InputBorder.none,
-                            ),
-                            onSubmitted: (_) => _addPlayer(),
-                          ),
-                        ),
-                        GestureDetector(
-                          onTap: _addPlayer,
-                          child: Container(
-                            width: 38,
-                            height: 38,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              gradient: LinearGradient(colors: [s.primary, s.secondary]),
-                            ),
-                            child: const Icon(Icons.add_rounded, color: Colors.black, size: 24),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-
-                  // CHOIX DU NOMBRE D'IMPOSTEURS
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                    decoration: BoxDecoration(
-                      color: s.surface.withValues(alpha: 0.88),
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const Text(
-                          'Imposteurs :',
-                          style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w700),
-                        ),
                         Row(
-                          children: [1, 2, 3].map((count) {
-                            final isSelected = _undercoverCount == count;
-                            return GestureDetector(
-                              onTap: () => setState(() => _undercoverCount = count),
-                              child: Container(
-                                margin: const EdgeInsets.only(left: 8),
-                                width: 38,
-                                height: 34,
-                                alignment: Alignment.center,
-                                decoration: BoxDecoration(
-                                  color: isSelected ? const Color(0xFFFF2A75) : Colors.white.withValues(alpha: 0.08),
-                                  borderRadius: BorderRadius.circular(10),
-                                  border: Border.all(
-                                    color: isSelected ? Colors.white : Colors.white12,
-                                    width: 1.5,
-                                  ),
-                                ),
-                                child: Text(
-                                  '$count',
-                                  style: TextStyle(
-                                    color: isSelected ? Colors.white : Colors.white60,
-                                    fontWeight: FontWeight.w900,
-                                    fontSize: 15,
-                                  ),
+                          children: [
+                            IconButton(
+                              onPressed: () => Navigator.pop(context),
+                              icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+                              style: IconButton.styleFrom(
+                                backgroundColor: Colors.black.withValues(alpha: 0.4),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(14),
+                                  side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
                                 ),
                               ),
-                            );
-                          }).toList(),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-
-                  // CHOIX DU TEMPS DE DÉBAT
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                    decoration: BoxDecoration(
-                      color: s.surface.withValues(alpha: 0.88),
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const Text(
-                          'Débat :',
-                          style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w700),
-                        ),
-                        Row(
-                          children: [30, 60, 90, null].map((sec) {
-                            final isSelected = _debateSeconds == sec;
-                            return GestureDetector(
-                              onTap: () => setState(() => _debateSeconds = sec),
-                              child: Container(
-                                margin: const EdgeInsets.only(left: 6),
-                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                                decoration: BoxDecoration(
-                                  color: isSelected ? s.primary : Colors.white.withValues(alpha: 0.08),
-                                  borderRadius: BorderRadius.circular(10),
-                                  border: Border.all(
-                                    color: isSelected ? Colors.white : Colors.white12,
-                                    width: 1.3,
-                                  ),
-                                ),
-                                child: Text(
-                                  sec == null ? '∞' : '${sec}s',
-                                  style: TextStyle(
-                                    color: isSelected ? Colors.black : Colors.white60,
-                                    fontWeight: FontWeight.w900,
-                                    fontSize: 13,
-                                  ),
-                                ),
+                            ),
+                            const SizedBox(width: 12),
+                            const Expanded(
+                              child: Text(
+                                '🕵️ Undercover',
+                                style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900),
                               ),
-                            );
-                          }).toList(),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 12),
+                        const SizedBox(height: 18),
 
-                  Expanded(
-                    child: _isLoadingPlayers
-                        ? Center(child: CircularProgressIndicator(color: s.primary))
-                        : _players.isEmpty
-                            ? Center(
-                                child: Text(
-                                  'Ajoutez au moins 3 joueurs.\nIls seront mémorisés pour vos prochaines parties !',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(color: Colors.white.withValues(alpha: 0.55), height: 1.4),
-                                ),
-                              )
-                            : ListView.builder(
-                                itemCount: _players.length,
-                                itemBuilder: (context, index) {
-                                  final name = _players[index];
-                                  final initial = name.isNotEmpty ? name[0].toUpperCase() : '?';
-                                  return Container(
-                                    margin: const EdgeInsets.only(bottom: 8),
-                                    decoration: BoxDecoration(
-                                      color: s.surface.withValues(alpha: 0.88),
-                                      borderRadius: BorderRadius.circular(16),
-                                      border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
-                                    ),
-                                    child: ListTile(
-                                      dense: true,
-                                      leading: Container(
-                                        width: 34,
-                                        height: 34,
-                                        decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          gradient: LinearGradient(colors: [s.primary, s.secondary]),
-                                        ),
-                                        child: Center(
-                                          child: Text(
-                                            initial,
-                                            style: const TextStyle(color: Colors.black, fontWeight: FontWeight.w900, fontSize: 15),
-                                          ),
+                        // BOUTON CENTRALISÉ SELECT PLAYERS
+                        SizedBox(
+                          width: double.infinity,
+                          child: OutlinedButton.icon(
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: Colors.white,
+                              side: BorderSide(color: s.primary.withValues(alpha: 0.7)),
+                              padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                            ),
+                            onPressed: _openPlayerSelector,
+                            icon: Icon(Icons.group_rounded, color: s.primary),
+                            label: Text(
+                              _players.isEmpty
+                                  ? 'Sélectionner les joueurs (min. 3)'
+                                  : 'Gérer les joueurs (${_players.length})',
+                              style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+
+                        // CHOIX DU NOMBRE D'IMPOSTEURS
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                          decoration: BoxDecoration(
+                            color: s.surface.withValues(alpha: 0.88),
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              const Text(
+                                'Imposteurs :',
+                                style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w700),
+                              ),
+                              Row(
+                                children: [1, 2, 3].map((count) {
+                                  final isSelected = _undercoverCount == count;
+                                  return GestureDetector(
+                                    onTap: () => setState(() => _undercoverCount = count),
+                                    child: Container(
+                                      margin: const EdgeInsets.only(left: 8),
+                                      width: 38,
+                                      height: 34,
+                                      alignment: Alignment.center,
+                                      decoration: BoxDecoration(
+                                        color: isSelected
+                                            ? const Color(0xFFFF2A75)
+                                            : Colors.white.withValues(alpha: 0.08),
+                                        borderRadius: BorderRadius.circular(10),
+                                        border: Border.all(
+                                          color: isSelected ? Colors.white : Colors.white12,
+                                          width: 1.5,
                                         ),
                                       ),
-                                      title: Text(
-                                        name,
-                                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 16),
-                                      ),
-                                      trailing: IconButton(
-                                        icon: const Icon(Icons.close_rounded, color: Colors.white54),
-                                        onPressed: () => _removePlayer(index),
+                                      child: Text(
+                                        '$count',
+                                        style: TextStyle(
+                                          color: isSelected ? Colors.white : Colors.white60,
+                                          fontWeight: FontWeight.w900,
+                                          fontSize: 15,
+                                        ),
                                       ),
                                     ),
                                   );
-                                },
+                                }).toList(),
                               ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+
+                        // CHOIX DU TEMPS DE DÉBAT
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                          decoration: BoxDecoration(
+                            color: s.surface.withValues(alpha: 0.88),
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              const Text(
+                                'Débat :',
+                                style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w700),
+                              ),
+                              Row(
+                                children: [30, 60, 90, null].map((sec) {
+                                  final isSelected = _debateSeconds == sec;
+                                  return GestureDetector(
+                                    onTap: () => setState(() => _debateSeconds = sec),
+                                    child: Container(
+                                      margin: const EdgeInsets.only(left: 6),
+                                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                                      decoration: BoxDecoration(
+                                        color: isSelected
+                                            ? s.primary
+                                            : Colors.white.withValues(alpha: 0.08),
+                                        borderRadius: BorderRadius.circular(10),
+                                        border: Border.all(
+                                          color: isSelected ? Colors.white : Colors.white12,
+                                          width: 1.3,
+                                        ),
+                                      ),
+                                      child: Text(
+                                        sec == null ? '∞' : '${sec}s',
+                                        style: TextStyle(
+                                          color: isSelected ? Colors.black : Colors.white60,
+                                          fontWeight: FontWeight.w900,
+                                          fontSize: 13,
+                                        ),
+                                      ),
+                                    ),
+                                  );
+                                }).toList(),
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        const SizedBox(height: 16),
+                        if (_players.isNotEmpty) ...[
+                          Text(
+                            'JOUEURS PRÊTS (${_players.length})',
+                            style: TextStyle(color: s.primary, fontSize: 11, fontWeight: FontWeight.w900, letterSpacing: 1.4),
+                          ),
+                          const SizedBox(height: 8),
+                          Expanded(
+                            child: SingleChildScrollView(
+                              child: Wrap(
+                                spacing: 8,
+                                runSpacing: 8,
+                                children: _players.map((name) {
+                                  return Container(
+                                    padding: const EdgeInsets.fromLTRB(6, 6, 12, 6),
+                                    decoration: BoxDecoration(
+                                      color: s.surface.withValues(alpha: 0.88),
+                                      borderRadius: BorderRadius.circular(24),
+                                      border: Border.all(color: Colors.white.withValues(alpha: 0.14)),
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        PlayerAvatar(name: name, size: 28, borderColor: s.primary),
+                                        const SizedBox(width: 8),
+                                        Text(
+                                          name,
+                                          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 14),
+                                        ),
+                                      ],
+                                    ),
+                                  );
+                                }).toList(),
+                              ),
+                            ),
+                          ),
+                        ] else
+                          const Spacer(),
+
+                        const SizedBox(height: 12),
+                        _UndercoverButton3D(
+                          label: _isStarting ? 'CHARGEMENT...' : 'DISTRIBUER LES RÔLES 🎲',
+                          color: s.primary,
+                          textColor: Colors.black,
+                          onTap: _startGame,
+                        ),
+                      ],
+                    ),
                   ),
-                  const SizedBox(height: 12),
-                  _UndercoverButton3D(
-                    label: _isStarting ? 'CHARGEMENT...' : 'DISTRIBUER LES RÔLES 🎲',
-                    color: s.primary,
-                    textColor: Colors.black,
-                    onTap: _startGame,
-                  ),
-                ],
-              ),
-            ),
           ),
         ],
       ),
@@ -1000,16 +942,10 @@ class _UndercoverRevealScreenState extends State<UndercoverRevealScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   if (!_isWordRevealed) ...[
-                    Flexible(
-                      flex: 5,
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(20),
-                        child: Image.asset(
-                          'assets/images/games/undercover.png',
-                          fit: BoxFit.contain,
-                          errorBuilder: (_, _, _) => const Text('🕵️', style: TextStyle(fontSize: 80)),
-                        ),
-                      ),
+                    PlayerAvatar(
+                      name: player.name,
+                      size: 112,
+                      borderColor: cardColor,
                     ),
                     const SizedBox(height: 22),
                     Text(
@@ -1400,7 +1336,6 @@ class _UndercoverGameBoardState extends State<UndercoverGameBoard> {
                       itemCount: widget.players.length,
                       itemBuilder: (context, index) {
                         final player = widget.players[index];
-                        final initial = player.name.isNotEmpty ? player.name[0].toUpperCase() : '?';
                         return GestureDetector(
                           onTap: () => _eliminatePlayer(player),
                           child: Opacity(
@@ -1440,23 +1375,10 @@ class _UndercoverGameBoardState extends State<UndercoverGameBoard> {
                                     child: Column(
                                       mainAxisAlignment: MainAxisAlignment.center,
                                       children: [
-                                        Container(
-                                          width: 40,
-                                          height: 40,
-                                          decoration: BoxDecoration(
-                                            shape: BoxShape.circle,
-                                            gradient: LinearGradient(
-                                              colors: player.isDead
-                                                  ? [Colors.grey, Colors.blueGrey]
-                                                  : [s.primary, s.secondary],
-                                            ),
-                                          ),
-                                          child: Center(
-                                            child: Text(
-                                              initial,
-                                              style: const TextStyle(color: Colors.black, fontWeight: FontWeight.w900, fontSize: 18),
-                                            ),
-                                          ),
+                                        PlayerAvatar(
+                                          name: player.name,
+                                          size: 46,
+                                          borderColor: player.isDead ? Colors.grey : s.primary,
                                         ),
                                         const SizedBox(height: 8),
                                         Text(

@@ -17,6 +17,7 @@ dependencies:
   http: ^1.7.0
   audioplayers: ^6.1.0       # Musique d'ambiance & sons par thème
   wakelock_plus: ^1.2.8      # Garder l'écran allumé
+  image_picker: ^1.2.4
   
 
 dev_dependencies:

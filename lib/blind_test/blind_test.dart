@@ -6,8 +6,11 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 import '../fiesta_feedback.dart';
+import '../player_avatar.dart';
 import '../season_theme.dart';
+import '../select_players_screen.dart';
 
 class _BlindTrack {
   final String theme;
@@ -50,6 +53,7 @@ class BlindTestScreen extends StatefulWidget {
 class _BlindTestScreenState extends State<BlindTestScreen> {
   static const int _maxListenSeconds = 10;
   static const String _vercelApiUrl = 'https://fiesta-box.vercel.app/api/preview';
+  static const String _playersKey = 'fiesta_saved_players';
 
   static const List _difficultyOptions = [
     {'id': 'Tout', 'color': Color(0xFF38BDF8)},
@@ -76,6 +80,12 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
   List<_BlindTrack> _allTracks = [];
   bool _loadingCatalog = true;
   String? _catalogError;
+
+  // --- MODE & JOUEURS ---
+  bool _isTeamMode = true; // true = Équipes (A/B), false = Individuel
+  final List<String> _players = [];
+  final Map<String, int> _playerScores = {};
+  final Map<String, int> _playerSips = {};
 
   bool _gameStarted = false;
   String _selectedTheme = 'Tout';
@@ -117,6 +127,7 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
       ),
     );
     _loadJsonCatalog();
+    _loadPlayers();
   }
 
   @override
@@ -124,6 +135,38 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
     _listenTimer?.cancel();
     _player.dispose();
     super.dispose();
+  }
+
+  Future<void> _loadPlayers() async {
+    await PlayerAvatarService.loadAll();
+    final prefs = await SharedPreferences.getInstance();
+    final saved = prefs.getStringList(_playersKey) ?? [];
+    if (!mounted) return;
+    setState(() {
+      _players
+        ..clear()
+        ..addAll(saved);
+    });
+  }
+
+  void _openPlayerSelector() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => SelectPlayersScreen(
+          title: '🎵 Joueurs Blind Test',
+          startButtonLabel: 'VALIDER LES JOUEURS ✅',
+          onStart: (players, _) {
+            setState(() {
+              _players
+                ..clear()
+                ..addAll(players);
+            });
+            Navigator.pop(context);
+          },
+        ),
+      ),
+    );
   }
 
   Future<void> _loadJsonCatalog() async {
@@ -156,7 +199,6 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
   Future<String?> _fetchFreshPreviewUrl(String query) async {
     final cleanQuery = query.replaceAll('’', "'").replaceAll('‘', "'").trim();
 
-    // 1. Sur le Web (Chrome local + Vercel) : passe par l'API Vercel (zéro CORS)
     if (kIsWeb && !_vercelApiUrl.contains('TON-SITE')) {
       try {
         final uri = Uri.parse('$_vercelApiUrl?q=${Uri.encodeComponent(cleanQuery)}');
@@ -171,7 +213,6 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
       }
     }
 
-    // 2. Appel direct Deezer en priorité (App mobile iOS/Android + fallback local si besoin)
     try {
       final uri = Uri.parse(
         'https://api.deezer.com/search?q=${Uri.encodeComponent(cleanQuery)}&limit=1',
@@ -189,7 +230,6 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
       debugPrint('DEEZER LIVE FETCH ERROR: $e');
     }
 
-    // 3. Fallback iTunes Search API (store FR)
     try {
       final itunesUri = Uri.parse(
         'https://itunes.apple.com/search?term=${Uri.encodeComponent(cleanQuery)}&country=FR&media=music&entity=song&limit=3',
@@ -220,6 +260,11 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
 
   void _startGame() {
     if (_allTracks.isEmpty) return;
+    if (!_isTeamMode && _players.length < 2) {
+      _openPlayerSelector();
+      return;
+    }
+
     FiestaFeedback.vibrateMedium();
     final filtered = _allTracks.where((t) {
       final matchTheme = _selectedTheme == 'Tout' || t.theme == _selectedTheme;
@@ -244,6 +289,12 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
     _scoreB = 0;
     _sipsA = 0;
     _sipsB = 0;
+    _playerScores
+      ..clear()
+      ..addEntries(_players.map((p) => MapEntry(p, 0)));
+    _playerSips
+      ..clear()
+      ..addEntries(_players.map((p) => MapEntry(p, 0)));
     _roundVerdict = null;
     setState(() => _gameStarted = true);
     _loadCurrentTrack();
@@ -294,7 +345,6 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
     }
 
     _currentPreviewUrl = freshUrl;
-
     setState(() => _loading = false);
   }
 
@@ -364,13 +414,97 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
       } else if (team == 'B') {
         _scoreB++;
         _sipsA += 1;
-        _roundVerdict = 'Équipe B gagne ! Équipe A boit 1 gorgées 🍺';
+        _roundVerdict = 'Équipe B gagne ! Équipe A boit 1 gorgée 🍺';
       } else {
         _sipsA += 1;
         _sipsB += 1;
-        _roundVerdict = 'Personne n’a trouvé ! Tout le monde boit 1 gorgées 🍻';
+        _roundVerdict = 'Personne n’a trouvé ! Tout le monde boit 1 gorgée 🍻';
       }
     });
+  }
+
+  Future<void> _awardPlayerWinner(String? winner) async {
+    _stopTimer();
+    await _player.pause();
+    FiestaFeedback.vibrateMedium();
+    setState(() {
+      _playing = false;
+      _revealed = true;
+      _roundAnswered = true;
+      if (winner != null) {
+        _playerScores[winner] = (_playerScores[winner] ?? 0) + 1;
+        for (final p in _players) {
+          if (p != winner) {
+            _playerSips[p] = (_playerSips[p] ?? 0) + 1;
+          }
+        }
+        _roundVerdict = '$winner gagne 1 point ! Les autres boivent 1 gorgée 🍺';
+      } else {
+        for (final p in _players) {
+          _playerSips[p] = (_playerSips[p] ?? 0) + 1;
+        }
+        _roundVerdict = 'Personne n’a trouvé ! Tout le monde boit 1 gorgée 🍻';
+      }
+    });
+  }
+
+  void _showLeaderboardDialog() {
+    final ranking = _players.toList()
+      ..sort((a, b) => (_playerScores[b] ?? 0).compareTo(_playerScores[a] ?? 0));
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: _season.surface,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        title: const Text('🏆 Classement', style: TextStyle(color: Color(0xFFFFB800), fontWeight: FontWeight.bold)),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: ListView.builder(
+            shrinkWrap: true,
+            itemCount: ranking.length,
+            itemBuilder: (context, index) {
+              final p = ranking[index];
+              final pts = _playerScores[p] ?? 0;
+              final sips = _playerSips[p] ?? 0;
+              return Container(
+                margin: const EdgeInsets.symmetric(vertical: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.05),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: index == 0 ? const Color(0xFFFFB800) : Colors.white10),
+                ),
+                child: Row(
+                  children: [
+                    PlayerAvatar(
+                      name: p,
+                      size: 32,
+                      borderColor: index == 0 ? const Color(0xFFFFB800) : _season.primary,
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        '${index + 1}. $p',
+                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    Text('$pts pt${pts > 1 ? "s" : ""} • 🍺 $sips',
+                        style: TextStyle(color: _season.primary, fontWeight: FontWeight.bold, fontSize: 12.5)),
+                  ],
+                ),
+              );
+            },
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Fermer', style: TextStyle(color: Colors.white70)),
+          ),
+        ],
+      ),
+    );
   }
 
   void _nextTrack() {
@@ -396,6 +530,12 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
         title: const Text('Blind Test', style: TextStyle(fontWeight: FontWeight.w900)),
         actions: _gameStarted
             ? [
+                if (!_isTeamMode)
+                  IconButton(
+                    tooltip: 'Classement',
+                    onPressed: _showLeaderboardDialog,
+                    icon: const Icon(Icons.emoji_events_outlined, color: Color(0xFFFFB800)),
+                  ),
                 IconButton(
                   tooltip: 'Changer de catégorie',
                   onPressed: _backToCategories,
@@ -408,6 +548,10 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                     _scoreB = 0;
                     _sipsA = 0;
                     _sipsB = 0;
+                    for (final p in _players) {
+                      _playerScores[p] = 0;
+                      _playerSips[p] = 0;
+                    }
                     _roundVerdict = null;
                   }),
                   icon: const Icon(Icons.refresh_rounded),
@@ -465,19 +609,75 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
     }
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
+      padding: const EdgeInsets.fromLTRB(20, 10, 20, 18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // SÉLECTEUR MODE ÉQUIPES / INDIVIDUEL
+          const Text(
+            'Mode de jeu',
+            style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900),
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Expanded(
+                child: _ModeToggleButton(
+                  label: '👥 Équipes (A / B)',
+                  selected: _isTeamMode,
+                  color: s.primary,
+                  surface: s.surface,
+                  onTap: () {
+                    FiestaFeedback.vibrateLight();
+                    setState(() => _isTeamMode = true);
+                  },
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _ModeToggleButton(
+                  label: '🙋 Individuel',
+                  selected: !_isTeamMode,
+                  color: s.primary,
+                  surface: s.surface,
+                  onTap: () {
+                    FiestaFeedback.vibrateLight();
+                    setState(() => _isTeamMode = false);
+                  },
+                ),
+              ),
+            ],
+          ),
+
+          if (!_isTeamMode) ...[
+            const SizedBox(height: 12),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: Colors.white,
+                  side: BorderSide(color: s.primary.withValues(alpha: 0.7)),
+                  padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                ),
+                onPressed: _openPlayerSelector,
+                icon: Icon(Icons.group_rounded, color: s.primary),
+                label: Text(
+                  _players.isEmpty
+                      ? 'Sélectionner les joueurs (min. 2)'
+                      : 'Gérer les joueurs (${_players.length})',
+                  style: const TextStyle(fontWeight: FontWeight.w800),
+                ),
+              ),
+            ),
+          ],
+
+          const SizedBox(height: 16),
           const Text(
             'Difficulté des musiques',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 16,
-              fontWeight: FontWeight.w900,
-            ),
+            style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 8),
           Row(
             children: _difficultyOptions.map((diff) {
               final id = diff['id'] as String;
@@ -492,7 +692,7 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                       setState(() => _selectedDifficulty = id);
                     },
                     child: Container(
-                      padding: const EdgeInsets.symmetric(vertical: 11),
+                      padding: const EdgeInsets.symmetric(vertical: 10),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: selected
@@ -518,21 +718,17 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
               );
             }).toList(),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 16),
           const Text(
             'Choisis ta catégorie',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 22,
-              fontWeight: FontWeight.w900,
-            ),
+            style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w900),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
           Expanded(
             child: ListView.separated(
               physics: const BouncingScrollPhysics(),
               itemCount: _themeOptions.length,
-              separatorBuilder: (_, _) => const SizedBox(height: 12),
+              separatorBuilder: (_, _) => const SizedBox(height: 10),
               itemBuilder: (context, i) {
                 final opt = _themeOptions[i];
                 final id = opt['id']!;
@@ -545,12 +741,12 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                     setState(() => _selectedTheme = id);
                   },
                   child: Container(
-                    padding: const EdgeInsets.all(16),
+                    padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
                       color: selected
                           ? s.primary.withValues(alpha: 0.22)
                           : s.surface.withValues(alpha: 0.85),
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(18),
                       border: Border.all(
                         color: selected ? s.primary : Colors.white.withValues(alpha: 0.12),
                         width: selected ? 2 : 1,
@@ -558,7 +754,7 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                     ),
                     child: Row(
                       children: [
-                        Text(opt['icon']!, style: const TextStyle(fontSize: 28)),
+                        Text(opt['icon']!, style: const TextStyle(fontSize: 26)),
                         const SizedBox(width: 14),
                         Expanded(
                           child: Column(
@@ -568,7 +764,7 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                                 '${opt['title']} ($count)',
                                 style: const TextStyle(
                                   color: Colors.white,
-                                  fontSize: 16,
+                                  fontSize: 15.5,
                                   fontWeight: FontWeight.w800,
                                 ),
                               ),
@@ -577,7 +773,7 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                                 opt['desc']!,
                                 style: TextStyle(
                                   color: Colors.white.withValues(alpha: 0.65),
-                                  fontSize: 12.5,
+                                  fontSize: 12,
                                 ),
                               ),
                             ],
@@ -594,10 +790,10 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
               },
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
           SizedBox(
             width: double.infinity,
-            height: 56,
+            height: 54,
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor: s.primary,
@@ -625,27 +821,60 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
       padding: const EdgeInsets.fromLTRB(20, 6, 20, 18),
       child: Column(
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: _ScoreCard(
-                  label: 'Équipe A',
-                  score: _scoreA,
-                  sips: _sipsA,
-                  color: primary,
+          if (_isTeamMode)
+            Row(
+              children: [
+                Expanded(
+                  child: _ScoreCard(
+                    label: 'Équipe A',
+                    score: _scoreA,
+                    sips: _sipsA,
+                    color: primary,
+                  ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: _ScoreCard(
-                  label: 'Équipe B',
-                  score: _scoreB,
-                  sips: _sipsB,
-                  color: teamBColor,
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _ScoreCard(
+                    label: 'Équipe B',
+                    score: _scoreB,
+                    sips: _sipsB,
+                    color: teamBColor,
+                  ),
                 ),
+              ],
+            )
+          else
+            SizedBox(
+              height: 46,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: _players.length,
+                separatorBuilder: (_, _) => const SizedBox(width: 8),
+                itemBuilder: (context, i) {
+                  final p = _players[i];
+                  final pts = _playerScores[p] ?? 0;
+                  final sips = _playerSips[p] ?? 0;
+                  return Container(
+                    padding: const EdgeInsets.only(left: 5, right: 10),
+                    decoration: BoxDecoration(
+                      color: s.surface.withValues(alpha: 0.85),
+                      borderRadius: BorderRadius.circular(24),
+                      border: Border.all(color: primary.withValues(alpha: 0.45)),
+                    ),
+                    child: Row(
+                      children: [
+                        PlayerAvatar(name: p, size: 32, borderColor: primary),
+                        const SizedBox(width: 7),
+                        Text(
+                          '$p : $pts pt${pts > 1 ? "s" : ""} • 🍺 $sips',
+                          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 12),
+                        ),
+                      ],
+                    ),
+                  );
+                },
               ),
-            ],
-          ),
+            ),
           const SizedBox(height: 16),
           Expanded(
             child: Column(
@@ -668,7 +897,7 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                     ),
                   ),
                 ),
-                const SizedBox(height: 28),
+                const SizedBox(height: 24),
                 if (_loading)
                   CircularProgressIndicator(color: primary)
                 else if (_error != null)
@@ -684,8 +913,8 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                   GestureDetector(
                     onTap: _togglePlay,
                     child: Container(
-                      width: 116,
-                      height: 116,
+                      width: 112,
+                      height: 112,
                       decoration: BoxDecoration(
                         color: _secondsLeft == 0 ? Colors.white24 : primary,
                         shape: BoxShape.circle,
@@ -704,25 +933,23 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                             : (_secondsLeft == 0
                                 ? Icons.replay_rounded
                                 : Icons.play_arrow_rounded),
-                        size: 60,
+                        size: 58,
                         color: Colors.black,
                       ),
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 14),
                   Text(
                     '$_secondsLeft s',
                     style: TextStyle(
                       color: _secondsLeft <= 3 ? const Color(0xFFFF2A75) : Colors.white,
-                      fontSize: 34,
+                      fontSize: 32,
                       fontWeight: FontWeight.w900,
-                      shadows: const [
-                        Shadow(color: Colors.black54, blurRadius: 8),
-                      ],
+                      shadows: const [Shadow(color: Colors.black54, blurRadius: 8)],
                     ),
                   ),
                 ],
-                const SizedBox(height: 22),
+                const SizedBox(height: 18),
                 AnimatedSwitcher(
                   duration: const Duration(milliseconds: 220),
                   child: _revealed && _currentTrack != null
@@ -736,7 +963,7 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                                 textAlign: TextAlign.center,
                                 style: const TextStyle(
                                   color: Colors.white,
-                                  fontSize: 23,
+                                  fontSize: 22,
                                   fontWeight: FontWeight.w900,
                                   shadows: [Shadow(color: Colors.black87, blurRadius: 10)],
                                 ),
@@ -747,7 +974,7 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                                 textAlign: TextAlign.center,
                                 style: const TextStyle(
                                   color: Color(0xFF6EE7B7),
-                                  fontSize: 16.5,
+                                  fontSize: 16,
                                   fontWeight: FontWeight.w800,
                                   shadows: [Shadow(color: Colors.black87, blurRadius: 10)],
                                 ),
@@ -770,11 +997,11 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
               ],
             ),
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 12),
           if (!_roundAnswered && !_loading && _error == null) ...[
-            const Text(
-              'QUELLE ÉQUIPE A EU BON ?',
-              style: TextStyle(
+            Text(
+              _isTeamMode ? 'QUELLE ÉQUIPE A EU BON ?' : 'QUI A TROUVÉ ?',
+              style: const TextStyle(
                 color: Colors.white70,
                 fontSize: 11,
                 fontWeight: FontWeight.w800,
@@ -782,39 +1009,67 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
               ),
             ),
             const SizedBox(height: 8),
-            Row(
-              children: [
-                Expanded(
-                  child: SizedBox(
-                    height: 50,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: primary,
-                        foregroundColor: Colors.black,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+            if (_isTeamMode)
+              Row(
+                children: [
+                  Expanded(
+                    child: SizedBox(
+                      height: 50,
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: primary,
+                          foregroundColor: Colors.black,
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                        ),
+                        onPressed: () => _awardWinner('A'),
+                        child: const Text('ÉQUIPE A ✓', style: TextStyle(fontWeight: FontWeight.w900)),
                       ),
-                      onPressed: () => _awardWinner('A'),
-                      child: const Text('ÉQUIPE A ✓', style: TextStyle(fontWeight: FontWeight.w900)),
                     ),
                   ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: SizedBox(
-                    height: 50,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: teamBColor,
-                        foregroundColor: Colors.black,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: SizedBox(
+                      height: 50,
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: teamBColor,
+                          foregroundColor: Colors.black,
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                        ),
+                        onPressed: () => _awardWinner('B'),
+                        child: const Text('ÉQUIPE B ✓', style: TextStyle(fontWeight: FontWeight.w900)),
                       ),
-                      onPressed: () => _awardWinner('B'),
-                      child: const Text('ÉQUIPE B ✓', style: TextStyle(fontWeight: FontWeight.w900)),
                     ),
                   ),
-                ),
-              ],
-            ),
+                ],
+              )
+            else
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                alignment: WrapAlignment.center,
+                children: _players.map((p) {
+                  return GestureDetector(
+                    onTap: () => _awardPlayerWinner(p),
+                    child: Container(
+                      padding: const EdgeInsets.fromLTRB(6, 6, 12, 6),
+                      decoration: BoxDecoration(
+                        color: primary.withValues(alpha: 0.2),
+                        borderRadius: BorderRadius.circular(24),
+                        border: Border.all(color: primary, width: 1.5),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          PlayerAvatar(name: p, size: 28, borderColor: primary),
+                          const SizedBox(width: 6),
+                          Text(p, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 13.5)),
+                        ],
+                      ),
+                    ),
+                  );
+                }).toList(),
+              ),
             const SizedBox(height: 8),
             SizedBox(
               width: double.infinity,
@@ -825,7 +1080,7 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                   side: const BorderSide(color: Colors.white24),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                 ),
-                onPressed: () => _awardWinner(null),
+                onPressed: () => _isTeamMode ? _awardWinner(null) : _awardPlayerWinner(null),
                 child: const Text('PERSONNE (Révéler)', style: TextStyle(fontWeight: FontWeight.w700)),
               ),
             ),
@@ -868,6 +1123,49 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
             ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+class _ModeToggleButton extends StatelessWidget {
+  final String label;
+  final bool selected;
+  final Color color;
+  final Color surface;
+  final VoidCallback onTap;
+
+  const _ModeToggleButton({
+    required this.label,
+    required this.selected,
+    required this.color,
+    required this.surface,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 11),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: selected ? color.withValues(alpha: 0.28) : surface.withValues(alpha: 0.82),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+            color: selected ? color : Colors.white.withValues(alpha: 0.14),
+            width: selected ? 2 : 1,
+          ),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            color: selected ? Colors.white : Colors.white70,
+            fontWeight: FontWeight.w800,
+            fontSize: 13,
+          ),
+        ),
       ),
     );
   }
