@@ -6,6 +6,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'ad_helper.dart';
 import 'fiesta_feedback.dart';
+import 'game_rules.dart';
 import 'game_stats_service.dart';
 import 'season_theme.dart';
 import 'settings_page.dart';
@@ -263,8 +264,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'players': '2+ joueurs',
         'category': 'Défis',
         'screen': const TruthOrDareSetupScreen(),
-        'rules':
-            'À tour de rôle, chaque joueur choisit entre :\n\n• VÉRITÉ : répondre honnêtement à une question embarrassante ou sans filtre.\n• ACTION : réaliser un défi loufoque ou épicé devant tout le monde.\n\nRefuser un défi ou mentir ? C’est la pénalité immédiate !'
       },
       {
         'key': 'tu_preferes',
@@ -276,8 +275,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'players': '3+ joueurs',
         'category': 'Dilemmes',
         'screen': const TuPreferesScreen(),
-        'rules':
-            'Deux dilemmes impossibles s’affichent à l’écran.\n\n1. Au compte de 3, tout le monde vote en levant la main ou en pointant du doigt.\n2. Le groupe en minorité boit le nombre de gorgées indiqué.\n3. En cas d’égalité parfaite, tout le monde trinque et boit !'
       },
       {
         'key': 'chrono',
@@ -289,8 +286,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'players': '2+ joueurs',
         'category': 'Rapidité',
         'screen': const ChronoScreen(),
-        'rules':
-            'Un thème s’affiche à l’écran et le chronomètre de 5 secondes démarre.\n\n• Le joueur désigné doit citer 3 réponses valables avant la fin du temps.\n• Si les autres joueurs ne valident pas une réponse ou si le temps est écoulé, c’est perdu !'
       },
       {
         'key': 'undercover',
@@ -302,8 +297,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'players': '3-12 joueurs',
         'category': 'Bluff',
         'screen': const UndercoverSetupScreen(),
-        'rules':
-            'Chaque joueur reçoit secrètement un mot sur le téléphone.\n\n• Les Civils ont tous le même mot.\n• L’Undercover a un mot très proche.\n• À tour de rôle, donnez un indice (un seul mot) sans être trop évident.\n• Votez pour éliminer le suspect jusqu’à démasquer l’imposteur !'
       },
       {
         'key': 'defi_ou_lautre',
@@ -315,8 +308,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'players': '2+ joueurs',
         'category': 'Défis',
         'screen': const DefiOuLautreSetupScreen(),
-        'rules':
-            'Un premier défi s’affiche à l’écran.\n\n• Soit tu l’acceptes immédiatement et tu gagnes la manche.\n• Soit tu choisis « L’Autre » pour tenter ta chance… mais tu devras obligatoirement faire le deuxième défi (souvent pire) !'
       },
       {
         'key': 'tremie',
@@ -328,8 +319,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'players': '3+ joueurs',
         'category': 'Dés',
         'screen': const TremieSetupScreen(),
-        'rules':
-            'Un jeu de dés dynamique où le compteur de la Trémie grimpe à chaque tour.\n\n• Les 1 et les 2 ajoutent des gorgées dans la Trémie.\n• Faites un 3 pour tout déclencher et faire boire la personne de votre choix !\n• Les autres combinaisons imposent des règles spéciales.'
       },
       {
         'key': 'bizkit',
@@ -341,8 +330,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'players': '3+ joueurs',
         'category': 'Dés',
         'screen': const BizkitSetupScreen(),
-        'rules':
-            'Lancez les 2 dés à tour de rôle et appliquez la règle affichée.\n\n• Total 7 : tout le monde lève le bras en criant « Bizkit ! », le dernier boit.\n• Doubles : distribuez des gorgées ou inventez une nouvelle règle qui durera toute la partie.\n• Un 3 vous désigne comme le Bizkit.'
       },
       {
         'key': 'pyramide',
@@ -354,8 +341,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'players': '3+ joueurs',
         'category': 'Cartes',
         'screen': const PyramideScreen(),
-        'rules':
-            'Chaque joueur mémorise ses 4 cartes face cachée.\n\n• Une pyramide de cartes est retournée étage par étage.\n• Si vous avez la même valeur (ou si vous bluffez), distribuez les gorgées de l’étage !\n• Si quelqu’un crie « Menteur ! », celui qui a tort boit le double.'
       },
       {
         'key': 'quitte_ou_double',
@@ -367,8 +352,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'players': '2+ joueurs',
         'category': 'Défis',
         'screen': const QuitteOuDoubleScreen(),
-        'rules':
-            'Tentez de faire grimper votre cagnotte de gorgées.\n\n• À chaque réussite, vous pouvez sécuriser et distribuer vos gorgées.\n• Ou alors tenter le « Quitte ou Double » : si ça passe, la mise double ; si ça échoue, vous buvez tout !'
       },
       {
         'key': 'autoroute',
@@ -380,8 +363,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'players': '2+ joueurs',
         'category': 'Cartes',
         'screen': const AutorouteScreen(),
-        'rules':
-            'Traversez une ligne droite de 7 cartes face cachée.\n\n• À chaque étape, devinez si la prochaine carte est Plus Haute ou Plus Basse.\n• Une seule erreur et c’est le crash : vous buvez le nombre de cartes parcourues et vous repartez de zéro !'
       },
       {
         'key': 'cercle_maudit',
@@ -393,8 +374,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'players': '2+ joueurs',
         'category': 'Cartes',
         'screen': const CercleMauditScreen(),
-        'rules':
-            '22 cartes sont disposées en cercle sur la table (1 au centre, 7 autour, puis 14 autour).\n\nTouche la zone où tu veux lancer ton jeton ! S’il touche une carte, applique la règle :\n\n• 2 à 5 : tu bois le nombre de gorgées indiqué\n• 6 à 8 : tu distribues le nombre de gorgées\n• 9 : le joueur d’avant boit 2 gorgées\n• 10 : tu bois et tu rejoues\n• Valet : le joueur d’après boit 2 gorgées\n• Dame : tout le monde boit\n• Roi : invente une règle\n• As : cul sec !\n• Aucune carte touchée : tu bois 1 gorgée !'
       },
       {
         'key': 'dealer',
@@ -406,8 +385,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'players': '2+ joueurs',
         'category': 'Cartes',
         'screen': const DealerScreen(),
-        'rules':
-            'Un joueur joue le rôle du Dealer et tire une carte secrète.\n\n• Chaque joueur a 2 essais pour deviner la valeur de la carte.\n• Après le 1er essai, l’app indique si c’est Plus ou Moins.\n• Trouvé au 1er essai : le Dealer boit 5 gorgées. Au 2e essai : 3 gorgées.\n• Raté : le joueur boit la différence entre son dernier choix et la vraie carte.\n• Après 3 échecs d’affilée, le Dealer passe la main !'
       },
       {
         'key': 'paroles',
@@ -419,8 +396,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'players': '2+ joueurs',
         'category': 'Musique',
         'screen': const ParolesScreen(),
-        'rules':
-            'Le début d’une chanson culte s’affiche à l’écran.\n\n• Le joueur désigné doit chanter la suite exacte de mémoire.\n• Appuyez sur « Révéler les paroles » pour vérifier.\n• En cas d’erreur ou de trou de mémoire, il boit le nombre de gorgées indiqué !'
       },
       {
         'key': 'blind_test',
@@ -432,8 +407,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'players': '2+ joueurs',
         'category': 'Musique',
         'screen': const BlindTestScreen(),
-        'rules':
-            'Formez deux équipes (A et B).\n\n• Un thème musical s’affiche : lancez un son sur Spotify / YouTube ou fredonnez-le.\n• Appuyez sur « Chrono 20s » : la première équipe qui trouve le titre ou l’artiste marque +1 point.\n• L’équipe qui perd la manche boit 3 gorgées !'
       },
       {
         'key': 'kinito',
@@ -445,13 +418,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'players': '2+ joueurs',
         'category': 'Bluff',
         'screen': const KinitoSetupScreen(),
-        'rules':
-            '1. Lance les 2 dés en secret sous le gobelet.\n\n'
-            '2. Annonce ton score (tu peux dire la vérité OU bluffer), mais tu dois toujours annoncer égal ou plus fort que le joueur précédent.\n\n'
-            '3. Le joueur suivant choisit :\n'
-            '• « J\'y crois » : il relance et doit faire mieux ou égal.\n'
-            '• « Menteur ! » : on soulève le gobelet. Si c\'était un bluff, le menteur boit ; si c\'était vrai, celui qui a douté boit !\n\n'
-            'Ordre des scores : 31 < 32 < 41 < ... < 65 < Doubles (11 à 66) < 21 (Kinito !).'
       },
     ];
 
@@ -900,6 +866,7 @@ class _GameDetailPageState extends State<GameDetailPage> {
     final gameKey = game['key'] as String;
     final userRating = GameStatsService.getUserRating(gameKey);
     final playCount = GameStatsService.getPlayCount(gameKey);
+    final ruleLines = GameRules.byKey[gameKey] ?? const [];
 
     return Scaffold(
       backgroundColor: season.background,
@@ -1047,7 +1014,7 @@ class _GameDetailPageState extends State<GameDetailPage> {
                           ],
                         ),
                         const SizedBox(height: 20),
-                        // RÈGLES DÉTAILLÉES
+                        // RÈGLES DÉTAILLÉES (SOURCE UNIQUE : GameRules)
                         Container(
                           width: double.infinity,
                           padding: const EdgeInsets.all(20),
@@ -1069,12 +1036,18 @@ class _GameDetailPageState extends State<GameDetailPage> {
                                 ),
                               ),
                               const SizedBox(height: 12),
-                              Text(
-                                game['rules'],
-                                style: TextStyle(
-                                  color: Colors.white.withValues(alpha: 0.9),
-                                  fontSize: 14.5,
-                                  height: 1.55,
+                              ...ruleLines.map(
+                                (line) => Padding(
+                                  padding: const EdgeInsets.only(bottom: 8),
+                                  child: Text(
+                                    line.text,
+                                    style: TextStyle(
+                                      color: line.color ?? Colors.white.withValues(alpha: 0.9),
+                                      fontSize: 14.5,
+                                      fontWeight: line.bold ? FontWeight.w800 : FontWeight.normal,
+                                      height: 1.45,
+                                    ),
+                                  ),
                                 ),
                               ),
                             ],
