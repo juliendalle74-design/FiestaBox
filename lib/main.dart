@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
@@ -28,6 +29,17 @@ import 'blind_test/blind_test.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: const FirebaseOptions(
+      apiKey: "AIzaSyDS18aQ_8X42LSp6gus8B0GGpZHaUBMs1s",
+      authDomain: "fiestabox-bc427.firebaseapp.com",
+      projectId: "fiestabox-bc427",
+      storageBucket: "fiestabox-bc427.firebasestorage.app",
+      messagingSenderId: "860310773314",
+      appId: "1:860310773314:web:98812400ab88e05f1517db",
+      measurementId: "G-HJKGXQGVHM",
+    ),
+  );
   if (!kIsWeb) {
     await MobileAds.instance.initialize();
   }

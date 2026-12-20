@@ -1,107 +1,184 @@
-import 'dart:convert';
+import 'dart:math';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class GameStatsService {
-  static const String _playsKey = 'fiesta_game_plays';
-  static const String _ratingsKey = 'fiesta_game_ratings';
+  static final FirebaseFirestore _db = FirebaseFirestore.instance;
+  static const String _deviceIdKey = 'fiesta_device_id';
 
-  static const Set<String> hotGames = {
+  static String? _deviceId;
+  static final Map<String, int> _playCounts = {};
+  static final Map<String, int> _userRatings = {};
+  static final Map<String, double> _averageRatings = {};
+  static final Map<String, int> _ratingCounts = {};
+
+  static const List<String> _knownGames = [
     'action_verite',
+    'tu_preferes',
+    'chrono',
     'undercover',
+    'defi_ou_lautre',
+    'tremie',
+    'bizkit',
+    'pyramide',
+    'quitte_ou_double',
+    'autoroute',
+    'cercle_maudit',
+    'dealer',
+    'paroles',
     'blind_test',
-  };
+  ];
 
-  static Map<String, int> _plays = {};
-  static Map<String, List<int>> _ratings = {};
-  static bool _loaded = false;
-
-  static Future<void> loadAll() async {
-    if (_loaded) return;
+  static Future<String> _getDeviceId() async {
+    if (_deviceId != null) return _deviceId!;
     final prefs = await SharedPreferences.getInstance();
-
-    final rawPlays = prefs.getString(_playsKey);
-    if (rawPlays != null) {
-      final decoded = jsonDecode(rawPlays) as Map<String, dynamic>;
-      _plays = decoded.map((k, v) => MapEntry(k, (v as num).toInt()));
+    var id = prefs.getString(_deviceIdKey);
+    if (id == null || id.isEmpty) {
+      final rand = Random.secure();
+      final bytes = List<int>.generate(12, (_) => rand.nextInt(256));
+      id = bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
+      await prefs.setString(_deviceIdKey, id);
     }
-
-    final rawRatings = prefs.getString(_ratingsKey);
-    if (rawRatings != null) {
-      final decoded = jsonDecode(rawRatings) as Map<String, dynamic>;
-      _ratings = decoded.map(
-        (k, v) => MapEntry(k, (v as List).map((e) => (e as num).toInt()).toList()),
-      );
-    }
-
-    _loaded = true;
+    _deviceId = id;
+    return id;
   }
+
+  /// Charge les stats globales (Firestore) + les notes de cet appareil
+  static Future<void> loadAll() async {
+    final prefs = await SharedPreferences.getInstance();
+    final deviceId = await _getDeviceId();
+
+    // 1. Cache local (affichage instantané hors-ligne)
+    for (final key in _knownGames) {
+      _userRatings[key] = prefs.getInt('rating_$key') ?? 0;
+      _playCounts[key] = prefs.getInt('plays_$key') ?? 0;
+      _averageRatings[key] = prefs.getDouble('avg_rating_$key') ?? 0.0;
+      _ratingCounts[key] = prefs.getInt('rating_count_$key') ?? 0;
+    }
+
+    // 2. Synchronisation Firebase Firestore (vraies moyennes globales)
+    try {
+      final statsSnap = await _db.collection('game_stats').get();
+      for (final doc in statsSnap.docs) {
+        final data = doc.data();
+        final plays = (data['plays'] as num?)?.toInt() ?? 0;
+        _playCounts[doc.id] = plays;
+        await prefs.setInt('plays_${doc.id}', plays);
+      }
+
+      for (final key in _knownGames) {
+        final votesSnap = await _db
+            .collection('game_ratings')
+            .doc(key)
+            .collection('votes')
+            .get();
+
+        if (votesSnap.docs.isNotEmpty) {
+          double total = 0;
+          int count = 0;
+          for (final doc in votesSnap.docs) {
+            final stars = (doc.data()['stars'] as num?)?.toInt() ?? 0;
+            if (stars > 0) {
+              total += stars;
+              count++;
+            }
+            if (doc.id == deviceId && stars > 0) {
+              _userRatings[key] = stars;
+              await prefs.setInt('rating_$key', stars);
+            }
+          }
+          final avg = count > 0 ? total / count : 0.0;
+          _averageRatings[key] = avg;
+          _ratingCounts[key] = count;
+          await prefs.setDouble('avg_rating_$key', avg);
+          await prefs.setInt('rating_count_$key', count);
+        }
+      }
+    } catch (_) {
+      // Hors-ligne ou erreur réseau : on garde les données en cache local
+    }
+  }
+
+  static int getPlayCount(String gameKey) => _playCounts[gameKey] ?? 0;
+
+  static int getUserRating(String gameKey) => _userRatings[gameKey] ?? 0;
+
+  static double getAverageRating(String gameKey) =>
+      _averageRatings[gameKey] ?? 0.0;
+
+  static int getRatingCount(String gameKey) => _ratingCounts[gameKey] ?? 0;
 
   static Future<void> incrementPlay(String gameKey) async {
-    await loadAll();
-    _plays[gameKey] = (_plays[gameKey] ?? 0) + 1;
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_playsKey, jsonEncode(_plays));
+    final newCount = (_playCounts[gameKey] ?? 0) + 1;
+    _playCounts[gameKey] = newCount;
+    await prefs.setInt('plays_$gameKey', newCount);
+
+    try {
+      await _db.collection('game_stats').doc(gameKey).set(
+        {'plays': FieldValue.increment(1)},
+        SetOptions(merge: true),
+      );
+    } catch (_) {}
   }
 
-  static int getPlayCount(String gameKey) => _plays[gameKey] ?? 0;
+  /// Alias de compatibilité pour les anciens appels à GameStatsService.addRating(...)
+  static Future<void> addRating(String gameKey, int stars) =>
+      setUserRating(gameKey, stars);
 
-  /// Enregistre (ou remplace) la note de l'utilisateur pour un jeu (1 à 5)
+  /// Enregistre ou remplace le vote de cet appareil et recalcule la moyenne globale
   static Future<void> setUserRating(String gameKey, int stars) async {
-    await loadAll();
     final clamped = stars.clamp(1, 5);
-    _ratings[gameKey] = [clamped]; // 1 seul vote par jeu sur cet appareil
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_ratingsKey, jsonEncode(_ratings));
-  }
+    final deviceId = await _getDeviceId();
 
-  /// Retourne la note actuelle de l'utilisateur (0 si pas encore voté)
-  static int getUserRating(String gameKey) {
-    final list = _ratings[gameKey];
-    if (list == null || list.isEmpty) return 0;
-    return list.first;
-  }
+    _userRatings[gameKey] = clamped;
+    await prefs.setInt('rating_$gameKey', clamped);
 
-  static Future<void> addRating(String gameKey, int stars) async {
-    await setUserRating(gameKey, stars);
-  }
+    try {
+      final votesRef = _db
+          .collection('game_ratings')
+          .doc(gameKey)
+          .collection('votes');
 
-  static double getAverageRating(String gameKey) {
-    final list = _ratings[gameKey];
-    if (list == null || list.isEmpty) return 0;
-    final sum = list.reduce((a, b) => a + b);
-    return sum / list.length;
-  }
+      await votesRef.doc(deviceId).set({
+        'stars': clamped,
+        'updatedAt': FieldValue.serverTimestamp(),
+      });
 
-  static int getRatingCount(String gameKey) => _ratings[gameKey]?.length ?? 0;
-
-  /// Retourne la clé du jeu le plus joué (si au moins 1 partie jouée)
-  static String? getMostPlayedKey() {
-    if (_plays.isEmpty) return null;
-    final sorted = _plays.entries.where((e) => e.value > 0).toList()
-      ..sort((a, b) => b.value.compareTo(a.value));
-    return sorted.isEmpty ? null : sorted.first.key;
-  }
-
-  /// Retourne la clé du jeu le mieux noté (si au moins 1 note)
-  static String? getTopRatedKey() {
-    String? bestKey;
-    double bestAvg = 0;
-    for (final entry in _ratings.entries) {
-      if (entry.value.isEmpty) continue;
-      final avg = getAverageRating(entry.key);
-      if (avg > bestAvg) {
-        bestAvg = avg;
-        bestKey = entry.key;
+      final votesSnap = await votesRef.get();
+      double total = 0;
+      int count = 0;
+      for (final doc in votesSnap.docs) {
+        final s = (doc.data()['stars'] as num?)?.toInt() ?? 0;
+        if (s > 0) {
+          total += s;
+          count++;
+        }
       }
+      final avg = count > 0 ? total / count : 0.0;
+      _averageRatings[gameKey] = avg;
+      _ratingCounts[gameKey] = count;
+      await prefs.setDouble('avg_rating_$gameKey', avg);
+      await prefs.setInt('rating_count_$gameKey', count);
+    } catch (_) {
+      _averageRatings[gameKey] = clamped.toDouble();
     }
-    return bestKey;
   }
 
-  /// Retourne le badge prioritaire à afficher en haut à gauche de la carte
   static String? getBadge(String gameKey) {
-    if (getMostPlayedKey() == gameKey) return '👑 #1';
-    if (getTopRatedKey() == gameKey) return '⭐ TOP';
-    if (hotGames.contains(gameKey)) return '🔥 HOT';
+    if (_playCounts.isEmpty) return null;
+    final sorted = _playCounts.entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
+    if (sorted.first.value <= 0) return null;
+
+    if (sorted.first.key == gameKey) return '👑 #1';
+    if (sorted.length > 1 &&
+        sorted[1].key == gameKey &&
+        sorted[1].value >= 2) {
+      return '🔥 HOT';
+    }
+    if ((_playCounts[gameKey] ?? 0) >= 5) return '🔥 HOT';
     return null;
   }
 }

@@ -66,7 +66,7 @@ class _GameEndScreenState extends State<GameEndScreen> {
   Future<void> _rateGame(int stars) async {
     if (_userRating == stars) return;
     setState(() => _userRating = stars);
-    await GameStatsService.addRating(_resolvedGameKey, stars);
+    await GameStatsService.setUserRating(_resolvedGameKey, stars);
   }
 
   @override
