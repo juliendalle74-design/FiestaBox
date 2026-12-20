@@ -1,7 +1,54 @@
+import 'dart:async';
+import 'dart:convert';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../game_end_screen.dart';
+import '../player_avatar.dart';
+import '../season_theme.dart';
+import '../select_players_screen.dart';
 
+// ==========================================
+// 0. UTILITAIRES PARTAGÉS (JOUEURS & THÈME)
+// ==========================================
+class _RouletteSavedPlayers {
+  static const String _key = 'fiesta_saved_players';
+
+  static Future<void> save(List<String> players) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList(_key, players);
+  }
+}
+
+Future<SeasonConfig> _loadRouletteSeason() async {
+  final prefs = await SharedPreferences.getInstance();
+  final saved = prefs.getString('selected_season');
+  if (saved != null) {
+    final appSeason = AppSeason.values.firstWhere(
+      (e) => e.name == saved,
+      orElse: () => AppSeason.auto,
+    );
+    return SeasonManager.getSeason(appSeason);
+  }
+  return SeasonManager.getCurrentSeason();
+}
+
+Color _parseHexColor(String hex, {Color fallback = const Color(0xFF7C3AED)}) {
+  try {
+    final clean = hex.replaceAll('#', '').trim();
+    if (clean.length == 6) {
+      return Color(int.parse('FF$clean', radix: 16));
+    } else if (clean.length == 8) {
+      return Color(int.parse(clean, radix: 16));
+    }
+  } catch (_) {}
+  return fallback;
+}
+
+// ==========================================
+// 1. MODÈLE DE CASE DE LA ROULETTE
+// ==========================================
 class _WheelSlice {
   final String label;
   final String detail;
@@ -9,6 +56,9 @@ class _WheelSlice {
   const _WheelSlice(this.label, this.detail, this.color);
 }
 
+// ==========================================
+// 2. CONFIGURATION INITIALE (CENTRALISÉE + 10 / 20 / 30 CASES)
+// ==========================================
 class RouletteScreen extends StatefulWidget {
   const RouletteScreen({super.key});
 
@@ -16,16 +66,109 @@ class RouletteScreen extends StatefulWidget {
   State<RouletteScreen> createState() => _RouletteScreenState();
 }
 
-class _RouletteScreenState extends State<RouletteScreen>
+class _RouletteScreenState extends State<RouletteScreen> {
+  int _selectedCount = 10; // 10, 20 ou 30 cases
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        SelectPlayersScreen(
+          title: '🎡 Roulette de la Malédiction',
+          startButtonLabel: 'LANCER ($_selectedCount CASES) 🎡',
+          minPlayers: 2,
+          onStart: (players, _) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => RouletteGameBoard(
+                  initialPlayers: players,
+                  initialSliceCount: _selectedCount,
+                ),
+              ),
+            );
+          },
+        ),
+        Positioned(
+          left: 20,
+          right: 20,
+          bottom: 92,
+          child: Material(
+            color: Colors.transparent,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [10, 20, 30].map((count) {
+                final selected = _selectedCount == count;
+                return Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  child: ChoiceChip(
+                    label: Text(
+                      '$count cases',
+                      style: TextStyle(
+                        color: selected ? Colors.black : Colors.white,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                    selected: selected,
+                    selectedColor: const Color(0xFFFACC15),
+                    backgroundColor: Colors.black.withValues(alpha: 0.65),
+                    onSelected: (_) => setState(() => _selectedCount = count),
+                  ),
+                );
+              }).toList(),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+// ==========================================
+// 3. PLATEAU PRINCIPAL DE LA ROULETTE
+// ==========================================
+class RouletteGameBoard extends StatefulWidget {
+  final List<String> initialPlayers;
+  final int initialSliceCount;
+  final SeasonConfig? season;
+
+  const RouletteGameBoard({
+    super.key,
+    required this.initialPlayers,
+    this.initialSliceCount = 10,
+    this.season,
+  });
+
+  @override
+  State<RouletteGameBoard> createState() => _RouletteGameBoardState();
+}
+
+class _RouletteGameBoardState extends State<RouletteGameBoard>
     with SingleTickerProviderStateMixin {
+  final math.Random _rand = math.Random();
+  late SeasonConfig _season;
+  late List<String> _players;
+  final Map<String, int> _sipsTracker = {};
+
   late final AnimationController _controller;
   Animation<double>? _animation;
   double _currentAngle = 0.0;
   bool _isSpinning = false;
   _WheelSlice? _result;
-  final math.Random _rand = math.Random();
+  int _resultIndex = -1;
+  int _currentPlayerIndex = 0;
+  int _round = 0;
 
-  final List<_WheelSlice> _slices = const [
+  // Filigrane "AU TOUR DE X"
+  bool _showTurnWatermark = false;
+  String _turnWatermarkName = '';
+  Timer? _watermarkTimer;
+
+  // Toast de confirmation
+  String? _toastMessage;
+  Timer? _toastTimer;
+
+  final List<_WheelSlice> _defaultSlices = const [
     _WheelSlice('DONNE 3', 'Distribue 3 gorgées à qui tu veux !', Color(0xFFE11D48)),
     _WheelSlice('BOIS 2', 'Santé ! Tu bois 2 gorgées.', Color(0xFF7C3AED)),
     _WheelSlice('TOUS SAUF TOI', 'Tout le groupe boit 1 gorgée sauf toi !', Color(0xFF0EA5E9)),
@@ -36,9 +179,25 @@ class _RouletteScreenState extends State<RouletteScreen>
     _WheelSlice('IMMUNITÉ', 'Tu es immunisé pour le prochain tour !', Color(0xFF14B8A6)),
   ];
 
+  late List<_WheelSlice> _slices;
+
+  String get _currentPlayer => _players[_currentPlayerIndex];
+  String get _prevPlayer =>
+      _players[(_currentPlayerIndex - 1 + _players.length) % _players.length];
+  String get _nextPlayer =>
+      _players[(_currentPlayerIndex + 1) % _players.length];
+
   @override
   void initState() {
     super.initState();
+    _season = widget.season ?? SeasonManager.getCurrentSeason();
+    _players = List.from(widget.initialPlayers);
+    for (final p in _players) {
+      _sipsTracker[p] = 0;
+    }
+
+    _slices = _buildSlicesFromPool(List.from(_defaultSlices));
+
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 3600),
@@ -54,14 +213,112 @@ class _RouletteScreenState extends State<RouletteScreen>
         _computeResult();
       }
     });
+
+    _init();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _triggerTurnWatermark(_currentPlayer);
+    });
+  }
+
+  List<_WheelSlice> _buildSlicesFromPool(List<_WheelSlice> pool) {
+    final shuffled = List<_WheelSlice>.from(pool)..shuffle(_rand);
+    final result = <_WheelSlice>[];
+    for (int i = 0; i < widget.initialSliceCount; i++) {
+      result.add(shuffled[i % shuffled.length]);
+    }
+    return result;
+  }
+
+  Future<void> _init() async {
+    if (widget.season == null) {
+      final season = await _loadRouletteSeason();
+      if (mounted) setState(() => _season = season);
+    }
+    await _loadSlicesFromJson();
+    await PlayerAvatarService.loadAll();
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _loadSlicesFromJson() async {
+    try {
+      final raw = await rootBundle.loadString('data/roulette.json');
+      final data = jsonDecode(raw) as Map<String, dynamic>;
+      final rawSlices = data['slices'] as List?;
+      debugPrint('✅ roulette.json chargé : ${rawSlices?.length ?? 0} cases trouvées');
+
+      if (rawSlices != null && rawSlices.isNotEmpty) {
+        final loaded = rawSlices.map((item) {
+          final map = item as Map<String, dynamic>;
+          return _WheelSlice(
+            (map['label'] ?? 'DÉFI').toString(),
+            (map['detail'] ?? '').toString(),
+            _parseHexColor((map['color'] ?? '#7C3AED').toString()),
+          );
+        }).toList();
+        if (mounted) {
+          setState(() {
+            _slices = _buildSlicesFromPool(loaded);
+          });
+        }
+      }
+    } catch (e) {
+      debugPrint('❌ ERREUR chargement data/roulette.json : $e');
+    }
+  }
+
+  void _triggerTurnWatermark(String playerName) {
+    _watermarkTimer?.cancel();
+    if (!mounted) return;
+    setState(() {
+      _turnWatermarkName = playerName;
+      _showTurnWatermark = true;
+    });
+    _watermarkTimer = Timer(const Duration(milliseconds: 1400), () {
+      if (!mounted) return;
+      setState(() => _showTurnWatermark = false);
+    });
+  }
+
+  void _removeCurrentSliceAndAdvance() {
+    if (_resultIndex >= 0 && _resultIndex < _slices.length) {
+      setState(() {
+        _slices.removeAt(_resultIndex);
+        _resultIndex = -1;
+        _result = null;
+      });
+    } else {
+      setState(() => _result = null);
+    }
+
+    if (_slices.isEmpty) {
+      _finishGame();
+      return;
+    }
+
+    setState(() {
+      _currentPlayerIndex = (_currentPlayerIndex + 1) % _players.length;
+    });
+    _triggerTurnWatermark(_currentPlayer);
+  }
+
+  void _showToastAndAdvance(String msg) {
+    _toastTimer?.cancel();
+    setState(() => _toastMessage = msg);
+    _toastTimer = Timer(const Duration(seconds: 2), () {
+      if (!mounted) return;
+      setState(() => _toastMessage = null);
+      _removeCurrentSliceAndAdvance();
+    });
   }
 
   void _spin() {
-    if (_isSpinning) return;
+    if (_isSpinning || _slices.isEmpty) return;
     HapticFeedback.lightImpact();
     setState(() {
       _isSpinning = true;
       _result = null;
+      _resultIndex = -1;
+      _round++;
     });
 
     final extraTurns = (5 + _rand.nextInt(4)) * 2 * math.pi;
@@ -78,129 +335,995 @@ class _RouletteScreenState extends State<RouletteScreen>
 
   void _computeResult() {
     final sliceAngle = (2 * math.pi) / _slices.length;
-    // Le pointeur est en haut (-pi/2)
-    final normalized = (2 * math.pi - ((_currentAngle + math.pi / 2) % (2 * math.pi))) % (2 * math.pi);
+    final normalized = (2 * math.pi -
+            ((_currentAngle + math.pi / 2) % (2 * math.pi))) %
+        (2 * math.pi);
     final index = (normalized / sliceAngle).floor() % _slices.length;
+    final slice = _slices[index];
 
     setState(() {
       _isSpinning = false;
-      _result = _slices[index];
+      _resultIndex = index;
+      _result = slice;
     });
+
+    _showResultOverlay(slice);
+  }
+
+  void _showResultOverlay(_WheelSlice slice) {
+    final p = _currentPlayer;
+    showGeneralDialog(
+      context: context,
+      barrierDismissible: false,
+      barrierLabel: 'Résultat Roulette',
+      barrierColor: Colors.black.withValues(alpha: 0.72),
+      transitionDuration: const Duration(milliseconds: 320),
+      pageBuilder: (_, _, _) => const SizedBox.shrink(),
+      transitionBuilder: (ctx, animation, _, _) {
+        final curved =
+            CurvedAnimation(parent: animation, curve: Curves.easeOutBack);
+        return FadeTransition(
+          opacity: animation,
+          child: ScaleTransition(
+            scale: Tween<double>(begin: 0.78, end: 1.0).animate(curved),
+            child: Center(
+              child: Material(
+                color: Colors.transparent,
+                child: Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 24),
+                  constraints: const BoxConstraints(maxWidth: 420),
+                  padding: const EdgeInsets.fromLTRB(22, 26, 22, 22),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [_season.surface, const Color(0xFF0A0818)],
+                    ),
+                    borderRadius: BorderRadius.circular(28),
+                    border: Border.all(color: slice.color, width: 2.5),
+                    boxShadow: [
+                      BoxShadow(
+                        color: slice.color.withValues(alpha: 0.45),
+                        blurRadius: 28,
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      PlayerAvatar(
+                        name: p,
+                        size: 56,
+                        borderColor: slice.color,
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        slice.label,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: slice.color,
+                          fontSize: 26,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 1.1,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        slice.detail,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                          height: 1.35,
+                        ),
+                      ),
+                      const SizedBox(height: 22),
+                      SizedBox(
+                        width: double.infinity,
+                        height: 50,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: slice.color,
+                            foregroundColor: Colors.white,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                          ),
+                          onPressed: () {
+                            Navigator.pop(ctx);
+                            _applySliceEffect(slice);
+                          },
+                          child: const Text(
+                            'APPLIQUER & SUIVANT ➜',
+                            style: TextStyle(
+                              fontWeight: FontWeight.w900,
+                              fontSize: 15,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  void _applySliceEffect(_WheelSlice slice) {
+    final p = _currentPlayer;
+    final upper = slice.label.toUpperCase();
+
+    if (upper.contains('DONNE')) {
+      _showDistributionDialog(p, 3);
+    } else if (upper.contains('BOIS 2')) {
+      _sipsTracker[p] = (_sipsTracker[p] ?? 0) + 2;
+      _showToastAndAdvance('🍺 $p boit 2 gorgées !');
+    } else if (upper.contains('TOUS SAUF TOI')) {
+      for (final player in _players) {
+        if (player != p) {
+          _sipsTracker[player] = (_sipsTracker[player] ?? 0) + 1;
+        }
+      }
+      _showToastAndAdvance('🍻 Tout le monde boit sauf $p !');
+    } else if (upper.contains('VOISINS')) {
+      final prev = _prevPlayer;
+      final next = _nextPlayer;
+      _sipsTracker[prev] = (_sipsTracker[prev] ?? 0) + 2;
+      if (next != prev) {
+        _sipsTracker[next] = (_sipsTracker[next] ?? 0) + 2;
+      }
+      _showToastAndAdvance('↔️ $prev et $next boivent 2 gorgées !');
+    } else if (upper.contains('CUL SEC')) {
+      _sipsTracker[p] = (_sipsTracker[p] ?? 0) + 5;
+      _showToastAndAdvance('💥 $p : CUL SEC ! 🍺');
+    } else if (upper.contains('DUEL')) {
+      _showDuelLoserDialog();
+    } else if (upper.contains('IMMUNITÉ')) {
+      _showToastAndAdvance('🛡️ $p est immunisé !');
+    } else {
+      _removeCurrentSliceAndAdvance();
+    }
+  }
+
+  void _showDuelLoserDialog() {
+    const int penalty = 4;
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: _season.surface,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        title: const Text(
+          '⚔️ Qui a perdu le Duel ?',
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            color: Color(0xFFF59E0B),
+            fontWeight: FontWeight.w900,
+          ),
+        ),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.of(context).size.height * 0.42,
+            ),
+            child: ListView.builder(
+              shrinkWrap: true,
+              itemCount: _players.length,
+              itemBuilder: (context, index) {
+                final player = _players[index];
+                return Container(
+                  margin: const EdgeInsets.symmetric(vertical: 4),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.06),
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.12)),
+                  ),
+                  child: ListTile(
+                    leading: PlayerAvatar(
+                      name: player,
+                      size: 36,
+                      borderColor: const Color(0xFFF59E0B),
+                    ),
+                    title: Text(
+                      player,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    trailing: const Text(
+                      '+$penalty 🍺',
+                      style: TextStyle(
+                        color: Color(0xFFFACC15),
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                    onTap: () {
+                      setState(() {
+                        _sipsTracker[player] =
+                            (_sipsTracker[player] ?? 0) + penalty;
+                      });
+                      Navigator.pop(ctx);
+                      _showToastAndAdvance('⚔️ $player boit $penalty gorgées !');
+                    },
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showDistributionDialog(String giver, int sipsToGive) {
+    final Map<String, int> distribution = {for (var p in _players) p: 0};
+    int remainingSips = sipsToGive;
+    const Color accent = Color(0xFF10B981);
+
+    showGeneralDialog(
+      context: context,
+      barrierDismissible: false,
+      barrierLabel: 'Distribution',
+      barrierColor: Colors.black.withValues(alpha: 0.72),
+      transitionDuration: const Duration(milliseconds: 350),
+      pageBuilder: (_, _, _) => const SizedBox.shrink(),
+      transitionBuilder: (context, animation, _, _) {
+        final curved =
+            CurvedAnimation(parent: animation, curve: Curves.easeOutBack);
+        return FadeTransition(
+          opacity: animation,
+          child: ScaleTransition(
+            scale: Tween<double>(begin: 0.78, end: 1.0).animate(curved),
+            child: StatefulBuilder(
+              builder: (context, setDialogState) {
+                return Center(
+                  child: Material(
+                    color: Colors.transparent,
+                    child: Container(
+                      margin: const EdgeInsets.symmetric(
+                          horizontal: 14, vertical: 24),
+                      constraints: const BoxConstraints(maxWidth: 460),
+                      padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [_season.surface, const Color(0xFF0A0818)],
+                        ),
+                        borderRadius: BorderRadius.circular(28),
+                        border: Border.all(
+                            color: accent.withValues(alpha: 0.85), width: 2),
+                      ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Text('👉', style: TextStyle(fontSize: 38)),
+                          const SizedBox(height: 6),
+                          const Text(
+                            'DISTRIBUTION !',
+                            style: TextStyle(
+                              color: accent,
+                              fontSize: 22,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            '$giver distribue $sipsToGive gorgée(s)',
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 15,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          Text(
+                            remainingSips == 0
+                                ? 'Toutes les gorgées sont distribuées ✅'
+                                : 'Restant à donner : $remainingSips 🍺',
+                            style: TextStyle(
+                              color: remainingSips == 0
+                                  ? accent
+                                  : const Color(0xFFFFB800),
+                              fontWeight: FontWeight.w900,
+                              fontSize: 13,
+                            ),
+                          ),
+                          const SizedBox(height: 14),
+                          ConstrainedBox(
+                            constraints: BoxConstraints(
+                              maxHeight:
+                                  MediaQuery.of(context).size.height * 0.42,
+                            ),
+                            child: ListView.builder(
+                              shrinkWrap: true,
+                              itemCount: _players.length,
+                              itemBuilder: (context, index) {
+                                final player = _players[index];
+                                final assigned = distribution[player]!;
+                                return Container(
+                                  margin: const EdgeInsets.only(bottom: 8),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 12, vertical: 8),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white.withValues(alpha: 0.05),
+                                    borderRadius: BorderRadius.circular(16),
+                                    border: Border.all(
+                                      color: assigned > 0
+                                          ? accent.withValues(alpha: 0.65)
+                                          : Colors.white.withValues(alpha: 0.08),
+                                    ),
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      PlayerAvatar(
+                                        name: player,
+                                        size: 36,
+                                        borderColor: assigned > 0
+                                            ? accent
+                                            : Colors.white24,
+                                      ),
+                                      const SizedBox(width: 12),
+                                      Expanded(
+                                        child: Text(
+                                          player,
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 15,
+                                            fontWeight: assigned > 0
+                                                ? FontWeight.w900
+                                                : FontWeight.w600,
+                                          ),
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ),
+                                      GestureDetector(
+                                        onTap: assigned > 0
+                                            ? () => setDialogState(() {
+                                                  distribution[player] =
+                                                      assigned - 1;
+                                                  remainingSips++;
+                                                })
+                                            : null,
+                                        child: Container(
+                                          width: 34,
+                                          height: 40,
+                                          decoration: BoxDecoration(
+                                            color: assigned > 0
+                                                ? Colors.white
+                                                    .withValues(alpha: 0.14)
+                                                : Colors.white
+                                                    .withValues(alpha: 0.04),
+                                            borderRadius:
+                                                BorderRadius.circular(10),
+                                          ),
+                                          child: Icon(
+                                            Icons.remove_rounded,
+                                            color: assigned > 0
+                                                ? Colors.white
+                                                : Colors.white24,
+                                          ),
+                                        ),
+                                      ),
+                                      SizedBox(
+                                        width: 30,
+                                        child: Text(
+                                          '$assigned',
+                                          textAlign: TextAlign.center,
+                                          style: TextStyle(
+                                            color: assigned > 0
+                                                ? accent
+                                                : Colors.white54,
+                                            fontWeight: FontWeight.w900,
+                                            fontSize: 18,
+                                          ),
+                                        ),
+                                      ),
+                                      GestureDetector(
+                                        onTap: remainingSips > 0
+                                            ? () => setDialogState(() {
+                                                  distribution[player] =
+                                                      assigned + 1;
+                                                  remainingSips--;
+                                                })
+                                            : null,
+                                        child: Container(
+                                          width: 34,
+                                          height: 40,
+                                          decoration: BoxDecoration(
+                                            color: remainingSips > 0
+                                                ? accent
+                                                : Colors.white
+                                                    .withValues(alpha: 0.06),
+                                            borderRadius:
+                                                BorderRadius.circular(10),
+                                          ),
+                                          child: Icon(
+                                            Icons.add_rounded,
+                                            color: remainingSips > 0
+                                                ? Colors.black
+                                                : Colors.white24,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                          const SizedBox(height: 14),
+                          SizedBox(
+                            width: double.infinity,
+                            height: 50,
+                            child: ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: remainingSips == 0
+                                    ? accent
+                                    : Colors.grey.shade700,
+                                foregroundColor: Colors.black,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
+                              ),
+                              onPressed: remainingSips == 0
+                                  ? () {
+                                      setState(() {
+                                        distribution.forEach((p, sips) {
+                                          _sipsTracker[p] =
+                                              (_sipsTracker[p] ?? 0) + sips;
+                                        });
+                                      });
+                                      Navigator.pop(context);
+                                      _removeCurrentSliceAndAdvance();
+                                    }
+                                  : null,
+                              child: const Text(
+                                'VALIDER & SUIVANT 🚀',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w900,
+                                  fontSize: 15,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  void _finishGame() {
+    _toastTimer?.cancel();
+    _watermarkTimer?.cancel();
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (context) => GameEndScreen(
+          gameTitle: '🎡 Roulette de la Malédiction',
+          gameKey: 'roulette',
+          sipsTracker: Map.from(_sipsTracker),
+          season: _season,
+          onReplay: () {
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(
+                builder: (context) => RouletteGameBoard(
+                  initialPlayers: _players,
+                  initialSliceCount: widget.initialSliceCount,
+                  season: _season,
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  void _showRulesDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: _season.surface,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        title: Text('📜 Règles : Roulette',
+            style: TextStyle(
+                color: _season.primary, fontWeight: FontWeight.bold)),
+        content: const Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('• À ton tour, appuie sur la roue pour la faire tourner.',
+                style: TextStyle(color: Colors.white70, height: 1.4)),
+            Text('• Chaque case jouée est retirée de la roue.',
+                style: TextStyle(color: Colors.white70, height: 1.4)),
+            Text('• Quand il n’y a plus aucune case, la partie se termine !',
+                style: TextStyle(
+                    color: Color(0xFFFFB800),
+                    height: 1.4,
+                    fontWeight: FontWeight.bold)),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text('Compris !',
+                style: TextStyle(
+                    color: _season.primary, fontWeight: FontWeight.bold)),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showLeaderboardDialog() {
+    final sorted = _sipsTracker.entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: _season.surface,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        title: const Text('🏆 Compteur de Gorgées',
+            style: TextStyle(
+                color: Color(0xFFFFB800), fontWeight: FontWeight.bold)),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: ListView.builder(
+            shrinkWrap: true,
+            itemCount: sorted.length,
+            itemBuilder: (context, index) {
+              final entry = sorted[index];
+              return Container(
+                margin: const EdgeInsets.symmetric(vertical: 4),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.05),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                      color: index == 0
+                          ? const Color(0xFFFFB800)
+                          : Colors.white10),
+                ),
+                child: Row(
+                  children: [
+                    PlayerAvatar(
+                      name: entry.key,
+                      size: 32,
+                      borderColor: index == 0
+                          ? const Color(0xFFFFB800)
+                          : _season.primary,
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        '${index + 1}. ${entry.key}',
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: index == 0
+                                ? FontWeight.bold
+                                : FontWeight.normal),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    Text('${entry.value} 🍺',
+                        style: TextStyle(
+                            color: _season.primary,
+                            fontWeight: FontWeight.bold)),
+                  ],
+                ),
+              );
+            },
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child:
+                const Text('Fermer', style: TextStyle(color: Colors.white70)),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showAddPlayerDialog() {
+    final ctrl = TextEditingController();
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: _season.surface,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        title: const Text('👤 Ajouter un joueur',
+            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        content: TextField(
+          controller: ctrl,
+          autofocus: true,
+          textCapitalization: TextCapitalization.words,
+          style: const TextStyle(color: Colors.white),
+          decoration: const InputDecoration(
+            hintText: 'Nom du nouveau joueur...',
+            hintStyle: TextStyle(color: Colors.white38),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child:
+                const Text('Annuler', style: TextStyle(color: Colors.white38)),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: _season.primary,
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12)),
+            ),
+            onPressed: () async {
+              final name = ctrl.text.trim();
+              if (name.isNotEmpty &&
+                  !_players.any((p) => p.toLowerCase() == name.toLowerCase())) {
+                setState(() {
+                  _players.add(name);
+                  _sipsTracker[name] = 0;
+                });
+                await _RouletteSavedPlayers.save(_players);
+                if (context.mounted) Navigator.pop(context);
+              }
+            },
+            child: const Text('Ajouter',
+                style: TextStyle(
+                    color: Colors.black, fontWeight: FontWeight.bold)),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
   void dispose() {
+    _toastTimer?.cancel();
+    _watermarkTimer?.cancel();
     _controller.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final s = _season;
+
     return Scaffold(
-      backgroundColor: const Color(0xFF0F172A),
-      appBar: AppBar(
-        title: const Text('Roulette de la Malédiction',
-            style: TextStyle(fontWeight: FontWeight.w800)),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-      ),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            children: [
-              const SizedBox(height: 8),
-              // Pointeur en haut
-              const Icon(Icons.arrow_drop_down_rounded,
-                  color: Color(0xFFFACC15), size: 46),
-              // Roue
-              Expanded(
-                child: Center(
-                  child: GestureDetector(
-                    onTap: _spin,
-                    child: AspectRatio(
-                      aspectRatio: 1,
-                      child: Transform.rotate(
-                        angle: _currentAngle,
-                        child: CustomPaint(
-                          painter: _WheelPainter(_slices),
-                          child: const SizedBox.expand(),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 16),
-              // Résultat
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 250),
-                width: double.infinity,
-                padding: const EdgeInsets.all(18),
-                decoration: BoxDecoration(
-                  color: _result != null
-                      ? _result!.color.withValues(alpha: 0.2)
-                      : Colors.white.withValues(alpha: 0.06),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                    color: _result != null
-                        ? _result!.color
-                        : Colors.white.withValues(alpha: 0.12),
-                  ),
-                ),
-                child: Column(
-                  children: [
-                    Text(
-                      _isSpinning
-                          ? 'La roue tourne...'
-                          : (_result?.label ?? 'Appuie sur la roue pour tourner'),
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.w900,
-                      ),
-                    ),
-                    if (_result != null) ...[
-                      const SizedBox(height: 6),
-                      Text(
-                        _result!.detail,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.85),
-                          fontSize: 14,
-                        ),
-                      ),
-                    ],
+      backgroundColor: s.background,
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: Image.asset(
+              s.backgroundAsset,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+            ),
+          ),
+          Positioned.fill(
+            child: Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.black.withValues(alpha: 0.25),
+                    s.backgroundBottom.withValues(alpha: 0.90),
                   ],
                 ),
               ),
-              const SizedBox(height: 16),
-              SizedBox(
-                width: double.infinity,
-                height: 54,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFFACC15),
-                    foregroundColor: Colors.black,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
+            ),
+          ),
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(12, 6, 12, 16),
+              child: Column(
+                children: [
+                  // HEADER UNIFIÉ
+                  Row(
+                    children: [
+                      IconButton(
+                        onPressed: () => Navigator.pop(context),
+                        icon: const Icon(Icons.arrow_back_rounded,
+                            color: Colors.white),
+                        style: IconButton.styleFrom(
+                          backgroundColor: Colors.black.withValues(alpha: 0.4),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                            side: BorderSide(
+                                color: Colors.white.withValues(alpha: 0.18)),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text(
+                              '🎡 Roulette',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 17,
+                                fontWeight: FontWeight.w900,
+                              ),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            Text(
+                              '${_slices.length} / ${widget.initialSliceCount} CASES • ${_players.length} JOUEURS',
+                              style: const TextStyle(
+                                color: Color(0xFFFFB800),
+                                fontSize: 10.5,
+                                fontWeight: FontWeight.w900,
+                                letterSpacing: 1.0,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      IconButton(
+                        icon: Icon(Icons.help_outline_rounded, color: s.primary),
+                        onPressed: _showRulesDialog,
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.person_add_alt_1_rounded,
+                            color: Color(0xFF10B981)),
+                        onPressed: _showAddPlayerDialog,
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.emoji_events_outlined,
+                            color: Color(0xFFFFB800)),
+                        onPressed: _showLeaderboardDialog,
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.stop_circle_outlined,
+                            color: Color(0xFFFF2A75)),
+                        tooltip: 'Arrêter la partie',
+                        onPressed: _finishGame,
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 6),
+
+                  // JOUEUR ACTIF
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      PlayerAvatar(
+                        name: _currentPlayer,
+                        size: 38,
+                        borderColor: s.primary,
+                      ),
+                      const SizedBox(width: 10),
+                      Text(
+                        'Tour de ${_currentPlayer.toUpperCase()}',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 0.8,
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 16),
+
+                  // Roue + pointeur collé sur le bord supérieur
+                  Expanded(
+                    child: Center(
+                      child: AspectRatio(
+                        aspectRatio: 1,
+                        child: Stack(
+                          alignment: Alignment.topCenter,
+                          clipBehavior: Clip.none,
+                          children: [
+                            Positioned.fill(
+                              child: GestureDetector(
+                                onTap: _spin,
+                                child: Transform.rotate(
+                                  angle: _currentAngle,
+                                  child: CustomPaint(
+                                    painter: _WheelPainter(
+                                      _slices,
+                                      s.background,
+                                      s.primary,
+                                    ),
+                                    child: const SizedBox.expand(),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            Positioned(
+                              top: -18,
+                              child: IgnorePointer(
+                                child: Icon(
+                                  Icons.arrow_drop_down_rounded,
+                                  color: const Color(0xFFFACC15),
+                                  size: 56,
+                                  shadows: [
+                                    Shadow(
+                                      color: Colors.black.withValues(alpha: 0.7),
+                                      blurRadius: 8,
+                                      offset: const Offset(0, 3),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                   ),
-                  onPressed: _isSpinning ? null : _spin,
-                  child: Text(
-                    _isSpinning ? 'EN COURS...' : 'TOURNER LA ROUE',
-                    style: const TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 0.8,
+
+                  const SizedBox(height: 12),
+
+                  // Résultat
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 250),
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: _result != null
+                          ? _result!.color.withValues(alpha: 0.2)
+                          : Colors.black.withValues(alpha: 0.35),
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(
+                        color: _result != null
+                            ? _result!.color
+                            : s.primary.withValues(alpha: 0.35),
+                      ),
+                    ),
+                    child: Text(
+                      _isSpinning
+                          ? 'La roue tourne...'
+                          : (_result?.label ??
+                              'Appuie sur la roue pour tourner 🎡'),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 12),
+
+                  SizedBox(
+                    width: double.infinity,
+                    height: 54,
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: s.primary,
+                        foregroundColor: Colors.black,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                      ),
+                      onPressed: _isSpinning ? null : _spin,
+                      child: Text(
+                        _isSpinning ? 'EN COURS...' : 'TOURNER LA ROUE',
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 0.8,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+
+          // TOAST TEMPORAIRE
+          if (_toastMessage != null)
+            Positioned.fill(
+              child: IgnorePointer(
+                child: Container(
+                  color: Colors.black.withValues(alpha: 0.45),
+                  alignment: Alignment.center,
+                  child: Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 28),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 24, vertical: 20),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFF2A75),
+                      borderRadius: BorderRadius.circular(24),
+                    ),
+                    child: Text(
+                      _toastMessage!,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 21,
+                        fontWeight: FontWeight.w900,
+                      ),
                     ),
                   ),
                 ),
               ),
-            ],
+            ),
+
+          // FILIGRANE "AU TOUR DE X"
+          Positioned.fill(
+            child: IgnorePointer(
+              child: AnimatedOpacity(
+                opacity: _showTurnWatermark ? 1.0 : 0.0,
+                duration: const Duration(milliseconds: 280),
+                curve: Curves.easeOutCubic,
+                child: Container(
+                  color: Colors.black.withValues(alpha: 0.35),
+                  alignment: Alignment.center,
+                  child: AnimatedScale(
+                    scale: _showTurnWatermark ? 1.0 : 0.82,
+                    duration: const Duration(milliseconds: 300),
+                    curve: Curves.easeOutBack,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        PlayerAvatar(
+                          name: _turnWatermarkName.isEmpty
+                              ? _currentPlayer
+                              : _turnWatermarkName,
+                          size: 86,
+                          borderColor: s.primary,
+                        ),
+                        const SizedBox(height: 14),
+                        Text(
+                          'AU TOUR DE',
+                          style: TextStyle(
+                            color: s.primary.withValues(alpha: 0.9),
+                            fontSize: 16,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: 3.0,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          (_turnWatermarkName.isEmpty
+                                  ? _currentPlayer
+                                  : _turnWatermarkName)
+                              .toUpperCase(),
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 38,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: 1.5,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
@@ -208,14 +1331,24 @@ class _RouletteScreenState extends State<RouletteScreen>
 
 class _WheelPainter extends CustomPainter {
   final List<_WheelSlice> slices;
-  _WheelPainter(this.slices);
+  final Color centerColor;
+  final Color borderColor;
+  _WheelPainter(this.slices, this.centerColor, this.borderColor);
 
   @override
   void paint(Canvas canvas, Size size) {
+    if (slices.isEmpty) return;
+
     final center = Offset(size.width / 2, size.height / 2);
     final radius = size.width / 2 - 4;
     final rect = Rect.fromCircle(center: center, radius: radius);
     final sliceAngle = (2 * math.pi) / slices.length;
+
+    final double fontSize = slices.length > 20
+        ? 8.5
+        : slices.length > 12
+            ? 9.5
+            : 11.0;
 
     for (int i = 0; i < slices.length; i++) {
       final startAngle = i * sliceAngle;
@@ -230,37 +1363,38 @@ class _WheelPainter extends CustomPainter {
         ..strokeWidth = 2;
       canvas.drawArc(rect, startAngle, sliceAngle, true, border);
 
-      // Texte
       canvas.save();
       canvas.translate(center.dx, center.dy);
       canvas.rotate(startAngle + sliceAngle / 2);
       final tp = TextPainter(
         text: TextSpan(
-          text: slices[i].label,
-          style: const TextStyle(
+          text: slices.length > 22 ? '${i + 1}' : slices[i].label,
+          style: TextStyle(
             color: Colors.white,
-            fontSize: 11,
+            fontSize: fontSize,
             fontWeight: FontWeight.w900,
           ),
         ),
         textDirection: TextDirection.ltr,
-      )..layout(maxWidth: radius * 0.65);
+      )..layout(maxWidth: radius * 0.62);
       tp.paint(canvas, Offset(radius * 0.32, -tp.height / 2));
       canvas.restore();
     }
 
-    // Centre
-    canvas.drawCircle(center, 22, Paint()..color = const Color(0xFF0F172A));
+    canvas.drawCircle(center, 22, Paint()..color = centerColor);
     canvas.drawCircle(
       center,
       22,
       Paint()
-        ..color = const Color(0xFFFACC15)
+        ..color = borderColor
         ..style = PaintingStyle.stroke
         ..strokeWidth = 3,
     );
   }
 
   @override
-  bool shouldRepaint(covariant _WheelPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _WheelPainter oldDelegate) =>
+      oldDelegate.slices.length != slices.length ||
+      oldDelegate.slices != slices ||
+      oldDelegate.borderColor != borderColor;
 }

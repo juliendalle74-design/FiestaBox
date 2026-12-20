@@ -11,3 +11,7 @@ dart run gen_blind_test.dart Variété FR
 .\generer_tout.ps1
 dart run gen_blind_test.dart Années 80
 dart run gen_blind_test.dart Tubesdel’été
+
+
+##Pour ajouter des defis 
+dart run boost_all_games.dart roulette

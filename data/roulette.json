@@ -1,0 +1,734 @@
+{
+  "slices": [
+    {
+      "label": "DONNE 3",
+      "detail": "Distribue 3 gorgées à qui tu veux !",
+      "color": "#E11D48"
+    },
+    {
+      "label": "BOIS 2",
+      "detail": "Santé ! Tu bois 2 gorgées.",
+      "color": "#7C3AED"
+    },
+    {
+      "label": "TOUS SAUF TOI",
+      "detail": "Tout le groupe boit 1 gorgée sauf toi !",
+      "color": "#0EA5E9"
+    },
+    {
+      "label": "DUEL PFC",
+      "detail": "Duel Pierre-Feuille-Ciseaux : le perdant boit 4 gorgées.",
+      "color": "#F59E0B"
+    },
+    {
+      "label": "NOUVELLE RÈGLE",
+      "detail": "Invente une règle valable jusqu’à la fin de la partie.",
+      "color": "#10B981"
+    },
+    {
+      "label": "VOISINS",
+      "detail": "Tes voisins de gauche et de droite boivent 2 gorgées.",
+      "color": "#EC4899"
+    },
+    {
+      "label": "CUL SEC !",
+      "detail": "Courage… cul sec ou 5 grosses gorgées.",
+      "color": "#DC2626"
+    },
+    {
+      "label": "IMMUNITÉ",
+      "detail": "Tu es immunisé pour le prochain tour !",
+      "color": "#14B8A6"
+    },
+    {
+      "label": "BOIS 3",
+      "detail": "Santé ! Tu bois 3 gorgée(s) les yeux fermés.",
+      "color": "#8B5CF6"
+    },
+    {
+      "label": "DÉFI EXPRESS",
+      "detail": "Chante un refrain (ou bois 3 gorgées).",
+      "color": "#8B5CF6"
+    },
+    {
+      "label": "DUEL PIERRE-FEUILLE-CISEAUX",
+      "detail": "Duel Pierre-Feuille-Ciseaux contre qui tu veux : le perdant boit 2 gorgées !",
+      "color": "#F43F5E"
+    },
+    {
+      "label": "CIBLE : JEUNE",
+      "detail": "le plus jeune boit 2 gorgée(s) !",
+      "color": "#10B981"
+    },
+    {
+      "label": "DONNE 4 (TOI)",
+      "detail": "Distribue 4 gorgée(s) à la personne en face de toi !",
+      "color": "#F43F5E"
+    },
+    {
+      "label": "CIBLE : VOISINS",
+      "detail": "tes deux voisins boit 2 gorgée(s) !",
+      "color": "#DC2626"
+    },
+    {
+      "label": "DUEL BATAILLE",
+      "detail": "Duel bataille de pouces contre qui tu veux : le perdant boit 2 gorgées !",
+      "color": "#059669"
+    },
+    {
+      "label": "DONNE 5 (DROITE)",
+      "detail": "Distribue 5 gorgée(s) à ton voisin de droite !",
+      "color": "#10B981"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent belge pendant 1 minute (ou bois 4 gorgées).",
+      "color": "#D97706"
+    },
+    {
+      "label": "CIBLE : PLEIN",
+      "detail": "celui qui a le verre le plus plein boit 2 gorgée(s) !",
+      "color": "#DB2777"
+    },
+    {
+      "label": "DONNE 2 (VEUX)",
+      "detail": "Distribue 2 gorgée(s) à qui tu veux !",
+      "color": "#9333EA"
+    },
+    {
+      "label": "DONNE 1 (DROITE)",
+      "detail": "Distribue 1 gorgée(s) à ton voisin de droite !",
+      "color": "#8B5CF6"
+    },
+    {
+      "label": "BOIS 1",
+      "detail": "Santé ! Tu bois 1 gorgée(s) tout seul.",
+      "color": "#F59E0B"
+    },
+    {
+      "label": "DONNE 1 (VEUX)",
+      "detail": "Distribue 1 gorgée(s) à qui tu veux !",
+      "color": "#0EA5E9"
+    },
+    {
+      "label": "CIBLE : TOI",
+      "detail": "tout le monde sauf toi boit 3 gorgée(s) !",
+      "color": "#DB2777"
+    },
+    {
+      "label": "DUEL DUEL",
+      "detail": "Duel duel de regard contre qui tu veux : le perdant boit 3 gorgées !",
+      "color": "#059669"
+    },
+    {
+      "label": "BOIS 4",
+      "detail": "Santé ! Tu bois 4 gorgée(s) tout seul.",
+      "color": "#14B8A6"
+    },
+    {
+      "label": "DONNE 1 (TOI)",
+      "detail": "Distribue 1 gorgée(s) à la personne en face de toi !",
+      "color": "#9333EA"
+    },
+    {
+      "label": "DUEL PILE",
+      "detail": "Duel pile ou face contre qui tu veux : le perdant boit 2 gorgées !",
+      "color": "#10B981"
+    },
+    {
+      "label": "DONNE 2 (TOI)",
+      "detail": "Distribue 2 gorgée(s) à la personne en face de toi !",
+      "color": "#DB2777"
+    },
+    {
+      "label": "DONNE 2 (GAUCHE)",
+      "detail": "Distribue 2 gorgée(s) à ton voisin de gauche !",
+      "color": "#E11D48"
+    },
+    {
+      "label": "DONNE 1 (GAUCHE)",
+      "detail": "Distribue 1 gorgée(s) à ton voisin de gauche !",
+      "color": "#0284C7"
+    },
+    {
+      "label": "DONNE 5 (TOI)",
+      "detail": "Distribue 5 gorgée(s) à la personne en face de toi !",
+      "color": "#0284C7"
+    },
+    {
+      "label": "DONNE 2 (DROITE)",
+      "detail": "Distribue 2 gorgée(s) à ton voisin de droite !",
+      "color": "#DC2626"
+    },
+    {
+      "label": "CIBLE : ÂGÉ",
+      "detail": "le plus âgé boit 1 gorgée(s) !",
+      "color": "#E11D48"
+    },
+    {
+      "label": "DONNE 3 (TOI)",
+      "detail": "Distribue 3 gorgée(s) à la personne en face de toi !",
+      "color": "#DC2626"
+    },
+    {
+      "label": "DONNE 5 (VEUX)",
+      "detail": "Distribue 5 gorgée(s) à qui tu veux !",
+      "color": "#EC4899"
+    },
+    {
+      "label": "DONNE 3 (GAUCHE)",
+      "detail": "Distribue 3 gorgée(s) à ton voisin de gauche !",
+      "color": "#0284C7"
+    },
+    {
+      "label": "DONNE 4 (VEUX)",
+      "detail": "Distribue 4 gorgée(s) à qui tu veux !",
+      "color": "#8B5CF6"
+    },
+    {
+      "label": "DONNE 4 (DROITE)",
+      "detail": "Distribue 4 gorgée(s) à ton voisin de droite !",
+      "color": "#E11D48"
+    },
+    {
+      "label": "DONNE 3 (DROITE)",
+      "detail": "Distribue 3 gorgée(s) à ton voisin de droite !",
+      "color": "#E11D48"
+    },
+    {
+      "label": "DONNE 4 (GAUCHE)",
+      "detail": "Distribue 4 gorgée(s) à ton voisin de gauche !",
+      "color": "#DC2626"
+    },
+    {
+      "label": "DONNE 3 (VEUX)",
+      "detail": "Distribue 3 gorgée(s) à qui tu veux !",
+      "color": "#10B981"
+    },
+    {
+      "label": "DONNE 5 (GAUCHE)",
+      "detail": "Distribue 5 gorgée(s) à ton voisin de gauche !",
+      "color": "#F43F5E"
+    },
+    {
+      "label": "DUEL PIERRE-FEUILLE-CISEAUX",
+      "detail": "Duel Pierre-Feuille-Ciseaux contre qui tu veux : le perdant boit 3 gorgées !",
+      "color": "#10B981"
+    },
+    {
+      "label": "BOIS 3",
+      "detail": "Santé ! Tu bois 3 gorgée(s) avec ton voisin.",
+      "color": "#8B5CF6"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent italien pendant 30 secondes (ou bois 3 gorgées).",
+      "color": "#14B8A6"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent belge pendant 1 tour (ou bois 2 gorgées).",
+      "color": "#2563EB"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent belge pendant 1 minute (ou bois 3 gorgées).",
+      "color": "#0EA5E9"
+    },
+    {
+      "label": "CIBLE : VOISINS",
+      "detail": "tes deux voisins boit 1 gorgée(s) !",
+      "color": "#F59E0B"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent italien pendant 2 tours (ou bois 2 gorgées).",
+      "color": "#7C3AED"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent italien pendant 2 tours (ou bois 3 gorgées).",
+      "color": "#059669"
+    },
+    {
+      "label": "DUEL PILE",
+      "detail": "Duel pile ou face contre qui tu veux : le perdant boit 4 gorgées !",
+      "color": "#DC2626"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent belge pendant 2 tours (ou bois 2 gorgées).",
+      "color": "#14B8A6"
+    },
+    {
+      "label": "DÉFI EXPRESS",
+      "detail": "Fais 10 squats (ou bois 3 gorgées).",
+      "color": "#E11D48"
+    },
+    {
+      "label": "DÉFI EXPRESS",
+      "detail": "Fais 10 squats (ou bois 2 gorgées).",
+      "color": "#059669"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec une voix de pirate pendant 1 minute (ou bois 4 gorgées).",
+      "color": "#0EA5E9"
+    },
+    {
+      "label": "CIBLE : ÂGÉ",
+      "detail": "le plus âgé boit 3 gorgée(s) !",
+      "color": "#9333EA"
+    },
+    {
+      "label": "DÉFI EXPRESS",
+      "detail": "Reste immobile (ou bois 3 gorgées).",
+      "color": "#059669"
+    },
+    {
+      "label": "CIBLE : TOI",
+      "detail": "tout le monde sauf toi boit 2 gorgée(s) !",
+      "color": "#7C3AED"
+    },
+    {
+      "label": "DUEL DUEL",
+      "detail": "Duel duel de regard contre qui tu veux : le perdant boit 2 gorgées !",
+      "color": "#2563EB"
+    },
+    {
+      "label": "CIBLE : JEUNE",
+      "detail": "le plus jeune boit 3 gorgée(s) !",
+      "color": "#9333EA"
+    },
+    {
+      "label": "CIBLE : VOISINS",
+      "detail": "tes deux voisins boit 3 gorgée(s) !",
+      "color": "#0284C7"
+    },
+    {
+      "label": "BOIS 1",
+      "detail": "Santé ! Tu bois 1 gorgée(s) sans poser le verre.",
+      "color": "#F43F5E"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec une voix de pirate pendant 1 tour (ou bois 3 gorgées).",
+      "color": "#DB2777"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec une voix de pirate pendant 2 tours (ou bois 2 gorgées).",
+      "color": "#10B981"
+    },
+    {
+      "label": "DÉFI EXPRESS",
+      "detail": "Imite un animal (ou bois 2 gorgées).",
+      "color": "#2563EB"
+    },
+    {
+      "label": "DÉFI EXPRESS",
+      "detail": "Chante un refrain (ou bois 4 gorgées).",
+      "color": "#2563EB"
+    },
+    {
+      "label": "CIBLE : JEUNE",
+      "detail": "le plus jeune boit 1 gorgée(s) !",
+      "color": "#DC2626"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec une voix de pirate pendant 1 tour (ou bois 4 gorgées).",
+      "color": "#0EA5E9"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent italien pendant 1 minute (ou bois 3 gorgées).",
+      "color": "#0284C7"
+    },
+    {
+      "label": "DUEL PIERRE-FEUILLE-CISEAUX",
+      "detail": "Duel Pierre-Feuille-Ciseaux contre qui tu veux : le perdant boit 4 gorgées !",
+      "color": "#D97706"
+    },
+    {
+      "label": "DUEL PILE",
+      "detail": "Duel pile ou face contre qui tu veux : le perdant boit 3 gorgées !",
+      "color": "#F59E0B"
+    },
+    {
+      "label": "DUEL DUEL",
+      "detail": "Duel duel de regard contre qui tu veux : le perdant boit 4 gorgées !",
+      "color": "#9333EA"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec une voix de pirate pendant 30 secondes (ou bois 2 gorgées).",
+      "color": "#DC2626"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent québécois pendant 30 secondes (ou bois 3 gorgées).",
+      "color": "#DC2626"
+    },
+    {
+      "label": "DÉFI EXPRESS",
+      "detail": "Imite un animal (ou bois 4 gorgées).",
+      "color": "#2563EB"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent québécois pendant 2 tours (ou bois 2 gorgées).",
+      "color": "#DB2777"
+    },
+    {
+      "label": "BOIS 4",
+      "detail": "Santé ! Tu bois 4 gorgée(s) sans poser le verre.",
+      "color": "#EC4899"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent québécois pendant 1 tour (ou bois 4 gorgées).",
+      "color": "#8B5CF6"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent québécois pendant 1 minute (ou bois 4 gorgées).",
+      "color": "#0EA5E9"
+    },
+    {
+      "label": "DUEL BATAILLE",
+      "detail": "Duel bataille de pouces contre qui tu veux : le perdant boit 4 gorgées !",
+      "color": "#EC4899"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec une voix de robot pendant 1 minute (ou bois 4 gorgées).",
+      "color": "#DB2777"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec une voix de robot pendant 1 minute (ou bois 2 gorgées).",
+      "color": "#F59E0B"
+    },
+    {
+      "label": "DÉFI EXPRESS",
+      "detail": "Fais un compliment à tout le monde (ou bois 2 gorgées).",
+      "color": "#EC4899"
+    },
+    {
+      "label": "BOIS 2",
+      "detail": "Santé ! Tu bois 2 gorgée(s) les yeux fermés.",
+      "color": "#9333EA"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent belge pendant 2 tours (ou bois 4 gorgées).",
+      "color": "#E11D48"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent québécois pendant 1 minute (ou bois 3 gorgées).",
+      "color": "#7C3AED"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent italien pendant 1 tour (ou bois 2 gorgées).",
+      "color": "#059669"
+    },
+    {
+      "label": "DÉFI EXPRESS",
+      "detail": "Reste immobile (ou bois 4 gorgées).",
+      "color": "#0284C7"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec une voix de pirate pendant 2 tours (ou bois 3 gorgées).",
+      "color": "#8B5CF6"
+    },
+    {
+      "label": "BOIS 1",
+      "detail": "Santé ! Tu bois 1 gorgée(s) les yeux fermés.",
+      "color": "#7C3AED"
+    },
+    {
+      "label": "BOIS 2",
+      "detail": "Santé ! Tu bois 2 gorgée(s) sans poser le verre.",
+      "color": "#F43F5E"
+    },
+    {
+      "label": "DÉFI EXPRESS",
+      "detail": "Fais un compliment à tout le monde (ou bois 3 gorgées).",
+      "color": "#8B5CF6"
+    },
+    {
+      "label": "BOIS 2",
+      "detail": "Santé ! Tu bois 2 gorgée(s) tout seul.",
+      "color": "#2563EB"
+    },
+    {
+      "label": "DÉFI EXPRESS",
+      "detail": "Reste immobile (ou bois 2 gorgées).",
+      "color": "#EC4899"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec une voix de robot pendant 30 secondes (ou bois 3 gorgées).",
+      "color": "#9333EA"
+    },
+    {
+      "label": "BOIS 2",
+      "detail": "Santé ! Tu bois 2 gorgée(s) avec ton voisin.",
+      "color": "#14B8A6"
+    },
+    {
+      "label": "DÉFI EXPRESS",
+      "detail": "Fais un compliment à tout le monde (ou bois 4 gorgées).",
+      "color": "#7C3AED"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec une voix de pirate pendant 30 secondes (ou bois 3 gorgées).",
+      "color": "#DC2626"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent italien pendant 30 secondes (ou bois 2 gorgées).",
+      "color": "#E11D48"
+    },
+    {
+      "label": "CIBLE : TOI",
+      "detail": "tout le monde sauf toi boit 1 gorgée(s) !",
+      "color": "#2563EB"
+    },
+    {
+      "label": "CIBLE : ÂGÉ",
+      "detail": "le plus âgé boit 2 gorgée(s) !",
+      "color": "#F43F5E"
+    },
+    {
+      "label": "BOIS 3",
+      "detail": "Santé ! Tu bois 3 gorgée(s) sans poser le verre.",
+      "color": "#059669"
+    },
+    {
+      "label": "BOIS 4",
+      "detail": "Santé ! Tu bois 4 gorgée(s) avec ton voisin.",
+      "color": "#14B8A6"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec une voix de pirate pendant 1 minute (ou bois 2 gorgées).",
+      "color": "#10B981"
+    },
+    {
+      "label": "DÉFI EXPRESS",
+      "detail": "Imite un animal (ou bois 3 gorgées).",
+      "color": "#F59E0B"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec une voix de robot pendant 30 secondes (ou bois 2 gorgées).",
+      "color": "#EC4899"
+    },
+    {
+      "label": "BOIS 1",
+      "detail": "Santé ! Tu bois 1 gorgée(s) avec ton voisin.",
+      "color": "#9333EA"
+    },
+    {
+      "label": "CIBLE : PLEIN",
+      "detail": "celui qui a le verre le plus plein boit 1 gorgée(s) !",
+      "color": "#8B5CF6"
+    },
+    {
+      "label": "CIBLE : PLEIN",
+      "detail": "celui qui a le verre le plus plein boit 3 gorgée(s) !",
+      "color": "#10B981"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec une voix de robot pendant 30 secondes (ou bois 4 gorgées).",
+      "color": "#7C3AED"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec une voix de pirate pendant 2 tours (ou bois 4 gorgées).",
+      "color": "#EC4899"
+    },
+    {
+      "label": "DÉFI EXPRESS",
+      "detail": "Fais 10 squats (ou bois 4 gorgées).",
+      "color": "#D97706"
+    },
+    {
+      "label": "DUEL BATAILLE",
+      "detail": "Duel bataille de pouces contre qui tu veux : le perdant boit 3 gorgées !",
+      "color": "#DC2626"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec une voix de pirate pendant 1 minute (ou bois 3 gorgées).",
+      "color": "#F43F5E"
+    },
+    {
+      "label": "BOIS 4",
+      "detail": "Santé ! Tu bois 4 gorgée(s) les yeux fermés.",
+      "color": "#DC2626"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent belge pendant 1 minute (ou bois 2 gorgées).",
+      "color": "#7C3AED"
+    },
+    {
+      "label": "DÉFI EXPRESS",
+      "detail": "Chante un refrain (ou bois 2 gorgées).",
+      "color": "#9333EA"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent belge pendant 1 tour (ou bois 3 gorgées).",
+      "color": "#E11D48"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec une voix de robot pendant 1 minute (ou bois 3 gorgées).",
+      "color": "#F43F5E"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec une voix de robot pendant 2 tours (ou bois 4 gorgées).",
+      "color": "#E11D48"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec une voix de robot pendant 1 tour (ou bois 2 gorgées).",
+      "color": "#0284C7"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec une voix de robot pendant 2 tours (ou bois 2 gorgées).",
+      "color": "#2563EB"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent belge pendant 2 tours (ou bois 3 gorgées).",
+      "color": "#D97706"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent italien pendant 2 tours (ou bois 4 gorgées).",
+      "color": "#059669"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent québécois pendant 1 tour (ou bois 2 gorgées).",
+      "color": "#0EA5E9"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent québécois pendant 2 tours (ou bois 3 gorgées).",
+      "color": "#8B5CF6"
+    },
+    {
+      "label": "BOIS 3",
+      "detail": "Santé ! Tu bois 3 gorgée(s) tout seul.",
+      "color": "#DB2777"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec une voix de robot pendant 2 tours (ou bois 3 gorgées).",
+      "color": "#DC2626"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent belge pendant 30 secondes (ou bois 2 gorgées).",
+      "color": "#9333EA"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent belge pendant 30 secondes (ou bois 3 gorgées).",
+      "color": "#8B5CF6"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent québécois pendant 1 tour (ou bois 3 gorgées).",
+      "color": "#D97706"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent italien pendant 1 tour (ou bois 3 gorgées).",
+      "color": "#0EA5E9"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent québécois pendant 1 minute (ou bois 2 gorgées).",
+      "color": "#2563EB"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent québécois pendant 30 secondes (ou bois 4 gorgées).",
+      "color": "#DB2777"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent québécois pendant 30 secondes (ou bois 2 gorgées).",
+      "color": "#0284C7"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent québécois pendant 2 tours (ou bois 4 gorgées).",
+      "color": "#EC4899"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec une voix de pirate pendant 1 tour (ou bois 2 gorgées).",
+      "color": "#0EA5E9"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent italien pendant 1 tour (ou bois 4 gorgées).",
+      "color": "#0284C7"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent italien pendant 30 secondes (ou bois 4 gorgées).",
+      "color": "#F59E0B"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec une voix de pirate pendant 30 secondes (ou bois 4 gorgées).",
+      "color": "#7C3AED"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent belge pendant 1 tour (ou bois 4 gorgées).",
+      "color": "#D97706"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent belge pendant 30 secondes (ou bois 4 gorgées).",
+      "color": "#8B5CF6"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec une voix de robot pendant 1 tour (ou bois 4 gorgées).",
+      "color": "#0EA5E9"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent italien pendant 1 minute (ou bois 2 gorgées).",
+      "color": "#DB2777"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec un accent italien pendant 1 minute (ou bois 4 gorgées).",
+      "color": "#0EA5E9"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec une voix de robot pendant 1 tour (ou bois 3 gorgées).",
+      "color": "#2563EB"
+    }
+  ]
+}
