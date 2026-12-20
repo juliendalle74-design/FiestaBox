@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../fiesta_feedback.dart';
+import '../game_end_screen.dart';
 import '../player_avatar.dart';
 import '../season_theme.dart';
 import '../select_players_screen.dart';
@@ -52,8 +53,20 @@ class BlindTestScreen extends StatefulWidget {
 
 class _BlindTestScreenState extends State<BlindTestScreen> {
   static const int _maxListenSeconds = 10;
+  static const int _maxConsecutiveSkips = 10;
   static const String _vercelApiUrl = 'https://fiesta-box.vercel.app/api/preview';
   static const String _playersKey = 'fiesta_saved_players';
+  static const List<int> _trackLimitOptions = [50, 100, 150];
+
+  static const List<String> _catalogFiles = [
+    'assets/data/blind_test/disney.json',
+    'assets/data/blind_test/films.json',
+    'assets/data/blind_test/jeux_video.json',
+    'assets/data/blind_test/musique.json',
+    'assets/data/blind_test/noel.json',
+    'assets/data/blind_test/pubs.json',
+    'assets/data/blind_test/series.json',
+  ];
 
   static const List _difficultyOptions = [
     {'id': 'Tout', 'color': Color(0xFF38BDF8)},
@@ -64,7 +77,7 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
 
   static const List _themeOptions = [
     {'id': 'Tout', 'title': 'Mélange total', 'icon': '🎲', 'desc': 'Tous les thèmes mélangés'},
-    {'id': 'Musique', 'title': 'Musique', 'icon': '🎵', 'desc': 'Hits FR, rock, rap, années 80'},
+    {'id': 'Musique', 'title': 'Musique', 'icon': '🎵', 'desc': 'Hits FR, rap, pop, funk, années 80...'},
     {'id': 'Séries', 'title': 'Séries & Animés', 'icon': '📺', 'desc': 'Génériques cultes de séries'},
     {'id': 'Disney', 'title': 'Disney', 'icon': '🏰', 'desc': 'Les classiques incontournables'},
     {'id': 'Films', 'title': 'Films', 'icon': '🎬', 'desc': 'Bandes originales de cinéma'},
@@ -88,10 +101,17 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
   final Map<String, int> _playerSips = {};
 
   bool _gameStarted = false;
-  String _selectedTheme = 'Tout';
+  final Set<String> _selectedThemes = {'Tout'};
+  final Set<String> _selectedLabels = {}; // vide = tous les styles de musique
   String _selectedDifficulty = 'Tout';
-  late List<_BlindTrack> _queue;
-  int _index = 0;
+  int _selectedTrackLimit = 50;
+
+  // Pool complet mélangé + compteurs réels d'extraits valides
+  List<_BlindTrack> _pool = [];
+  int _poolIndex = 0;
+  int _playedCount = 0; // nombre d'extraits valides déjà joués (1-indexed à l'affichage)
+  int _targetCount = 50; // objectif (50, 100, 150 ou taille du filtre)
+  int _consecutiveSkips = 0;
 
   int _scoreA = 0;
   int _scoreB = 0;
@@ -171,19 +191,23 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
 
   Future<void> _loadJsonCatalog() async {
     try {
-      final raw = await rootBundle.loadString('assets/data/blind_test.json');
-      final list = jsonDecode(raw) as List<dynamic>;
-      final parsed = list
-          .map((e) => _BlindTrack.fromJson(e as Map<String, dynamic>))
-          .where((t) => t.title.isNotEmpty)
-          .toList();
+      final List<_BlindTrack> parsed = [];
+      for (final path in _catalogFiles) {
+        final raw = await rootBundle.loadString(path);
+        final list = jsonDecode(raw) as List<dynamic>;
+        parsed.addAll(
+          list
+              .map((e) => _BlindTrack.fromJson(e as Map<String, dynamic>))
+              .where((t) => t.title.isNotEmpty),
+        );
+      }
 
       if (!mounted) return;
       setState(() {
         _allTracks = parsed;
         _loadingCatalog = false;
         if (parsed.isEmpty) {
-          _catalogError = 'Aucune musique trouvée dans assets/data/blind_test.json';
+          _catalogError = 'Aucune musique trouvée dans assets/data/blind_test/';
         }
       });
     } catch (e) {
@@ -191,7 +215,7 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
       if (!mounted) return;
       setState(() {
         _loadingCatalog = false;
-        _catalogError = 'Fichier assets/data/blind_test.json introuvable ou invalide.';
+        _catalogError = 'Erreur de chargement des fichiers assets/data/blind_test/.';
       });
     }
   }
@@ -250,11 +274,50 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
     return null;
   }
 
+  /// Liste dynamique des sous-genres ("label") présents dans musique.json
+  List<String> get _availableMusicLabels {
+    final labels = _allTracks
+        .where((t) => t.theme == 'Musique')
+        .map((t) => t.label.trim())
+        .where((l) => l.isNotEmpty && l.toLowerCase() != 'musique')
+        .toSet()
+        .toList()
+      ..sort();
+    return labels;
+  }
+
+  bool _matchesSelection(_BlindTrack t) {
+    final matchDiff =
+        _selectedDifficulty == 'Tout' || t.difficulty == _selectedDifficulty;
+    if (!matchDiff) return false;
+
+    final matchTheme =
+        _selectedThemes.contains('Tout') || _selectedThemes.contains(t.theme);
+    if (!matchTheme) return false;
+
+    // Si des sous-genres sont cochés et que le morceau vient de Musique
+    if (_selectedLabels.isNotEmpty && t.theme == 'Musique') {
+      return _selectedLabels.contains(t.label.trim());
+    }
+    return true;
+  }
+
   int _countForTheme(String themeId) {
     return _allTracks.where((t) {
       final matchTheme = themeId == 'Tout' || t.theme == themeId;
-      final matchDiff = _selectedDifficulty == 'Tout' || t.difficulty == _selectedDifficulty;
+      final matchDiff =
+          _selectedDifficulty == 'Tout' || t.difficulty == _selectedDifficulty;
       return matchTheme && matchDiff;
+    }).length;
+  }
+
+  int _countForLabel(String label) {
+    return _allTracks.where((t) {
+      final matchTheme = t.theme == 'Musique';
+      final matchLabel = t.label.trim() == label;
+      final matchDiff =
+          _selectedDifficulty == 'Tout' || t.difficulty == _selectedDifficulty;
+      return matchTheme && matchLabel && matchDiff;
     }).length;
   }
 
@@ -266,25 +329,24 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
     }
 
     FiestaFeedback.vibrateMedium();
-    final filtered = _allTracks.where((t) {
-      final matchTheme = _selectedTheme == 'Tout' || t.theme == _selectedTheme;
-      final matchDiff = _selectedDifficulty == 'Tout' || t.difficulty == _selectedDifficulty;
-      return matchTheme && matchDiff;
-    }).toList();
+    final filtered = _allTracks.where(_matchesSelection).toList();
 
     if (filtered.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Aucune musique dans "$_selectedTheme" en niveau "$_selectedDifficulty".',
+            'Aucune musique trouvée pour cette sélection en niveau "$_selectedDifficulty".',
           ),
         ),
       );
       return;
     }
 
-    _queue = List.of(filtered)..shuffle(_random);
-    _index = 0;
+    _pool = List.of(filtered)..shuffle(_random);
+    _poolIndex = 0;
+    _playedCount = 0;
+    _targetCount = min(_selectedTrackLimit, _pool.length);
+    _consecutiveSkips = 0;
     _scoreA = 0;
     _scoreB = 0;
     _sipsA = 0;
@@ -314,12 +376,38 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
     _listenTimer = null;
   }
 
+  /// Passe silencieusement au titre suivant sans augmenter `_playedCount`
+  Future<void> _silentSkipToNext() async {
+    _consecutiveSkips++;
+    if (_consecutiveSkips >= _maxConsecutiveSkips) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _playing = false;
+        _error = 'Impossible de charger les extraits audio pour le moment.\nVérifie ta connexion et réessaie.';
+      });
+      return;
+    }
+
+    _poolIndex++;
+    if (_poolIndex >= _pool.length) {
+      _endGame();
+      return;
+    }
+    await _loadCurrentTrack();
+  }
+
   Future<void> _loadCurrentTrack() async {
     _stopTimer();
     await _player.stop();
     if (!mounted) return;
 
-    final track = _queue[_index];
+    if (_poolIndex >= _pool.length || _playedCount >= _targetCount) {
+      _endGame();
+      return;
+    }
+
+    final track = _pool[_poolIndex];
     setState(() {
       _loading = true;
       _playing = false;
@@ -337,13 +425,12 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
     if (!mounted) return;
 
     if (freshUrl == null) {
-      setState(() {
-        _loading = false;
-        _error = 'Extrait audio indisponible pour ce titre.';
-      });
+      debugPrint('SILENT SKIP (no previewUrl): ${track.query}');
+      await _silentSkipToNext();
       return;
     }
 
+    _consecutiveSkips = 0;
     _currentPreviewUrl = freshUrl;
     setState(() => _loading = false);
   }
@@ -363,11 +450,18 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
         if (_secondsLeft == 0) {
           setState(() => _secondsLeft = _maxListenSeconds);
         }
-        await _player.play(UrlSource(_currentPreviewUrl!));
+        final isM4a = _currentPreviewUrl!.toLowerCase().contains('.m4a');
+        await _player.play(
+          UrlSource(
+            _currentPreviewUrl!,
+            mimeType: isM4a ? 'audio/mp4' : 'audio/mpeg',
+          ),
+        );
         _hasStartedPlaying = true;
       } else {
         await _player.resume();
       }
+      if (!mounted) return;
       setState(() => _playing = true);
 
       _stopTimer();
@@ -390,12 +484,14 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
         }
       });
     } catch (e) {
-      debugPrint('PLAY ERROR: $e');
+      debugPrint('SILENT SKIP (play error): $e');
       if (!mounted) return;
+      _stopTimer();
       setState(() {
-        _error = 'Erreur audio : $e';
+        _loading = true;
         _playing = false;
       });
+      await _silentSkipToNext();
     }
   }
 
@@ -446,6 +542,148 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
         _roundVerdict = 'Personne n’a trouvé ! Tout le monde boit 1 gorgée 🍻';
       }
     });
+  }
+
+  void _showArtistsStatsSheet() {
+    final Map<String, int> counts = {};
+    for (final t in _allTracks) {
+      final artist = t.artist.split(' • ').first.trim();
+      if (artist.isEmpty) continue;
+      counts[artist] = (counts[artist] ?? 0) + 1;
+    }
+
+    final sortedArtists = counts.entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
+
+    String searchQuery = '';
+    final s = _season;
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: s.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (ctx) {
+        return StatefulBuilder(
+          builder: (ctx, setModalState) {
+            final filtered = searchQuery.isEmpty
+                ? sortedArtists
+                : sortedArtists
+                    .where((e) =>
+                        e.key.toLowerCase().contains(searchQuery.toLowerCase()))
+                    .toList();
+
+            return DraggableScrollableSheet(
+              initialChildSize: 0.78,
+              minChildSize: 0.45,
+              maxChildSize: 0.92,
+              expand: false,
+              builder: (_, scrollController) {
+                return Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                  child: Column(
+                    children: [
+                      Container(
+                        width: 40,
+                        height: 4,
+                        margin: const EdgeInsets.only(bottom: 12),
+                        decoration: BoxDecoration(
+                          color: Colors.white24,
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'Artistes (${sortedArtists.length})',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 18,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                          Text(
+                            '${_allTracks.length} musiques',
+                            style: TextStyle(
+                              color: s.primary,
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      TextField(
+                        style: const TextStyle(color: Colors.white),
+                        decoration: InputDecoration(
+                          hintText: 'Rechercher un artiste (ex: SCH, Jul...)',
+                          hintStyle: const TextStyle(color: Colors.white54),
+                          prefixIcon: const Icon(Icons.search, color: Colors.white54),
+                          filled: true,
+                          fillColor: Colors.white.withValues(alpha: 0.08),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(14),
+                            borderSide: BorderSide.none,
+                          ),
+                          contentPadding: const EdgeInsets.symmetric(vertical: 0),
+                        ),
+                        onChanged: (val) =>
+                            setModalState(() => searchQuery = val.trim()),
+                      ),
+                      const SizedBox(height: 10),
+                      Expanded(
+                        child: ListView.separated(
+                          controller: scrollController,
+                          itemCount: filtered.length,
+                          separatorBuilder: (_, _) =>
+                              const Divider(color: Colors.white10, height: 1),
+                          itemBuilder: (_, i) {
+                            final entry = filtered[i];
+                            return ListTile(
+                              dense: true,
+                              contentPadding:
+                                  const EdgeInsets.symmetric(horizontal: 4),
+                              title: Text(
+                                entry.key,
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              trailing: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 4,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: s.primary.withValues(alpha: 0.2),
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Text(
+                                  '${entry.value}',
+                                  style: TextStyle(
+                                    color: s.primary,
+                                    fontWeight: FontWeight.w900,
+                                  ),
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            );
+          },
+        );
+      },
+    );
   }
 
   void _showLeaderboardDialog() {
@@ -507,13 +745,39 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
     );
   }
 
+  void _endGame() {
+    _stopTimer();
+    _player.stop();
+    final Map<String, int> finalSips = _isTeamMode
+        ? {'Équipe A': _sipsA, 'Équipe B': _sipsB}
+        : Map<String, int>.from(_playerSips);
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => GameEndScreen(
+          gameTitle: 'Blind Test',
+          gameKey: 'blind_test',
+          sipsTracker: finalSips,
+          season: _season,
+          onReplay: () {
+            Navigator.pop(context);
+            _startGame();
+          },
+        ),
+      ),
+    );
+  }
+
   void _nextTrack() {
     FiestaFeedback.vibrateLight();
-    _index++;
-    if (_index >= _queue.length) {
-      _queue.shuffle(_random);
-      _index = 0;
+    _playedCount++;
+    _poolIndex++;
+    if (_playedCount >= _targetCount || _poolIndex >= _pool.length) {
+      _endGame();
+      return;
     }
+    _consecutiveSkips = 0;
     _loadCurrentTrack();
   }
 
@@ -557,7 +821,14 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                   icon: const Icon(Icons.refresh_rounded),
                 ),
               ]
-            : null,
+            : [
+                if (!_loadingCatalog && _allTracks.isNotEmpty)
+                  IconButton(
+                    tooltip: 'Artistes & nombre de musiques',
+                    onPressed: _showArtistsStatsSheet,
+                    icon: const Icon(Icons.info_outline_rounded),
+                  ),
+              ],
       ),
       body: Stack(
         children: [
@@ -607,6 +878,9 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
         ),
       );
     }
+
+    final showMusicLabels =
+        _selectedThemes.contains('Musique') && _availableMusicLabels.isNotEmpty;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 10, 20, 18),
@@ -672,7 +946,52 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
             ),
           ],
 
-          const SizedBox(height: 16),
+          const SizedBox(height: 14),
+          const Text(
+            'Nombre d’extraits',
+            style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900),
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: _trackLimitOptions.map((limit) {
+              final selected = _selectedTrackLimit == limit;
+              return Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 3),
+                  child: GestureDetector(
+                    onTap: () {
+                      FiestaFeedback.vibrateLight();
+                      setState(() => _selectedTrackLimit = limit);
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: selected
+                            ? s.primary.withValues(alpha: 0.28)
+                            : s.surface.withValues(alpha: 0.8),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          color: selected ? s.primary : Colors.white.withValues(alpha: 0.14),
+                          width: selected ? 2 : 1,
+                        ),
+                      ),
+                      child: Text(
+                        '$limit extraits',
+                        style: TextStyle(
+                          color: selected ? Colors.white : Colors.white70,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 12.5,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            }).toList(),
+          ),
+
+          const SizedBox(height: 14),
           const Text(
             'Difficulté des musiques',
             style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900),
@@ -720,74 +1039,151 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
           ),
           const SizedBox(height: 16),
           const Text(
-            'Choisis ta catégorie',
+            'Choisis tes catégories',
             style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w900),
           ),
           const SizedBox(height: 10),
           Expanded(
-            child: ListView.separated(
+            child: ListView(
               physics: const BouncingScrollPhysics(),
-              itemCount: _themeOptions.length,
-              separatorBuilder: (_, _) => const SizedBox(height: 10),
-              itemBuilder: (context, i) {
-                final opt = _themeOptions[i];
-                final id = opt['id']!;
-                final selected = _selectedTheme == id;
-                final count = _countForTheme(id);
+              children: [
+                ..._themeOptions.map((opt) {
+                  final id = opt['id']!;
+                  final selected = _selectedThemes.contains(id);
+                  final count = _countForTheme(id);
 
-                return GestureDetector(
-                  onTap: () {
-                    FiestaFeedback.vibrateLight();
-                    setState(() => _selectedTheme = id);
-                  },
-                  child: Container(
-                    padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
-                      color: selected
-                          ? s.primary.withValues(alpha: 0.22)
-                          : s.surface.withValues(alpha: 0.85),
-                      borderRadius: BorderRadius.circular(18),
-                      border: Border.all(
-                        color: selected ? s.primary : Colors.white.withValues(alpha: 0.12),
-                        width: selected ? 2 : 1,
-                      ),
-                    ),
-                    child: Row(
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(opt['icon']!, style: const TextStyle(fontSize: 26)),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                '${opt['title']} ($count)',
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 15.5,
-                                  fontWeight: FontWeight.w800,
-                                ),
+                        GestureDetector(
+                          onTap: () {
+                            FiestaFeedback.vibrateLight();
+                            setState(() {
+                              if (id == 'Tout') {
+                                _selectedThemes
+                                  ..clear()
+                                  ..add('Tout');
+                                _selectedLabels.clear();
+                              } else {
+                                _selectedThemes.remove('Tout');
+                                if (_selectedThemes.contains(id)) {
+                                  _selectedThemes.remove(id);
+                                  if (_selectedThemes.isEmpty) {
+                                    _selectedThemes.add('Tout');
+                                  }
+                                } else {
+                                  _selectedThemes.add(id);
+                                }
+                                if (!_selectedThemes.contains('Musique')) {
+                                  _selectedLabels.clear();
+                                }
+                              }
+                            });
+                          },
+                          child: Container(
+                            padding: const EdgeInsets.all(14),
+                            decoration: BoxDecoration(
+                              color: selected
+                                  ? s.primary.withValues(alpha: 0.22)
+                                  : s.surface.withValues(alpha: 0.85),
+                              borderRadius: BorderRadius.circular(18),
+                              border: Border.all(
+                                color: selected ? s.primary : Colors.white.withValues(alpha: 0.12),
+                                width: selected ? 2 : 1,
                               ),
-                              const SizedBox(height: 2),
-                              Text(
-                                opt['desc']!,
-                                style: TextStyle(
-                                  color: Colors.white.withValues(alpha: 0.65),
-                                  fontSize: 12,
+                            ),
+                            child: Row(
+                              children: [
+                                Text(opt['icon']!, style: const TextStyle(fontSize: 26)),
+                                const SizedBox(width: 14),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        '${opt['title']} ($count)',
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 15.5,
+                                          fontWeight: FontWeight.w800,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 2),
+                                      Text(
+                                        opt['desc']!,
+                                        style: TextStyle(
+                                          color: Colors.white.withValues(alpha: 0.65),
+                                          fontSize: 12,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                              ),
-                            ],
+                                Icon(
+                                  selected ? Icons.check_circle_rounded : Icons.circle_outlined,
+                                  color: selected ? s.primary : Colors.white30,
+                                ),
+                              ],
+                            ),
                           ),
                         ),
-                        Icon(
-                          selected ? Icons.check_circle_rounded : Icons.circle_outlined,
-                          color: selected ? s.primary : Colors.white30,
-                        ),
+                        // Sous-genres dynamiques pour "Musique" (Rap, Pop, Funk, Années 80...)
+                        if (id == 'Musique' && showMusicLabels) ...[
+                          const SizedBox(height: 8),
+                          Padding(
+                            padding: const EdgeInsets.only(left: 4, bottom: 2),
+                            child: Text(
+                              _selectedLabels.isEmpty
+                                  ? 'Styles de musique (tous inclus)'
+                                  : 'Styles sélectionnés (${_selectedLabels.length})',
+                              style: const TextStyle(
+                                color: Colors.white70,
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ),
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 6,
+                            children: _availableMusicLabels.map((label) {
+                              final isSel = _selectedLabels.contains(label);
+                              final lCount = _countForLabel(label);
+                              return FilterChip(
+                                label: Text('$label ($lCount)'),
+                                selected: isSel,
+                                selectedColor: s.primary.withValues(alpha: 0.35),
+                                checkmarkColor: Colors.white,
+                                backgroundColor: s.surface.withValues(alpha: 0.8),
+                                labelStyle: TextStyle(
+                                  color: isSel ? Colors.white : Colors.white70,
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 12,
+                                ),
+                                side: BorderSide(
+                                  color: isSel ? s.primary : Colors.white24,
+                                ),
+                                onSelected: (val) {
+                                  FiestaFeedback.vibrateLight();
+                                  setState(() {
+                                    if (val) {
+                                      _selectedLabels.add(label);
+                                    } else {
+                                      _selectedLabels.remove(label);
+                                    }
+                                  });
+                                },
+                              );
+                            }).toList(),
+                          ),
+                        ],
                       ],
                     ),
-                  ),
-                );
-              },
+                  );
+                }),
+              ],
             ),
           ),
           const SizedBox(height: 12),
@@ -815,7 +1211,8 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
   Widget _buildGameView(SeasonConfig s) {
     final primary = s.primary;
     const teamBColor = Color(0xFFF59E0B);
-    final current = _queue[_index];
+    final current = _currentTrack ?? _pool[_poolIndex];
+    final isLastTrack = _playedCount + 1 >= _targetCount;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 6, 20, 18),
@@ -888,12 +1285,12 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                     border: Border.all(color: primary.withValues(alpha: 0.45)),
                   ),
                   child: Text(
-                    '${current.theme.toUpperCase()} • ${current.difficulty.toUpperCase()}',
+                    'EXTRAIT ${_playedCount + 1}/$_targetCount • ${current.label.toUpperCase()} • ${current.difficulty.toUpperCase()}',
                     style: TextStyle(
                       color: primary,
                       fontSize: 11,
                       fontWeight: FontWeight.w900,
-                      letterSpacing: 1.2,
+                      letterSpacing: 1.0,
                     ),
                   ),
                 ),
@@ -1110,14 +1507,14 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
               height: 54,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF10B981),
+                  backgroundColor: isLastTrack ? const Color(0xFFFFB800) : const Color(0xFF10B981),
                   foregroundColor: Colors.black,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                 ),
                 onPressed: _nextTrack,
-                child: const Text(
-                  'MANCHE SUIVANTE',
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900, letterSpacing: 0.8),
+                child: Text(
+                  isLastTrack ? 'VOIR LE CLASSEMENT FINAL 🏆' : 'MANCHE SUIVANTE',
+                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w900, letterSpacing: 0.8),
                 ),
               ),
             ),

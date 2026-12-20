@@ -26,6 +26,7 @@ import 'vip_purchase_service.dart';
 import 'dealer/dealer.dart';
 import 'noblp/noblp_screen.dart';
 import 'blind_test/blind_test.dart';
+import 'kinito/kinito_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -433,6 +434,24 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'screen': const BlindTestScreen(),
         'rules':
             'Formez deux équipes (A et B).\n\n• Un thème musical s’affiche : lancez un son sur Spotify / YouTube ou fredonnez-le.\n• Appuyez sur « Chrono 20s » : la première équipe qui trouve le titre ou l’artiste marque +1 point.\n• L’équipe qui perd la manche boit 3 gorgées !'
+      },
+      {
+        'key': 'kinito',
+        'title': 'Kinito',
+        'subtitle': '2 dés sous le gobelet : bluff ou vérité.',
+        'icon': '🎲',
+        'asset': 'assets/images/games/kinito.png',
+        'isPro': false,
+        'players': '2+ joueurs',
+        'category': 'Bluff',
+        'screen': const KinitoSetupScreen(),
+        'rules':
+            '1. Lance les 2 dés en secret sous le gobelet.\n\n'
+            '2. Annonce ton score (tu peux dire la vérité OU bluffer), mais tu dois toujours annoncer égal ou plus fort que le joueur précédent.\n\n'
+            '3. Le joueur suivant choisit :\n'
+            '• « J\'y crois » : il relance et doit faire mieux ou égal.\n'
+            '• « Menteur ! » : on soulève le gobelet. Si c\'était un bluff, le menteur boit ; si c\'était vrai, celui qui a douté boit !\n\n'
+            'Ordre des scores : 31 < 32 < 41 < ... < 65 < Doubles (11 à 66) < 21 (Kinito !).'
       },
     ];
 
