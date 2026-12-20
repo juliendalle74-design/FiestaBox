@@ -3,14 +3,12 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../fiesta_mix/fiesta_mix_manager.dart';
 import '../game_end_screen.dart';
 import '../player_avatar.dart';
 import '../season_theme.dart';
 import '../select_players_screen.dart';
 
-// ==========================================
-// 0. UTILITAIRES PARTAGÉS (JOUEURS & THÈME)
-// ==========================================
 class _BombeSavedPlayers {
   static const String _key = 'fiesta_saved_players';
 
@@ -33,9 +31,6 @@ Future<SeasonConfig> _loadBombeSeason() async {
   return SeasonManager.getCurrentSeason();
 }
 
-// ==========================================
-// 1. CONFIGURATION INITIALE (CENTRALISÉE)
-// ==========================================
 class BombeScreen extends StatelessWidget {
   const BombeScreen({super.key});
 
@@ -57,9 +52,6 @@ class BombeScreen extends StatelessWidget {
   }
 }
 
-// ==========================================
-// 2. PLATEAU PRINCIPAL DE LA BOMBE
-// ==========================================
 class BombeGameBoard extends StatefulWidget {
   final List<String> initialPlayers;
   final SeasonConfig? season;
@@ -135,9 +127,19 @@ class _BombeGameBoardState extends State<BombeGameBoard> {
   }
 
   void _startBomb() {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive &&
+        mix.mode == FiestaMixMode.fiveMinutes &&
+        mix.gameEndTime != null &&
+        DateTime.now().isAfter(mix.gameEndTime!)) {
+      _cancelTimers();
+      mix.finishCurrentGame(context);
+      return;
+    }
+
     _cancelTimers();
     final theme = _themes[_rand.nextInt(_themes.length)];
-    final durationSec = 8 + _rand.nextInt(18); // Entre 8 et 25 secondes
+    final durationSec = 8 + _rand.nextInt(18);
 
     setState(() {
       _round++;
@@ -258,6 +260,20 @@ class _BombeGameBoardState extends State<BombeGameBoard> {
                             _lastVictim = player;
                           });
                           Navigator.pop(ctx);
+
+                          final mix = FiestaMixManager.instance;
+                          if (mix.isActive &&
+                              mix.mode == FiestaMixMode.fiveMinutes &&
+                              mix.gameEndTime != null &&
+                              DateTime.now().isAfter(mix.gameEndTime!)) {
+                            _cancelTimers();
+                            mix.finishCurrentGame(context);
+                            return;
+                          }
+                          if (mix.isActive &&
+                              mix.mode == FiestaMixMode.oneRoundPerPlayer) {
+                            mix.registerTurn(context);
+                          }
                         },
                       ),
                     );
@@ -511,7 +527,6 @@ class _BombeGameBoardState extends State<BombeGameBoard> {
               padding: const EdgeInsets.fromLTRB(12, 6, 12, 18),
               child: Column(
                 children: [
-                  // HEADER UNIFIÉ
                   Row(
                     children: [
                       IconButton(
@@ -575,10 +590,7 @@ class _BombeGameBoardState extends State<BombeGameBoard> {
                       ),
                     ],
                   ),
-
                   const Spacer(),
-
-                  // BOMBE ANIMÉE
                   AnimatedScale(
                     scale: _isRunning && _pulse ? 1.14 : 1.0,
                     duration: const Duration(milliseconds: 180),
@@ -588,7 +600,6 @@ class _BombeGameBoardState extends State<BombeGameBoard> {
                     ),
                   ),
                   const SizedBox(height: 24),
-
                   if (!_isRunning && !_exploded) ...[
                     const Text(
                       'Prêts à passer le téléphone ?',
@@ -609,7 +620,6 @@ class _BombeGameBoardState extends State<BombeGameBoard> {
                       ),
                     ),
                   ],
-
                   if (_isRunning) ...[
                     Text(
                       'THÈME',
@@ -653,7 +663,6 @@ class _BombeGameBoardState extends State<BombeGameBoard> {
                       ),
                     ),
                   ],
-
                   if (_exploded) ...[
                     const Text(
                       'BOUM !',
@@ -676,9 +685,7 @@ class _BombeGameBoardState extends State<BombeGameBoard> {
                       ),
                     ),
                   ],
-
                   const Spacer(),
-
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 12),
                     child: SizedBox(

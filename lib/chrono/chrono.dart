@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import '../fiesta_mix/fiesta_mix_manager.dart';
 import '../season_theme.dart';
 import '../game_end_screen.dart';
 import '../player_avatar.dart';
@@ -624,7 +625,23 @@ class _ChronoGameBoardState extends State<ChronoGameBoard> {
   }
 
   void _nextPlayer() {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive &&
+        mix.mode == FiestaMixMode.fiveMinutes &&
+        mix.gameEndTime != null &&
+        DateTime.now().isAfter(mix.gameEndTime!)) {
+      _timer?.cancel();
+      _toastTimer?.cancel();
+      mix.finishCurrentGame(context);
+      return;
+    }
+
     _roundsPlayed++;
+    if (mix.isActive && mix.mode == FiestaMixMode.oneRoundPerPlayer) {
+      mix.registerTurn(context);
+      if (!mounted || mix.currentTurn >= mix.players.length) return;
+    }
+
     if (widget.maxRounds != null && _roundsPlayed >= widget.maxRounds!) {
       _finishGame();
       return;
@@ -1107,7 +1124,6 @@ class _ChronoGameBoardState extends State<ChronoGameBoard> {
                     : Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          // CERCLE COMPTEUR NÉON
                           AnimatedContainer(
                             duration: const Duration(milliseconds: 250),
                             width: 112,

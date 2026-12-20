@@ -2,14 +2,12 @@ import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../fiesta_mix/fiesta_mix_manager.dart';
 import '../season_theme.dart';
 import '../game_end_screen.dart';
 import '../player_avatar.dart';
 import '../select_players_screen.dart';
 
-// ==========================================
-// 0. UTILITAIRES PARTAGÉS (JOUEURS)
-// ==========================================
 class _AutorouteSavedPlayers {
   static const String _key = 'fiesta_saved_players';
 
@@ -19,9 +17,6 @@ class _AutorouteSavedPlayers {
   }
 }
 
-// ==========================================
-// 1. CONFIGURATION INITIALE (CENTRALISÉE)
-// ==========================================
 class AutorouteScreen extends StatelessWidget {
   const AutorouteScreen({super.key});
 
@@ -48,12 +43,9 @@ class AutorouteScreen extends StatelessWidget {
   }
 }
 
-// ==========================================
-// 2. MODÈLE DE CARTE
-// ==========================================
 class PlayingCard {
-  final int value; // 2 à 14
-  final String suit; // ♠️, ♥️, ♦️, ♣️
+  final int value;
+  final String suit;
   bool isFlipped;
 
   PlayingCard({required this.value, required this.suit, this.isFlipped = false});
@@ -77,9 +69,6 @@ class PlayingCard {
   Color get suitColor => isRed ? const Color(0xFFD32F2F) : const Color(0xFF1E1E24);
 }
 
-// ==========================================
-// 3. WIDGET CARTE TRADITIONNELLE HORIZONTALE 3D
-// ==========================================
 class AuthenticHorizontalCardWidget extends StatelessWidget {
   final PlayingCard card;
   final bool isCurrent;
@@ -142,19 +131,11 @@ class AuthenticHorizontalCardWidget extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 1),
-                      Text(
-                        card.suit,
-                        style: const TextStyle(fontSize: 9, height: 1.0),
-                      ),
+                      Text(card.suit, style: const TextStyle(fontSize: 9, height: 1.0)),
                     ],
                   ),
                 ),
-                Center(
-                  child: Text(
-                    card.suit,
-                    style: const TextStyle(fontSize: 24),
-                  ),
-                ),
+                Center(child: Text(card.suit, style: const TextStyle(fontSize: 24))),
                 Positioned(
                   bottom: 3,
                   right: 5,
@@ -173,10 +154,7 @@ class AuthenticHorizontalCardWidget extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 1),
-                        Text(
-                          card.suit,
-                          style: const TextStyle(fontSize: 9, height: 1.0),
-                        ),
+                        Text(card.suit, style: const TextStyle(fontSize: 9, height: 1.0)),
                       ],
                     ),
                   ),
@@ -189,9 +167,7 @@ class AuthenticHorizontalCardWidget extends StatelessWidget {
                 borderRadius: BorderRadius.circular(6),
                 border: Border.all(color: Colors.white38, width: 1),
               ),
-              child: CustomPaint(
-                painter: CardBackPatternPainter(),
-              ),
+              child: CustomPaint(painter: CardBackPatternPainter()),
             ),
     );
   }
@@ -206,18 +182,9 @@ class CardBackPatternPainter extends CustomPainter {
       ..style = PaintingStyle.stroke;
 
     const double step = 7.0;
-
     for (double x = -size.height; x < size.width + size.height; x += step) {
-      canvas.drawLine(
-        Offset(x, 0),
-        Offset(x + size.height, size.height),
-        paint,
-      );
-      canvas.drawLine(
-        Offset(x, size.height),
-        Offset(x + size.height, 0),
-        paint,
-      );
+      canvas.drawLine(Offset(x, 0), Offset(x + size.height, size.height), paint);
+      canvas.drawLine(Offset(x, size.height), Offset(x + size.height, 0), paint);
     }
   }
 
@@ -225,13 +192,10 @@ class CardBackPatternPainter extends CustomPainter {
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
-// ==========================================
-// 4. LE MOTEUR DE JEU DE L'AUTOROUTE (3D)
-// ==========================================
 class AutorouteGameBoard extends StatefulWidget {
   final List<String> initialPlayers;
   final SeasonConfig? season;
-  final int? maxRounds; // null = Illimité
+  final int? maxRounds;
 
   const AutorouteGameBoard({
     super.key,
@@ -251,7 +215,7 @@ class _AutorouteGameBoardState extends State<AutorouteGameBoard> {
 
   int _currentPlayerIndex = 0;
   int _roundsPlayed = 0;
-  int _currentStep = 0; // De 0 à 6
+  int _currentStep = 0;
   late List<PlayingCard> _highwayCards;
 
   String _actionMessage = "Plus haut (+) ou Plus bas (-) ?";
@@ -339,7 +303,21 @@ class _AutorouteGameBoardState extends State<AutorouteGameBoard> {
   }
 
   void _nextPlayer() {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive &&
+        mix.mode == FiestaMixMode.fiveMinutes &&
+        mix.gameEndTime != null &&
+        DateTime.now().isAfter(mix.gameEndTime!)) {
+      mix.finishCurrentGame(context);
+      return;
+    }
+
     _roundsPlayed++;
+    if (mix.isActive && mix.mode == FiestaMixMode.oneRoundPerPlayer) {
+      mix.registerTurn(context);
+      if (!mounted || mix.currentTurn >= mix.players.length) return;
+    }
+
     if (widget.maxRounds != null && _roundsPlayed >= widget.maxRounds!) {
       _finishGame();
       return;
@@ -801,7 +779,7 @@ class _AutorouteGameBoardState extends State<AutorouteGameBoard> {
             : (nextCard.value < currentCard.value));
 
     if (isCorrect) {
-      final int sipsToGive = nextIndex; // 1, 2, 3, 4, 5 ou 6 gorgées selon les cartes retournées
+      final int sipsToGive = nextIndex;
       _showDistributionDialog(
         winner: currentPlayer,
         totalSips: sipsToGive,
@@ -900,9 +878,7 @@ class _AutorouteGameBoardState extends State<AutorouteGameBoard> {
                       ),
                     ],
                   ),
-
                   if (_isPlayerIntro) ...[
-                    // ÉCRAN D'ANNONCE DU JOUEUR AU MILIEU (2 SECONDES AUTOMATIQUE)
                     Expanded(
                       child: Center(
                         child: Column(
@@ -953,7 +929,6 @@ class _AutorouteGameBoardState extends State<AutorouteGameBoard> {
                       ),
                     ),
                   ] else ...[
-                    // PRÉNOM EN GROS EN HAUT
                     Padding(
                       padding: const EdgeInsets.only(top: 4, bottom: 6),
                       child: Text(
@@ -972,7 +947,6 @@ class _AutorouteGameBoardState extends State<AutorouteGameBoard> {
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
-
                     Text(
                       _actionMessage,
                       textAlign: TextAlign.center,
@@ -983,14 +957,11 @@ class _AutorouteGameBoardState extends State<AutorouteGameBoard> {
                         shadows: [Shadow(color: Colors.black, blurRadius: 8)],
                       ),
                     ),
-
-                    // ZONE CENTRALE : MOINS / CARTES / PLUS
                     Expanded(
                       child: Padding(
                         padding: const EdgeInsets.symmetric(vertical: 8.0),
                         child: Row(
                           children: [
-                            // BOUTON MOINS (-) 3D
                             SizedBox(
                               width: 68,
                               height: 132,
@@ -1002,8 +973,6 @@ class _AutorouteGameBoardState extends State<AutorouteGameBoard> {
                                 onTap: _isProcessing ? null : () => _guess(false),
                               ),
                             ),
-
-                            // LES 7 CARTES HORIZONTALES
                             Expanded(
                               child: ListView.builder(
                                 shrinkWrap: true,
@@ -1012,7 +981,6 @@ class _AutorouteGameBoardState extends State<AutorouteGameBoard> {
                                 itemBuilder: (context, index) {
                                   final bool isCurrent = index == _currentStep;
                                   final PlayingCard card = _highwayCards[index];
-
                                   return Padding(
                                     padding: const EdgeInsets.symmetric(vertical: 3.5),
                                     child: Center(
@@ -1026,8 +994,6 @@ class _AutorouteGameBoardState extends State<AutorouteGameBoard> {
                                 },
                               ),
                             ),
-
-                            // BOUTON PLUS (+) 3D
                             SizedBox(
                               width: 68,
                               height: 132,
@@ -1048,8 +1014,6 @@ class _AutorouteGameBoardState extends State<AutorouteGameBoard> {
               ),
             ),
           ),
-
-          // BANNIÈRE TEMPORAIRE DE PERTE (2 SECONDES)
           if (_toastMessage != null)
             Positioned.fill(
               child: IgnorePointer(
@@ -1085,9 +1049,6 @@ class _AutorouteGameBoardState extends State<AutorouteGameBoard> {
   }
 }
 
-// ==========================================
-// BOUTONS 3D STYLE FIESTABOX
-// ==========================================
 class _VerticalAction3D extends StatefulWidget {
   final String label;
   final IconData icon;

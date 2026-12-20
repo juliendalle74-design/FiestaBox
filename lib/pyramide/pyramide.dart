@@ -1,14 +1,12 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
+import '../fiesta_mix/fiesta_mix_manager.dart';
 import '../season_theme.dart';
 import '../game_end_screen.dart';
 import '../player_avatar.dart';
 import '../select_players_screen.dart';
 
-// ==========================================
-// 1. ÉCRAN DE CONFIGURATION (CENTRALISÉ)
-// ==========================================
 class PyramideScreen extends StatelessWidget {
   const PyramideScreen({super.key});
 
@@ -31,12 +29,9 @@ class PyramideScreen extends StatelessWidget {
   }
 }
 
-// ==========================================
-// 2. MODÈLE DE CARTE
-// ==========================================
 class PlayingCard {
-  final int value; // 2 à 14
-  final String suit; // ♠️, ♥️, ♦️, ♣️
+  final int value;
+  final String suit;
   bool isFlipped;
 
   PlayingCard({required this.value, required this.suit, this.isFlipped = false});
@@ -60,9 +55,6 @@ class PlayingCard {
   Color get suitColor => isRed ? const Color(0xFFEF4444) : const Color(0xFF1E293B);
 }
 
-// ==========================================
-// 3. WIDGETS CARTES 3D
-// ==========================================
 class PremiumCardWidget extends StatelessWidget {
   final PlayingCard card;
   final bool isCurrent;
@@ -127,19 +119,11 @@ class PremiumCardWidget extends StatelessWidget {
                           height: 1.0,
                         ),
                       ),
-                      Text(
-                        card.suit,
-                        style: TextStyle(fontSize: width * 0.20, height: 1.0),
-                      ),
+                      Text(card.suit, style: TextStyle(fontSize: width * 0.20, height: 1.0)),
                     ],
                   ),
                 ),
-                Center(
-                  child: Text(
-                    card.suit,
-                    style: TextStyle(fontSize: width * 0.44),
-                  ),
-                ),
+                Center(child: Text(card.suit, style: TextStyle(fontSize: width * 0.44))),
                 Positioned(
                   bottom: 4,
                   right: 5,
@@ -157,10 +141,7 @@ class PremiumCardWidget extends StatelessWidget {
                             height: 1.0,
                           ),
                         ),
-                        Text(
-                          card.suit,
-                          style: TextStyle(fontSize: width * 0.20, height: 1.0),
-                        ),
+                        Text(card.suit, style: TextStyle(fontSize: width * 0.20, height: 1.0)),
                       ],
                     ),
                   ),
@@ -178,9 +159,7 @@ class PremiumCardWidget extends StatelessWidget {
                 ),
                 border: Border.all(color: accentColor.withValues(alpha: 0.4), width: 1),
               ),
-              child: CustomPaint(
-                painter: CardPatternPainter(color: accentColor),
-              ),
+              child: CustomPaint(painter: CardPatternPainter(color: accentColor)),
             ),
     );
   }
@@ -235,10 +214,7 @@ class HeroDistributionCardWidget extends StatelessWidget {
             decoration: BoxDecoration(
               color: isFlipped ? const Color(0xFFFAFAFC) : const Color(0xFF1E1B4B),
               borderRadius: BorderRadius.circular(22),
-              border: Border.all(
-                color: accentColor,
-                width: 3.2,
-              ),
+              border: Border.all(color: accentColor, width: 3.2),
               boxShadow: [
                 BoxShadow(
                   color: accentColor.withValues(alpha: isFlipped ? 0.55 : 0.3),
@@ -266,19 +242,11 @@ class HeroDistributionCardWidget extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 2),
-                            Text(
-                              card!.suit,
-                              style: TextStyle(fontSize: cardWidth * 0.17, height: 1.0),
-                            ),
+                            Text(card!.suit, style: TextStyle(fontSize: cardWidth * 0.17, height: 1.0)),
                           ],
                         ),
                       ),
-                      Center(
-                        child: Text(
-                          card!.suit,
-                          style: TextStyle(fontSize: cardWidth * 0.48),
-                        ),
-                      ),
+                      Center(child: Text(card!.suit, style: TextStyle(fontSize: cardWidth * 0.48))),
                       Positioned(
                         bottom: cardHeight * 0.06,
                         right: cardWidth * 0.08,
@@ -296,10 +264,7 @@ class HeroDistributionCardWidget extends StatelessWidget {
                                 ),
                               ),
                               const SizedBox(height: 2),
-                              Text(
-                                card!.suit,
-                                style: TextStyle(fontSize: cardWidth * 0.17, height: 1.0),
-                              ),
+                              Text(card!.suit, style: TextStyle(fontSize: cardWidth * 0.17, height: 1.0)),
                             ],
                           ),
                         ),
@@ -345,7 +310,6 @@ class CardPatternPainter extends CustomPainter {
       ..style = PaintingStyle.stroke;
 
     const double step = 8.0;
-
     for (double x = -size.height; x < size.width + size.height; x += step) {
       canvas.drawLine(Offset(x, 0), Offset(x + size.height, size.height), paint);
       canvas.drawLine(Offset(x, size.height), Offset(x + size.height, 0), paint);
@@ -356,9 +320,6 @@ class CardPatternPainter extends CustomPainter {
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
-// ==========================================
-// 4. MOTEUR DU JEU LA PYRAMIDE (3D)
-// ==========================================
 class PyramideGameBoard extends StatefulWidget {
   final List<String> initialPlayers;
   final SeasonConfig? season;
@@ -381,7 +342,7 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
 
   bool _isDistributionPhase = true;
   int _distribPlayerIndex = 0;
-  int _distribQuestionStep = 0; // 0: Rouge/Noir, 1: +/-, 2: Int/Ext, 3: Atout
+  int _distribQuestionStep = 0;
 
   PlayingCard? _currentDistribCard;
   bool _showingDistribResult = false;
@@ -839,6 +800,23 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
   }
 
   void _nextDistributionPlayer() {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive &&
+        mix.mode == FiestaMixMode.fiveMinutes &&
+        mix.gameEndTime != null &&
+        DateTime.now().isAfter(mix.gameEndTime!)) {
+      _introTimer?.cancel();
+      _toastTimer?.cancel();
+      _dialogDelayTimer?.cancel();
+      mix.finishCurrentGame(context);
+      return;
+    }
+
+    if (mix.isActive && mix.mode == FiestaMixMode.oneRoundPerPlayer) {
+      mix.registerTurn(context);
+      if (!mounted || mix.currentTurn >= mix.players.length) return;
+    }
+
     setState(() {
       _showingDistribResult = false;
       _currentDistribCard = null;
@@ -868,6 +846,18 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
   }
 
   void _flipPyramidCard(int levelIndex, int cardIndex) {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive &&
+        mix.mode == FiestaMixMode.fiveMinutes &&
+        mix.gameEndTime != null &&
+        DateTime.now().isAfter(mix.gameEndTime!)) {
+      _introTimer?.cancel();
+      _toastTimer?.cancel();
+      _dialogDelayTimer?.cancel();
+      mix.finishCurrentGame(context);
+      return;
+    }
+
     if (_currentLevel >= 5) return;
     if (levelIndex != _currentLevel || cardIndex != _currentCardIndexInLevel) return;
 
@@ -1006,11 +996,7 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
             title: Row(
               children: [
-                PlayerAvatar(
-                  name: player,
-                  size: 34,
-                  borderColor: _season.primary,
-                ),
+                PlayerAvatar(name: player, size: 34, borderColor: _season.primary),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
@@ -1137,18 +1123,13 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
                       ),
                     ],
                   ),
-
                   if (_isDistributionPhase && _isPlayerIntro) ...[
                     Expanded(
                       child: Center(
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            PlayerAvatar(
-                              name: currentPlayerName,
-                              size: 112,
-                              borderColor: s.primary,
-                            ),
+                            PlayerAvatar(name: currentPlayerName, size: 112, borderColor: s.primary),
                             const SizedBox(height: 20),
                             Text(
                               "TOUR ${_distribQuestionStep + 1} / 4",
@@ -1202,8 +1183,6 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
                                     ),
                                   ),
                                 ),
-
-                                // CARTES DÉJÀ REÇUES AFFICHÉES DIRECTEMENT AU-DESSUS
                                 if (currentPlayerHand.isNotEmpty) ...[
                                   const SizedBox(height: 4),
                                   Row(
@@ -1212,11 +1191,7 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
                                       return Padding(
                                         padding: const EdgeInsets.symmetric(horizontal: 5),
                                         child: PremiumCardWidget(
-                                          card: PlayingCard(
-                                            value: card.value,
-                                            suit: card.suit,
-                                            isFlipped: true,
-                                          ),
+                                          card: PlayingCard(value: card.value, suit: card.suit, isFlipped: true),
                                           width: 50,
                                           height: 70,
                                           accentColor: s.primary,
@@ -1226,7 +1201,6 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
                                   ),
                                   const SizedBox(height: 8),
                                 ],
-
                                 Expanded(
                                   child: Center(
                                     child: HeroDistributionCardWidget(
@@ -1295,8 +1269,6 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
                               },
                             ),
                     ),
-
-                    // LISTE DES MAINS DES JOUEURS (UNIQUEMENT PENDANT LA PHASE PYRAMIDE)
                     if (!_isDistributionPhase)
                       SizedBox(
                         height: 46,
@@ -1309,20 +1281,12 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
                             return Padding(
                               padding: const EdgeInsets.only(right: 8.0),
                               child: ActionChip(
-                                avatar: PlayerAvatar(
-                                  name: player,
-                                  size: 24,
-                                  borderColor: s.primary,
-                                ),
+                                avatar: PlayerAvatar(name: player, size: 24, borderColor: s.primary),
                                 backgroundColor: s.surface.withValues(alpha: 0.9),
                                 side: BorderSide(color: s.primary.withValues(alpha: 0.5)),
                                 label: Text(
                                   "$player (${_playerHands[player]?.length ?? 0}/4)",
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w800,
-                                  ),
+                                  style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w800),
                                 ),
                                 onPressed: () => _showPlayerHandDialog(player),
                               ),
@@ -1330,8 +1294,6 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
                           },
                         ),
                       ),
-
-                    // CONSIGNE / RÉSULTAT EN GROS SANS CARTE
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                       child: Column(
@@ -1368,8 +1330,6 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
               ),
             ),
           ),
-
-          // BANNIÈRE AUTOMATIQUE PERDU (2 SECONDES)
           if (_toastMessage != null)
             Positioned.fill(
               child: IgnorePointer(
@@ -1393,11 +1353,7 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
                     child: Text(
                       _toastMessage!,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 22,
-                        fontWeight: FontWeight.w900,
-                      ),
+                      style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900),
                     ),
                   ),
                 ),
@@ -1498,9 +1454,6 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
   }
 }
 
-// ==========================================
-// BOUTON 3D STYLE FIESTABOX
-// ==========================================
 class _PyramideButton3D extends StatefulWidget {
   final String label;
   final Color color;

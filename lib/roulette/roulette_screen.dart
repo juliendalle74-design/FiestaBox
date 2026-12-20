@@ -8,6 +8,7 @@ import '../game_end_screen.dart';
 import '../player_avatar.dart';
 import '../season_theme.dart';
 import '../select_players_screen.dart';
+import '../fiesta_mix/fiesta_mix_manager.dart';
 
 // ==========================================
 // 0. UTILITAIRES PARTAGÉS (JOUEURS & THÈME)
@@ -46,6 +47,31 @@ Color _parseHexColor(String hex, {Color fallback = const Color(0xFF7C3AED)}) {
   return fallback;
 }
 
+String _getSliceEmoji(String label, {String? jsonEmoji}) {
+  if (jsonEmoji != null && jsonEmoji.trim().isNotEmpty) {
+    return jsonEmoji.trim();
+  }
+  final upper = label.toUpperCase();
+  if (upper.contains('DONNE')) return '👉';
+  if (upper.contains('CUL SEC')) return '💥';
+  if (upper.contains('BOIS')) return '🍺';
+  if (upper.contains('TOUS')) return '🍻';
+  if (upper.contains('DUEL')) return '⚔️';
+  if (upper.contains('RÈGLE') || upper.contains('REGLE')) return '📜';
+  if (upper.contains('VOISIN')) return '↔️';
+  if (upper.contains('IMMUNIT')) return '🛡️';
+  if (upper.contains('VOIX')) return '🎤';
+  if (upper.contains('EXPRESS')) return '⚡';
+  if (upper.contains('CIBLE')) return '🎯';
+  return '🎲';
+}
+
+String _getShortHint(String label) {
+  final upper = label.toUpperCase().trim();
+  if (upper.length <= 12) return upper;
+  return '${upper.substring(0, 11)}…';
+}
+
 // ==========================================
 // 1. MODÈLE DE CASE DE LA ROULETTE
 // ==========================================
@@ -53,7 +79,11 @@ class _WheelSlice {
   final String label;
   final String detail;
   final Color color;
-  const _WheelSlice(this.label, this.detail, this.color);
+  final String emoji;
+  const _WheelSlice(this.label, this.detail, this.color, {this.emoji = ''});
+
+  String get displayEmoji => _getSliceEmoji(label, jsonEmoji: emoji);
+  String get shortHint => _getShortHint(label);
 }
 
 // ==========================================
@@ -253,6 +283,7 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
             (map['label'] ?? 'DÉFI').toString(),
             (map['detail'] ?? '').toString(),
             _parseHexColor((map['color'] ?? '#7C3AED').toString()),
+            emoji: (map['emoji'] ?? '').toString(),
           );
         }).toList();
         if (mounted) {
@@ -280,6 +311,21 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
   }
 
   void _removeCurrentSliceAndAdvance() {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive &&
+        mix.mode == FiestaMixMode.fiveMinutes &&
+        mix.gameEndTime != null &&
+        DateTime.now().isAfter(mix.gameEndTime!)) {
+      _toastTimer?.cancel();
+      _watermarkTimer?.cancel();
+      mix.finishCurrentGame(context);
+      return;
+    }
+
+    if (mix.isActive && mix.mode == FiestaMixMode.oneRoundPerPlayer) {
+      mix.registerTurn(context);
+      if (!mounted || mix.currentTurn >= mix.players.length) return;
+    }
     if (_resultIndex >= 0 && _resultIndex < _slices.length) {
       setState(() {
         _slices.removeAt(_resultIndex);
@@ -335,9 +381,9 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
 
   void _computeResult() {
     final sliceAngle = (2 * math.pi) / _slices.length;
-    final normalized = (2 * math.pi -
-            ((_currentAngle + math.pi / 2) % (2 * math.pi))) %
-        (2 * math.pi);
+    // Le pointeur est fixe à droite (0 rad = 3h)
+    final normalized =
+        (2 * math.pi - (_currentAngle % (2 * math.pi))) % (2 * math.pi);
     final index = (normalized / sliceAngle).floor() % _slices.length;
     final slice = _slices[index];
 
@@ -396,7 +442,12 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
                         size: 56,
                         borderColor: slice.color,
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 10),
+                      Text(
+                        slice.displayEmoji,
+                        style: const TextStyle(fontSize: 36),
+                      ),
+                      const SizedBox(height: 6),
                       Text(
                         slice.label,
                         textAlign: TextAlign.center,
@@ -457,12 +508,14 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
   void _applySliceEffect(_WheelSlice slice) {
     final p = _currentPlayer;
     final upper = slice.label.toUpperCase();
+    final matchNum = RegExp(r'\d+').firstMatch(upper);
+    final int numVal = matchNum != null ? int.parse(matchNum.group(0)!) : 2;
 
     if (upper.contains('DONNE')) {
-      _showDistributionDialog(p, 3);
-    } else if (upper.contains('BOIS 2')) {
-      _sipsTracker[p] = (_sipsTracker[p] ?? 0) + 2;
-      _showToastAndAdvance('🍺 $p boit 2 gorgées !');
+      _showDistributionDialog(p, numVal);
+    } else if (upper.startsWith('BOIS ')) {
+      _sipsTracker[p] = (_sipsTracker[p] ?? 0) + numVal;
+      _showToastAndAdvance('🍺 $p boit $numVal gorgée(s) !');
     } else if (upper.contains('TOUS SAUF TOI')) {
       for (final player in _players) {
         if (player != p) {
@@ -1130,13 +1183,13 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
 
                   const SizedBox(height: 16),
 
-                  // Roue + pointeur collé sur le bord supérieur
+                  // Roue + pointeur fin à droite (style fête foraine)
                   Expanded(
                     child: Center(
                       child: AspectRatio(
                         aspectRatio: 1,
                         child: Stack(
-                          alignment: Alignment.topCenter,
+                          alignment: Alignment.centerRight,
                           clipBehavior: Clip.none,
                           children: [
                             Positioned.fill(
@@ -1147,8 +1200,8 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
                                   child: CustomPaint(
                                     painter: _WheelPainter(
                                       _slices,
-                                      s.background,
-                                      s.primary,
+                                      const Color(0xFFDC2626),
+                                      const Color(0xFFFACC15),
                                     ),
                                     child: const SizedBox.expand(),
                                   ),
@@ -1156,19 +1209,11 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
                               ),
                             ),
                             Positioned(
-                              top: -18,
+                              right: -12,
                               child: IgnorePointer(
-                                child: Icon(
-                                  Icons.arrow_drop_down_rounded,
-                                  color: const Color(0xFFFACC15),
-                                  size: 56,
-                                  shadows: [
-                                    Shadow(
-                                      color: Colors.black.withValues(alpha: 0.7),
-                                      blurRadius: 8,
-                                      offset: const Offset(0, 3),
-                                    ),
-                                  ],
+                                child: CustomPaint(
+                                  size: const Size(44, 34),
+                                  painter: _PointerPainter(),
                                 ),
                               ),
                             ),
@@ -1329,6 +1374,52 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
   }
 }
 
+class _PointerPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+
+    // 1. Petit support rouge fixé à droite de la couronne
+    final tabRect = RRect.fromRectAndCorners(
+      Rect.fromLTWH(w * 0.56, h * 0.08, w * 0.44, h * 0.84),
+      topRight: const Radius.circular(3),
+      bottomRight: const Radius.circular(3),
+    );
+    canvas.drawRRect(
+      tabRect,
+      Paint()..color = const Color(0xFFDC2626),
+    );
+    canvas.drawRRect(
+      tabRect,
+      Paint()
+        ..color = const Color(0xFF991B1B)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2,
+    );
+
+    // 2. Aiguille blanche très fine pointant vers la gauche
+    final needlePath = Path()
+      ..moveTo(0, h / 2)
+      ..lineTo(w * 0.92, h * 0.34)
+      ..lineTo(w * 0.92, h * 0.66)
+      ..close();
+
+    canvas.drawShadow(needlePath, Colors.black.withValues(alpha: 0.45), 3, false);
+    canvas.drawPath(needlePath, Paint()..color = Colors.white);
+
+    // 3. Petit pivot noir à la base de l'aiguille
+    canvas.drawCircle(
+      Offset(w * 0.80, h / 2),
+      2.6,
+      Paint()..color = const Color(0xFF1F2937),
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
 class _WheelPainter extends CustomPainter {
   final List<_WheelSlice> slices;
   final Color centerColor;
@@ -1340,55 +1431,168 @@ class _WheelPainter extends CustomPainter {
     if (slices.isEmpty) return;
 
     final center = Offset(size.width / 2, size.height / 2);
-    final radius = size.width / 2 - 4;
-    final rect = Rect.fromCircle(center: center, radius: radius);
+    final outerRadius = size.width / 2 - 2;
+    final rimThickness = outerRadius * 0.085;
+    final wheelRadius = outerRadius - rimThickness;
+    final rect = Rect.fromCircle(center: center, radius: wheelRadius);
     final sliceAngle = (2 * math.pi) / slices.length;
 
+    // 1. Couronne extérieure rouge
+    canvas.drawCircle(
+      center,
+      outerRadius,
+      Paint()..color = const Color(0xFFDC2626),
+    );
+    canvas.drawCircle(
+      center,
+      outerRadius,
+      Paint()
+        ..color = const Color(0xFF991B1B)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3,
+    );
+
+    // 2. Ampoules blanches sur la couronne
+    final bulbCount = math.max(12, slices.length);
+    final bulbRadius = outerRadius - rimThickness / 2;
+    for (int i = 0; i < bulbCount; i++) {
+      final angle = i * ((2 * math.pi) / bulbCount);
+      final bx = center.dx + math.cos(angle) * bulbRadius;
+      final by = center.dy + math.sin(angle) * bulbRadius;
+      canvas.drawCircle(
+        Offset(bx, by),
+        rimThickness * 0.28,
+        Paint()..color = Colors.white.withValues(alpha: 0.92),
+      );
+    }
+
+    // 3. Cases colorées + emoji + indice
     final double fontSize = slices.length > 20
-        ? 8.5
+        ? 7.5
         : slices.length > 12
-            ? 9.5
-            : 11.0;
+            ? 8.8
+            : 10.5;
+    final double badgeRadius = slices.length > 20
+        ? wheelRadius * 0.095
+        : wheelRadius * 0.12;
 
     for (int i = 0; i < slices.length; i++) {
       final startAngle = i * sliceAngle;
-      final paint = Paint()
-        ..color = slices[i].color
-        ..style = PaintingStyle.fill;
-      canvas.drawArc(rect, startAngle, sliceAngle, true, paint);
+      final midAngle = startAngle + sliceAngle / 2;
+      final slice = slices[i];
 
-      final border = Paint()
-        ..color = Colors.black.withValues(alpha: 0.35)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2;
-      canvas.drawArc(rect, startAngle, sliceAngle, true, border);
+      // Tranche
+      canvas.drawArc(
+        rect,
+        startAngle,
+        sliceAngle,
+        true,
+        Paint()
+          ..color = slice.color
+          ..style = PaintingStyle.fill,
+      );
+
+      // Séparation fine
+      canvas.drawArc(
+        rect,
+        startAngle,
+        sliceAngle,
+        true,
+        Paint()
+          ..color = Colors.black.withValues(alpha: 0.18)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.5,
+      );
 
       canvas.save();
       canvas.translate(center.dx, center.dy);
-      canvas.rotate(startAngle + sliceAngle / 2);
-      final tp = TextPainter(
+      canvas.rotate(midAngle);
+
+      // Pastille + Emoji vers le bord extérieur
+      final emojiX = wheelRadius * 0.80;
+      canvas.drawCircle(
+        Offset(emojiX, 0),
+        badgeRadius,
+        Paint()..color = Colors.white.withValues(alpha: 0.26),
+      );
+      final emojiTp = TextPainter(
         text: TextSpan(
-          text: slices.length > 22 ? '${i + 1}' : slices[i].label,
+          text: slice.displayEmoji,
+          style: TextStyle(fontSize: badgeRadius * 1.18),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      emojiTp.paint(
+        canvas,
+        Offset(emojiX - emojiTp.width / 2, -emojiTp.height / 2),
+      );
+
+      // Indice texte court du centre vers la pastille
+      final textTp = TextPainter(
+        text: TextSpan(
+          text: slice.shortHint,
           style: TextStyle(
             color: Colors.white,
             fontSize: fontSize,
             fontWeight: FontWeight.w900,
+            shadows: [
+              Shadow(
+                color: Colors.black.withValues(alpha: 0.45),
+                blurRadius: 3,
+              ),
+            ],
           ),
         ),
         textDirection: TextDirection.ltr,
-      )..layout(maxWidth: radius * 0.62);
-      tp.paint(canvas, Offset(radius * 0.32, -tp.height / 2));
+        maxLines: 1,
+      )..layout(maxWidth: wheelRadius * 0.42);
+
+      textTp.paint(
+        canvas,
+        Offset(wheelRadius * 0.25, -textTp.height / 2),
+      );
+
       canvas.restore();
     }
 
-    canvas.drawCircle(center, 22, Paint()..color = centerColor);
+    // 4. Bouton central rouge + étoile
+    final centerR = wheelRadius * 0.20;
     canvas.drawCircle(
       center,
-      22,
+      centerR,
+      Paint()..color = const Color(0xFFDC2626),
+    );
+    canvas.drawCircle(
+      center,
+      centerR,
       Paint()
-        ..color = borderColor
+        ..color = const Color(0xFF991B1B)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 3,
+    );
+    canvas.drawCircle(
+      center,
+      centerR * 0.78,
+      Paint()
+        ..color = Colors.white.withValues(alpha: 0.16)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5,
+    );
+
+    final starTp = TextPainter(
+      text: TextSpan(
+        text: '★',
+        style: TextStyle(
+          color: const Color(0xFFFEE2E2),
+          fontSize: centerR * 1.15,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    starTp.paint(
+      canvas,
+      Offset(center.dx - starTp.width / 2, center.dy - starTp.height / 2),
     );
   }
 

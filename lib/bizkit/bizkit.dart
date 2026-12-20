@@ -2,14 +2,12 @@ import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../fiesta_mix/fiesta_mix_manager.dart';
 import '../season_theme.dart';
 import '../game_end_screen.dart';
 import '../player_avatar.dart';
 import '../select_players_screen.dart';
 
-// ==========================================
-// 0. UTILITAIRES PARTAGÉS (JOUEURS)
-// ==========================================
 class _BizkitSavedPlayers {
   static const String _key = 'fiesta_saved_players';
 
@@ -19,9 +17,6 @@ class _BizkitSavedPlayers {
   }
 }
 
-// ==========================================
-// 1. CONFIGURATION INITIALE (CENTRALISÉE)
-// ==========================================
 class BizkitSetupScreen extends StatelessWidget {
   const BizkitSetupScreen({super.key});
 
@@ -48,13 +43,10 @@ class BizkitSetupScreen extends StatelessWidget {
   }
 }
 
-// ==========================================
-// 2. LE MOTEUR DU JEU BIZKIT (DESIGN 3D)
-// ==========================================
 class BizkitGameBoard extends StatefulWidget {
   final List<String> initialPlayers;
   final SeasonConfig? season;
-  final int? maxRolls; // null = Illimité
+  final int? maxRolls;
 
   const BizkitGameBoard({
     super.key,
@@ -99,6 +91,12 @@ class _BizkitGameBoardState extends State<BizkitGameBoard> {
   }
 
   void _finishGame() {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      mix.recordCurrentGameSips(Map.from(_sipsTracker));
+      mix.finishCurrentGame(context);
+      return;
+    }
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
@@ -705,7 +703,19 @@ class _BizkitGameBoardState extends State<BizkitGameBoard> {
   }
 
   void _analyzeDice() {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive &&
+        mix.mode == FiestaMixMode.fiveMinutes &&
+        mix.gameEndTime != null &&
+        DateTime.now().isAfter(mix.gameEndTime!)) {
+      mix.recordCurrentGameSips(Map.from(_sipsTracker));
+      mix.finishCurrentGame(context);
+      return;
+    }
+
     _rollsPlayed++;
+    final bool isGameOver =
+        (widget.maxRolls != null && _rollsPlayed >= widget.maxRolls!);
     final String currentPlayer = _players[_currentPlayerIndex];
     final int sum = _die1 + _die2;
     bool shouldReplay = false;
@@ -725,12 +735,20 @@ class _BizkitGameBoardState extends State<BizkitGameBoard> {
       _actionMessage = "📜 DOUBLE 6 !";
       _subMessage = "$currentPlayer invente une règle et rejoue !";
       shouldReplay = true;
-      WidgetsBinding.instance.addPostFrameCallback((_) => _showInventRuleDialog());
+      if (!isGameOver) {
+        WidgetsBinding.instance.addPostFrameCallback(
+          (_) => _showInventRuleDialog(),
+        );
+      }
     } else if (_die1 == _die2) {
       _actionMessage = "🔥 DOUBLE $_die1 !";
       _subMessage = "$currentPlayer distribue $_die1 gorgée(s) et rejoue !";
       shouldReplay = true;
-      WidgetsBinding.instance.addPostFrameCallback((_) => _showDoubleDistributionDialog(_die1));
+      if (!isGameOver) {
+        WidgetsBinding.instance.addPostFrameCallback(
+          (_) => _showDoubleDistributionDialog(_die1),
+        );
+      }
     } else if (sum == 7) {
       _actionMessage = "🍻 BIZKIT !";
       _subMessage = "Le dernier à dire 'Bizkit' boit 1 gorgée !";
@@ -764,7 +782,17 @@ class _BizkitGameBoardState extends State<BizkitGameBoard> {
       _sipsTracker[_bizkitmanPlayer!] = (_sipsTracker[_bizkitmanPlayer!] ?? 0) + threesCount;
     }
 
-    if (widget.maxRolls != null && _rollsPlayed >= widget.maxRolls!) {
+    if (mix.isActive && mix.mode == FiestaMixMode.oneRoundPerPlayer && !shouldReplay) {
+      mix.registerTurn(context);
+      if (!mounted || mix.currentTurn >= mix.players.length) {
+        if (mix.isActive && !mix.isCompleted) {
+          mix.recordCurrentGameSips(Map.from(_sipsTracker));
+        }
+        return;
+      }
+    }
+
+    if (isGameOver) {
       _finishGame();
       return;
     }
@@ -869,8 +897,6 @@ class _BizkitGameBoardState extends State<BizkitGameBoard> {
                       ),
                     ],
                   ),
-
-                  // AVATAR + PRÉNOM EN GROS EN HAUT
                   Padding(
                     padding: const EdgeInsets.only(top: 10, bottom: 4),
                     child: Row(
@@ -902,8 +928,6 @@ class _BizkitGameBoardState extends State<BizkitGameBoard> {
                       ],
                     ),
                   ),
-
-                  // ZONE CENTRALE DES DÉS
                   Expanded(
                     child: LayoutBuilder(
                       builder: (context, constraints) {
@@ -946,8 +970,6 @@ class _BizkitGameBoardState extends State<BizkitGameBoard> {
                       },
                     ),
                   ),
-
-                  // RÉSULTAT EN GROS DIRECTEMENT SUR LE FOND (SANS CARTE)
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                     child: Column(
@@ -1082,9 +1104,6 @@ class ClassicDicePainter extends CustomPainter {
       oldDelegate.value != value;
 }
 
-// ==========================================
-// BOUTON 3D STYLE FIESTABOX
-// ==========================================
 class _BizkitButton3D extends StatefulWidget {
   final String label;
   final Color color;

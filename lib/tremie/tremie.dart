@@ -6,6 +6,7 @@ import '../season_theme.dart';
 import '../game_end_screen.dart';
 import '../player_avatar.dart';
 import '../select_players_screen.dart';
+import '../fiesta_mix/fiesta_mix_manager.dart';
 
 // ==========================================
 // 0. UTILITAIRES PARTAGÉS (JOUEURS)
@@ -99,6 +100,12 @@ class _TremieGameBoardState extends State<TremieGameBoard> {
   }
 
   void _finishGame() {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      mix.recordCurrentGameSips(Map.from(_sipsTracker));
+      mix.finishCurrentGame(context);
+      return;
+    }
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
@@ -531,6 +538,8 @@ class _TremieGameBoardState extends State<TremieGameBoard> {
 
   void _analyzeDice() {
     _rollsPlayed++;
+    final bool isGameOver =
+        (widget.maxRolls != null && _rollsPlayed >= widget.maxRolls!);
     final String currentPlayer = _players[_currentPlayerIndex];
     bool shouldReplay = false;
     bool newTremieHit = false;
@@ -539,7 +548,11 @@ class _TremieGameBoardState extends State<TremieGameBoard> {
       _actionMessage = "🔥 DOUBLE $_die1 !";
       _subMessage = "$currentPlayer distribue $_die1 gorgée(s) et rejoue !";
       shouldReplay = true;
-      WidgetsBinding.instance.addPostFrameCallback((_) => _showDoubleDistributionDialog(_die1));
+      if (!isGameOver) {
+        WidgetsBinding.instance.addPostFrameCallback(
+          (_) => _showDoubleDistributionDialog(_die1),
+        );
+      }
     } else if ((_die1 == 1 && _die2 == 2) || (_die1 == 2 && _die2 == 1)) {
       newTremieHit = true;
       if (_tremiePlayer == null) {
@@ -579,7 +592,29 @@ class _TremieGameBoardState extends State<TremieGameBoard> {
       _subMessage = "Passez les dés au joueur suivant.";
     }
 
-    if (widget.maxRolls != null && _rollsPlayed >= widget.maxRolls!) {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive &&
+        mix.mode == FiestaMixMode.fiveMinutes &&
+        mix.gameEndTime != null &&
+        DateTime.now().isAfter(mix.gameEndTime!)) {
+      mix.recordCurrentGameSips(Map.from(_sipsTracker));
+      mix.finishCurrentGame(context);
+      return;
+    }
+
+    if (mix.isActive &&
+        mix.mode == FiestaMixMode.oneRoundPerPlayer &&
+        !shouldReplay) {
+      mix.registerTurn(context);
+      if (!mounted || mix.currentTurn >= mix.players.length) {
+        if (mix.isActive && !mix.isCompleted) {
+          mix.recordCurrentGameSips(Map.from(_sipsTracker));
+        }
+        return;
+      }
+    }
+
+    if (isGameOver) {
       _finishGame();
       return;
     }

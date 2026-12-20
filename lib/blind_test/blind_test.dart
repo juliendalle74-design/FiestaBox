@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../fiesta_feedback.dart';
+import '../fiesta_mix/fiesta_mix_manager.dart';
 import '../game_end_screen.dart';
 import '../player_avatar.dart';
 import '../season_theme.dart';
@@ -52,7 +53,6 @@ class BlindTestScreen extends StatefulWidget {
 }
 
 class _BlindTestScreenState extends State<BlindTestScreen> {
-  static const int _maxListenSeconds = 10;
   static const int _maxConsecutiveSkips = 10;
   static const String _vercelApiUrl = 'https://fiesta-box.vercel.app/api/preview';
   static const String _playersKey = 'fiesta_saved_players';
@@ -68,14 +68,14 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
     'assets/data/blind_test/series.json',
   ];
 
-  static const List _difficultyOptions = [
-    {'id': 'Tout', 'color': Color(0xFF38BDF8)},
-    {'id': 'Facile', 'color': Color(0xFF10B981)},
-    {'id': 'Moyen', 'color': Color(0xFFF59E0B)},
-    {'id': 'Difficile', 'color': Color(0xFFFF2A75)},
+  static const List<Map<String, dynamic>> _difficultyOptions = [
+    {'id': 'Tout', 'color': Color(0xFF38BDF8), 'sec': 'Auto'},
+    {'id': 'Facile', 'color': Color(0xFF10B981), 'sec': '20s'},
+    {'id': 'Moyen', 'color': Color(0xFFF59E0B), 'sec': '15s'},
+    {'id': 'Difficile', 'color': Color(0xFFFF2A75), 'sec': '10s'},
   ];
 
-  static const List _themeOptions = [
+  static const List<Map<String, dynamic>> _themeOptions = [
     {'id': 'Tout', 'title': 'Mélange total', 'icon': '🎲', 'desc': 'Tous les thèmes mélangés'},
     {'id': 'Musique', 'title': 'Musique', 'icon': '🎵', 'desc': 'Hits FR, rap, pop, funk, années 80...'},
     {'id': 'Séries', 'title': 'Séries & Animés', 'icon': '📺', 'desc': 'Génériques cultes de séries'},
@@ -94,23 +94,21 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
   bool _loadingCatalog = true;
   String? _catalogError;
 
-  // --- MODE & JOUEURS ---
-  bool _isTeamMode = true; // true = Équipes (A/B), false = Individuel
+  bool _isTeamMode = true;
   final List<String> _players = [];
   final Map<String, int> _playerScores = {};
   final Map<String, int> _playerSips = {};
 
   bool _gameStarted = false;
   final Set<String> _selectedThemes = {'Tout'};
-  final Set<String> _selectedLabels = {}; // vide = tous les styles de musique
+  final Set<String> _selectedLabels = {};
   String _selectedDifficulty = 'Tout';
   int _selectedTrackLimit = 50;
 
-  // Pool complet mélangé + compteurs réels d'extraits valides
   List<_BlindTrack> _pool = [];
   int _poolIndex = 0;
-  int _playedCount = 0; // nombre d'extraits valides déjà joués (1-indexed à l'affichage)
-  int _targetCount = 50; // objectif (50, 100, 150 ou taille du filtre)
+  int _playedCount = 0;
+  int _targetCount = 50;
   int _consecutiveSkips = 0;
 
   int _scoreA = 0;
@@ -129,7 +127,24 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
   _BlindTrack? _currentTrack;
   String? _currentPreviewUrl;
   Timer? _listenTimer;
-  int _secondsLeft = _maxListenSeconds;
+  int _secondsLeft = 15;
+
+  int _listenDurationFor(_BlindTrack? track) {
+    final diff = _selectedDifficulty != 'Tout'
+        ? _selectedDifficulty
+        : (track?.difficulty ?? 'Moyen');
+    switch (diff) {
+      case 'Facile':
+        return 20;
+      case 'Difficile':
+        return 10;
+      case 'Moyen':
+      default:
+        return 15;
+    }
+  }
+
+  int get _currentMaxSeconds => _listenDurationFor(_currentTrack);
 
   @override
   void initState() {
@@ -191,7 +206,7 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
 
   Future<void> _loadJsonCatalog() async {
     try {
-      final List<_BlindTrack> parsed = [];
+      final List <_BlindTrack> parsed = [];
       for (final path in _catalogFiles) {
         final raw = await rootBundle.loadString(path);
         final list = jsonDecode(raw) as List<dynamic>;
@@ -274,7 +289,6 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
     return null;
   }
 
-  /// Liste dynamique des sous-genres ("label") présents dans musique.json
   List<String> get _availableMusicLabels {
     final labels = _allTracks
         .where((t) => t.theme == 'Musique')
@@ -295,7 +309,6 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
         _selectedThemes.contains('Tout') || _selectedThemes.contains(t.theme);
     if (!matchTheme) return false;
 
-    // Si des sous-genres sont cochés et que le morceau vient de Musique
     if (_selectedLabels.isNotEmpty && t.theme == 'Musique') {
       return _selectedLabels.contains(t.label.trim());
     }
@@ -376,7 +389,6 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
     _listenTimer = null;
   }
 
-  /// Passe silencieusement au titre suivant sans augmenter `_playedCount`
   Future<void> _silentSkipToNext() async {
     _consecutiveSkips++;
     if (_consecutiveSkips >= _maxConsecutiveSkips) {
@@ -415,7 +427,7 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
       _revealed = false;
       _roundAnswered = false;
       _roundVerdict = null;
-      _secondsLeft = _maxListenSeconds;
+      _secondsLeft = _listenDurationFor(track);
       _error = null;
       _currentTrack = track;
       _currentPreviewUrl = null;
@@ -448,7 +460,7 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
       FiestaFeedback.vibrateLight();
       if (!_hasStartedPlaying || _secondsLeft == 0) {
         if (_secondsLeft == 0) {
-          setState(() => _secondsLeft = _maxListenSeconds);
+          setState(() => _secondsLeft = _currentMaxSeconds);
         }
         final isM4a = _currentPreviewUrl!.toLowerCase().contains('.m4a');
         await _player.play(
@@ -771,6 +783,26 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
 
   void _nextTrack() {
     FiestaFeedback.vibrateLight();
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive &&
+        mix.mode == FiestaMixMode.fiveMinutes &&
+        mix.gameEndTime != null &&
+        DateTime.now().isAfter(mix.gameEndTime!)) {
+      _stopTimer();
+      _player.stop();
+      mix.finishCurrentGame(context);
+      return;
+    }
+
+    if (mix.isActive && mix.mode == FiestaMixMode.oneRoundPerPlayer) {
+      mix.registerTurn(context);
+      if (!mounted || mix.currentTurn >= mix.players.length) {
+        _stopTimer();
+        _player.stop();
+        return;
+      }
+    }
+
     _playedCount++;
     _poolIndex++;
     if (_playedCount >= _targetCount || _poolIndex >= _pool.length) {
@@ -887,7 +919,6 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // SÉLECTEUR MODE ÉQUIPES / INDIVIDUEL
           const Text(
             'Mode de jeu',
             style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900),
@@ -922,7 +953,6 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
               ),
             ],
           ),
-
           if (!_isTeamMode) ...[
             const SizedBox(height: 12),
             SizedBox(
@@ -945,7 +975,6 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
               ),
             ),
           ],
-
           const SizedBox(height: 14),
           const Text(
             'Nombre d’extraits',
@@ -990,7 +1019,6 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
               );
             }).toList(),
           ),
-
           const SizedBox(height: 14),
           const Text(
             'Difficulté des musiques',
@@ -1000,6 +1028,7 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
           Row(
             children: _difficultyOptions.map((diff) {
               final id = diff['id'] as String;
+              final sec = diff['sec'] as String;
               final color = diff['color'] as Color;
               final selected = _selectedDifficulty == id;
               return Expanded(
@@ -1011,7 +1040,7 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                       setState(() => _selectedDifficulty = id);
                     },
                     child: Container(
-                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      padding: const EdgeInsets.symmetric(vertical: 8),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: selected
@@ -1023,13 +1052,27 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                           width: selected ? 2 : 1,
                         ),
                       ),
-                      child: Text(
-                        id,
-                        style: TextStyle(
-                          color: selected ? Colors.white : Colors.white70,
-                          fontWeight: FontWeight.w800,
-                          fontSize: 12.5,
-                        ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            id,
+                            style: TextStyle(
+                              color: selected ? Colors.white : Colors.white70,
+                              fontWeight: FontWeight.w800,
+                              fontSize: 12.5,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            sec,
+                            style: TextStyle(
+                              color: selected ? color : Colors.white38,
+                              fontWeight: FontWeight.w900,
+                              fontSize: 10.5,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
@@ -1129,7 +1172,6 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                             ),
                           ),
                         ),
-                        // Sous-genres dynamiques pour "Musique" (Rap, Pop, Funk, Années 80...)
                         if (id == 'Musique' && showMusicLabels) ...[
                           const SizedBox(height: 8),
                           Padding(
@@ -1213,6 +1255,7 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
     const teamBColor = Color(0xFFF59E0B);
     final current = _currentTrack ?? _pool[_poolIndex];
     final isLastTrack = _playedCount + 1 >= _targetCount;
+    final listenDuration = _currentMaxSeconds;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 6, 20, 18),
@@ -1379,11 +1422,11 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                             ],
                           ),
                         )
-                      : const Text(
-                          '10 secondes d’écoute.\nQui a trouvé le titre ou l’artiste ?',
-                          key: ValueKey('hid'),
+                      : Text(
+                          '$listenDuration secondes d’écoute.\nQui a trouvé le titre ou l’artiste ?',
+                          key: const ValueKey('hid'),
                           textAlign: TextAlign.center,
-                          style: TextStyle(
+                          style: const TextStyle(
                             color: Colors.white70,
                             fontSize: 14,
                             height: 1.4,

@@ -1,19 +1,27 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
+import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../fiesta_feedback.dart';
+import '../fiesta_mix/fiesta_mix_manager.dart';
+import '../fiesta_mix/fiesta_mix_screen.dart';
 import '../game_end_screen.dart';
 import '../player_avatar.dart';
 import '../season_theme.dart';
 import '../select_players_screen.dart';
 
-// ==========================================
-// 0. UTILITAIRES PARTAGÉS (JOUEURS & THÈME)
-// ==========================================
 class _NoblpSavedPlayers {
   static const String _key = 'fiesta_saved_players';
+
+  static Future<List<String>> load() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getStringList(_key) ?? const [];
+  }
 
   static Future<void> save(List<String> players) async {
     final prefs = await SharedPreferences.getInstance();
@@ -34,75 +42,469 @@ Future<SeasonConfig> _loadCurrentSeason() async {
   return SeasonManager.getCurrentSeason();
 }
 
-// ==========================================
-// 1. MODÈLE DE CARTE PAROLES
-// ==========================================
 class _LyricCard {
   final String artist;
   final String title;
+  final String query;
+  final String category;
   final String start;
   final String missing;
+  final int stopAtMs;
   final int sips;
 
   const _LyricCard({
     required this.artist,
     required this.title,
+    required this.query,
+    required this.category,
     required this.start,
     required this.missing,
+    required this.stopAtMs,
     this.sips = 2,
   });
 
   factory _LyricCard.fromJson(Map<String, dynamic> json) {
+    final artist = (json['artist'] as String?) ?? '';
+    final title = (json['title'] as String?) ?? '';
+    final rawCat = (json['category'] as String?)?.trim();
     return _LyricCard(
-      artist: (json['artist'] as String?) ?? '',
-      title: (json['title'] as String?) ?? '',
+      artist: artist,
+      title: title,
+      query: (json['query'] as String?) ?? '$artist $title',
+      category: (rawCat != null && rawCat.isNotEmpty) ? rawCat : 'Variété FR',
       start: (json['start'] as String?) ?? '',
       missing: (json['missing'] as String?) ?? '',
+      stopAtMs: (json['stopAtMs'] as int?) ?? 0,
       sips: (json['sips'] as int?) ?? 2,
     );
   }
 }
 
-// ==========================================
-// 2. ÉCRAN DE CONFIGURATION (CENTRALISÉ)
-// ==========================================
-class ParolesScreen extends StatelessWidget {
+class ParolesScreen extends StatefulWidget {
   const ParolesScreen({super.key});
 
   @override
+  State<ParolesScreen> createState() => _ParolesScreenState();
+}
+
+class _ParolesScreenState extends State<ParolesScreen> {
+  SeasonConfig _season = SeasonManager.getCurrentSeason();
+  List<_LyricCard> _catalog = [];
+  bool _loadingCatalog = true;
+  String? _catalogError;
+
+  bool _isTeamMode = false;
+  List<String> _players = [];
+  int? _selectedLimit = 30;
+  String _selectedCategory = 'Tout';
+
+  @override
+  void initState() {
+    super.initState();
+    _initSetup();
+  }
+
+  Future<void> _initSetup() async {
+    await PlayerAvatarService.loadAll();
+    final season = await _loadCurrentSeason();
+    final savedPlayers = await _NoblpSavedPlayers.load();
+
+    try {
+      final raw = await rootBundle.loadString('assets/data/noblp.json');
+      final list = jsonDecode(raw) as List<dynamic>;
+      final parsed = list
+          .map((e) => _LyricCard.fromJson(e as Map<String, dynamic>))
+          .where((c) => c.title.isNotEmpty)
+          .toList();
+
+      if (!mounted) return;
+      setState(() {
+        _season = season;
+        _players = List.from(savedPlayers);
+        _catalog = parsed;
+        _loadingCatalog = false;
+        if (parsed.isEmpty) {
+          _catalogError = 'Aucune chanson trouvée dans assets/data/noblp.json';
+        }
+      });
+    } catch (e) {
+      debugPrint('NOBLP SETUP ERROR: $e');
+      if (!mounted) return;
+      setState(() {
+        _season = season;
+        _players = List.from(savedPlayers);
+        _loadingCatalog = false;
+        _catalogError = 'Fichier assets/data/noblp.json introuvable ou invalide.';
+      });
+    }
+  }
+
+  List<String> get _categoryOptions {
+    final counts = <String, int>{};
+    for (final c in _catalog) {
+      final cat = c.category.trim();
+      if (cat.isNotEmpty) {
+        counts[cat] = (counts[cat] ?? 0) + 1;
+      }
+    }
+    final sorted = counts.entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
+    return ['Tout', ...sorted.map((e) => e.key)];
+  }
+
+  int _countForCategory(String category) {
+    if (category == 'Tout') return _catalog.length;
+    return _catalog.where((c) => c.category.trim() == category).length;
+  }
+
+  String _categoryIcon(String category) {
+    final lower = category.toLowerCase();
+    if (lower.contains('rap')) return '🎤';
+    if (lower.contains('pop')) return '✨';
+    if (lower.contains('rock')) return '🎸';
+    if (lower.contains('électro') || lower.contains('electro')) return '⚡';
+    return '🎶';
+  }
+
+  void _openPlayerPicker() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => SelectPlayersScreen(
+          title: '🎤 Joueurs Paroles',
+          startButtonLabel: 'VALIDER LES JOUEURS ✅',
+          onStart: (players, _) {
+            setState(() => _players = List.from(players));
+            Navigator.pop(context);
+          },
+        ),
+      ),
+    );
+  }
+
+  void _launchBoard() {
+    if (_catalog.isEmpty) return;
+
+    final participants = _isTeamMode
+        ? const ['Équipe A', 'Équipe B']
+        : (_players.length >= 2 ? _players : const ['Joueur 1', 'Joueur 2']);
+
+    if (!_isTeamMode && _players.length < 2) {
+      _openPlayerPicker();
+      return;
+    }
+
+    FiestaFeedback.vibrateMedium();
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ParolesGameBoard(
+          initialPlayers: participants,
+          maxRounds: _selectedLimit,
+          isTeamMode: _isTeamMode,
+          categoryFilter: _selectedCategory == 'Tout' ? null : _selectedCategory,
+        ),
+      ),
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return SelectPlayersScreen(
-      title: '🎤 N’oubliez pas les paroles',
-      startButtonLabel: 'COMMENCER LA SOIRÉE 🎤',
-      limitLabel: 'LIMITE DE CHANSONS',
-      limitOptions: const [20, 40, 60, null],
-      initialLimit: 30,
-      onStart: (players, limit) {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (_) => ParolesGameBoard(
-              initialPlayers: players,
-              maxRounds: limit,
+    final s = _season;
+    const limits = <int?>[20, 40, 60, null];
+
+    return Scaffold(
+      backgroundColor: s.background,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        title: const Text(
+          '🎤 N’oubliez pas les paroles',
+          style: TextStyle(fontWeight: FontWeight.w900),
+        ),
+      ),
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: Image.asset(
+              s.backgroundAsset,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
             ),
           ),
-        );
-      },
+          Positioned.fill(
+            child: Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    s.background.withValues(alpha: 0.72),
+                    s.backgroundBottom.withValues(alpha: 0.94),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          SafeArea(
+            child: _loadingCatalog
+                ? Center(child: CircularProgressIndicator(color: s.primary))
+                : _catalogError != null
+                    ? Center(
+                        child: Padding(
+                          padding: const EdgeInsets.all(24),
+                          child: Text(
+                            _catalogError!,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(color: Colors.white, fontSize: 16),
+                          ),
+                        ),
+                      )
+                    : Padding(
+                        padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text(
+                              'Mode de jeu',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: _SetupChoiceCard(
+                                    label: '🙋 Individuel',
+                                    selected: !_isTeamMode,
+                                    color: s.primary,
+                                    surface: s.surface,
+                                    onTap: () {
+                                      FiestaFeedback.vibrateLight();
+                                      setState(() => _isTeamMode = false);
+                                    },
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: _SetupChoiceCard(
+                                    label: '👥 Équipes (A / B)',
+                                    selected: _isTeamMode,
+                                    color: s.primary,
+                                    surface: s.surface,
+                                    onTap: () {
+                                      FiestaFeedback.vibrateLight();
+                                      setState(() => _isTeamMode = true);
+                                    },
+                                  ),
+                                ),
+                              ],
+                            ),
+                            if (!_isTeamMode) ...[
+                              const SizedBox(height: 12),
+                              SizedBox(
+                                width: double.infinity,
+                                child: OutlinedButton.icon(
+                                  style: OutlinedButton.styleFrom(
+                                    foregroundColor: Colors.white,
+                                    side: BorderSide(color: s.primary.withValues(alpha: 0.7)),
+                                    padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
+                                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                                  ),
+                                  onPressed: _openPlayerPicker,
+                                  icon: Icon(Icons.group_rounded, color: s.primary),
+                                  label: Text(
+                                    _players.length < 2
+                                        ? 'Sélectionner les joueurs (min. 2)'
+                                        : 'Joueurs sélectionnés (${_players.length})',
+                                    style: const TextStyle(fontWeight: FontWeight.w800),
+                                  ),
+                                ),
+                              ),
+                            ],
+                            const SizedBox(height: 14),
+                            const Text(
+                              'Limite de chansons',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Row(
+                              children: limits.map((limit) {
+                                final selected = _selectedLimit == limit;
+                                final text = limit == null ? 'Tout (∞)' : '$limit titres';
+                                return Expanded(
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(horizontal: 3),
+                                    child: GestureDetector(
+                                      onTap: () {
+                                        FiestaFeedback.vibrateLight();
+                                        setState(() => _selectedLimit = limit);
+                                      },
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(vertical: 10),
+                                        alignment: Alignment.center,
+                                        decoration: BoxDecoration(
+                                          color: selected
+                                              ? s.primary.withValues(alpha: 0.28)
+                                              : s.surface.withValues(alpha: 0.82),
+                                          borderRadius: BorderRadius.circular(14),
+                                          border: Border.all(
+                                            color: selected ? s.primary : Colors.white.withValues(alpha: 0.14),
+                                            width: selected ? 2 : 1,
+                                          ),
+                                        ),
+                                        child: Text(
+                                          text,
+                                          style: TextStyle(
+                                            color: selected ? Colors.white : Colors.white70,
+                                            fontWeight: FontWeight.w800,
+                                            fontSize: 12,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              }).toList(),
+                            ),
+                            const SizedBox(height: 16),
+                            Text(
+                              'Catégories (${_catalog.length} chansons)',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Expanded(
+                              child: SingleChildScrollView(
+                                physics: const BouncingScrollPhysics(),
+                                child: Wrap(
+                                  spacing: 8,
+                                  runSpacing: 8,
+                                  children: _categoryOptions.map((category) {
+                                    final isSel = _selectedCategory == category;
+                                    final count = _countForCategory(category);
+                                    final label = category == 'Tout'
+                                        ? '🎲 Mélange total ($count)'
+                                        : '${_categoryIcon(category)} $category ($count)';
+                                    return FilterChip(
+                                      label: Text(label),
+                                      selected: isSel,
+                                      selectedColor: s.primary.withValues(alpha: 0.35),
+                                      checkmarkColor: Colors.white,
+                                      backgroundColor: s.surface.withValues(alpha: 0.82),
+                                      labelStyle: TextStyle(
+                                        color: isSel ? Colors.white : Colors.white70,
+                                        fontWeight: FontWeight.w800,
+                                        fontSize: 12.5,
+                                      ),
+                                      side: BorderSide(
+                                        color: isSel ? s.primary : Colors.white24,
+                                      ),
+                                      onSelected: (_) {
+                                        FiestaFeedback.vibrateLight();
+                                        setState(() => _selectedCategory = category);
+                                      },
+                                    );
+                                  }).toList(),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            SizedBox(
+                              width: double.infinity,
+                              height: 56,
+                              child: ElevatedButton(
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: s.primary,
+                                  foregroundColor: Colors.black,
+                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+                                ),
+                                onPressed: _launchBoard,
+                                child: const Text(
+                                  'COMMENCER LA SOIRÉE 🎤',
+                                  style: TextStyle(
+                                    fontSize: 15.5,
+                                    fontWeight: FontWeight.w900,
+                                    letterSpacing: 0.8,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+          ),
+        ],
+      ),
     );
   }
 }
 
-// ==========================================
-// 3. ÉCRAN PRINCIPAL DU JEU
-// ==========================================
+class _SetupChoiceCard extends StatelessWidget {
+  final String label;
+  final bool selected;
+  final Color color;
+  final Color surface;
+  final VoidCallback onTap;
+
+  const _SetupChoiceCard({
+    required this.label,
+    required this.selected,
+    required this.color,
+    required this.surface,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: selected ? color.withValues(alpha: 0.28) : surface.withValues(alpha: 0.84),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+            color: selected ? color : Colors.white.withValues(alpha: 0.14),
+            width: selected ? 2 : 1,
+          ),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            color: selected ? Colors.white : Colors.white70,
+            fontWeight: FontWeight.w800,
+            fontSize: 13,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class ParolesGameBoard extends StatefulWidget {
   final List<String> initialPlayers;
-  final int? maxRounds; // null = Illimité
+  final int? maxRounds;
+  final bool isTeamMode;
+  final String? categoryFilter;
 
   const ParolesGameBoard({
     super.key,
     required this.initialPlayers,
     this.maxRounds,
+    this.isTeamMode = false,
+    this.categoryFilter,
   });
 
   @override
@@ -110,11 +512,15 @@ class ParolesGameBoard extends StatefulWidget {
 }
 
 class _ParolesGameBoardState extends State<ParolesGameBoard> {
+  static const String _vercelApiUrl = 'https://fiesta-box.vercel.app/api/preview';
+
   final Random _random = Random();
+  final AudioPlayer _player = AudioPlayer();
   SeasonConfig _season = SeasonManager.getCurrentSeason();
 
   late List<String> _players;
   final Map<String, int> _sipsTracker = {};
+  final Map<String, int> _teamScores = {'Équipe A': 0, 'Équipe B': 0};
 
   List<_LyricCard> _queue = [];
   bool _loadingCatalog = true;
@@ -125,14 +531,44 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
   int _index = 0;
   bool _revealed = false;
 
+  String? _currentPreviewUrl;
+  bool _loadingAudio = false;
+  bool _playing = false;
+  bool _hasStartedPlaying = false;
+  Timer? _cutTimer;
+
   @override
   void initState() {
     super.initState();
-    _players = List.from(widget.initialPlayers);
+    _player.setAudioContext(
+      AudioContext(
+        iOS: AudioContextIOS(category: AVAudioSessionCategory.playback),
+        android: const AudioContextAndroid(
+          usageType: AndroidUsageType.media,
+          contentType: AndroidContentType.music,
+          audioFocus: AndroidAudioFocus.gain,
+        ),
+      ),
+    );
+    _players = widget.isTeamMode
+        ? const ['Équipe A', 'Équipe B']
+        : List.from(widget.initialPlayers);
     for (final p in _players) {
       _sipsTracker[p] = 0;
     }
     _init();
+  }
+
+  @override
+  void dispose() {
+    _stopCutTimer();
+    _player.dispose();
+    super.dispose();
+  }
+
+  void _stopCutTimer() {
+    _cutTimer?.cancel();
+    _cutTimer = null;
   }
 
   Future<void> _init() async {
@@ -141,16 +577,30 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
     await _loadJsonCatalog();
     if (!mounted) return;
     setState(() => _season = season);
+    if (_queue.isNotEmpty) {
+      await _prepareAudioForCurrentCard(autoPlay: false);
+    }
   }
 
   Future<void> _loadJsonCatalog() async {
     try {
       final raw = await rootBundle.loadString('assets/data/noblp.json');
       final list = jsonDecode(raw) as List<dynamic>;
-      final parsed = list
+      var parsed = list
           .map((e) => _LyricCard.fromJson(e as Map<String, dynamic>))
-          .toList()
-        ..shuffle(_random);
+          .where((c) => c.title.isNotEmpty)
+          .toList();
+
+      if (widget.categoryFilter != null && widget.categoryFilter!.isNotEmpty) {
+        final filtered = parsed
+            .where((c) => c.category.trim() == widget.categoryFilter!.trim())
+            .toList();
+        if (filtered.isNotEmpty) {
+          parsed = filtered;
+        }
+      }
+
+      parsed.shuffle(_random);
 
       if (!mounted) return;
       setState(() {
@@ -170,12 +620,146 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
     }
   }
 
+  Future<String?> _fetchFreshPreviewUrl(String query) async {
+    final cleanQuery = query.replaceAll('’', "'").replaceAll('‘', "'").trim();
+
+    if (kIsWeb && !_vercelApiUrl.contains('TON-SITE')) {
+      try {
+        final uri = Uri.parse('$_vercelApiUrl?q=${Uri.encodeComponent(cleanQuery)}');
+        final res = await http.get(uri).timeout(const Duration(seconds: 8));
+        if (res.statusCode == 200 && res.body.trimLeft().startsWith('{')) {
+          final data = jsonDecode(res.body) as Map<String, dynamic>;
+          final preview = data['previewUrl'] as String?;
+          if (preview != null && preview.isNotEmpty) return preview;
+        }
+      } catch (e) {
+        debugPrint('NOBLP VERCEL API ERROR: $e');
+      }
+    }
+
+    try {
+      final uri = Uri.parse(
+        'https://api.deezer.com/search?q=${Uri.encodeComponent(cleanQuery)}&limit=1',
+      );
+      final res = await http.get(uri).timeout(const Duration(seconds: 6));
+      if (res.statusCode == 200 && res.body.trimLeft().startsWith('{')) {
+        final data = jsonDecode(res.body) as Map<String, dynamic>;
+        final results = (data['data'] as List<dynamic>?) ?? [];
+        if (results.isNotEmpty) {
+          final preview = (results.first as Map<String, dynamic>)['preview'] as String?;
+          if (preview != null && preview.isNotEmpty) return preview;
+        }
+      }
+    } catch (e) {
+      debugPrint('NOBLP DEEZER FETCH ERROR: $e');
+    }
+
+    try {
+      final itunesUri = Uri.parse(
+        'https://itunes.apple.com/search?term=${Uri.encodeComponent(cleanQuery)}&country=FR&media=music&entity=song&limit=3',
+      );
+      final res = await http.get(itunesUri).timeout(const Duration(seconds: 6));
+      if (res.statusCode == 200 && res.body.trimLeft().startsWith('{')) {
+        final data = jsonDecode(res.body) as Map<String, dynamic>;
+        final results = (data['results'] as List<dynamic>?) ?? [];
+        for (final item in results) {
+          final preview = (item as Map<String, dynamic>)['previewUrl'] as String?;
+          if (preview != null && preview.isNotEmpty) return preview;
+        }
+      }
+    } catch (e) {
+      debugPrint('NOBLP ITUNES FETCH ERROR: $e');
+    }
+
+    return null;
+  }
+
+  Future<void> _prepareAudioForCurrentCard({bool autoPlay = false}) async {
+    _stopCutTimer();
+    await _player.stop();
+    if (!mounted || _queue.isEmpty) return;
+
+    final card = _queue[_index];
+    setState(() {
+      _loadingAudio = true;
+      _playing = false;
+      _hasStartedPlaying = false;
+      _currentPreviewUrl = null;
+    });
+
+    final url = await _fetchFreshPreviewUrl(card.query);
+    if (!mounted) return;
+
+    setState(() {
+      _currentPreviewUrl = url;
+      _loadingAudio = false;
+    });
+
+    if (autoPlay && url != null && !_revealed) {
+      await _togglePlay();
+    }
+  }
+
+  Future<void> _togglePlay() async {
+    if (_queue.isEmpty || _revealed) return;
+    final card = _queue[_index];
+
+    if (_playing) {
+      _stopCutTimer();
+      await _player.pause();
+      if (mounted) setState(() => _playing = false);
+      return;
+    }
+
+    final url = _currentPreviewUrl ?? await _fetchFreshPreviewUrl(card.query);
+    if (url == null || !mounted) return;
+    _currentPreviewUrl = url;
+
+    try {
+      FiestaFeedback.vibrateLight();
+      if (!_hasStartedPlaying) {
+        final isM4a = url.toLowerCase().contains('.m4a');
+        await _player.play(
+          UrlSource(url, mimeType: isM4a ? 'audio/mp4' : 'audio/mpeg'),
+        );
+        _hasStartedPlaying = true;
+      } else {
+        await _player.resume();
+      }
+      if (!mounted) return;
+      setState(() => _playing = true);
+
+      final cutMs = card.stopAtMs > 0 ? card.stopAtMs : 15000;
+      _stopCutTimer();
+      _cutTimer = Timer(Duration(milliseconds: cutMs), () async {
+        await _player.pause();
+        if (!mounted) return;
+        FiestaFeedback.vibrateError();
+        setState(() => _playing = false);
+      });
+    } catch (e) {
+      debugPrint('NOBLP PLAY ERROR: $e');
+      if (mounted) setState(() => _playing = false);
+    }
+  }
+
   void _finishGame() {
+    _stopCutTimer();
+    _player.stop();
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      mix.recordCurrentGameSips(Map.from(_sipsTracker));
+      mix.finishCurrentGame(context);
+      return;
+    }
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
         builder: (context) => GameEndScreen(
-          gameTitle: '🎤 N’oubliez pas les paroles',
+          gameTitle: widget.isTeamMode
+              ? '🎤 Paroles (A: ${_teamScores['Équipe A']} • B: ${_teamScores['Équipe B']})'
+              : '🎤 N’oubliez pas les paroles',
+          gameKey: 'paroles',
           sipsTracker: Map.from(_sipsTracker),
           season: _season,
           onReplay: () {
@@ -185,6 +769,8 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
                 builder: (context) => ParolesGameBoard(
                   initialPlayers: _players,
                   maxRounds: widget.maxRounds,
+                  isTeamMode: widget.isTeamMode,
+                  categoryFilter: widget.categoryFilter,
                 ),
               ),
             );
@@ -194,7 +780,22 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
     );
   }
 
+  Future<void> _confirmStopGame() async {
+    final ok = await confirmDoubleQuit(
+      context,
+      surfaceColor: _season.surface,
+      accentColor: _season.primary,
+      title: 'Arrêter la partie ?',
+      firstMessage: 'Tu vas quitter N’oubliez pas les paroles.',
+    );
+    if (!ok || !mounted) return;
+    _finishGame();
+  }
+
   void _nextTurn({required bool failed}) {
+    _stopCutTimer();
+    _player.stop();
+
     final currentPlayer = _players[_currentPlayerIndex];
     final card = _queue[_index];
 
@@ -205,7 +806,27 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
       FiestaFeedback.vibrateMedium();
     }
 
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive &&
+        mix.mode == FiestaMixMode.fiveMinutes &&
+        mix.gameEndTime != null &&
+        DateTime.now().isAfter(mix.gameEndTime!)) {
+      mix.recordCurrentGameSips(Map.from(_sipsTracker));
+      mix.finishCurrentGame(context);
+      return;
+    }
+
     _roundsPlayed++;
+    if (mix.isActive && mix.mode == FiestaMixMode.oneRoundPerPlayer) {
+      mix.registerTurn(context);
+      if (!mounted || mix.currentTurn >= mix.players.length) {
+        if (mix.isActive && !mix.isCompleted) {
+          mix.recordCurrentGameSips(Map.from(_sipsTracker));
+        }
+        return;
+      }
+    }
+
     if (widget.maxRounds != null && _roundsPlayed >= widget.maxRounds!) {
       _finishGame();
       return;
@@ -213,6 +834,8 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
 
     setState(() {
       _revealed = false;
+      _playing = false;
+      _hasStartedPlaying = false;
       _currentPlayerIndex = (_currentPlayerIndex + 1) % _players.length;
       _index++;
       if (_index >= _queue.length) {
@@ -220,9 +843,13 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
         _index = 0;
       }
     });
+    _prepareAudioForCurrentCard(autoPlay: false);
   }
 
   void _onSuccess() {
+    _stopCutTimer();
+    _player.pause();
+
     final winner = _players[_currentPlayerIndex];
     final card = _queue[_index];
     final int sipsToGive = card.sips;
@@ -446,6 +1073,9 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
                                   distribution.forEach((p, sips) {
                                     _sipsTracker[p] = (_sipsTracker[p] ?? 0) + sips;
                                   });
+                                  if (widget.isTeamMode) {
+                                    _teamScores[winner] = (_teamScores[winner] ?? 0) + 1;
+                                  }
                                 });
                                 Navigator.pop(context);
                                 _nextTurn(failed: false);
@@ -469,9 +1099,16 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
     );
   }
 
-  void _reveal() {
+  Future<void> _reveal() async {
+    _stopCutTimer();
+    await _player.pause();
     FiestaFeedback.vibrateMedium();
-    setState(() => _revealed = true);
+    if (mounted) {
+      setState(() {
+        _playing = false;
+        _revealed = true;
+      });
+    }
   }
 
   void _showLeaderboardDialog() {
@@ -493,6 +1130,7 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
             itemCount: sorted.length,
             itemBuilder: (context, i) {
               final entry = sorted[i];
+              final pts = widget.isTeamMode ? ' • ${_teamScores[entry.key] ?? 0} pt(s)' : '';
               return Container(
                 margin: const EdgeInsets.symmetric(vertical: 4),
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
@@ -513,7 +1151,7 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        '${i + 1}. ${entry.key}',
+                        '${i + 1}. ${entry.key}$pts',
                         style: TextStyle(
                           color: Colors.white,
                           fontWeight: i == 0 ? FontWeight.bold : FontWeight.normal,
@@ -545,6 +1183,7 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
   }
 
   void _showAddPlayerDialog() {
+    if (widget.isTeamMode) return;
     final ctrl = TextEditingController();
     showDialog(
       context: context,
@@ -693,10 +1332,11 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
                   ],
                 ),
               ),
-              IconButton(
-                icon: const Icon(Icons.person_add_alt_1_rounded, color: Color(0xFF10B981)),
-                onPressed: _showAddPlayerDialog,
-              ),
+              if (!widget.isTeamMode)
+                IconButton(
+                  icon: const Icon(Icons.person_add_alt_1_rounded, color: Color(0xFF10B981)),
+                  onPressed: _showAddPlayerDialog,
+                ),
               IconButton(
                 icon: const Icon(Icons.emoji_events_outlined, color: Color(0xFFFFB800)),
                 onPressed: _showLeaderboardDialog,
@@ -704,12 +1344,36 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
               IconButton(
                 icon: const Icon(Icons.stop_circle_outlined, color: Color(0xFFFF2A75)),
                 tooltip: 'Arrêter la partie',
-                onPressed: _finishGame,
+                onPressed: _confirmStopGame,
               ),
             ],
           ),
-
-          // AVATAR + PRÉNOM EN HAUT
+          if (widget.isTeamMode) ...[
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Expanded(
+                  child: _TeamBanner(
+                    label: 'Équipe A',
+                    score: _teamScores['Équipe A'] ?? 0,
+                    sips: _sipsTracker['Équipe A'] ?? 0,
+                    color: primary,
+                    active: currentPlayer == 'Équipe A',
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: _TeamBanner(
+                    label: 'Équipe B',
+                    score: _teamScores['Équipe B'] ?? 0,
+                    sips: _sipsTracker['Équipe B'] ?? 0,
+                    color: const Color(0xFFF59E0B),
+                    active: currentPlayer == 'Équipe B',
+                  ),
+                ),
+              ],
+            ),
+          ],
           Padding(
             padding: const EdgeInsets.only(top: 12, bottom: 8),
             child: Row(
@@ -741,7 +1405,6 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
               ],
             ),
           ),
-
           Expanded(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -763,7 +1426,39 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
                     ),
                   ),
                 ),
-                const SizedBox(height: 32),
+                const SizedBox(height: 16),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    if (_loadingAudio)
+                      SizedBox(
+                        width: 22,
+                        height: 22,
+                        child: CircularProgressIndicator(strokeWidth: 2.5, color: primary),
+                      )
+                    else
+                      OutlinedButton.icon(
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: Colors.white,
+                          side: BorderSide(color: primary.withValues(alpha: 0.75)),
+                          backgroundColor: Colors.black.withValues(alpha: 0.35),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                        ),
+                        onPressed: _currentPreviewUrl == null ? null : _togglePlay,
+                        icon: Icon(
+                          _playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                          color: primary,
+                        ),
+                        label: Text(
+                          _currentPreviewUrl == null
+                              ? 'Extrait indisponible'
+                              : (_playing ? 'Pause' : 'Écouter l’extrait'),
+                          style: const TextStyle(fontWeight: FontWeight.w800),
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 24),
                 Text(
                   '« ${card.start} »',
                   textAlign: TextAlign.center,
@@ -775,7 +1470,7 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
                     shadows: [Shadow(color: Colors.black87, blurRadius: 12)],
                   ),
                 ),
-                const SizedBox(height: 28),
+                const SizedBox(height: 24),
                 AnimatedSwitcher(
                   duration: const Duration(milliseconds: 250),
                   child: _revealed
@@ -820,7 +1515,7 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
                           ),
                         ),
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 20),
                 Text(
                   'Enjeu : ${card.sips} gorgées pour $currentPlayer 🍻',
                   textAlign: TextAlign.center,
@@ -835,7 +1530,6 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
             ),
           ),
           const SizedBox(height: 16),
-
           if (!_revealed)
             SizedBox(
               width: double.infinity,
@@ -893,6 +1587,53 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
                 ),
               ],
             ),
+        ],
+      ),
+    );
+  }
+}
+
+class _TeamBanner extends StatelessWidget {
+  final String label;
+  final int score;
+  final int sips;
+  final Color color;
+  final bool active;
+
+  const _TeamBanner({
+    required this.label,
+    required this.score,
+    required this.sips,
+    required this.color,
+    required this.active,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+      decoration: BoxDecoration(
+        color: active ? color.withValues(alpha: 0.24) : Colors.black.withValues(alpha: 0.35),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: active ? color : Colors.white.withValues(alpha: 0.14),
+          width: active ? 2 : 1,
+        ),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(label, style: TextStyle(color: color, fontWeight: FontWeight.w900, fontSize: 12)),
+              Text('🍺 $sips', style: const TextStyle(color: Color(0xFFFCD34D), fontWeight: FontWeight.w800, fontSize: 11.5)),
+            ],
+          ),
+          Text(
+            '$score pt${score > 1 ? 's' : ''}',
+            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 16),
+          ),
         ],
       ),
     );

@@ -2,14 +2,12 @@ import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../fiesta_mix/fiesta_mix_manager.dart';
 import '../game_end_screen.dart';
 import '../player_avatar.dart';
 import '../season_theme.dart';
 import '../select_players_screen.dart';
 
-// ==========================================
-// 0. UTILITAIRES PARTAGÉS (JOUEURS & THÈME)
-// ==========================================
 class _CercleSavedPlayers {
   static const String _key = 'fiesta_saved_players';
 
@@ -32,14 +30,11 @@ Future<SeasonConfig> _loadCurrentSeason() async {
   return SeasonManager.getCurrentSeason();
 }
 
-// ==========================================
-// 1. MODÈLE DE CARTE
-// ==========================================
 class CercleCard {
   final String suit;
   final String value;
-  final int ring; // 0 = centre (1), 1 = milieu (7), 2 = extérieur (14)
-  final double angle; // angle sur l'anneau (radians)
+  final int ring;
+  final double angle;
   bool isPicked;
 
   CercleCard({
@@ -53,9 +48,6 @@ class CercleCard {
   bool get isRed => suit == '♥️' || suit == '♦️';
 }
 
-// ==========================================
-// 2. CONFIGURATION INITIALE (CENTRALISÉE)
-// ==========================================
 class CercleMauditScreen extends StatelessWidget {
   const CercleMauditScreen({super.key});
 
@@ -77,9 +69,6 @@ class CercleMauditScreen extends StatelessWidget {
   }
 }
 
-// ==========================================
-// 3. PLATEAU PRINCIPAL (1 + 7 + 14 + JETON AVATAR + FILIGRANE TOUR)
-// ==========================================
 class CercleMauditGameBoard extends StatefulWidget {
   final List<String> initialPlayers;
   final SeasonConfig? season;
@@ -96,7 +85,7 @@ class CercleMauditGameBoard extends StatefulWidget {
 
 class _CercleMauditGameBoardState extends State<CercleMauditGameBoard>
     with TickerProviderStateMixin {
-  static const int _circleCount = 22; // 1 + 7 + 14
+  static const int _circleCount = 22;
   static const double _cardW = 38;
   static const double _cardH = 54;
   static const double _tokenSize = 40;
@@ -110,7 +99,6 @@ class _CercleMauditGameBoardState extends State<CercleMauditGameBoard>
   CercleCard? _currentCard;
   int _currentPlayerIndex = 0;
 
-  // Animation du jeton/pièce du joueur (part du bas)
   late AnimationController _tokenAnimController;
   bool _isThrowing = false;
   Offset? _tokenStartPx;
@@ -119,14 +107,12 @@ class _CercleMauditGameBoardState extends State<CercleMauditGameBoard>
   bool _isMissedShot = false;
   CercleCard? _pendingHitCard;
 
-  // Animation de flip de la carte révélée en grand
   late AnimationController _flipAnimController;
   CercleCard? _revealCard;
   String _revealTitle = '';
   String _revealDesc = '';
   Color _revealAccent = const Color(0xFFFFB800);
 
-  // Filigrane "AU TOUR DE X"
   bool _showTurnWatermark = false;
   String _turnWatermarkName = '';
   Timer? _watermarkTimer;
@@ -202,19 +188,7 @@ class _CercleMauditGameBoardState extends State<CercleMauditGameBoard>
   void _setupDeck() {
     const List<String> suits = ['♠️', '♥️', '♣️', '♦️'];
     const List<String> values = [
-      'A',
-      '2',
-      '3',
-      '4',
-      '5',
-      '6',
-      '7',
-      '8',
-      '9',
-      '10',
-      'V',
-      'D',
-      'R',
+      'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'V', 'D', 'R',
     ];
 
     final fullDeck = <CercleCard>[];
@@ -228,7 +202,6 @@ class _CercleMauditGameBoardState extends State<CercleMauditGameBoard>
     final selected = fullDeck.take(_circleCount).toList();
     final positioned = <CercleCard>[];
 
-    // 1 carte au centre
     positioned.add(
       CercleCard(
         suit: selected[0].suit,
@@ -238,31 +211,19 @@ class _CercleMauditGameBoardState extends State<CercleMauditGameBoard>
       ),
     );
 
-    // 7 cartes autour de celle du milieu
     for (int i = 0; i < 7; i++) {
       final c = selected[1 + i];
       final angle = (2 * pi * i) / 7 - pi / 2;
       positioned.add(
-        CercleCard(
-          suit: c.suit,
-          value: c.value,
-          ring: 1,
-          angle: angle,
-        ),
+        CercleCard(suit: c.suit, value: c.value, ring: 1, angle: angle),
       );
     }
 
-    // 14 cartes autour des 7
     for (int i = 0; i < 14; i++) {
       final c = selected[8 + i];
       final angle = (2 * pi * i) / 14 - pi / 2;
       positioned.add(
-        CercleCard(
-          suit: c.suit,
-          value: c.value,
-          ring: 2,
-          angle: angle,
-        ),
+        CercleCard(suit: c.suit, value: c.value, ring: 2, angle: angle),
       );
     }
 
@@ -324,6 +285,20 @@ class _CercleMauditGameBoardState extends State<CercleMauditGameBoard>
       _players[(_currentPlayerIndex + 1) % _players.length];
 
   void _nextPlayerTurn() {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive &&
+        mix.mode == FiestaMixMode.fiveMinutes &&
+        mix.gameEndTime != null &&
+        DateTime.now().isAfter(mix.gameEndTime!)) {
+      mix.finishCurrentGame(context);
+      return;
+    }
+
+    if (mix.isActive && mix.mode == FiestaMixMode.oneRoundPerPlayer) {
+      mix.registerTurn(context);
+      if (!mounted || mix.currentTurn >= mix.players.length) return;
+    }
+
     setState(() {
       _currentPlayerIndex = (_currentPlayerIndex + 1) % _players.length;
     });
@@ -1048,7 +1023,6 @@ class _CercleMauditGameBoardState extends State<CercleMauditGameBoard>
               padding: const EdgeInsets.fromLTRB(8, 6, 8, 12),
               child: Column(
                 children: [
-                  // HEADER
                   Row(
                     children: [
                       IconButton(
@@ -1110,10 +1084,7 @@ class _CercleMauditGameBoardState extends State<CercleMauditGameBoard>
                       ),
                     ],
                   ),
-
                   const SizedBox(height: 4),
-
-                  // JOUEUR ACTIF
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -1134,8 +1105,6 @@ class _CercleMauditGameBoardState extends State<CercleMauditGameBoard>
                       ),
                     ],
                   ),
-
-                  // RÈGLE COURANTE
                   Padding(
                     padding:
                         const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
@@ -1166,8 +1135,6 @@ class _CercleMauditGameBoardState extends State<CercleMauditGameBoard>
                       ],
                     ),
                   ),
-
-                  // CERCLE AGRANDI 1 + 7 + 14
                   Expanded(
                     child: Center(
                       child: AspectRatio(
@@ -1261,7 +1228,6 @@ class _CercleMauditGameBoardState extends State<CercleMauditGameBoard>
                                           );
                                         },
                                       ),
-                                  // JETON / PIÈCE DU JOUEUR (EMOJI OU PHOTO)
                                   if (_tokenTargetPx != null &&
                                       _tokenStartPx != null &&
                                       _thrownByPlayer != null)
@@ -1331,9 +1297,7 @@ class _CercleMauditGameBoardState extends State<CercleMauditGameBoard>
                       ),
                     ),
                   ),
-
                   const SizedBox(height: 6),
-
                   Text(
                     _isThrowing
                         ? 'Le jeton roule...'
@@ -1349,8 +1313,6 @@ class _CercleMauditGameBoardState extends State<CercleMauditGameBoard>
               ),
             ),
           ),
-
-          // OVERLAY : FLIP 3D DE LA CARTE EN GRAND FORMAT
           if (_revealCard != null)
             Positioned.fill(
               child: GestureDetector(
@@ -1434,8 +1396,6 @@ class _CercleMauditGameBoardState extends State<CercleMauditGameBoard>
                 ),
               ),
             ),
-
-          // BANNIÈRE TEMPORAIRE (2 SECONDES)
           if (_toastMessage != null)
             Positioned.fill(
               child: IgnorePointer(
@@ -1471,8 +1431,6 @@ class _CercleMauditGameBoardState extends State<CercleMauditGameBoard>
                 ),
               ),
             ),
-
-          // FILIGRANE "AU TOUR DE X" (NON BLOQUANT)
           Positioned.fill(
             child: IgnorePointer(
               child: AnimatedOpacity(

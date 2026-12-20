@@ -1,0 +1,2252 @@
+[
+  {
+    "artist": "Bénabar",
+    "title": "Le dîner",
+    "query": "Bénabar Le dîner",
+    "category": "Variété FR",
+    "start": "On n'a qu'à dire à tes amis\nQu'on les aime pas et puis tant pis",
+    "missing": "On s'en fout, on n'y va pas",
+    "sips": 3
+  },
+  {
+    "artist": "Bénabar",
+    "title": "L'effet papillon",
+    "query": "Bénabar L'effet papillon",
+    "category": "Variété FR",
+    "start": "Si on se gave au resto c'est un fait nous grossirons\nMais ça c'est l'effet cachalot, revenons à nos moutons (à nos papillons)",
+    "missing": "Allons faire un après midi aventure extra conjugal",
+    "sips": 3
+  },
+  {
+    "artist": "Bénabar",
+    "title": "Quatre murs et un toit",
+    "query": "Bénabar Quatre murs et un toit",
+    "category": "Variété FR",
+    "start": "Les enfants ont poussé, ils sont trois maintenant\nOn remplit sans se douter le grenier doucement",
+    "missing": "Le grand habite le garage pour être indépendant, la cabane, c'est dommage",
+    "sips": 3
+  },
+  {
+    "artist": "Bénabar",
+    "title": "Je suis de celles",
+    "query": "Bénabar Je suis de celles",
+    "category": "Variété FR",
+    "start": "Vous parliez en experts\nOubliant qu'dans mes bras",
+    "missing": "Vous faisiez moins les fiers",
+    "sips": 2
+  },
+  {
+    "artist": "Bénabar",
+    "title": "Politiquement correct",
+    "query": "Bénabar Politiquement correct",
+    "category": "Variété FR",
+    "start": "Et moi j't'emmerde\nJe ne parle pas à la à la concierge",
+    "missing": "Ni à la femme de ménage",
+    "sips": 3
+  },
+  {
+    "artist": "Bénabar",
+    "title": "Les mots d'amour",
+    "query": "Bénabar Les mots d'amour",
+    "category": "Variété FR",
+    "start": "Moi j'ai pas le coeur brisé, j'ai vérifié chez mon médecin\nMais je regrette ces mots d'amour que tu me disais si bien",
+    "missing": "Mon p'tit coeur, mon p'tit chat",
+    "sips": 2
+  },
+  {
+    "artist": "Bénabar",
+    "title": "Maritie & Gilbert Carpentier",
+    "query": "Bénabar Maritie & Gilbert Carpentier",
+    "category": "Variété FR",
+    "start": "Qui annonçait le moment tragique\n\"Les enfants, allez vous coucher\"",
+    "missing": "Impossible de négocier, je sais, j'ai essayé",
+    "sips": 2
+  },
+  {
+    "artist": "Bénabar",
+    "title": "À la campagne",
+    "query": "Bénabar À la campagne",
+    "category": "Variété FR",
+    "start": "À la campagne c'est la fête aux clichés\nLa qualité de vie et le rythme des saisons",
+    "missing": "On se prête des pulls quand on se traîne sur la terrasse",
+    "sips": 2
+  },
+  {
+    "artist": "Bénabar",
+    "title": "Paris by Night",
+    "query": "Bénabar Paris by Night",
+    "category": "Variété FR",
+    "start": "Je sais plus trop qui, je crois qu'c'était moi\nOn a pris un taxi parce qu'au volant pas d'alcool",
+    "missing": "Il faut dire qu'aussi on retrouvait plus la bagnole",
+    "sips": 3
+  },
+  {
+    "artist": "Bénabar",
+    "title": "Dis-lui oui",
+    "query": "Bénabar Dis-lui oui",
+    "category": "Variété FR",
+    "start": "Il veut toujours qu'on parle et qu'on parle que de lui\nLa discussion consiste à l'écouter, à dire oui",
+    "missing": "Le seul moment tranquille c'est quand il t'écrit",
+    "sips": 3
+  },
+  {
+    "artist": "Bénabar",
+    "title": "La Petite Vendeuse",
+    "query": "Bénabar La Petite Vendeuse",
+    "category": "Variété FR",
+    "start": "Elle est pas malheureuse la petite vendeuse et de loin on dirait\nPresque du bonheur quand l'antidépresseur fait enfin de l'effet",
+    "missing": "Elle joue son rôle et bien je la regarde de loin un peu dissimulé",
+    "sips": 3
+  },
+  {
+    "artist": "Bénabar",
+    "title": "Feu de joie",
+    "query": "Bénabar Feu de joie",
+    "category": "Variété FR",
+    "start": "Soyons pyromanes\nDes entraves qu'on avait",
+    "missing": "Nos regrets, des étincelles",
+    "sips": 2
+  },
+  {
+    "artist": "Bénabar",
+    "title": "Les belles histoires",
+    "query": "Bénabar Les belles histoires",
+    "category": "Variété FR",
+    "start": "Rédige un mot doux sans penser qu'elle le corrigerait\n\"Les pensées que vous m'avez inspirées\" inspirées, é-e-s",
+    "missing": "L'amour s'accorde avec le C.O.D et une maîtresse, reste une maîtresse",
+    "sips": 2
+  },
+  {
+    "artist": "Aldebert",
+    "title": "Qu'est-ce qu'on va faire de moi ?",
+    "query": "Aldebert Qu'est-ce qu'on va faire de moi ?",
+    "category": "Variété FR",
+    "start": "Spécialiste, bureaucrate, politologue\nMoi je me verrais... plutôt plus tard:",
+    "missing": "Trapéziste, chef pirate, dinosaurologue",
+    "sips": 3
+  },
+  {
+    "artist": "Les plus belles comptines d'Okoo",
+    "title": "Tourne, tourne petit moulin (feat. Bénabar) [Les plus belles comptines d'Okoo (Volume 2)]",
+    "query": "Les plus belles comptines d'Okoo Tourne, tourne petit moulin (feat. Bénabar) [Les plus belles comptines d'Okoo (Volume 2)]",
+    "category": "Variété FR",
+    "start": "Petit oiseau a bien volé\nPetit poisson a bien nagé",
+    "missing": "Tourne, tourne, petit moulin",
+    "sips": 2
+  },
+  {
+    "artist": "Bénabar",
+    "title": "Les rateaux",
+    "query": "Bénabar Les rateaux",
+    "category": "Variété FR",
+    "start": "Qui d'un coup de patte le décapite\nY a le râteau héroïque",
+    "missing": "Qui se ramasse en public",
+    "sips": 2
+  },
+  {
+    "artist": "Bénabar",
+    "title": "Les épices du souk du Caire",
+    "query": "Bénabar Les épices du souk du Caire",
+    "category": "Variété FR",
+    "start": "Quand elle était enceinte quand ils étaient en vie\nPortraits d'fin d'année",
+    "missing": "Des gosses trop bien peignés",
+    "sips": 3
+  },
+  {
+    "artist": "Christophe Mondoloni & Bénabar",
+    "title": "Le prisonnier",
+    "query": "Christophe Mondoloni & Bénabar Le prisonnier",
+    "category": "Variété FR",
+    "start": "Car si elle se meure, c'est à cause de moi\nElle qui s'endormait jamais",
+    "missing": "Sans avoir implorée, la Madonne et les Saints",
+    "sips": 2
+  },
+  {
+    "artist": "Bénabar",
+    "title": "Pas du tout",
+    "query": "Bénabar Pas du tout",
+    "category": "Variété FR",
+    "start": "Elle est belle et bien pensée\nTout le monde va l'adorer",
+    "missing": "Les musiciens vont être contents",
+    "sips": 3
+  },
+  {
+    "artist": "Bénabar",
+    "title": "Infréquentable",
+    "query": "Bénabar Infréquentable",
+    "category": "Variété FR",
+    "start": "Je suis égoïste et avare\nÇa non, je te partagerai pas",
+    "missing": "Je nourris à ton égard",
+    "sips": 2
+  },
+  {
+    "artist": "Florent Pagny",
+    "title": "Savoir aimer",
+    "query": "Florent Pagny Savoir aimer",
+    "category": "Variété FR",
+    "start": "Pas même l'espoir d'être aimé\nMais savoir donner",
+    "missing": "Donner sans reprendre, ne rien faire qu'apprendre",
+    "sips": 3
+  },
+  {
+    "artist": "Florent Pagny",
+    "title": "Le soldat",
+    "query": "Florent Pagny Le soldat",
+    "category": "Variété FR",
+    "start": "La la la, la la la la\nMon Dieu, sors-moi de là",
+    "missing": "Ma très chère Augustine, j'aimerai te confier",
+    "sips": 2
+  },
+  {
+    "artist": "Florent Pagny",
+    "title": "Si tu veux m'essayer",
+    "query": "Florent Pagny Si tu veux m'essayer",
+    "category": "Variété FR",
+    "start": "C'est pas un problème\nSi tu veux m'essayer",
+    "missing": "Ma tête et mes veines",
+    "sips": 3
+  },
+  {
+    "artist": "Florent Pagny",
+    "title": "Bienvenue chez moi",
+    "query": "Florent Pagny Bienvenue chez moi",
+    "category": "Pop / Urbain",
+    "start": "Bienvenu chez moi\nTu seras bienvenu chez moi",
+    "missing": "Si tu n'abandonnes pas",
+    "sips": 3
+  },
+  {
+    "artist": "Florent Pagny",
+    "title": "Toi et moi",
+    "query": "Florent Pagny Toi et moi",
+    "category": "Variété FR",
+    "start": "Simplement toi et moi\nJe nous veux toi et moi",
+    "missing": "Pour le reste du temps",
+    "sips": 2
+  },
+  {
+    "artist": "Florent Pagny",
+    "title": "Vieillir avec toi",
+    "query": "Florent Pagny Vieillir avec toi",
+    "category": "Variété FR",
+    "start": "Qui rêvent de sauver le monde ou d'inventer des lois\nPour des hommes et des idées",
+    "missing": "Pour des femmes et des années",
+    "sips": 3
+  },
+  {
+    "artist": "Serge Gainsbourg",
+    "title": "Je suis venu te dire que je m'en vais",
+    "query": "Serge Gainsbourg Je suis venu te dire que je m'en vais",
+    "category": "Pop / Urbain",
+    "start": "Tu suffoques, tu blêmis à présent qu'a sonné l'heure\nDes adieux à jamais (ouais)",
+    "missing": "Je suis au regret",
+    "sips": 3
+  },
+  {
+    "artist": "Serge Gainsbourg",
+    "title": "Sea, Sex And Sun",
+    "query": "Serge Gainsbourg Sea, Sex And Sun",
+    "category": "Pop / Urbain",
+    "start": "Me surexcite, tes petits de Bakélite qui s'agitent\nSea, sex and sun",
+    "missing": "Toi petite, c'est sur tu es un hit",
+    "sips": 3
+  },
+  {
+    "artist": "Serge Gainsbourg",
+    "title": "Initials B.B.",
+    "query": "Serge Gainsbourg Initials B.B.",
+    "category": "Pop / Urbain",
+    "start": "Me vint une vision\nDans l'eau de Seltz",
+    "missing": "Tandis que des médailles",
+    "sips": 2
+  },
+  {
+    "artist": "Serge Gainsbourg",
+    "title": "L'anamour",
+    "query": "Serge Gainsbourg L'anamour",
+    "category": "Pop / Urbain",
+    "start": "Je cherche en vain le mot exit\nJe chante pour les transistors",
+    "missing": "Ce récit de l'étrange histoire",
+    "sips": 3
+  },
+  {
+    "artist": "Serge Gainsbourg",
+    "title": "Couleur café",
+    "query": "Serge Gainsbourg Couleur café",
+    "category": "Pop / Urbain",
+    "start": "De te voir rouler\nAinsi des yeux et des hanches",
+    "missing": "Si tu fais comme le café",
+    "sips": 2
+  },
+  {
+    "artist": "Serge Gainsbourg",
+    "title": "Comic Strip",
+    "query": "Serge Gainsbourg Comic Strip",
+    "category": "Pop / Urbain",
+    "start": "SHEBAM! POW! BLOP! WIZZ!\nSHEBAM! POW! BLOP! WIZZ!",
+    "missing": "SHEBAM! POW! BLOP! WIZZZZZ!",
+    "sips": 2
+  },
+  {
+    "artist": "Serge Gainsbourg",
+    "title": "La javanaise",
+    "query": "Serge Gainsbourg La javanaise",
+    "category": "Pop / Urbain",
+    "start": "La vie ne vaut d'être vécue sans amour\nMais c'est vous qui l'avez voulu, mon amour",
+    "missing": "Ne vous déplaise",
+    "sips": 3
+  },
+  {
+    "artist": "Joe Dassin",
+    "title": "Dans les yeux d'Émilie",
+    "query": "Joe Dassin Dans les yeux d'Émilie",
+    "category": "Variété FR",
+    "start": "Moi, j'avais le soleil\nJour et nuit dans les yeux d'Émilie",
+    "missing": "Je réchauffais ma vie à son sourire",
+    "sips": 2
+  },
+  {
+    "artist": "Joe Dassin",
+    "title": "Siffler sur la colline",
+    "query": "Joe Dassin Siffler sur la colline",
+    "category": "Variété FR",
+    "start": "Elle vienne me mordre dedans\nMais elle est passée tout en me montrant ses jolies dents",
+    "missing": "Elle m'a dit d'aller siffler là-haut sur la colline",
+    "sips": 3
+  },
+  {
+    "artist": "Joe Dassin",
+    "title": "À toi",
+    "query": "Joe Dassin À toi",
+    "category": "Variété FR",
+    "start": "À notre prochain premier rendez-vous\nÀ la santé de ces millions d'amoureux",
+    "missing": "Qui sont comme nous",
+    "sips": 3
+  },
+  {
+    "artist": "Joe Dassin",
+    "title": "L'équipe à Jojo",
+    "query": "Joe Dassin L'équipe à Jojo",
+    "category": "Variété FR",
+    "start": "Celui de l'equipe a Jojo\nOn allumait une cigarette et tout s'allumait",
+    "missing": "Et c'etait la fete, le Quatorze Juillet",
+    "sips": 3
+  },
+  {
+    "artist": "Joe Dassin",
+    "title": "L'Amérique",
+    "query": "Joe Dassin L'Amérique",
+    "category": "Variété FR",
+    "start": "Je devrais vous pleurer un peu\nPardonnez-moi si je n'ai dans les yeux",
+    "missing": "Je reviendrai, je ne sais pas quand",
+    "sips": 3
+  },
+  {
+    "artist": "Joe Dassin",
+    "title": "Si tu t'appelles mélancolie",
+    "query": "Joe Dassin Si tu t'appelles mélancolie",
+    "category": "Variété FR",
+    "start": "Les chiens perdus, les incompris\nOn les connaît, on leur ressemble",
+    "missing": "Si tu t'appelles mélancolie",
+    "sips": 3
+  },
+  {
+    "artist": "Joe Dassin",
+    "title": "Et si tu n'existais pas",
+    "query": "Joe Dassin Et si tu n'existais pas",
+    "category": "Variété FR",
+    "start": "Mais je ne serais pas vrai\nEt si tu n'existais pas",
+    "missing": "Je crois que je l'aurais trouvé",
+    "sips": 2
+  },
+  {
+    "artist": "Grand Corps Malade & Camille Lellouche",
+    "title": "Mais je t'aime",
+    "query": "Grand Corps Malade & Camille Lellouche Mais je t'aime",
+    "category": "Variété FR",
+    "start": "C'est que je me vois faire cette danse, dans tes bras\nDes attentes, j'en ai pas",
+    "missing": "Tu me donnes tant d'amour, tant de force",
+    "sips": 2
+  },
+  {
+    "artist": "Grand Corps Malade",
+    "title": "Mesdames",
+    "query": "Grand Corps Malade Mesdames",
+    "category": "Variété FR",
+    "start": "Que la gente masculine qui parle fort, prend toute la place\nEt si j'apprécie des deux yeux quand tu balances ton corps",
+    "missing": "J'applaudis aussi des deux mains quand tu balances ton porc",
+    "sips": 3
+  },
+  {
+    "artist": "Grand Corps Malade & Louane",
+    "title": "Derrière le brouillard",
+    "query": "Grand Corps Malade & Louane Derrière le brouillard",
+    "category": "Variété FR",
+    "start": "Alors, je joins ma voix encore une fois pour tenir dans l'orage\nJe joins ma voix encore une fois pour trouver le courage",
+    "missing": "À quel moment, tu comprends qu'c'est ton truc?",
+    "sips": 2
+  },
+  {
+    "artist": "Grand Corps Malade & SDM",
+    "title": "Traces",
+    "query": "Grand Corps Malade & SDM Traces",
+    "category": "Variété FR",
+    "start": "Et que j'trouvais mon bonheur chez l'épicier\nJ'revis cette époque seulement les yeux plissés",
+    "missing": "Haine dans un joint tassé, dans une pièce qui résonne",
+    "sips": 3
+  },
+  {
+    "artist": "Grand Corps Malade, Ben Mazué & Gaël Faye",
+    "title": "On a pris le temps",
+    "query": "Grand Corps Malade, Ben Mazué & Gaël Faye On a pris le temps",
+    "category": "Variété FR",
+    "start": "Et là, au milieu du monde\nAllonger les secondes",
+    "missing": "On a pris le temps",
+    "sips": 2
+  },
+  {
+    "artist": "Grand Corps Malade",
+    "title": "Retiens les rêves",
+    "query": "Grand Corps Malade Retiens les rêves",
+    "category": "Variété FR",
+    "start": "Y'avait du bonheur partout et vous vouliez vous servir\nJ'restais tout le temps avec vous, pour pas vous sentir grandir",
+    "missing": "Est-ce que c'était un rêve",
+    "sips": 2
+  },
+  {
+    "artist": "Kery James",
+    "title": "Je m'écris",
+    "query": "Kery James Je m'écris",
+    "category": "Rap FR",
+    "start": "J'écris parce qu'il suffit d'une feuille et d'un stylo\nMême le dernier des cancres peut s'exprimer, pas besoin de diplôme de philo'",
+    "missing": "J'écris surtout pour transmettre et parce que je crois encore au partage",
+    "sips": 2
+  },
+  {
+    "artist": "Grand Corps Malade & Véronique Sanson",
+    "title": "Une sœur",
+    "query": "Grand Corps Malade & Véronique Sanson Une sœur",
+    "category": "Variété FR",
+    "start": "Plus qu'un frère, une sœur\nAvec elle on a déterré des coquillages enfouis dans le sable",
+    "missing": "On est issu des mêmes paysages, il y a des liens indéfinissables",
+    "sips": 3
+  },
+  {
+    "artist": "Zazie",
+    "title": "Je suis un homme",
+    "query": "Zazie Je suis un homme",
+    "category": "Pop / Urbain",
+    "start": "Sur la Terre, en toute saison\nMoi, je tourne en rond, je tourne en rond",
+    "missing": "Je suis un seul puis des millions",
+    "sips": 3
+  },
+  {
+    "artist": "Zazie & Pascal Obispo",
+    "title": "Les meilleurs ennemis",
+    "query": "Zazie & Pascal Obispo Les meilleurs ennemis",
+    "category": "Pop / Urbain",
+    "start": "Quand tu veux le silence (ennemis)\nLa corde à ton arc",
+    "missing": "La corde à ton cou",
+    "sips": 3
+  },
+  {
+    "artist": "Zazie",
+    "title": "Speed",
+    "query": "Zazie Speed",
+    "category": "Variété FR",
+    "start": "Et tu speed encore\nOui, tu speed encore",
+    "missing": "Réveille-toi, fais pas le mort",
+    "sips": 3
+  },
+  {
+    "artist": "Zazie",
+    "title": "Zen",
+    "query": "Zazie Zen",
+    "category": "Variété FR",
+    "start": "Tous ces maîtres-chanteurs\nHa, qui manquent de coffre et de cœur",
+    "missing": "C'est facile de compter les erreurs",
+    "sips": 3
+  },
+  {
+    "artist": "Zazie",
+    "title": "Larsen",
+    "query": "Zazie Larsen",
+    "category": "Variété FR",
+    "start": "Toutes ces alarmes à l'amour\nRegarde où ça nous mène",
+    "missing": "Sourd, on reste sourd",
+    "sips": 3
+  },
+  {
+    "artist": "Zazie",
+    "title": "Zazie.A",
+    "query": "Zazie Zazie.A",
+    "category": "Variété FR",
+    "start": "Qu'on prenne les I.A. pour des idéaux\nAccros qu'on laisse scroller le ciel",
+    "missing": "Mais la vie c'est des",
+    "sips": 3
+  },
+  {
+    "artist": "Zazie",
+    "title": "Ça fait mal et ça fait rien",
+    "query": "Zazie Ça fait mal et ça fait rien",
+    "category": "Variété FR",
+    "start": "Comme quoi on ferait mieux de prendre\nLa vie comme elle vient",
+    "missing": "Ça fait mal et ça fait rien",
+    "sips": 2
+  },
+  {
+    "artist": "Dadju",
+    "title": "Jaloux",
+    "query": "Dadju Jaloux",
+    "category": "Pop / Urbain",
+    "start": "M'en veux pas de me méfier\nHomme-femme y'a pas d'amitié",
+    "missing": "Si je t'aime, je suis jaloux",
+    "sips": 2
+  },
+  {
+    "artist": "Dadju",
+    "title": "Comme si de rien n'était",
+    "query": "Dadju Comme si de rien n'était",
+    "category": "Pop / Urbain",
+    "start": "Donc on fera comme si de rien n'était, de rien n'était\nEt tu voulais mon cœur, j'te l'ai donné",
+    "missing": "Et tu m'en demandes plus encore",
+    "sips": 3
+  },
+  {
+    "artist": "Dadju & Tayc",
+    "title": "I love you",
+    "query": "Dadju & Tayc I love you",
+    "category": "Pop / Urbain",
+    "start": "T'aimes changer d'avis quand j'te tourne le dos (quand j'te tourne le dos)\nTu m'préfères près de toi, plutôt qu'chez une autre, yeah",
+    "missing": "Chérie, ma chérie, ma pire ennemie",
+    "sips": 3
+  },
+  {
+    "artist": "MHD",
+    "title": "Bébé",
+    "query": "MHD Bébé",
+    "category": "Rap FR",
+    "start": "N'écoute pas les gens qui te parlent\nQuand c'est moi qui te parle",
+    "missing": "Le couple, c'est nous deux",
+    "sips": 3
+  },
+  {
+    "artist": "Dadju",
+    "title": "Dieu merci",
+    "query": "Dadju Dieu merci",
+    "category": "Pop / Urbain",
+    "start": "C'est pas Paris mais la carte de crédit qui est magique, hum\nÀ la base, y avait dalle-que, on s'captait que pour taper l'ballon",
+    "missing": "Maintenant, ça fait plus la queue, j'enfile 1000 eu', c'est mon pantalon",
+    "sips": 2
+  },
+  {
+    "artist": "Dadju",
+    "title": "Elle me demande",
+    "query": "Dadju Elle me demande",
+    "category": "Pop / Urbain",
+    "start": "Mentir, je n'vais pas te mentir\nJe n'vais pas te mentir",
+    "missing": "Je n'vais pas te mentir, mama",
+    "sips": 2
+  },
+  {
+    "artist": "Soolking & Dadju",
+    "title": "Meleğim",
+    "query": "Soolking & Dadju Meleğim",
+    "category": "Rap FR",
+    "start": "Y a plein de couples autour mais j'crois qu'en sah, c'est nous deux, yeah\nMeleğim, quand tu marches à mes côtés, je brille (yeah, eh)",
+    "missing": "Meleğim, quand tu marches à mes côtés, je frime (meleğim, meleğim)",
+    "sips": 3
+  },
+  {
+    "artist": "PLK",
+    "title": "Tu dors ?",
+    "query": "PLK Tu dors ?",
+    "category": "Rap FR",
+    "start": "Continues ou bien on tire un trait (rien)\nLa nuit j'sais pas dormir en paix (ouh)",
+    "missing": "Le feu en moi, j'veux que partir en guerre (oui)",
+    "sips": 2
+  },
+  {
+    "artist": "Vacra & PLK",
+    "title": "Confidences",
+    "query": "Vacra & PLK Confidences",
+    "category": "Pop / Urbain",
+    "start": "Jamais, jamais, mm-mm, mm-mm\nJ'paye la place de parking avant la go-gova?",
+    "missing": "J'fais pas les choses à l'envers moi j'suis pas Yo-Yoda",
+    "sips": 2
+  },
+  {
+    "artist": "PLK",
+    "title": "Dis-moi oui",
+    "query": "PLK Dis-moi oui",
+    "category": "Rap FR",
+    "start": "Elle a peur que je fasse que des tises-bê\nMe prend la tête sur mes cotes, y'a déjà les kisdé",
+    "missing": "Mais Madame veut des noms, elle veut que j'me dénonce",
+    "sips": 3
+  },
+  {
+    "artist": "Dadju & PLK",
+    "title": "Saigne",
+    "query": "Dadju & PLK Saigne",
+    "category": "Rap FR",
+    "start": "Un jour sur deux comme si on faisait exprès (faisait exprès)\nCagoule sur les joues, je vide les stocks",
+    "missing": "J'aimerais fuir les spots, mais j'dois manger le dessert",
+    "sips": 3
+  },
+  {
+    "artist": "PLK",
+    "title": "Sac à dos",
+    "query": "PLK Sac à dos",
+    "category": "Rap FR",
+    "start": "Ça s'crie d'ssus, ça parle de pension alimentaire\nMoi, j'comprends R, j'suis au milieu du truc",
+    "missing": "Comme si j'étais sur l'champ d'bataille mais armé d'une flûte",
+    "sips": 3
+  },
+  {
+    "artist": "PLK",
+    "title": "Business class",
+    "query": "PLK Business class",
+    "category": "Rap FR",
+    "start": "J'reviens et j'nique tout en chap', chap', on a mis les majors à genoux\nP'tit café rue d'la Roquette, j'suis en Stone Island, j'fume la moquette",
+    "missing": "Poto, que d'la vodka dans mon cup, j'ai mis quelques milliers sur le tec', eh",
+    "sips": 3
+  },
+  {
+    "artist": "PLK",
+    "title": "Tu crois j'suis con ou quoi",
+    "query": "PLK Tu crois j'suis con ou quoi",
+    "category": "Rap FR",
+    "start": "J'étais juste un petit déter, ouais (ouh oui)\nTu fais l'gentil parce que t'es intéressé",
+    "missing": "Tu crois qu'j'suis con ou quoi, tu crois j'suis con ou quoi?",
+    "sips": 2
+  },
+  {
+    "artist": "Georges Brassens",
+    "title": "Les copains d'abord",
+    "query": "Georges Brassens Les copains d'abord",
+    "category": "Pop / Urbain",
+    "start": "Toutes voiles dehors\nJean, Pierre, Paul et compagnie",
+    "missing": "C'était leur seule litanie",
+    "sips": 2
+  },
+  {
+    "artist": "Georges Brassens",
+    "title": "Les amoureux des bancs publics",
+    "query": "Georges Brassens Les amoureux des bancs publics",
+    "category": "Variété FR",
+    "start": "Bancs publics, bancs publics\nEn s'disant des \"je t'aime\" pathétiques",
+    "missing": "Ont des petites gueules bien sympathiques",
+    "sips": 3
+  },
+  {
+    "artist": "Georges Brassens",
+    "title": "Brave Margot",
+    "query": "Georges Brassens Brave Margot",
+    "category": "Variété FR",
+    "start": "Quand Margot dégrafait son corsage\nPour donner la gougoutte à son chat",
+    "missing": "Tous les gars, tous les gars du village",
+    "sips": 2
+  },
+  {
+    "artist": "Georges Brassens",
+    "title": "Les passantes",
+    "query": "Georges Brassens Les passantes",
+    "category": "Pop / Urbain",
+    "start": "Qu'un destin différent entraîne\nEt qu'on ne retrouve jamais",
+    "missing": "À celle qu'on voit apparaître",
+    "sips": 2
+  },
+  {
+    "artist": "Georges Brassens",
+    "title": "Le bistrot",
+    "query": "Georges Brassens Le bistrot",
+    "category": "Variété FR",
+    "start": "La femme à ce gros\nQue je boive à fond",
+    "missing": "L'eau de toutes les fon-",
+    "sips": 2
+  },
+  {
+    "artist": "Georges Brassens",
+    "title": "Supplique pour être enterré à la plage de Sète",
+    "query": "Georges Brassens Supplique pour être enterré à la plage de Sète",
+    "category": "Pop / Urbain",
+    "start": "Sur la plage de la corniche\nC'est une plage où même à ses moments furieux",
+    "missing": "Neptune ne se prend jamais trop au sérieux",
+    "sips": 2
+  },
+  {
+    "artist": "Georges Brassens",
+    "title": "Le temps ne fait rien à l'affaire",
+    "query": "Georges Brassens Le temps ne fait rien à l'affaire",
+    "category": "Pop / Urbain",
+    "start": "Qui, confessez-le, prenez les p'tits bleus pour des cons.\nMéditez l'impartial message, d'un qui balance entre deux âges.",
+    "missing": "Le temps ne fait rien à l'affaire, quand on est con, on est con!",
+    "sips": 2
+  },
+  {
+    "artist": "Zaho de Sagazan",
+    "title": "Modern Love",
+    "query": "Zaho de Sagazan Modern Love",
+    "category": "Variété FR",
+    "start": "But I never wave bye-bye\nBut I try, I try",
+    "missing": "There's no sign of life",
+    "sips": 3
+  },
+  {
+    "artist": "Zaho de Sagazan",
+    "title": "La déraison",
+    "query": "Zaho de Sagazan La déraison",
+    "category": "Pop / Urbain",
+    "start": "S'est donné à un autre\nS'en détacher comment",
+    "missing": "Comment, comment, comment",
+    "sips": 3
+  },
+  {
+    "artist": "Zaho de Sagazan",
+    "title": "Tristesse",
+    "query": "Zaho de Sagazan Tristesse",
+    "category": "Variété FR",
+    "start": "La tristesse me déteste\nMarionnettiste, je suis",
+    "missing": "Et sûrement pas l'inverse",
+    "sips": 3
+  },
+  {
+    "artist": "Zaho de Sagazan",
+    "title": "Suffisamment",
+    "query": "Zaho de Sagazan Suffisamment",
+    "category": "Pop / Urbain",
+    "start": "Suffisamment, pour que je reste\nMais pourquoi je reste?",
+    "missing": "L'amour est tel",
+    "sips": 2
+  },
+  {
+    "artist": "Zaho de Sagazan",
+    "title": "Mon corps",
+    "query": "Zaho de Sagazan Mon corps",
+    "category": "Variété FR",
+    "start": "J'examine tes bords\nJe vois ton dehors",
+    "missing": "Que tes défauts",
+    "sips": 3
+  },
+  {
+    "artist": "Vagabond",
+    "title": "Coming In",
+    "query": "Vagabond Coming In",
+    "category": "Pop / Urbain",
+    "start": "Don't you see them coming?\nShould I run for my life instead?",
+    "missing": "Have you reached the end of times?",
+    "sips": 3
+  },
+  {
+    "artist": "Lomepal",
+    "title": "Decrescendo",
+    "query": "Lomepal Decrescendo",
+    "category": "Rap FR",
+    "start": "Jusqu'à la fin de la nuit\nC'était pas pour voir si l'horloge marchait",
+    "missing": "Plus j'm'interview, moins je sais qui je suis",
+    "sips": 3
+  },
+  {
+    "artist": "Lomepal",
+    "title": "Plus de larmes",
+    "query": "Lomepal Plus de larmes",
+    "category": "Rap FR",
+    "start": "Chaque jour une nouvelle cascade\nJ'aurais dû demander une doublure",
+    "missing": "Y a que dans mes cauchemars que je cours plus",
+    "sips": 2
+  },
+  {
+    "artist": "Lomepal",
+    "title": "Ego",
+    "query": "Lomepal Ego",
+    "category": "Rap FR",
+    "start": "L'intelligence des Hommes est àr'faire\nMais tu connais le dicton \" Personne n'est-\" enfin si, moi j'suis parfait",
+    "missing": "Car je suis malin, gentil, vif, loyale, précis, curieux, créatif",
+    "sips": 2
+  },
+  {
+    "artist": "Lomepal",
+    "title": "Tout lâcher",
+    "query": "Lomepal Tout lâcher",
+    "category": "Rap FR",
+    "start": "J'viens de me battre avec mon meilleur ami\nJ'ai déjà oublié la raison",
+    "missing": "Une fois de plus en retard au travail",
+    "sips": 3
+  },
+  {
+    "artist": "Lomepal",
+    "title": "Skit Roman",
+    "query": "Lomepal Skit Roman",
+    "category": "Rap FR",
+    "start": "C'était heum... bien, hein\nMoi si ça avait été mon pote",
+    "missing": "J'aurai dit \"hé, ça va? Ouais\"",
+    "sips": 3
+  },
+  {
+    "artist": "Lomepal",
+    "title": "Skit il",
+    "query": "Lomepal Skit il",
+    "category": "Rap FR",
+    "start": "Et j'vais commencer à être, à être exactement c'que tu vois d'moi\nParce que je, ça m'fait paniquer, tu vois, en gros?",
+    "missing": "Y a une seule meuf, qui revient",
+    "sips": 3
+  },
+  {
+    "artist": "Lomepal",
+    "title": "Majesté",
+    "query": "Lomepal Majesté",
+    "category": "Rap FR",
+    "start": "Le trône, le sceptre, la couronne, un royaume, une forteresse\nDe l'or et un trésor secret, il me tarde de briller",
+    "missing": "J'essaie de m'calmer mais le jeune Prince n'arrête pas de crier",
+    "sips": 3
+  },
+  {
+    "artist": "Hooss",
+    "title": "Aniki, mon frère",
+    "query": "Hooss Aniki, mon frère",
+    "category": "Rap FR",
+    "start": "J'attendrais pas qu'il encule mon frère pour voir c'qu'il vaut, oh\nJ'défends mon rrain-té, défends mes potos",
+    "missing": "Tu veux killer mon frère? J'suis Aniki, Aniki",
+    "sips": 2
+  },
+  {
+    "artist": "Soolking",
+    "title": "Tiki Taka",
+    "query": "Soolking Tiki Taka",
+    "category": "Pop / Urbain",
+    "start": "J'étais rien, gros, j'rêvais du magot, rajoute un zéro qu'j'te serre la mano\nLa bise pour ceux qui me disent qu'j'suis née avant l'flow dans c'monde, oh",
+    "missing": "Sur le blouson, tache de rouge à lèvres (ouais) et ce soir, j'ai fait 30K",
+    "sips": 2
+  },
+  {
+    "artist": "SCH",
+    "title": "Dernière ligne droite",
+    "query": "SCH Dernière ligne droite",
+    "category": "Rap FR",
+    "start": "C'est le S et l'L\nC'est la route, par la frontière allemande avec une gâtée sur le té-c",
+    "missing": "Full optionné comme celle sur la coupe des L",
+    "sips": 2
+  },
+  {
+    "artist": "GP Explorer, Charlotte Cardin & SCH",
+    "title": "Poursuite",
+    "query": "GP Explorer, Charlotte Cardin & SCH Poursuite",
+    "category": "Rap FR",
+    "start": "L'amour dans les atouts, la rage au fond de ton cœur\nJ'aurais dû claquer la porte au nez",
+    "missing": "Had a feeling about you the moment we met",
+    "sips": 2
+  },
+  {
+    "artist": "SCH",
+    "title": "Train Mistral",
+    "query": "SCH Train Mistral",
+    "category": "Rap FR",
+    "start": "Derrière la corniche, au bout du monde\nAvant que les années nous fassent de l'ombre",
+    "missing": "Comme les voiliers qui quittent le port",
+    "sips": 2
+  },
+  {
+    "artist": "Soprano",
+    "title": "Planète Mars 2021",
+    "query": "Soprano Planète Mars 2021",
+    "category": "Pop / Urbain",
+    "start": "Roue arrière de ta vie, à l'escale, l'esquive, les barrages, esquive la banale\nFaut habiter vers Perrier comme les petits blindés qui tournent sur Paname (oh)",
+    "missing": "La clé du RS dans l'jean (oh), on joue l'attaque, pas le replis (oh)",
+    "sips": 2
+  },
+  {
+    "artist": "Raggasonic & Suprême NTM",
+    "title": "Aiguisé Comme Une Lame",
+    "query": "Raggasonic & Suprême NTM Aiguisé Comme Une Lame",
+    "category": "Rap FR",
+    "start": "RAGGASONIC dégaine\nEt dédicace ceci à toute la famille du SUPREME",
+    "missing": "Non pas de panique",
+    "sips": 2
+  },
+  {
+    "artist": "Suprême NTM",
+    "title": "Come Again",
+    "query": "Suprême NTM Come Again",
+    "category": "Rap FR",
+    "start": "Des MC's au style atypique, qui choque\nVivant au rythme de la musique de notre époque",
+    "missing": "Le rythme est soûl, jazz ou Funkadelic",
+    "sips": 2
+  },
+  {
+    "artist": "Fallon",
+    "title": "NTM",
+    "query": "Fallon NTM",
+    "category": "Pop / Urbain",
+    "start": "Mais un jour un mec est venu et m'a niqué ma\nJ'suis pas latina mais j'ai gasolina",
+    "missing": "Cherche-moi encore et tôt ou tard je te nique ta mère",
+    "sips": 2
+  },
+  {
+    "artist": "Suprême NTM",
+    "title": "Est-ce la vie ou moi",
+    "query": "Suprême NTM Est-ce la vie ou moi",
+    "category": "Rap FR",
+    "start": "Face aux exigences de la liberté\n6 mois seulement et immanquablement",
+    "missing": "C'est reparti comme avant, je vais où va le vent",
+    "sips": 3
+  },
+  {
+    "artist": "Édith Piaf",
+    "title": "Hymne à l'amour",
+    "query": "Édith Piaf Hymne à l'amour",
+    "category": "Variété FR",
+    "start": "Dans le ciel, plus de problème\nMon amour, crois-tu qu'on s'aime?",
+    "missing": "Dieu réunit ceux qui s'aiment",
+    "sips": 2
+  },
+  {
+    "artist": "Édith Piaf",
+    "title": "La vie en rose",
+    "query": "Édith Piaf La vie en rose",
+    "category": "Variété FR",
+    "start": "Il me l'a dit, l'a juré pour la vie\nEt dès que je l'aperçois",
+    "missing": "Alors je sens dans moi",
+    "sips": 3
+  },
+  {
+    "artist": "Édith Piaf",
+    "title": "Milord",
+    "query": "Édith Piaf Milord",
+    "category": "Variété FR",
+    "start": "Pour les reprendre après\nAllez, venez, Milord",
+    "missing": "Vous avez l'air d'un môme",
+    "sips": 2
+  },
+  {
+    "artist": "Édith Piaf",
+    "title": "Sous le ciel de Paris",
+    "query": "Édith Piaf Sous le ciel de Paris",
+    "category": "Variété FR",
+    "start": "De ses millions d'amants\nIl fait gronder sur eux",
+    "missing": "Son tonnerre éclatant",
+    "sips": 3
+  },
+  {
+    "artist": "Édith Piaf & Noel Glanzberg",
+    "title": "Mon manège à moi",
+    "query": "Édith Piaf & Noel Glanzberg Mon manège à moi",
+    "category": "Variété FR",
+    "start": "Pour m'étourdir autant que toi\nJe ferais le tour du monde",
+    "missing": "Ça ne tournerait pas plus qu'ça",
+    "sips": 3
+  },
+  {
+    "artist": "Édith Piaf & Theo Sarapo",
+    "title": "À quoi ça sert l'amour ?",
+    "query": "Édith Piaf & Theo Sarapo À quoi ça sert l'amour ?",
+    "category": "Variété FR",
+    "start": "L'amour ça sert à quoi\nÀ nous donner d'la joie",
+    "missing": "Avec des larmes aux yeux",
+    "sips": 3
+  },
+  {
+    "artist": "PNL",
+    "title": "Onizuka",
+    "query": "PNL Onizuka",
+    "category": "Rap FR",
+    "start": "Hella, hella, hella, hella\nHella, hella, hella, hella",
+    "missing": "Ils vendent leur cul, leur mère (ouh Onizuka)",
+    "sips": 3
+  },
+  {
+    "artist": "PNL",
+    "title": "Bené",
+    "query": "PNL Bené",
+    "category": "Rap FR",
+    "start": "J'vois des frères rentrer pour des peines à la Fofana\nDring dring dring dring dring dring",
+    "missing": "Bebeto, Romário, Igo j'ai la tech'",
+    "sips": 3
+  },
+  {
+    "artist": "PNL",
+    "title": "Uranus",
+    "query": "PNL Uranus",
+    "category": "Rap FR",
+    "start": "La lune ne sera pas toujours pleine\nMon cœur ne sera pas toujours vide",
+    "missing": "Et tard le soir je traîne, en attendant qu'ma peine se transforme en haine",
+    "sips": 3
+  },
+  {
+    "artist": "PNL",
+    "title": "Mexico",
+    "query": "PNL Mexico",
+    "category": "Rap FR",
+    "start": "Peine de ferme le coffre contient\nTout pour les miens",
+    "missing": "J'ai la haine comme à Mexico",
+    "sips": 2
+  },
+  {
+    "artist": "PNL",
+    "title": "Dans la légende",
+    "query": "PNL Dans la légende",
+    "category": "Rap FR",
+    "start": "Xin xin xin xin zang\nKhey, khey, khey, khey, khey",
+    "missing": "J'sors des mots de merde",
+    "sips": 2
+  },
+  {
+    "artist": "PNL",
+    "title": "Rebenga",
+    "query": "PNL Rebenga",
+    "category": "Rap FR",
+    "start": "O.K Manny, Rebenga\n18 piges sous l'hall, j'vends la ganja",
+    "missing": "Dans ce monde j'ai pas d'grand, j'suis n'da",
+    "sips": 2
+  },
+  {
+    "artist": "PNL",
+    "title": "Laisse",
+    "query": "PNL Laisse",
+    "category": "Rap FR",
+    "start": "Ces pots sont verts (verts), verts (verts), verts\nIls ont l'seum, cheh (cheh), cheh (cheh), cheh",
+    "missing": "Ah oui là gros vite fait, vite fait",
+    "sips": 3
+  },
+  {
+    "artist": "PNL",
+    "title": "Loin des hommes",
+    "query": "PNL Loin des hommes",
+    "category": "Rap FR",
+    "start": "Comme si on avait la même mère?\nEt même sous CR on les serrent",
+    "missing": "Ces billets froissés m'apaisèrent",
+    "sips": 2
+  },
+  {
+    "artist": "Bigflo & Oli",
+    "title": "Dommage",
+    "query": "Bigflo & Oli Dommage",
+    "category": "Rap FR",
+    "start": "Il aurait dû le faire, crois-moi\nOn a tous dit \"ah c'est dommage, ah c'est dommage\"",
+    "missing": "C'est p't'être la dernière fois",
+    "sips": 2
+  },
+  {
+    "artist": "Bigflo & Oli",
+    "title": "Papa",
+    "query": "Bigflo & Oli Papa",
+    "category": "Rap FR",
+    "start": "Y cuando se fue\nAprendí que en la vida",
+    "missing": "No vale màs que el",
+    "sips": 2
+  },
+  {
+    "artist": "Bigflo & Oli",
+    "title": "Je suis",
+    "query": "Bigflo & Oli Je suis",
+    "category": "Rap FR",
+    "start": "Et je suis triste de voir qu'il y a de moins en moins de gens le dimanche\nJe suis amoureux, et je vois pas qui ça regarde",
+    "missing": "À part moi et celui avec qui je partage mon lit le soir",
+    "sips": 2
+  },
+  {
+    "artist": "Bigflo & Oli",
+    "title": "Comme d'hab",
+    "query": "Bigflo & Oli Comme d'hab",
+    "category": "Rap FR",
+    "start": "Le temps passe vite c'est affolant\nT'as pas changé, t'es comme avant",
+    "missing": "On réserve les chambres comme dans un hôtel",
+    "sips": 3
+  },
+  {
+    "artist": "Bigflo & Oli",
+    "title": "Coup de Blues / Soleil",
+    "query": "Bigflo & Oli Coup de Blues / Soleil",
+    "category": "Rap FR",
+    "start": "Dis-moi qu'j'suis pas le seul\nUne ambiance dans ma tête",
+    "missing": "C'est mes angoisses qui dansent, dansent, dansent, dansent, dansent",
+    "sips": 3
+  },
+  {
+    "artist": "Bigflo & Oli",
+    "title": "Début d'empire",
+    "query": "Bigflo & Oli Début d'empire",
+    "category": "Rap FR",
+    "start": "On a pris rendez-vous, on attend l'heure de gloire\nOn nous a dit \"c'est dingue, vous avez pas changés",
+    "missing": "N'oublie pas d'où tu viens, tu pourrais bientôt rentrer\"",
+    "sips": 2
+  },
+  {
+    "artist": "Nekfeu",
+    "title": "On verra",
+    "query": "Nekfeu On verra",
+    "category": "Rap FR",
+    "start": "Ici, non seulement ça rappe\nMais quand y'a un gros ceau-mor ça rapplique",
+    "missing": "N'aie pas peur des insultes qu'on se lance",
+    "sips": 3
+  },
+  {
+    "artist": "Nekfeu",
+    "title": "Ma dope",
+    "query": "Nekfeu Ma dope",
+    "category": "Rap FR",
+    "start": "T'inquiète, ma caille, l'hôpital m'accueille\nJamais de repos pour le phénomène au mic'",
+    "missing": "Ils veulent me maquer mais je mène ma quête",
+    "sips": 2
+  },
+  {
+    "artist": "Nekfeu",
+    "title": "Tempête",
+    "query": "Nekfeu Tempête",
+    "category": "Rap FR",
+    "start": "Tu peux ressentir l'aura dans nos raps\nSortez les anoraks, on aura bientot l'orage selon l'oracle",
+    "missing": "Ma conscience m'a dit \"qui es-tu?\"",
+    "sips": 3
+  },
+  {
+    "artist": "Nekfeu",
+    "title": "Mon âme",
+    "query": "Nekfeu Mon âme",
+    "category": "Rap FR",
+    "start": "Sur disque, on se livre, sur scène, on se donne\nÇa, c'est notre job, tu doutes, mon amour",
+    "missing": "Écoute mon album, j'y mets toute mon âme",
+    "sips": 2
+  },
+  {
+    "artist": "Sneazzy",
+    "title": "ÉTINCELLES",
+    "query": "Sneazzy ÉTINCELLES",
+    "category": "Rap FR",
+    "start": "Je me lève au chant du coq, j'suis venu voir mes gens du bloc\nOn les regarde trop de haut, j'ai mal au cou, j'ai des crampes",
+    "missing": "Superzoodada, on forme des groupes et des gangs",
+    "sips": 2
+  },
+  {
+    "artist": "Népal",
+    "title": "En face",
+    "query": "Népal En face",
+    "category": "Rap FR",
+    "start": "Vu qu'j'serrais mon jean et que j'négocierais mon deal (sans manager)\nQui pouvait croire qu'j'esquiverais leurs cérémonies?",
+    "missing": "Tout Paris Sud serait ma planque et l'Île-de-France serait mon île",
+    "sips": 2
+  },
+  {
+    "artist": "Jul",
+    "title": "J'oublie tout",
+    "query": "Jul J'oublie tout",
+    "category": "Rap FR",
+    "start": "J'ai vu qu'les coups de putes, les salopes qu'aiment les friqués\nSache qu'avant tout j'suis pauvre, y'a qu'mon cœur à piquer",
+    "missing": "J'veux Shakira comme Piqué",
+    "sips": 2
+  },
+  {
+    "artist": "Jul",
+    "title": "Tu la love",
+    "query": "Jul Tu la love",
+    "category": "Rap FR",
+    "start": "Il l'ont même pris en photo\nFin d'soirée en buvette",
+    "missing": "Elle s'est fait charger en moto",
+    "sips": 2
+  },
+  {
+    "artist": "Jul",
+    "title": "Je tourne en rond",
+    "query": "Jul Je tourne en rond",
+    "category": "Rap FR",
+    "start": "Tu penses aux folles tu veux toutes les piquer\nEt ta femme tes potes ils veulent tous la niquer",
+    "missing": "Ça s'passe comme ça quand je traîne",
+    "sips": 2
+  },
+  {
+    "artist": "Jul",
+    "title": "Sors le cross volé",
+    "query": "Jul Sors le cross volé",
+    "category": "Rap FR",
+    "start": "Sors l'encodeuse, prend le cash à Phuket\nFais gaffe si tu guettes, ils te pètent si tu gueules",
+    "missing": "T'aime pas mon rap mais ta mère danse sur mon single",
+    "sips": 2
+  },
+  {
+    "artist": "Jul",
+    "title": "La classe",
+    "query": "Jul La classe",
+    "category": "Rap FR",
+    "start": "Tu vas finir l'corps troué\nJ'ai qu'un but, j'ai qu'un souhait",
+    "missing": "MC tu es sous mon soulier",
+    "sips": 3
+  },
+  {
+    "artist": "Jul",
+    "title": "Tchikita",
+    "query": "Jul Tchikita",
+    "category": "Rap FR",
+    "start": "Elle veut me parler me fait la grande la madame\nJ'ai rien pour toi moi j'vie toujours dans dans ma came",
+    "missing": "J'plonge dans ses yeux, je m'y noie",
+    "sips": 3
+  },
+  {
+    "artist": "Jul",
+    "title": "La tête dans les nuages",
+    "query": "Jul La tête dans les nuages",
+    "category": "Rap FR",
+    "start": "Parce que la vie vaut cher, en attendant le prince charmant\nJ'vois cette mère qu'a pleuré des larmes",
+    "missing": "Parce qu'elle a vu que son fils sous son lit a caché des armes",
+    "sips": 3
+  },
+  {
+    "artist": "Jul",
+    "title": "Comme les gens d'ici",
+    "query": "Jul Comme les gens d'ici",
+    "category": "Rap FR",
+    "start": "Mon quartier ils aiment pas les traîtres\nEt moi j'suis comme les gens d'ici",
+    "missing": "J'fume, je bois, je suis bleu",
+    "sips": 2
+  },
+  {
+    "artist": "Kyo",
+    "title": "Le Graal",
+    "query": "Kyo Le Graal",
+    "category": "Variété FR",
+    "start": "J'ai rechuté hier\nEstomaqué par la beauté du spectacle",
+    "missing": "Je marche sur les braises sans le vouloir",
+    "sips": 2
+  },
+  {
+    "artist": "Kyo",
+    "title": "Je cours",
+    "query": "Kyo Je cours",
+    "category": "Rock / Chanson",
+    "start": "Faudra-t-il que je coure jusqu'au bout?\nPour connaître le monde et l'amour",
+    "missing": "Il faudra que je coure tous les jours",
+    "sips": 2
+  },
+  {
+    "artist": "Kyo",
+    "title": "Je te vends mon âme",
+    "query": "Kyo Je te vends mon âme",
+    "category": "Rock / Chanson",
+    "start": "En échange je veux voler ton visage\nJe te cherche ma sœur d'âme, mon identité,",
+    "missing": "Ma vénus fatale, à l'unanimité ce qu'il y a de mal",
+    "sips": 3
+  },
+  {
+    "artist": "Kyo",
+    "title": "L'équilibre",
+    "query": "Kyo L'équilibre",
+    "category": "Variété FR",
+    "start": "Mais comme l'amour est trop fort, il ne veut pas qu'on se défile\nEt je te retrouve devant ma porte avec tes deux petites valises",
+    "missing": "Et la première nuit on s'emboîte et puis transpirant on se décolle",
+    "sips": 2
+  },
+  {
+    "artist": "Yaima",
+    "title": "Kyo",
+    "query": "Yaima Kyo",
+    "category": "Rock / Chanson",
+    "start": "You have sung to me of the ways of union\nYou have sung to me this song",
+    "missing": "My questions lead to fullness",
+    "sips": 3
+  },
+  {
+    "artist": "Kyo",
+    "title": "Enfant du solstice",
+    "query": "Kyo Enfant du solstice",
+    "category": "Variété FR",
+    "start": "Tu penses à moi quand il te touche\nS'il a su prendre ta corde à son cou",
+    "missing": "S'il a supplié, prié, dansé, finalement se mettre à genoux",
+    "sips": 2
+  },
+  {
+    "artist": "Kyo",
+    "title": "Ce soir",
+    "query": "Kyo Ce soir",
+    "category": "Variété FR",
+    "start": "J'ai appris à naître\nElle cogne dans ma tête",
+    "missing": "Ce Soir nos deux corps se mêlent",
+    "sips": 2
+  },
+  {
+    "artist": "Madame Monsieur",
+    "title": "Les lois de l'attraction",
+    "query": "Madame Monsieur Les lois de l'attraction",
+    "category": "Pop / Urbain",
+    "start": "La vie est brutale pourtant j'ai fait le plus dur\nSelon les lois de l'attraction",
+    "missing": "Maloméga je cherche à me refaire un nom",
+    "sips": 3
+  },
+  {
+    "artist": "Patrick Bruel",
+    "title": "Place des Grands Hommes",
+    "query": "Patrick Bruel Place des Grands Hommes",
+    "category": "Variété FR",
+    "start": "On s'était dit rendez-vous dans 10 ans\nMême jour, même heure, même pommes",
+    "missing": "On verra quand on aura 30 ans",
+    "sips": 3
+  },
+  {
+    "artist": "Patrick Bruel",
+    "title": "Casser la voix",
+    "query": "Patrick Bruel Casser la voix",
+    "category": "Variété FR",
+    "start": "M'en veux pas, si ce soir j'ai envie\nD'casser la voix",
+    "missing": "Les amis qui s'en vont et les autres qui restent",
+    "sips": 2
+  },
+  {
+    "artist": "Patrick Bruel",
+    "title": "Au café des délices",
+    "query": "Patrick Bruel Au café des délices",
+    "category": "Variété FR",
+    "start": "Et les soirées de fête\nQu'on faisait dans nos têtes",
+    "missing": "Aux plages d'Hammamet",
+    "sips": 2
+  },
+  {
+    "artist": "Patrick Fiori & Patrick Bruel",
+    "title": "Corsica",
+    "query": "Patrick Fiori & Patrick Bruel Corsica",
+    "category": "Variété FR",
+    "start": "Ùn ne circate sumiglie,\nÙn truverete la para;",
+    "missing": "Ghjè unica, sola è cara.",
+    "sips": 2
+  },
+  {
+    "artist": "Patrick Bruel",
+    "title": "Dans ces moments là",
+    "query": "Patrick Bruel Dans ces moments là",
+    "category": "Variété FR",
+    "start": "Je suis venu dès que j'ai su\nQu'est ce qu'on dit dans ces moments là",
+    "missing": "On s'embrasse on ne sait pas",
+    "sips": 2
+  },
+  {
+    "artist": "Kids United",
+    "title": "Alors regarde",
+    "query": "Kids United Alors regarde",
+    "category": "Variété FR",
+    "start": "T'hésites entre tout dire et un drôle de silence\nT'as du mal à partir, alors tu joues l'innocence",
+    "missing": "Alors regarde, regarde un peu",
+    "sips": 2
+  },
+  {
+    "artist": "Patrick Bruel",
+    "title": "Qui a le droit...",
+    "query": "Patrick Bruel Qui a le droit...",
+    "category": "Pop / Urbain",
+    "start": "Merci à qui, à quoi?\nÀ faire la pluie et le beau temps",
+    "missing": "Pour des enfants à qui l'on ment",
+    "sips": 2
+  },
+  {
+    "artist": "Patrick Bruel",
+    "title": "She's Gone",
+    "query": "Patrick Bruel She's Gone",
+    "category": "Variété FR",
+    "start": "des yeux me sourient\nJe me fraye un chemin",
+    "missing": "Au milieu d'Angie",
+    "sips": 2
+  },
+  {
+    "artist": "Johnny Hallyday",
+    "title": "Je te promets",
+    "query": "Johnny Hallyday Je te promets",
+    "category": "Pop / Urbain",
+    "start": "Je te promets le ciel au dessus de ta couche\nDes fleurs et des dentelles pour que tes nuits soient douces",
+    "missing": "Je te promets la clé des secrets de mon âme",
+    "sips": 2
+  },
+  {
+    "artist": "Johnny Hallyday",
+    "title": "Allumer le feu",
+    "query": "Johnny Hallyday Allumer le feu",
+    "category": "Rock / Chanson",
+    "start": "D'un rien, d'un geste\nIl suffira d'une étincelle",
+    "missing": "Et d'un mot d'amour",
+    "sips": 3
+  },
+  {
+    "artist": "Johnny Hallyday",
+    "title": "Marie",
+    "query": "Johnny Hallyday Marie",
+    "category": "Pop / Urbain",
+    "start": "Dans le bruit, dans la fumée\nJe vois des ombres s'entretuer",
+    "missing": "Demain ce sera le grand jour",
+    "sips": 3
+  },
+  {
+    "artist": "Johnny Hallyday",
+    "title": "Vivre pour le meilleur",
+    "query": "Johnny Hallyday Vivre pour le meilleur",
+    "category": "Rock / Chanson",
+    "start": "Et qui le fuient\nDes bras qui se lèvent pour un Dieu",
+    "missing": "Qu'ils ne voient pas",
+    "sips": 3
+  },
+  {
+    "artist": "Yanns",
+    "title": "Johnny hallyday",
+    "query": "Yanns Johnny hallyday",
+    "category": "Rap FR",
+    "start": "J'sors plus trop mon pote\nDepuis qu'y a l'buzz ça veut ma peau (ça veut ma peau)",
+    "missing": "J'suis au studio j'fume clope sur clope",
+    "sips": 2
+  },
+  {
+    "artist": "Johnny Hallyday",
+    "title": "Mon plus beau noël",
+    "query": "Johnny Hallyday Mon plus beau noël",
+    "category": "Rock / Chanson",
+    "start": "Tu es mon plus beau Noël\nCelui que je n'attendais pas",
+    "missing": "Ce merveilleux cadeau tombé du ciel",
+    "sips": 2
+  },
+  {
+    "artist": "Johnny Hallyday",
+    "title": "Diego",
+    "query": "Johnny Hallyday Diego",
+    "category": "Rock / Chanson",
+    "start": "Derrière sa fenêtre\nS'endort peut-être",
+    "missing": "Et moi qui danse la vie",
+    "sips": 2
+  },
+  {
+    "artist": "Michel Sardou",
+    "title": "Les lacs du Connemara",
+    "query": "Michel Sardou Les lacs du Connemara",
+    "category": "Variété FR",
+    "start": "On y voit encore des hommes d'ailleurs\nVenus chercher le repos de l'âme",
+    "missing": "Et pour le cœur, un goût de meilleur",
+    "sips": 3
+  },
+  {
+    "artist": "Michel Sardou",
+    "title": "Être une femme",
+    "query": "Michel Sardou Être une femme",
+    "category": "Variété FR",
+    "start": "Chanteuse d'orchestre et franc-maçon,\nUne strip-teaseuse à corps perdu,",
+    "missing": "Emmerdeuse comme on en fait plus.",
+    "sips": 2
+  },
+  {
+    "artist": "Michel Sardou",
+    "title": "Afrique adieu",
+    "query": "Michel Sardou Afrique adieu",
+    "category": "Variété FR",
+    "start": "Passent à deux pas de mes dix doigts\nDes musiciens de Casamance",
+    "missing": "Aux marabouts de Pretoria",
+    "sips": 3
+  },
+  {
+    "artist": "Michel Sardou",
+    "title": "Le france",
+    "query": "Michel Sardou Le france",
+    "category": "Pop / Urbain",
+    "start": "Un corps mort pour des cormorans\nNe m'appelez plus jamais France",
+    "missing": "La France elle m'a laissé tomber",
+    "sips": 2
+  },
+  {
+    "artist": "Michel Sardou",
+    "title": "Les vieux mariés",
+    "query": "Michel Sardou Les vieux mariés",
+    "category": "Variété FR",
+    "start": "Et jusqu'au bout moi je ne verrai plus que toi\nLe temps qui nous a rendu vieux",
+    "missing": "N'a pas changé mon cœur pour ça",
+    "sips": 3
+  },
+  {
+    "artist": "Michel Sardou",
+    "title": "Vladimir Ilitch",
+    "query": "Michel Sardou Vladimir Ilitch",
+    "category": "Variété FR",
+    "start": "Toi qui as voyagé dans un wagon plomb,\nQuand tu vois le Saint-Père ton cousin de Pologne",
+    "missing": "Bénir tous ses fidèles dans son auto blindée.",
+    "sips": 3
+  },
+  {
+    "artist": "Michel Sardou",
+    "title": "Le temps des colonies",
+    "query": "Michel Sardou Le temps des colonies",
+    "category": "Pop / Urbain",
+    "start": "Y a pas d'café, pas de coton, pas d'essence\nEn France mais des idées ça on en a nous on pense",
+    "missing": "On pense encore à toi oh Bwana",
+    "sips": 3
+  },
+  {
+    "artist": "Michel Sardou",
+    "title": "Musica",
+    "query": "Michel Sardou Musica",
+    "category": "Variété FR",
+    "start": "Quel mauvais jour que ce jour-là\nElle est toujours là",
+    "missing": "Musica, do ré mi ré do si la sol",
+    "sips": 2
+  },
+  {
+    "artist": "Claude François",
+    "title": "Toi et moi contre le monde entier",
+    "query": "Claude François Toi et moi contre le monde entier",
+    "category": "Variété FR",
+    "start": "Mais tu deviens un homme\nOui, tu deviens mon ami",
+    "missing": "Et quand un jour tu partiras",
+    "sips": 2
+  },
+  {
+    "artist": "Claude François",
+    "title": "Le mal aimé",
+    "query": "Claude François Le mal aimé",
+    "category": "Variété FR",
+    "start": "Ce que j'espère et que j'attends\nQui pourrait me dire qui je suis?",
+    "missing": "Et j'ai bien peur Toute ma vie d'être incompris",
+    "sips": 2
+  },
+  {
+    "artist": "Claude François",
+    "title": "Comme d'habitude",
+    "query": "Claude François Comme d'habitude",
+    "category": "Variété FR",
+    "start": "Mes larmes je les cacherai\nComme d'habitude",
+    "missing": "Mais comme d'habitude",
+    "sips": 3
+  },
+  {
+    "artist": "Claude François & Frédérique",
+    "title": "Le téléphone pleure",
+    "query": "Claude François & Frédérique Le téléphone pleure",
+    "category": "Variété FR",
+    "start": "Oh dis-lui toute ma peine\nCombien toutes les deux, moi, je vous aime",
+    "missing": "Mais je t'ai jamais vu, moi",
+    "sips": 2
+  },
+  {
+    "artist": "Claude François",
+    "title": "Y'a le printemps qui chante",
+    "query": "Claude François Y'a le printemps qui chante",
+    "category": "Variété FR",
+    "start": "Un beau matin, tu vas renaître\nViens à la maison y'a le printemps qui chante",
+    "missing": "Viens à la maison tous les oiseaux t'attendent",
+    "sips": 3
+  },
+  {
+    "artist": "Claude François",
+    "title": "Je vais à Rio",
+    "query": "Claude François Je vais à Rio",
+    "category": "Variété FR",
+    "start": "Dans l'eau bleue de l'océan\nQue peuvent s'offrir sans argent",
+    "missing": "Ceux qui n'ont que des fleurs dans le c? ur!",
+    "sips": 2
+  },
+  {
+    "artist": "Claude François",
+    "title": "Le chanteur malheureux",
+    "query": "Claude François Le chanteur malheureux",
+    "category": "Variété FR",
+    "start": "Si nous deviendrons simplement des amis\nEt toutes ces choses",
+    "missing": "Mais tu as dû oublier qu'on s'est aimés",
+    "sips": 3
+  },
+  {
+    "artist": "Claude François",
+    "title": "Je Sais",
+    "query": "Claude François Je Sais",
+    "category": "Variété FR",
+    "start": "Et j'ai si mal, si mal\nDe penser qu'un autre déjà",
+    "missing": "Te serre dans ses bras",
+    "sips": 2
+  },
+  {
+    "artist": "Black M",
+    "title": "Mme. Pavoshko",
+    "query": "Black M Mme. Pavoshko",
+    "category": "Rap FR",
+    "start": "Vous avez qu'à être en colère, c'est nous les re-sta du collège\nOui, aujourd'hui, ils diront",
+    "missing": "Que je ne rappe que pour les tits-pe, que pour le fric",
+    "sips": 2
+  },
+  {
+    "artist": "Black M",
+    "title": "La légende Black",
+    "query": "Black M La légende Black",
+    "category": "Rap FR",
+    "start": "Na na na na na na na na! (Bériz)\nNa na na na na na na na",
+    "missing": "Na na na na na na na na! (Black M)",
+    "sips": 2
+  },
+  {
+    "artist": "Black M",
+    "title": "C'est tout moi",
+    "query": "Black M C'est tout moi",
+    "category": "Rap FR",
+    "start": "C'est p't-être pour ça qu'on a du mal à s'retrouver\nPardonne-moi mais je n'ai pas su trouver mieux",
+    "missing": "On s'regarde plus dans les yeux",
+    "sips": 3
+  },
+  {
+    "artist": "Black M",
+    "title": "Je suis chez moi",
+    "query": "Black M Je suis chez moi",
+    "category": "Rap FR",
+    "start": "J'vais l'ambiancer\nJe suis Français",
+    "missing": "Ils veulent pas qu'Marianne soit ma fiancée (non)",
+    "sips": 2
+  },
+  {
+    "artist": "Black M",
+    "title": "Dans mon délire",
+    "query": "Black M Dans mon délire",
+    "category": "Rap FR",
+    "start": "Retentissement, j'entends deux fois le bruit du akha\nOuh, j'suis dans mon délire (dans les étoiles)",
+    "missing": "Si je ne te réponds pas, ne m'en veux pas",
+    "sips": 2
+  },
+  {
+    "artist": "GIMS",
+    "title": "Ça décoiffe",
+    "query": "GIMS Ça décoiffe",
+    "category": "Rap FR",
+    "start": "Non, mais non, mais non, mais non, mais non, mais non, mais non\nMais, Gims, arrête ça",
+    "missing": "Wesh, les mecs c'est quoi ce titre?",
+    "sips": 2
+  },
+  {
+    "artist": "Soprano",
+    "title": "Attitude",
+    "query": "Soprano Attitude",
+    "category": "Rap FR",
+    "start": "Et même si la note est salée\nCe soir, j'vais me laisser aller",
+    "missing": "Même si ça commence à parler",
+    "sips": 2
+  },
+  {
+    "artist": "Black M",
+    "title": "Ainsi valse la vie",
+    "query": "Black M Ainsi valse la vie",
+    "category": "Rap FR",
+    "start": "J'ai trahi mon collègue pour avoir sa place\nMenti à mes gosses pour un rien, comme un lâche",
+    "missing": "J'ai trompé ma femme, fait des scènes de ménage",
+    "sips": 2
+  },
+  {
+    "artist": "Pomme",
+    "title": "On brûlera",
+    "query": "Pomme On brûlera",
+    "category": "Variété FR",
+    "start": "Je veux mourir dans tes bras\nQue la mer nous mange le corps, ah",
+    "missing": "Que le sel nous lave le cœur, ah",
+    "sips": 2
+  },
+  {
+    "artist": "Pomme",
+    "title": "des excuses",
+    "query": "Pomme des excuses",
+    "category": "Pop / Urbain",
+    "start": "t'as préféré t'enfuir avant la fin\nje cherche encore des excuses",
+    "missing": "pour te comprendre",
+    "sips": 2
+  },
+  {
+    "artist": "Calogero",
+    "title": "Pomme C",
+    "query": "Calogero Pomme C",
+    "category": "Pop / Urbain",
+    "start": "Et l'envie d'elle\nSans jamais l'avoir touchée",
+    "missing": "Ou bien abandonner?",
+    "sips": 3
+  },
+  {
+    "artist": "Il Etait Une Fois",
+    "title": "Pomme",
+    "query": "Il Etait Une Fois Pomme",
+    "category": "Pop / Urbain",
+    "start": "Qu'elle t'aime encore\nPeu importe comment tu l'as connue",
+    "missing": "Elle devait pousser dans la rue",
+    "sips": 3
+  },
+  {
+    "artist": "Stromae & Pomme",
+    "title": "Ma Meilleure Ennemie",
+    "query": "Stromae & Pomme Ma Meilleure Ennemie",
+    "category": "Pop / Urbain",
+    "start": "Mais si tu cherches encore ma voix\nOublie-moi, le pire, c'est toi et moi",
+    "missing": "Pourquoi ton prénom me blesse",
+    "sips": 3
+  },
+  {
+    "artist": "Pomme",
+    "title": "Pauline",
+    "query": "Pomme Pauline",
+    "category": "Variété FR",
+    "start": "S'il me quitte, c'est la fin\nS'il me quitte, c'est la fin",
+    "missing": "Rose pleine d'épines",
+    "sips": 3
+  },
+  {
+    "artist": "Slimane",
+    "title": "Mon amour",
+    "query": "Slimane Mon amour",
+    "category": "Variété FR",
+    "start": "Je le promets, j'ai compris\nJ'sais pas pourquoi",
+    "missing": "J'rejoue la scène",
+    "sips": 3
+  },
+  {
+    "artist": "Slimane",
+    "title": "À fleur de toi",
+    "query": "Slimane À fleur de toi",
+    "category": "Variété FR",
+    "start": "Ça fait bientôt un an qu'elle m'a sauvé, de toi\nSouvent je me demande où j'en serais, pour toi",
+    "missing": "Souvent je me demande ce que tu fais, où tu es, qui tu aimes",
+    "sips": 3
+  },
+  {
+    "artist": "Slimane",
+    "title": "La recette",
+    "query": "Slimane La recette",
+    "category": "Variété FR",
+    "start": "Ne me quitte pas, tu sais, dans ma tête\nC'est toi et moi",
+    "missing": "Juste toi et moi",
+    "sips": 2
+  },
+  {
+    "artist": "Slimane & Vitaa",
+    "title": "Ne me laisse pas",
+    "query": "Slimane & Vitaa Ne me laisse pas",
+    "category": "Variété FR",
+    "start": "Non, non, ne me laisse pas\nJ't'en prie, ne me laisse pas",
+    "missing": "Tu vas pas m'laisser comme ça",
+    "sips": 3
+  },
+  {
+    "artist": "Vitaa",
+    "title": "Je te le donne",
+    "query": "Vitaa Je te le donne",
+    "category": "Pop / Urbain",
+    "start": "Là, où les mots font s'aimer les hommes\nSi tu l'entends ça, je te pardonne (je te pardonne)",
+    "missing": "Quand t'es pas là, toi",
+    "sips": 3
+  },
+  {
+    "artist": "Slimane & Claudio Capéo",
+    "title": "Chez toi",
+    "query": "Slimane & Claudio Capéo Chez toi",
+    "category": "Variété FR",
+    "start": "Comment c'est chez toi, mon frère?\nPas si différent mon frère",
+    "missing": "Je t'aime, même si j'en ai pas l'air",
+    "sips": 3
+  },
+  {
+    "artist": "Léa Castel & Slimane",
+    "title": "Abîmée",
+    "query": "Léa Castel & Slimane Abîmée",
+    "category": "Variété FR",
+    "start": "Dites-moi comment faire semblant\nJ'me perds dans la machine du temps",
+    "missing": "Comme une enfant abîmée",
+    "sips": 3
+  },
+  {
+    "artist": "Booba",
+    "title": "92i veyron",
+    "query": "Booba 92i veyron",
+    "category": "Rap FR",
+    "start": "Leurs règles ont toutes une tombe, c'est ça qu'ils ne comprennent pas\nDes allers-retour en prison certains n'en reviennent pas",
+    "missing": "J'ai kalashais des mouftons, tous sous le même toit",
+    "sips": 3
+  },
+  {
+    "artist": "Aïshé & Booba",
+    "title": "Ororo",
+    "query": "Aïshé & Booba Ororo",
+    "category": "Rap FR",
+    "start": "Tu m'verras pas sur DVM\nDu Scarface en fond et j'me mets à danser",
+    "missing": "X-men, j'suis dans l'G",
+    "sips": 3
+  },
+  {
+    "artist": "Booba",
+    "title": "Charbon",
+    "query": "Booba Charbon",
+    "category": "Rap FR",
+    "start": "Dans l'crime comme Joaquín, verras-tu le bout du tunnel?\nL'emprisonnement est réel, liberté conditionnelle",
+    "missing": "Tu peux t'faire fumer demain, tu pars d'un prévisionnel",
+    "sips": 3
+  },
+  {
+    "artist": "twinsmatic",
+    "title": "A.T.R",
+    "query": "twinsmatic A.T.R",
+    "category": "Pop / Urbain",
+    "start": "Reviens me voir, fais ton possible\nGros bras, toutes les positions sont possibles",
+    "missing": "Donne-moi, du love que je verse ma haine",
+    "sips": 3
+  },
+  {
+    "artist": "mademoiselle lou",
+    "title": "Zénith",
+    "query": "mademoiselle lou Zénith",
+    "category": "Rap FR",
+    "start": "J'ai laissé mon cœur à la dérive\nJ'finis mon texte sur le périph', j'écris mes peines dans mes musiques",
+    "missing": "J't'emmènerai faire le tour des Zéniths",
+    "sips": 3
+  },
+  {
+    "artist": "Orelsan",
+    "title": "La Quête",
+    "query": "Orelsan La Quête",
+    "category": "Rap FR",
+    "start": "Les Jordan 8 avec les scratch\nDonc j'fais tout pour le rendre fier",
+    "missing": "Quand il vient m'voir à tous les matchs",
+    "sips": 2
+  },
+  {
+    "artist": "Orelsan",
+    "title": "La terre est ronde",
+    "query": "Orelsan La terre est ronde",
+    "category": "Rap FR",
+    "start": "Tout c'qu'on veut c'est profiter d'l'instant (d'l'instant)\nOn s'épanouit dans la lumière du soir (du soir)",
+    "missing": "Tout c'qu'on veut c'est pouvoir vivre maintenant (maintenant)",
+    "sips": 3
+  },
+  {
+    "artist": "Orelsan",
+    "title": "Ailleurs",
+    "query": "Orelsan Ailleurs",
+    "category": "Rap FR",
+    "start": "Si vous m'cherchez, j'suis ailleurs\nSi vous m'cherchez, j'suis ailleurs",
+    "missing": "J'suis loin, loin, loin, loin, loin de vous",
+    "sips": 3
+  },
+  {
+    "artist": "Orelsan",
+    "title": "L'odeur de l'essence",
+    "query": "Orelsan L'odeur de l'essence",
+    "category": "Rap FR",
+    "start": "Les jeux sont faits, tous nos leaders ont échoué\nIls seront détruits par la bête qu'ils ont créée",
+    "missing": "La confiance est morte en même temps qu'le respect",
+    "sips": 3
+  },
+  {
+    "artist": "Orelsan",
+    "title": "Paradis",
+    "query": "Orelsan Paradis",
+    "category": "Pop / Urbain",
+    "start": "Parce que plus j'te connais et plus j'me sens béni\nAssez béni pour t'emmener à l'église",
+    "missing": "On aura plein d'enfants parce que y a qu'ça qui compte",
+    "sips": 2
+  },
+  {
+    "artist": "Orelsan",
+    "title": "Suicide social",
+    "query": "Orelsan Suicide social",
+    "category": "Rap FR",
+    "start": "Adieu les piranhas dans leur banlieue\nQui deviennent agressifs une fois qu'ils sont à 12",
+    "missing": "Seuls ils lèveraient pas le petit doigt dans un combat de pouce",
+    "sips": 2
+  },
+  {
+    "artist": "Orelsan",
+    "title": "Shonen",
+    "query": "Orelsan Shonen",
+    "category": "Rap FR",
+    "start": "J'ai besoin d'quelque chose de plus grand qu'moi\nBesoin d'âmes, j'suis qu'un fils de païen",
+    "missing": "Tout s'transforme, rien n'se perd",
+    "sips": 2
+  },
+  {
+    "artist": "Orelsan",
+    "title": "La pluie",
+    "query": "Orelsan La pluie",
+    "category": "Pop / Urbain",
+    "start": "Il fait beau, il fait beau\nChez moi, y a du soleil 40 jours par an",
+    "missing": "Tu peux passer la plupart de l'année à l'attendre",
+    "sips": 3
+  },
+  {
+    "artist": "Orelsan",
+    "title": "Le chant des sirènes",
+    "query": "Orelsan Le chant des sirènes",
+    "category": "Rap FR",
+    "start": "Apprends à remonter la pente avant d'entrer dans un cercle vicieux\nOù sont passées les sirènes?",
+    "missing": "Regarde autour de moi tous ces gens remplis de haine",
+    "sips": 2
+  },
+  {
+    "artist": "Tove Lo & Stromae",
+    "title": "des fleurs",
+    "query": "Tove Lo & Stromae des fleurs",
+    "category": "Pop / Urbain",
+    "start": "Don't-don't give me up\nDes fleurs, des fleurs, des fleurs, des fleurs",
+    "missing": "Toujours des fleurs évidemment",
+    "sips": 2
+  },
+  {
+    "artist": "Stromae",
+    "title": "Alors on danse",
+    "query": "Stromae Alors on danse",
+    "category": "Électro / Soirée",
+    "start": "Est-ce la zik ou les problèmes?\nLes problèmes ou bien la musique",
+    "missing": "Ça te prend les tripes, ça te prend la tête",
+    "sips": 3
+  },
+  {
+    "artist": "Stromae",
+    "title": "Carmen",
+    "query": "Stromae Carmen",
+    "category": "Variété FR",
+    "start": "Et puis chacun pour soi\nEt c'est como ça qu'on s'aime, s'aime, s'aime, s'aime",
+    "missing": "Comme ça consomme-somme-somme-somme",
+    "sips": 3
+  },
+  {
+    "artist": "Stromae",
+    "title": "Fils de joie",
+    "query": "Stromae Fils de joie",
+    "category": "Variété FR",
+    "start": "Après tout c'qu'elle a fait pour eux\nPardonne leur bêtise",
+    "missing": "Ils te déshumanisent",
+    "sips": 3
+  },
+  {
+    "artist": "Stromae",
+    "title": "Moules frites",
+    "query": "Stromae Moules frites",
+    "category": "Variété FR",
+    "start": "Pour oublier l'exécrable\nSur et si âcre, goût de l'océan",
+    "missing": "Et il est tellement agile, Paulo",
+    "sips": 2
+  },
+  {
+    "artist": "Burna Boy & Stromae",
+    "title": "Pardon",
+    "query": "Burna Boy & Stromae Pardon",
+    "category": "Électro / Soirée",
+    "start": "Oui personne n'est parfait\nSi c'était à refaire je le referai",
+    "missing": "J'me suis trompé qu'une fois, oui, j'avoue, plusieurs fois",
+    "sips": 3
+  },
+  {
+    "artist": "Eddy de Pretto",
+    "title": "sous influence",
+    "query": "Eddy de Pretto sous influence",
+    "category": "Variété FR",
+    "start": "Demandez-leur pourquoi\nIls me font aimer des choses que j'n'aime pas",
+    "missing": "Si j'ai tort, ce n'est pas moi",
+    "sips": 3
+  },
+  {
+    "artist": "Eddy de Pretto",
+    "title": "LOVE'n'TENDRESSE",
+    "query": "Eddy de Pretto LOVE'n'TENDRESSE",
+    "category": "Variété FR",
+    "start": "Tu pourras y revenir sans moi\nUn peu de love et de tendresse",
+    "missing": "Finalement, c'est ce qu'il nous reste",
+    "sips": 2
+  },
+  {
+    "artist": "Eddy de Pretto & Yseult",
+    "title": "Pause",
+    "query": "Eddy de Pretto & Yseult Pause",
+    "category": "Variété FR",
+    "start": "Une dernière larme, je me relève toujours fier\nQuand j'ai la rage, mais plus de sourires en l'air",
+    "missing": "J'ai plus de hargne là, et je désarme là, jusqu'à me faire mal, eh-eh-eh-eh, eh",
+    "sips": 3
+  },
+  {
+    "artist": "Eddy de Pretto",
+    "title": "être biennn",
+    "query": "Eddy de Pretto être biennn",
+    "category": "Variété FR",
+    "start": "Ils ont quitté la capitale\nPour ceux qui dansent pieds nus sur du béton brûlant",
+    "missing": "Puis moi, je suis resté sur ce même divan, ouais",
+    "sips": 3
+  },
+  {
+    "artist": "Eddy de Pretto",
+    "title": "Musique basse",
+    "query": "Eddy de Pretto Musique basse",
+    "category": "Variété FR",
+    "start": "Avec des habits de circonstance\nJe l'avoue parfois très outrageant",
+    "missing": "Mais ils font peur au point d'être agent",
+    "sips": 3
+  },
+  {
+    "artist": "Eddy de Pretto",
+    "title": "Bateaux-Mouches",
+    "query": "Eddy de Pretto Bateaux-Mouches",
+    "category": "Variété FR",
+    "start": "Je n'avais qu'une envie, m'installer sur c'pavé\nÀ chanter toute ma vie, pas les chansons des autres",
+    "missing": "J'en avais dans le vent, pas du saumon, Lenôtre",
+    "sips": 2
+  },
+  {
+    "artist": "Eddy de Pretto",
+    "title": "Freaks",
+    "query": "Eddy de Pretto Freaks",
+    "category": "Variété FR",
+    "start": "Tu verras, j'peux faire de grandes choses avec mon spleen\nPas besoin de faire comme tous ceux qui se confondent",
+    "missing": "J'ai de l'or dans mon moleskine",
+    "sips": 3
+  },
+  {
+    "artist": "Michel Berger",
+    "title": "La groupie du pianiste",
+    "query": "Michel Berger La groupie du pianiste",
+    "category": "Variété FR",
+    "start": "Et toute sa vie c'est pas grand chose\nQu'est-ce qu'elle aurait bien pu faire",
+    "missing": "À part rêver seule dans son lit",
+    "sips": 2
+  },
+  {
+    "artist": "Michel Berger",
+    "title": "Le paradis blanc",
+    "query": "Michel Berger Le paradis blanc",
+    "category": "Pop / Urbain",
+    "start": "Le faux du vrai\nEt qui aimer ou condamner",
+    "missing": "Le jour où j'aurai tout donné",
+    "sips": 3
+  },
+  {
+    "artist": "Michel Berger",
+    "title": "Seras-tu là",
+    "query": "Michel Berger Seras-tu là",
+    "category": "Variété FR",
+    "start": "La solitude, le temps qui passe\nEt l'habitude, regarde-les",
+    "missing": "Nos ennemis, dis-moi que oui",
+    "sips": 3
+  },
+  {
+    "artist": "Michel Berger",
+    "title": "Chanter pour ceux qui sont loin de chez eux",
+    "query": "Michel Berger Chanter pour ceux qui sont loin de chez eux",
+    "category": "Variété FR",
+    "start": "Qui ne veut plus jamais sourire\nEt qui voit son père partout",
+    "missing": "Qui s'est construit un empire",
+    "sips": 3
+  },
+  {
+    "artist": "Michel Berger",
+    "title": "Pour me comprendre",
+    "query": "Michel Berger Pour me comprendre",
+    "category": "Variété FR",
+    "start": "Pour me comprendre\nIl faudrait connaître mes nuits",
+    "missing": "Mes rêves d'amour",
+    "sips": 2
+  },
+  {
+    "artist": "Michel Berger",
+    "title": "Quelques mots d'amour",
+    "query": "Michel Berger Quelques mots d'amour",
+    "category": "Variété FR",
+    "start": "Je t'envoie mon décor\nJe t'envoie mes sourires des jours où je me sens plus fort",
+    "missing": "Je t'envoie mes voyages",
+    "sips": 3
+  },
+  {
+    "artist": "Michel Berger",
+    "title": "Message personnel",
+    "query": "Michel Berger Message personnel",
+    "category": "Variété FR",
+    "start": "Si tu crois un jour que tu m'aimes\nEt si ce jour-là tu as de la peine",
+    "missing": "À trouver où tous ces chemins te mènent",
+    "sips": 2
+  },
+  {
+    "artist": "Vitaa",
+    "title": "À fleur de toi",
+    "query": "Vitaa À fleur de toi",
+    "category": "Rap FR",
+    "start": "Je n'y arrive pas\nJe ne l'aime pas comme toi!",
+    "missing": "J'essaye de me soigner avec un autre",
+    "sips": 3
+  },
+  {
+    "artist": "Vitaa",
+    "title": "Ma soeur",
+    "query": "Vitaa Ma soeur",
+    "category": "Rap FR",
+    "start": "Trahie par ma sœur\nLa seule en qui j'avais foi, confiance est celle qui m'a menti",
+    "missing": "Aujourd'hui enfin est venue ton heure",
+    "sips": 2
+  },
+  {
+    "artist": "Vitaa",
+    "title": "Game Over",
+    "query": "Vitaa Game Over",
+    "category": "Pop / Urbain",
+    "start": "Tu-tu-tu m'supplieras d't'écouter, saoulé, saoulé\nTu-tu vas finir par sombrer, sombrer, sombrer",
+    "missing": "C'est-c'est toi qui as voulu jouer, jouer, jouer",
+    "sips": 2
+  },
+  {
+    "artist": "Vitaa & Slimane",
+    "title": "Avant toi",
+    "query": "Vitaa & Slimane Avant toi",
+    "category": "Variété FR",
+    "start": "Avant toi, je n'avais rien\nAvant toi, on n'm'a pas montré le chemin",
+    "missing": "Je sais, le ciel ne m'en veut pas",
+    "sips": 2
+  },
+  {
+    "artist": "Vitaa",
+    "title": "Un dimanche avec toi",
+    "query": "Vitaa Un dimanche avec toi",
+    "category": "Variété FR",
+    "start": "Le monde peut crier plus fort, là-bas\nEt le tonnerre grondait plus fort, là-bas",
+    "missing": "J'n'ai rien à craindre dans tes bras, tu vois",
+    "sips": 3
+  },
+  {
+    "artist": "Naestro",
+    "title": "Bella ciao",
+    "query": "Naestro Bella ciao",
+    "category": "Pop / Urbain",
+    "start": "Tu m'as tant donné\nJ'attends ton retour",
+    "missing": "O bella ciao, bella ciao, bella ciao, ciao, ciao",
+    "sips": 3
+  },
+  {
+    "artist": "Vitaa & Slimane",
+    "title": "Pas beaux",
+    "query": "Vitaa & Slimane Pas beaux",
+    "category": "Variété FR",
+    "start": "Pas beaux, pas beaux, pas comme il faut\nPas beaux, pas beaux",
+    "missing": "Depuis petit j'ai rien qui fait l'affaire",
+    "sips": 2
+  },
+  {
+    "artist": "Jean-Jacques Goldman",
+    "title": "Quand la musique est bonne",
+    "query": "Jean-Jacques Goldman Quand la musique est bonne",
+    "category": "Variété FR",
+    "start": "Un peu de swing, un peu du King\nPas mal de feeling et de décibels",
+    "missing": "C'est pas l'usine, c'est pas la mine",
+    "sips": 2
+  },
+  {
+    "artist": "Céline Dion & Jean-Jacques Goldman",
+    "title": "J’irai où tu iras",
+    "query": "Céline Dion & Jean-Jacques Goldman J’irai où tu iras",
+    "category": "Variété FR",
+    "start": "Et les toits grattent le ciel\nLes eaux des torrents sont violence",
+    "missing": "Et les neiges sont éternelles",
+    "sips": 2
+  },
+  {
+    "artist": "Jean-Jacques Goldman",
+    "title": "Envole-moi",
+    "query": "Jean-Jacques Goldman Envole-moi",
+    "category": "Variété FR",
+    "start": "Remplis ma tête d'autres horizons, d'autres mots\nPas de question ni rébellion",
+    "missing": "Règles du jeu fixées mais les dés sont pipés",
+    "sips": 2
+  },
+  {
+    "artist": "Jean-Jacques Goldman",
+    "title": "Il changeait la vie",
+    "query": "Jean-Jacques Goldman Il changeait la vie",
+    "category": "Variété FR",
+    "start": "Il changeait la vie\nC'était un professeur, un simple professeur",
+    "missing": "Qui pensait que savoir était un grand trésor",
+    "sips": 3
+  },
+  {
+    "artist": "Jean-Jacques Goldman & Sirima",
+    "title": "Là-bas",
+    "query": "Jean-Jacques Goldman & Sirima Là-bas",
+    "category": "Variété FR",
+    "start": "Ici, nos rêves sont étroits\nC'est pour ça que j'irais là-bas",
+    "missing": "Faut du cœur et faut du courage",
+    "sips": 3
+  },
+  {
+    "artist": "Jean-Jacques Goldman",
+    "title": "On ira",
+    "query": "Jean-Jacques Goldman On ira",
+    "category": "Variété FR",
+    "start": "Les destinations se ressemblent\nOh belle, tu verras",
+    "missing": "On suivra les étoiles et les chercheurs d'or",
+    "sips": 2
+  },
+  {
+    "artist": "Jean-Jacques Goldman",
+    "title": "Comme toi",
+    "query": "Jean-Jacques Goldman Comme toi",
+    "category": "Variété FR",
+    "start": "Comme toi, comme toi, comme toi\nElle allait à l'école au village d'en bas",
+    "missing": "Elle apprenait les livres, elle apprenait les lois",
+    "sips": 3
+  },
+  {
+    "artist": "Jean-Jacques Goldman",
+    "title": "Tournent les violons",
+    "query": "Jean-Jacques Goldman Tournent les violons",
+    "category": "Variété FR",
+    "start": "Le bruit, les lumières, c'est lui qui s'avance\nTournent les vies, oh tournent les vies, oh tournent et s'en vont",
+    "missing": "Tournent les vies, oh tournent les violons",
+    "sips": 2
+  },
+  {
+    "artist": "Jean-Jacques Goldman",
+    "title": "Famille",
+    "query": "Jean-Jacques Goldman Famille",
+    "category": "Variété FR",
+    "start": "Dans cet étrange monde\nQu'il te protège s'il entend",
+    "missing": "Tu es de ma famille, tu es de ma famille",
+    "sips": 2
+  },
+  {
+    "artist": "Jean-Jacques Goldman",
+    "title": "Sache que je",
+    "query": "Jean-Jacques Goldman Sache que je",
+    "category": "Variété FR",
+    "start": "Tu dis l'amour a son langage\nEt moi les mots ne servent à rien",
+    "missing": "S'il te faut des phrases en otage",
+    "sips": 3
+  },
+  {
+    "artist": "Indochine",
+    "title": "J'ai demandé à la lune",
+    "query": "Indochine J'ai demandé à la lune",
+    "category": "Rock / Chanson",
+    "start": "Si tu voulais encore de moi\nElle m'a dit \"J'ai pas l'habitude",
+    "missing": "De m'occuper des cas comme ça\"",
+    "sips": 2
+  },
+  {
+    "artist": "Indochine",
+    "title": "Nos célébrations",
+    "query": "Indochine Nos célébrations",
+    "category": "Rock / Chanson",
+    "start": "Ohoh ohoh, ohoh ohoh\nJ'étais parti avant, tout seul mais perdant",
+    "missing": "Le monde entier contre moi à ne rêver que de toi",
+    "sips": 2
+  },
+  {
+    "artist": "Indochine",
+    "title": "Little Dolls",
+    "query": "Indochine Little Dolls",
+    "category": "Rock / Chanson",
+    "start": "Nous étions forts\nNous étions grands",
+    "missing": "Est ce que tu veux encore de moi",
+    "sips": 3
+  },
+  {
+    "artist": "Indochine",
+    "title": "3e sexe",
+    "query": "Indochine 3e sexe",
+    "category": "Rock / Chanson",
+    "start": "Toute nue dans une boîte en fer\nIl est belle, il est beau décrié",
+    "missing": "L'outragé mais j'en n'ai rien à faire",
+    "sips": 3
+  },
+  {
+    "artist": "Indochine",
+    "title": "Song for a Dream",
+    "query": "Indochine Song for a Dream",
+    "category": "Rock / Chanson",
+    "start": "Que toutes mes peurs disparaîtraient\nJe rêvai d'une vie incroyable",
+    "missing": "Et moi la nuit je voudrais un rêve idéal",
+    "sips": 2
+  },
+  {
+    "artist": "Juliette Armanet",
+    "title": "Le Dernier Jour du Disco",
+    "query": "Juliette Armanet Le Dernier Jour du Disco",
+    "category": "Variété FR",
+    "start": "Le dernier jour du disco\nJe veux le passer sur ta peau",
+    "missing": "À rougir comme un coquelicot (comme un coquelicot)",
+    "sips": 2
+  }
+]

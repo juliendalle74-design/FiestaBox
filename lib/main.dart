@@ -7,6 +7,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'ad_helper.dart';
 import 'fiesta_feedback.dart';
+import 'fiesta_mix/fiesta_mix_manager.dart';
+import 'fiesta_mix/fiesta_mix_screen.dart';
 import 'game_config_service.dart';
 import 'game_rules.dart';
 import 'game_stats_service.dart';
@@ -33,6 +35,14 @@ import 'kinito/kinito_screen.dart';
 import 'roulette/roulette_screen.dart';
 import 'bombe/bombe_screen.dart';
 import 'tribunal/tribunal_screen.dart';
+
+Map<String, dynamic> _asStringMap(dynamic value) {
+  if (value is Map<String, dynamic>) return value;
+  if (value is Map) {
+    return value.map((k, v) => MapEntry(k.toString(), v));
+  }
+  return <String, dynamic>{};
+}
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -264,6 +274,42 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     });
   }
 
+  Future<void> _openFiestaMix(List<Map<String, dynamic>> visibleGames) async {
+    final canPlay = await FiestaMixManager.canStartFreeMix(
+      isPremium: _isPremium,
+    );
+    if (!canPlay) {
+      final remaining = await FiestaMixManager.timeUntilNextFreeMix();
+      final formatted = FiestaMixManager.formatRemainingDuration(remaining);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Essai gratuit déjà utilisé ! Libération dans $formatted. Passe VIP pour jouer en illimité 👑',
+          ),
+          backgroundColor: _season.primary,
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+      _openPaywall();
+      return;
+    }
+
+    if (!mounted) return;
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        settings: const RouteSettings(name: '/fiesta_mix'),
+        builder: (_) => FiestaMixScreen(
+          season: _season,
+          allGames: visibleGames,
+          isPremium: _isPremium,
+          onRequirePremium: _openPaywall,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final List<Map<String, dynamic>> games = [
@@ -437,7 +483,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'title': 'Roulette de la Malédiction',
         'subtitle': 'Tourne la roue : gages, duels et gorgées !',
         'icon': '🎡',
-        'asset': 'assets/images/games/roulette.png',
+        'asset': 'assets/images/games/roulette_card.png',
         'isPro': false,
         'players': '2+ joueurs',
         'category': 'Gages',
@@ -448,7 +494,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'title': 'La Bombe',
         'subtitle': 'Réponds vite et passe le téléphone avant BOUM !',
         'icon': '💣',
-        'asset': 'assets/images/games/bombe.png',
+        'asset': 'assets/images/games/bombe_card.png',
         'isPro': true,
         'players': '2+ joueurs',
         'category': 'Rapidité',
@@ -459,7 +505,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'title': 'Le Tribunal',
         'subtitle': 'Plaide ta cause 20s : coupable ou innocent ?',
         'icon': '⚖️',
-        'asset': 'assets/images/games/tribunal.png',
+        'asset': 'assets/images/games/tribunal_card.png',
         'isPro': true,
         'players': '3+ joueurs',
         'category': 'Vote',
@@ -467,26 +513,27 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
       },
     ];
 
-    final visibleGames = games
+    final List<Map<String, dynamic>> visibleGames = games
         .where((g) => GameConfigService.isEnabled(g['key'] as String))
-        .map((g) => {
-              ...g,
-              'isPro': GameConfigService.resolveIsPro(
-                g['key'] as String,
-                g['isPro'] == true,
-              ),
-            })
+        .map((g) {
+          final map = _asStringMap(g);
+          return <String, dynamic>{
+            ...map,
+            'isPro': GameConfigService.resolveIsPro(
+              map['key'] as String,
+              map['isPro'] == true,
+            ),
+          };
+        })
         .toList();
 
     final sortedGames = [...visibleGames]..sort((a, b) {
-      // 1. Si l'utilisateur n'est pas VIP : les jeux gratuits passent toujours AVANT les jeux PRO (cadenas)
       if (!_isPremium) {
         final aLocked = a['isPro'] == true ? 1 : 0;
         final bLocked = b['isPro'] == true ? 1 : 0;
         if (aLocked != bLocked) return aLocked.compareTo(bLocked);
       }
 
-      // 2. Ensuite, on garde ton tri : jeux de saison -> nombre de parties -> note
       final aFeatured = _season.featuredGameKeys.contains(a['key']) ? 0 : 1;
       final bFeatured = _season.featuredGameKeys.contains(b['key']) ? 0 : 1;
       if (aFeatured != bFeatured) return aFeatured.compareTo(bFeatured);
@@ -511,7 +558,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         ),
         child: Stack(
           children: [
-            // IMAGE DE FOND DE SAISON PLEIN ÉCRAN (.jpg)
             Positioned.fill(
               child: Image.asset(
                 _season.backgroundAsset,
@@ -519,7 +565,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                 errorBuilder: (_, _, _) => const SizedBox.shrink(),
               ),
             ),
-            // VOILE DISCRET POUR GARDER LES TEXTES & CARTES LISIBLES
             Positioned.fill(
               child: Container(
                 decoration: BoxDecoration(
@@ -549,7 +594,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // HEADER : LOGO + PARAMÈTRES + PRO/VIP (CLIQUABLE POUR TESTER)
+                  // HEADER : LOGO + PARAMÈTRES + PRO/VIP
                   Padding(
                     padding: const EdgeInsets.fromLTRB(20, 12, 20, 10),
                     child: Row(
@@ -590,7 +635,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                         InkWell(
                           onTap: () {
                             if (_isPremium) {
-                              _setPremiumStatus(false); // Repasse en gratuit en 1 clic
+                              _setPremiumStatus(false);
                             } else {
                               _openPaywall();
                             }
@@ -624,231 +669,73 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                     ),
                   ),
 
-                  // BANDEAU DE SAISON DYNAMIQUE (.jpg) — CLIQUABLE
+                  // 3 CARRÉS CÔTE À CÔTE : MIX • SAISON • VIP
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-                    child: GestureDetector(
-                      onTap: () {
-                        _showInterstitialAd();
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => SeasonEventSetupScreen(season: _season),
-                          ),
-                        );
-                      },
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(24),
-                        child: Container(
-                          height: 128,
-                          width: double.infinity,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(24),
-                            border: Border.all(color: _season.primary.withValues(alpha: 0.55)),
-                          ),
-                          child: Stack(
-                            fit: StackFit.expand,
-                            children: [
-                              Image.asset(
-                                _season.bannerAsset,
-                                fit: BoxFit.cover,
-                                errorBuilder: (_, _, _) => Container(color: _season.surface),
-                              ),
-                              Container(
-                                decoration: BoxDecoration(
-                                  gradient: LinearGradient(
-                                    colors: [
-                                      _season.background.withValues(alpha: 0.88),
-                                      _season.background.withValues(alpha: 0.35),
-                                    ],
-                                    begin: Alignment.centerLeft,
-                                    end: Alignment.centerRight,
-                                  ),
-                                ),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.all(18),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                                      decoration: BoxDecoration(
-                                        color: _season.primary.withValues(alpha: 0.25),
-                                        borderRadius: BorderRadius.circular(8),
-                                        border: Border.all(color: _season.primary.withValues(alpha: 0.55)),
-                                      ),
-                                      child: Text(
-                                        '${_season.icon}  ${_season.badgeText}',
-                                        style: TextStyle(
-                                          color: _season.accentText,
-                                          fontSize: 10,
-                                          fontWeight: FontWeight.w700,
-                                          letterSpacing: 1,
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(height: 8),
-                                    Text(
-                                      'Mode ${_season.name}',
-                                      style: const TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 22,
-                                        fontWeight: FontWeight.w800,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 2),
-                                    Text(
-                                      _season.subtitle,
-                                      style: TextStyle(
-                                        color: Colors.white.withValues(alpha: 0.85),
-                                        fontSize: 12.5,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              Positioned(
-                                bottom: 12,
-                                right: 14,
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                                  decoration: BoxDecoration(
-                                    color: _season.primary,
-                                    borderRadius: BorderRadius.circular(12),
-                                  ),
-                                  child: const Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Text(
-                                        'JOUER',
-                                        style: TextStyle(
-                                          color: Colors.black,
-                                          fontSize: 11,
-                                          fontWeight: FontWeight.w900,
-                                          letterSpacing: 0.8,
-                                        ),
-                                      ),
-                                      SizedBox(width: 2),
-                                      Icon(Icons.play_arrow_rounded, color: Colors.black, size: 15),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ],
+                    padding: const EdgeInsets.fromLTRB(20, 4, 20, 6),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: _QuickSquareCard(
+                            emoji: '🎲',
+                            title: 'Mix',
+                            badge: '${visibleGames.length} jeux',
+                            bannerAsset: 'assets/images/mix_card.png',
+                            accentColor: _season.primary,
+                            surfaceColor: _season.surface,
+                            onTap: () => _openFiestaMix(visibleGames),
                           ),
                         ),
-                      ),
-                    ),
-                  ),
-
-                  // BANDEAU PACKS D'AMBIANCE (VIP)
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-                    child: GestureDetector(
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => VipPacksPage(
-                              season: _season,
-                              isPremium: _isPremium,
-                              onRequirePremium: _openPaywall,
-                              onBeforeStartGame: _showInterstitialAd,
-                            ),
-                          ),
-                        );
-                      },
-                      child: Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [
-                              const Color(0xFFFACC15).withValues(alpha: 0.18),
-                              _season.surface.withValues(alpha: 0.92),
-                            ],
-                            begin: Alignment.centerLeft,
-                            end: Alignment.centerRight,
-                          ),
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(
-                            color: const Color(0xFFFACC15).withValues(alpha: 0.55),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: _QuickSquareCard(
+                            emoji: _season.icon,
+                            title: _season.name,
+                            badge: 'Saison',
+                            bannerAsset: _season.bannerAsset,
+                            accentColor: _season.primary,
+                            surfaceColor: _season.surface,
+                            onTap: () {
+                              _showInterstitialAd();
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => SeasonEventSetupScreen(season: _season),
+                                ),
+                              );
+                            },
                           ),
                         ),
-                        child: Row(
-                          children: [
-                            Container(
-                              width: 44,
-                              height: 44,
-                              decoration: BoxDecoration(
-                                color: const Color(0xFFFACC15).withValues(alpha: 0.2),
-                                borderRadius: BorderRadius.circular(14),
-                              ),
-                              child: const Center(
-                                child: Text('👑', style: TextStyle(fontSize: 22)),
-                              ),
-                            ),
-                            const SizedBox(width: 14),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  const Text(
-                                    'Packs d’ambiance',
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w800,
-                                    ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: _QuickSquareCard(
+                            emoji: '👑',
+                            title: 'Packs VIP',
+                            badge: _isPremium ? 'OUVRIR' : 'LOCK',
+                            bannerAsset: 'assets/images/vip_packs_card.png',
+                            accentColor: const Color(0xFFFACC15),
+                            surfaceColor: _season.surface,
+                            showLock: !_isPremium,
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => VipPacksPage(
+                                    season: _season,
+                                    isPremium: _isPremium,
+                                    onRequirePremium: _openPaywall,
+                                    onBeforeStartGame: _showInterstitialAd,
                                   ),
-                                  const SizedBox(height: 2),
-                                  Text(
-                                    'Pirate, Football, Casino & plus...',
-                                    style: TextStyle(
-                                      color: Colors.white.withValues(alpha: 0.72),
-                                      fontSize: 12,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                              decoration: BoxDecoration(
-                                color: const Color(0xFFFACC15),
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Icon(
-                                    _isPremium ? Icons.play_arrow_rounded : Icons.lock_rounded,
-                                    color: Colors.black,
-                                    size: 14,
-                                  ),
-                                  const SizedBox(width: 3),
-                                  Text(
-                                    _isPremium ? 'VOIR' : 'VIP',
-                                    style: const TextStyle(
-                                      color: Colors.black,
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.w900,
-                                      letterSpacing: 0.6,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
+                                ),
+                              );
+                            },
+                          ),
                         ),
-                      ),
+                      ],
                     ),
                   ),
 
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(22, 14, 22, 8),
+                    padding: const EdgeInsets.fromLTRB(22, 12, 22, 8),
                     child: Text(
                       'JEUX DISPONIBLES',
                       style: TextStyle(
@@ -911,6 +798,121 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   }
 }
 
+class _QuickSquareCard extends StatelessWidget {
+  final String emoji;
+  final String title;
+  final String badge;
+  final Color accentColor;
+  final Color surfaceColor;
+  final String? bannerAsset;
+  final bool showLock;
+  final VoidCallback onTap;
+
+  const _QuickSquareCard({
+    required this.emoji,
+    required this.title,
+    required this.badge,
+    required this.accentColor,
+    required this.surfaceColor,
+    this.bannerAsset,
+    this.showLock = false,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: AspectRatio(
+        aspectRatio: 1.0,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(18),
+          child: Container(
+            decoration: BoxDecoration(
+              color: surfaceColor.withValues(alpha: 0.9),
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(
+                color: accentColor.withValues(alpha: 0.65),
+                width: 1.4,
+              ),
+            ),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                if (bannerAsset != null)
+                  Image.asset(
+                    bannerAsset!,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                  ),
+                Container(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Colors.black.withValues(alpha: 0.38),
+                        surfaceColor.withValues(alpha: 0.90),
+                      ],
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(10),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(emoji, style: const TextStyle(fontSize: 28)),
+                      const SizedBox(height: 6),
+                      Text(
+                        title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                        decoration: BoxDecoration(
+                          color: accentColor,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (showLock) ...[
+                              const Icon(Icons.lock_rounded, size: 11, color: Colors.black),
+                              const SizedBox(width: 2),
+                            ],
+                            Text(
+                              badge,
+                              style: const TextStyle(
+                                color: Colors.black,
+                                fontSize: 10,
+                                fontWeight: FontWeight.w900,
+                                letterSpacing: 0.4,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 // =======================================================
 // PAGE DE DÉTAIL DU JEU (GRANDE IMAGE EN ARRIÈRE-PLAN)
 // =======================================================
@@ -946,7 +948,6 @@ class _GameDetailPageState extends State<GameDetailPage> {
       backgroundColor: season.background,
       body: Stack(
         children: [
-          // GRANDE IMAGE EN ARRIÈRE-PLAN EN HAUT
           Positioned(
             top: 0,
             left: 0,
@@ -963,7 +964,6 @@ class _GameDetailPageState extends State<GameDetailPage> {
               ),
             ),
           ),
-          // DÉGRADÉ QUI FOND L'IMAGE DANS LE THÈME
           Positioned(
             top: 0,
             left: 0,
@@ -983,12 +983,10 @@ class _GameDetailPageState extends State<GameDetailPage> {
               ),
             ),
           ),
-          // CONTENU DE LA PAGE
           SafeArea(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // BOUTON RETOUR
                 Padding(
                   padding: const EdgeInsets.all(12),
                   child: IconButton(
@@ -1030,7 +1028,6 @@ class _GameDetailPageState extends State<GameDetailPage> {
                           ),
                         ),
                         const SizedBox(height: 16),
-                        // INFOS RAPIDES (JOUEURS, CATÉGORIE, PARTIES)
                         Wrap(
                           spacing: 10,
                           runSpacing: 8,
@@ -1055,7 +1052,6 @@ class _GameDetailPageState extends State<GameDetailPage> {
                           ],
                         ),
                         const SizedBox(height: 14),
-                        // NOTATION EN ÉTOILES (1 SEUL VOTE PAR JEU, MODIFIABLE)
                         Row(
                           children: [
                             ...List.generate(5, (i) {
@@ -1092,7 +1088,6 @@ class _GameDetailPageState extends State<GameDetailPage> {
                           ],
                         ),
                         const SizedBox(height: 20),
-                        // RÈGLES DÉTAILLÉES (SOURCE UNIQUE : GameRules)
                         Container(
                           width: double.infinity,
                           padding: const EdgeInsets.all(20),
@@ -1136,7 +1131,6 @@ class _GameDetailPageState extends State<GameDetailPage> {
                     ),
                   ),
                 ),
-                // BOUTON LANCER LA PARTIE
                 Padding(
                   padding: const EdgeInsets.fromLTRB(24, 8, 24, 20),
                   child: SizedBox(
@@ -1303,7 +1297,6 @@ class _Card3DModernState extends State<_Card3DModern> {
               ),
               child: Stack(
                 children: [
-                  // SOCLE 3D
                   Positioned(
                     top: depth,
                     left: 0,
@@ -1318,7 +1311,6 @@ class _Card3DModernState extends State<_Card3DModern> {
                       ),
                     ),
                   ),
-                  // CARTE COMPLÈTE : IMAGE EN HAUT + PETIT MESSAGE EN BAS
                   Positioned(
                     top: 0,
                     left: 0,
@@ -1454,7 +1446,6 @@ class _Card3DModernState extends State<_Card3DModern> {
                                 ],
                               ),
                             ),
-                            // PETIT MESSAGE D'EXPLICATION EN BAS
                             Expanded(
                               flex: 3,
                               child: Container(

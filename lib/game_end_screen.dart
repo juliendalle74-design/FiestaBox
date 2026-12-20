@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'fiesta_mix/fiesta_mix_manager.dart';
 import 'game_stats_service.dart';
 import 'player_avatar.dart';
 import 'season_theme.dart';
@@ -9,6 +10,7 @@ class GameEndScreen extends StatefulWidget {
   final Map<String, int> sipsTracker;
   final SeasonConfig season;
   final VoidCallback onReplay;
+  final bool isMixFinalSummary;
 
   const GameEndScreen({
     super.key,
@@ -17,6 +19,7 @@ class GameEndScreen extends StatefulWidget {
     required this.sipsTracker,
     required this.season,
     required this.onReplay,
+    this.isMixFinalSummary = false,
   });
 
   @override
@@ -69,9 +72,19 @@ class _GameEndScreenState extends State<GameEndScreen> {
     await GameStatsService.setUserRating(_resolvedGameKey, stars);
   }
 
+  void _commitMixSipsOnce() {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !widget.isMixFinalSummary) {
+      mix.recordCurrentGameSips(widget.sipsTracker);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final season = widget.season;
+    final mix = FiestaMixManager.instance;
+    final bool isMixActive = mix.isActive && !widget.isMixFinalSummary;
+
     final sortedEntries = widget.sipsTracker.entries.toList()
       ..sort((a, b) => b.value.compareTo(a.value));
 
@@ -88,7 +101,6 @@ class _GameEndScreenState extends State<GameEndScreen> {
       backgroundColor: season.background,
       body: Stack(
         children: [
-          // FOND DE SAISON PLEIN ÉCRAN
           Positioned.fill(
             child: Image.asset(
               season.backgroundAsset,
@@ -117,10 +129,12 @@ class _GameEndScreenState extends State<GameEndScreen> {
                 children: [
                   const Text('🏆', style: TextStyle(fontSize: 54)),
                   const SizedBox(height: 4),
-                  const Text(
-                    'PARTIE TERMINÉE !',
+                  Text(
+                    widget.isMixFinalSummary
+                        ? 'SOIRÉE TERMINÉE !'
+                        : 'PARTIE TERMINÉE !',
                     textAlign: TextAlign.center,
-                    style: TextStyle(
+                    style: const TextStyle(
                       color: Color(0xFFFFB800),
                       fontSize: 26,
                       fontWeight: FontWeight.w900,
@@ -139,7 +153,6 @@ class _GameEndScreenState extends State<GameEndScreen> {
                   ),
                   const SizedBox(height: 14),
 
-                  // SENTENCE FINALE : CELUI QUI A LE MOINS BU PREND UN CUL SEC
                   if (sortedEntries.isNotEmpty)
                     Container(
                       width: double.infinity,
@@ -169,7 +182,10 @@ class _GameEndScreenState extends State<GameEndScreen> {
                                 end: Alignment.bottomRight,
                               ),
                               borderRadius: BorderRadius.circular(20),
-                              border: Border.all(color: Colors.white.withValues(alpha: 0.4), width: 1.5),
+                              border: Border.all(
+                                color: Colors.white.withValues(alpha: 0.4),
+                                width: 1.5,
+                              ),
                               boxShadow: [
                                 BoxShadow(
                                   color: const Color(0xFFFF2A75).withValues(alpha: 0.45),
@@ -179,9 +195,11 @@ class _GameEndScreenState extends State<GameEndScreen> {
                             ),
                             child: Column(
                               children: [
-                                const Text(
-                                  '🔥 GAGE DE FIN DE PARTIE 🔥',
-                                  style: TextStyle(
+                                Text(
+                                  widget.isMixFinalSummary
+                                      ? '🔥 GAGE FINAL DE LA SOIRÉE 🔥'
+                                      : '🔥 GAGE DE FIN DE PARTIE 🔥',
+                                  style: const TextStyle(
                                     color: Colors.white70,
                                     fontSize: 10.5,
                                     fontWeight: FontWeight.w900,
@@ -205,7 +223,6 @@ class _GameEndScreenState extends State<GameEndScreen> {
                       ),
                     ),
 
-                  // TABLEAU DE CLASSEMENT 3D
                   Expanded(
                     child: ListView.builder(
                       physics: const BouncingScrollPhysics(),
@@ -368,65 +385,109 @@ class _GameEndScreenState extends State<GameEndScreen> {
                   ),
                   const SizedBox(height: 10),
 
-                  // NOTATION RAPIDE EN FIN DE PARTIE
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                    decoration: BoxDecoration(
-                      color: season.surface.withValues(alpha: 0.85),
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
-                    ),
-                    child: Column(
-                      children: [
-                        Text(
-                          _userRating == 0
-                              ? 'Tu as aimé ce jeu ? Note-le !'
-                              : 'Merci pour ta note ($_userRating/5) ⭐',
-                          style: const TextStyle(
-                            color: Colors.white70,
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w700,
+                  if (!widget.isMixFinalSummary) ...[
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                      decoration: BoxDecoration(
+                        color: season.surface.withValues(alpha: 0.85),
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
+                      ),
+                      child: Column(
+                        children: [
+                          Text(
+                            _userRating == 0
+                                ? 'Tu as aimé ce jeu ? Note-le !'
+                                : 'Merci pour ta note ($_userRating/5) ⭐',
+                            style: const TextStyle(
+                              color: Colors.white70,
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 6),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: List.generate(5, (i) {
-                            final star = i + 1;
-                            return GestureDetector(
-                              onTap: () => _rateGame(star),
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 4),
-                                child: Icon(
-                                  star <= _userRating
-                                      ? Icons.star_rounded
-                                      : Icons.star_outline_rounded,
-                                  color: const Color(0xFFFACC15),
-                                  size: 30,
+                          const SizedBox(height: 6),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: List.generate(5, (i) {
+                              final star = i + 1;
+                              return GestureDetector(
+                                onTap: () => _rateGame(star),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                                  child: Icon(
+                                    star <= _userRating
+                                        ? Icons.star_rounded
+                                        : Icons.star_outline_rounded,
+                                    color: const Color(0xFFFACC15),
+                                    size: 30,
+                                  ),
                                 ),
-                              ),
-                            );
-                          }),
-                        ),
-                      ],
+                              );
+                            }),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 12),
+                    const SizedBox(height: 12),
+                  ],
 
-                  _EndButton3D(
-                    label: 'REJOUER 🔄',
-                    color: season.primary,
-                    textColor: Colors.black,
-                    onTap: widget.onReplay,
-                  ),
-                  const SizedBox(height: 10),
-                  _EndButton3D(
-                    label: 'RETOUR À L\'ACCUEIL',
-                    color: Colors.white.withValues(alpha: 0.14),
-                    textColor: Colors.white,
-                    onTap: () => Navigator.of(context).popUntil((route) => route.isFirst),
-                  ),
+                  if (widget.isMixFinalSummary) ...[
+                    _EndButton3D(
+                      label: 'NOUVEAU MIX 🔄',
+                      color: season.primary,
+                      textColor: Colors.black,
+                      onTap: () {
+                        mix.stopSession();
+                        widget.onReplay();
+                      },
+                    ),
+                    const SizedBox(height: 10),
+                    _EndButton3D(
+                      label: 'RETOUR À L\'ACCUEIL',
+                      color: Colors.white.withValues(alpha: 0.14),
+                      textColor: Colors.white,
+                      onTap: () {
+                        mix.stopSession();
+                        Navigator.of(context).popUntil((route) => route.isFirst);
+                      },
+                    ),
+                  ] else if (isMixActive) ...[
+                    _EndButton3D(
+                      label: 'JEU SUIVANT 🚀',
+                      color: season.primary,
+                      textColor: Colors.black,
+                      onTap: () {
+                        _commitMixSipsOnce();
+                        mix.finishCurrentGame(context);
+                      },
+                    ),
+                    const SizedBox(height: 10),
+                    _EndButton3D(
+                      label: 'ARRÊTER LE MIX',
+                      color: Colors.white.withValues(alpha: 0.14),
+                      textColor: Colors.white,
+                      onTap: () {
+                        _commitMixSipsOnce();
+                        mix.stopSession();
+                        Navigator.of(context).popUntil((route) => route.isFirst);
+                      },
+                    ),
+                  ] else ...[
+                    _EndButton3D(
+                      label: 'REJOUER 🔄',
+                      color: season.primary,
+                      textColor: Colors.black,
+                      onTap: widget.onReplay,
+                    ),
+                    const SizedBox(height: 10),
+                    _EndButton3D(
+                      label: 'RETOUR À L\'ACCUEIL',
+                      color: Colors.white.withValues(alpha: 0.14),
+                      textColor: Colors.white,
+                      onTap: () => Navigator.of(context).popUntil((route) => route.isFirst),
+                    ),
+                  ],
                 ],
               ),
             ),

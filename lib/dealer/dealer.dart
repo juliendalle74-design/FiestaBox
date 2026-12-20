@@ -3,14 +3,12 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../fiesta_feedback.dart';
+import '../fiesta_mix/fiesta_mix_manager.dart';
 import '../game_end_screen.dart';
 import '../player_avatar.dart';
 import '../season_theme.dart';
 import '../select_players_screen.dart';
 
-// ==========================================
-// 0. UTILITAIRES PARTAGÉS (JOUEURS)
-// ==========================================
 class _DealerSavedPlayers {
   static const String _key = 'fiesta_saved_players';
 
@@ -20,12 +18,9 @@ class _DealerSavedPlayers {
   }
 }
 
-// ==========================================
-// 1. MODÈLE DE CARTE
-// ==========================================
 class _PlayingCard {
-  final int value; // 2 à 14 (11=V, 12=D, 13=R, 14=A)
-  final String suit; // ♠ ♥ ♦ ♣
+  final int value;
+  final String suit;
 
   const _PlayingCard(this.value, this.suit);
 
@@ -47,9 +42,6 @@ class _PlayingCard {
   }
 }
 
-// ==========================================
-// 2. ÉCRAN DE CONFIGURATION (CENTRALISÉ)
-// ==========================================
 class DealerScreen extends StatelessWidget {
   const DealerScreen({super.key});
 
@@ -76,13 +68,10 @@ class DealerScreen extends StatelessWidget {
   }
 }
 
-// ==========================================
-// 3. ÉCRAN PRINCIPAL DU JEU (DESIGN 3D)
-// ==========================================
 class DealerGameBoard extends StatefulWidget {
   final List<String> initialPlayers;
   final SeasonConfig? season;
-  final int? maxCards; // null = Illimité
+  final int? maxCards;
 
   const DealerGameBoard({
     super.key,
@@ -107,9 +96,9 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
   int _dealerIndex = 0;
   int _guesserIndex = 1;
   int _cardsPlayed = 0;
-  int _dealerStreak = 0; // 3 échecs d'affilée = changement de Dealer
+  int _dealerStreak = 0;
 
-  int _attempt = 1; // 1 ou 2
+  int _attempt = 1;
   int? _firstGuess;
   bool? _isHigher;
   String? _hint;
@@ -184,6 +173,21 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
   }
 
   void _drawNextCard() {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive &&
+        mix.mode == FiestaMixMode.fiveMinutes &&
+        mix.gameEndTime != null &&
+        DateTime.now().isAfter(mix.gameEndTime!)) {
+      _toastTimer?.cancel();
+      mix.finishCurrentGame(context);
+      return;
+    }
+
+    if (_cardsPlayed > 0 && mix.isActive && mix.mode == FiestaMixMode.oneRoundPerPlayer) {
+      mix.registerTurn(context);
+      if (!mounted || mix.currentTurn >= mix.players.length) return;
+    }
+
     if (widget.maxCards != null && _cardsPlayed >= widget.maxCards!) {
       _finishGame();
       return;
@@ -233,7 +237,6 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
     if (_roundOver || _currentCard == null) return;
     final target = _currentCard!.value;
 
-    // BONNE RÉPONSE -> Le Dealer boit et est détrôné par le joueur !
     if (guess == target) {
       FiestaFeedback.vibrateMedium();
       final sips = _attempt == 1 ? 5 : 3;
@@ -258,7 +261,6 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
       return;
     }
 
-    // 1ER ESSAI RATÉ -> Indice Plus ou Moins
     if (_attempt == 1) {
       FiestaFeedback.vibrateLight();
       final higher = guess < target;
@@ -272,7 +274,6 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
       return;
     }
 
-    // 2E ESSAI RATÉ -> Le joueur boit la différence
     FiestaFeedback.vibrateError();
     final diff = (guess - target).abs();
     final loser = _currentGuesser;
@@ -574,7 +575,6 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 18),
               child: Column(
                 children: [
-                  // BARRE SUPÉRIEURE ALIGNÉE SUR DÉFI OU L'AUTRE
                   Row(
                     children: [
                       IconButton(
@@ -621,8 +621,6 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
                     ],
                   ),
                   const SizedBox(height: 8),
-
-                  // DEALER & JOUEUR ACTUEL
                   Row(
                     children: [
                       Expanded(
@@ -644,8 +642,6 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
                       ),
                     ],
                   ),
-
-                  // GRANDE CARTE 3D CENTRÉE + TILT + MAINTENIR POUR VOIR
                   Expanded(
                     child: LayoutBuilder(
                       builder: (context, constraints) {
@@ -762,8 +758,6 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
                       },
                     ),
                   ),
-
-                  // CLAVIER COMPACT (2 RANGÉES) OU BOUTON 3D SUIVANT
                   if (!_roundOver) ...[
                     Row(
                       children: [
@@ -792,8 +786,6 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
               ),
             ),
           ),
-
-          // BANNIÈRE TEMPORAIRE DE VERDICT (2 SECONDES)
           if (_toastMessage != null)
             Positioned.fill(
               child: IgnorePointer(
@@ -829,9 +821,6 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
   }
 }
 
-// ==========================================
-// WIDGETS UI
-// ==========================================
 class _RoleBadge extends StatelessWidget {
   final String role;
   final String name;
@@ -1146,9 +1135,6 @@ class _CardBack extends StatelessWidget {
   }
 }
 
-// ==========================================
-// BOUTON 3D STYLE FIESTABOX
-// ==========================================
 class _DealerButton3D extends StatefulWidget {
   final String label;
   final Color color;

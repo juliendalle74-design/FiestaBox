@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import '../fiesta_mix/fiesta_mix_manager.dart';
 import '../player_avatar.dart';
 import '../season_theme.dart';
 import '../select_players_screen.dart';
@@ -1633,28 +1634,49 @@ class _UndercoverEndScreenState extends State<UndercoverEndScreen> {
 
                   const Spacer(),
 
-                  _UndercoverButton3D(
-                    label: _isLoading ? 'CHARGEMENT...' : 'REJOUER 🔄',
-                    color: accent,
-                    textColor: Colors.black,
-                    onTap: _replayGame,
-                  ),
-                  const SizedBox(height: 10),
-                  _UndercoverButton3D(
-                    label: 'MODIFIER LES JOUEURS',
-                    color: Colors.white.withValues(alpha: 0.14),
-                    textColor: Colors.white,
-                    onTap: () {
-                      Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => UndercoverSetupScreen(
-                            initialPlayers: widget.originalPlayerNames,
+                  if (FiestaMixManager.instance.isActive) ...[
+                    _UndercoverButton3D(
+                      label: 'JEU SUIVANT 🚀',
+                      color: accent,
+                      textColor: Colors.black,
+                      onTap: () =>
+                          FiestaMixManager.instance.finishCurrentGame(context),
+                    ),
+                    const SizedBox(height: 10),
+                    _UndercoverButton3D(
+                      label: 'ARRÊTER LE MIX',
+                      color: Colors.white.withValues(alpha: 0.14),
+                      textColor: Colors.white,
+                      onTap: () {
+                        FiestaMixManager.instance.stopSession();
+                        Navigator.of(context)
+                            .popUntil((route) => route.isFirst);
+                      },
+                    ),
+                  ] else ...[
+                    _UndercoverButton3D(
+                      label: _isLoading ? 'CHARGEMENT...' : 'REJOUER 🔄',
+                      color: accent,
+                      textColor: Colors.black,
+                      onTap: _replayGame,
+                    ),
+                    const SizedBox(height: 10),
+                    _UndercoverButton3D(
+                      label: 'MODIFIER LES JOUEURS',
+                      color: Colors.white.withValues(alpha: 0.14),
+                      textColor: Colors.white,
+                      onTap: () {
+                        Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => UndercoverSetupScreen(
+                              initialPlayers: widget.originalPlayerNames,
+                            ),
                           ),
-                        ),
-                      );
-                    },
-                  ),
+                        );
+                      },
+                    ),
+                  ],
                 ],
               ),
             ),

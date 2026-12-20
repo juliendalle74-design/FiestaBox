@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'fiesta_feedback.dart';
+import 'fiesta_mix/fiesta_mix_manager.dart';
 import 'player_avatar.dart';
 import 'season_theme.dart';
 
@@ -37,6 +38,7 @@ class _SelectPlayersScreenState extends State<SelectPlayersScreen> {
   final TextEditingController _controller = TextEditingController();
   SeasonConfig _season = SeasonManager.getCurrentSeason();
   bool _isLoading = true;
+  bool _autoStarting = false;
   int? _selectedLimit;
 
   @override
@@ -53,6 +55,27 @@ class _SelectPlayersScreenState extends State<SelectPlayersScreen> {
   }
 
   Future<void> _init() async {
+    final mix = FiestaMixManager.instance;
+    final bool isMixSetup = widget.title.contains('Fiesta Mix');
+
+    // Si on est déjà dans une session Fiesta Mix, on saute la saisie des joueurs !
+    if (mix.isActive && !isMixSetup && mix.players.length >= widget.minPlayers) {
+      await PlayerAvatarService.loadAll();
+      if (!mounted) return;
+      setState(() => _autoStarting = true);
+
+      final int? limit = (mix.mode == FiestaMixMode.oneRoundPerPlayer &&
+              widget.limitOptions.isNotEmpty)
+          ? mix.players.length
+          : _selectedLimit;
+
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        widget.onStart(List<String>.from(mix.players), limit);
+      });
+      return;
+    }
+
     final prefs = await SharedPreferences.getInstance();
     final savedSeason = prefs.getString('selected_season');
     final season = savedSeason != null
@@ -131,6 +154,16 @@ class _SelectPlayersScreenState extends State<SelectPlayersScreen> {
   @override
   Widget build(BuildContext context) {
     final s = _season;
+
+    if (_autoStarting) {
+      return Scaffold(
+        backgroundColor: s.background,
+        body: Center(
+          child: CircularProgressIndicator(color: s.primary),
+        ),
+      );
+    }
+
     return Scaffold(
       backgroundColor: s.background,
       body: Stack(

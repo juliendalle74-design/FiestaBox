@@ -4,14 +4,12 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import '../fiesta_mix/fiesta_mix_manager.dart';
 import '../season_theme.dart';
 import '../game_end_screen.dart';
 import '../player_avatar.dart';
 import '../select_players_screen.dart';
 
-// ==========================================
-// 0. UTILITAIRES PARTAGÉS (JOUEURS & THÈME)
-// ==========================================
 class _DefiSavedPlayers {
   static const String _key = 'fiesta_saved_players';
 
@@ -34,9 +32,6 @@ Future<SeasonConfig> _loadCurrentSeason() async {
   return SeasonManager.getCurrentSeason();
 }
 
-// ==========================================
-// 0b. ILLUSTRATIONS CARTOON 3D (FLUENT EMOJI)
-// ==========================================
 class _DefiImageHelper {
   static const Map<String, String> _keywordToFluent3D = {
     'pompe': 'person_lifting_weights_3d_default.png',
@@ -102,9 +97,6 @@ class _DefiImageHelper {
   }
 }
 
-// ==========================================
-// 1. MODÈLE DE PAIRE DE DÉFIS
-// ==========================================
 class DefiPair {
   final String id;
   final String defiA;
@@ -148,9 +140,6 @@ final List<DefiPair> _fallbackPairs = [
   ),
 ];
 
-// ==========================================
-// 2. ÉCRAN DE CONFIGURATION (CENTRALISÉ)
-// ==========================================
 class DefiOuLautreSetupScreen extends StatelessWidget {
   const DefiOuLautreSetupScreen({super.key});
 
@@ -177,13 +166,10 @@ class DefiOuLautreSetupScreen extends StatelessWidget {
   }
 }
 
-// ==========================================
-// 3. ÉCRAN PRINCIPAL DU JEU (DESIGN 3D)
-// ==========================================
 class DefiOuLautreGameBoard extends StatefulWidget {
   final List<String> initialPlayers;
   final SeasonConfig? season;
-  final int? maxRounds; // null = Illimité
+  final int? maxRounds;
 
   const DefiOuLautreGameBoard({
     super.key,
@@ -325,7 +311,22 @@ class _DefiOuLautreGameBoardState extends State<DefiOuLautreGameBoard> {
   }
 
   void _nextPlayer() {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive &&
+        mix.mode == FiestaMixMode.fiveMinutes &&
+        mix.gameEndTime != null &&
+        DateTime.now().isAfter(mix.gameEndTime!)) {
+      _toastTimer?.cancel();
+      mix.finishCurrentGame(context);
+      return;
+    }
+
     _roundsPlayed++;
+    if (mix.isActive && mix.mode == FiestaMixMode.oneRoundPerPlayer) {
+      mix.registerTurn(context);
+      if (!mounted || mix.currentTurn >= mix.players.length) return;
+    }
+
     if (widget.maxRounds != null && _roundsPlayed >= widget.maxRounds!) {
       _finishGame();
       return;
@@ -350,7 +351,6 @@ class _DefiOuLautreGameBoardState extends State<DefiOuLautreGameBoard> {
     });
   }
 
-  // ÉCHEC / REFUS : bandeau rapide 2 secondes puis joueur suivant automatique
   void _onChallengeFail() {
     final player = _players[_currentPlayerIndex];
     final int penalty = _isMysteryRevealed ? _currentPair.sipsB : _currentPair.sipsA;
@@ -368,7 +368,6 @@ class _DefiOuLautreGameBoardState extends State<DefiOuLautreGameBoard> {
     });
   }
 
-  // RÉUSSI : Pop-up 3D agrandi avec boutons - / + rectangulaires verticaux
   void _onChallengeSuccess() {
     final winner = _players[_currentPlayerIndex];
     final int sipsToGive = _isMysteryRevealed ? _currentPair.sipsB : _currentPair.sipsA;
@@ -865,8 +864,6 @@ class _DefiOuLautreGameBoardState extends State<DefiOuLautreGameBoard> {
                       ),
                     ],
                   ),
-
-                  // AVATAR + PRÉNOM EN HAUT
                   Padding(
                     padding: const EdgeInsets.only(top: 8, bottom: 12),
                     child: Row(
@@ -898,8 +895,6 @@ class _DefiOuLautreGameBoardState extends State<DefiOuLautreGameBoard> {
                       ],
                     ),
                   ),
-
-                  // GRANDE CARTE 3D AVEC FLIP
                   Expanded(
                     child: LayoutBuilder(
                       builder: (context, constraints) {
@@ -958,7 +953,6 @@ class _DefiOuLautreGameBoardState extends State<DefiOuLautreGameBoard> {
                     ),
                   ),
                   const SizedBox(height: 18),
-
                   if (!_hasChosenChoice) ...[
                     Row(
                       children: [
@@ -1008,8 +1002,6 @@ class _DefiOuLautreGameBoardState extends State<DefiOuLautreGameBoard> {
               ),
             ),
           ),
-
-          // BANNIÈRE TEMPORAIRE DE REFUS (2 SECONDES)
           if (_toastMessage != null)
             Positioned.fill(
               child: IgnorePointer(
@@ -1164,9 +1156,6 @@ class _DefiOuLautreGameBoardState extends State<DefiOuLautreGameBoard> {
   }
 }
 
-// ==========================================
-// BOUTON 3D STYLE FIESTABOX
-// ==========================================
 class _DefiButton3D extends StatefulWidget {
   final String label;
   final Color color;

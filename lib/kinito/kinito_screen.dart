@@ -5,14 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../fiesta_mix/fiesta_mix_manager.dart';
 import '../season_theme.dart';
 import '../game_end_screen.dart';
 import '../player_avatar.dart';
 import '../select_players_screen.dart';
 
-// ==========================================
-// 0. UTILITAIRES PARTAGÉS (JOUEURS & THÈME)
-// ==========================================
 class _KinitoSavedPlayers {
   static const String _key = 'fiesta_saved_players';
 
@@ -35,9 +33,6 @@ Future<SeasonConfig> _loadCurrentSeason() async {
   return SeasonManager.getCurrentSeason();
 }
 
-// ==========================================
-// 1. ÉCRAN DE CONFIGURATION (CENTRALISÉ)
-// ==========================================
 class KinitoSetupScreen extends StatelessWidget {
   const KinitoSetupScreen({super.key});
 
@@ -64,22 +59,19 @@ class KinitoSetupScreen extends StatelessWidget {
   }
 }
 
-// ==========================================
-// 2. ÉCRAN PRINCIPAL DU JEU (PLATEAU YAMS VERT)
-// ==========================================
 enum _KinitoPhase {
-  readyToRoll,     // En attente du lancer (maintenir & secouer le gobelet ou le tel)
-  readyToPeek,     // Les dés ont été secoués : tape sur le gobelet pour révéler !
-  rolledPrivate,   // Gobelet levé : le joueur voit ses dés et choisit son annonce
-  waitingDecision, // Gobelet baissé : le joueur suivant choisit "J'y crois" ou "Menteur !"
-  kinitoChallenge, // Défi Kinito (21) : 3 tentatives (ou 1 si regardé) pour refaire 21
-  revealed,        // Gobelet levé : verdict affiché après un "Menteur !" ou fin de Kinito
+  readyToRoll,
+  readyToPeek,
+  rolledPrivate,
+  waitingDecision,
+  kinitoChallenge,
+  revealed,
 }
 
 class KinitoGameBoard extends StatefulWidget {
   final List<String> initialPlayers;
   final SeasonConfig? season;
-  final int? maxRounds; // null = Illimité
+  final int? maxRounds;
 
   const KinitoGameBoard({
     super.key,
@@ -98,7 +90,7 @@ class _KinitoGameBoardState extends State<KinitoGameBoard> {
   static const List<int> _scoreOrder = [
     31, 32, 41, 42, 43, 51, 52, 53, 54, 61, 62, 63, 64, 65,
     11, 22, 33, 44, 55, 66,
-    21, // Kinito ! (le plus fort)
+    21,
   ];
 
   late SeasonConfig _season;
@@ -107,7 +99,7 @@ class _KinitoGameBoardState extends State<KinitoGameBoard> {
 
   bool _isLoading = true;
   int _currentPlayerIndex = 0;
-  int _direction = 1; // 1 = sens horaire, -1 = inversé (règle du 51)
+  int _direction = 1;
   int _roundsPlayed = 0;
 
   int _doubleSipsTurnsLeft = 0;
@@ -134,7 +126,6 @@ class _KinitoGameBoardState extends State<KinitoGameBoard> {
   String? _toastMessage;
   Timer? _toastTimer;
 
-  // Maintenir appuyé & secouer le gobelet
   Offset _cupDragOffset = Offset.zero;
   double _cupShakeEnergy = 0.0;
   bool _isHoldingCup = false;
@@ -147,7 +138,6 @@ class _KinitoGameBoardState extends State<KinitoGameBoard> {
       (_currentPlayerIndex - _direction + _players.length) % _players.length;
   String get _previousPlayer => _players[_previousPlayerIndex];
 
-  // Toujours le plus grand dé en premier pour l'affichage et le calcul
   int get _highDie => _die1 >= _die2 ? _die1 : _die2;
   int get _lowDie => _die1 >= _die2 ? _die2 : _die1;
   int get _realScore => _highDie * 10 + _lowDie;
@@ -166,9 +156,9 @@ class _KinitoGameBoardState extends State<KinitoGameBoard> {
 
   int _sipsForScore(int score) {
     int base = 1;
-    if (score == 21) return 10; // Cul sec
+    if (score == 21) return 10;
     if (score % 11 == 0) {
-      base = score ~/ 11; // Double 1 = 1, Double 6 = 6
+      base = score ~/ 11;
     }
     return base * _sipsMultiplier;
   }
@@ -296,7 +286,6 @@ class _KinitoGameBoardState extends State<KinitoGameBoard> {
 
   void _finalizeRoll() {
     HapticFeedback.lightImpact();
-    // On trie directement les dés dans l'ordre décroissant (plus grand à gauche)
     final high = _highDie;
     final low = _lowDie;
     _die1 = high;
@@ -504,7 +493,22 @@ class _KinitoGameBoardState extends State<KinitoGameBoard> {
   }
 
   void _nextRound() {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive &&
+        mix.mode == FiestaMixMode.fiveMinutes &&
+        mix.gameEndTime != null &&
+        DateTime.now().isAfter(mix.gameEndTime!)) {
+      _toastTimer?.cancel();
+      mix.finishCurrentGame(context);
+      return;
+    }
+
     _roundsPlayed++;
+    if (mix.isActive && mix.mode == FiestaMixMode.oneRoundPerPlayer) {
+      mix.registerTurn(context);
+      if (!mounted || mix.currentTurn >= mix.players.length) return;
+    }
+
     if (widget.maxRounds != null && _roundsPlayed >= widget.maxRounds!) {
       _finishGame();
       return;
@@ -693,7 +697,6 @@ class _KinitoGameBoardState extends State<KinitoGameBoard> {
     );
   }
 
-  /// Dé 3D réaliste avec relief et vrais points
   Widget _buildDie(int value) {
     return Container(
       width: 78,
@@ -736,7 +739,6 @@ class _KinitoGameBoardState extends State<KinitoGameBoard> {
     );
   }
 
-  /// Plateau carré vert façon Yams / piste de dés avec gobelet cuir 3D
   Widget _buildYamsBoard() {
     final bool isCupLifted = _phase == _KinitoPhase.rolledPrivate ||
         _phase == _KinitoPhase.revealed;
@@ -793,7 +795,6 @@ class _KinitoGameBoardState extends State<KinitoGameBoard> {
           child: Stack(
             alignment: Alignment.center,
             children: [
-              // Ombre douce au centre du tapis vert
               AnimatedPositioned(
                 duration: const Duration(milliseconds: 520),
                 curve: Curves.easeOutCubic,
@@ -817,8 +818,6 @@ class _KinitoGameBoardState extends State<KinitoGameBoard> {
                   ),
                 ),
               ),
-
-              // Les 2 dés TRIÉS (plus grand à gauche) avec animation fluide
               Positioned(
                 bottom: 42,
                 child: IgnorePointer(
@@ -843,8 +842,6 @@ class _KinitoGameBoardState extends State<KinitoGameBoard> {
                   ),
                 ),
               ),
-
-              // Le gobelet 3D en cuir cousu : glisse et s'incline en douceur
               AnimatedPositioned(
                 duration: Duration(
                     milliseconds: (_isRolling || _isHoldingCup) ? 35 : 540),
@@ -1016,7 +1013,6 @@ class _KinitoGameBoardState extends State<KinitoGameBoard> {
                       ),
                     ],
                   ),
-
                   Padding(
                     padding: const EdgeInsets.only(top: 6, bottom: 10),
                     child: Row(
@@ -1048,7 +1044,6 @@ class _KinitoGameBoardState extends State<KinitoGameBoard> {
                       ],
                     ),
                   ),
-
                   Expanded(
                     child: Center(
                       child: SingleChildScrollView(
@@ -1077,10 +1072,8 @@ class _KinitoGameBoardState extends State<KinitoGameBoard> {
                                   ),
                                 ),
                               ),
-
                             _buildYamsBoard(),
                             const SizedBox(height: 18),
-
                             if (_phase == _KinitoPhase.readyToRoll && !_isRolling)
                               const Text(
                                 'Maintiens appuyé sur le gobelet pour le secouer\nou secoue ton téléphone !',
@@ -1093,7 +1086,6 @@ class _KinitoGameBoardState extends State<KinitoGameBoard> {
                                   shadows: [Shadow(color: Colors.black, blurRadius: 8)],
                                 ),
                               ),
-
                             if (_phase == _KinitoPhase.readyToPeek)
                               const Text(
                                 'Clique sur le gobelet pour\nrévéler tes dés en secret ! 👀',
@@ -1106,7 +1098,6 @@ class _KinitoGameBoardState extends State<KinitoGameBoard> {
                                   shadows: [Shadow(color: Colors.black, blurRadius: 8)],
                                 ),
                               ),
-
                             if (_phase == _KinitoPhase.kinitoChallenge)
                               Text(
                                 'DÉFI KINITO (21) !\n$_kinitoAttemptsLeft tentative(s) pour éviter le CUL SEC !',
@@ -1119,7 +1110,6 @@ class _KinitoGameBoardState extends State<KinitoGameBoard> {
                                   shadows: [Shadow(color: Colors.black, blurRadius: 8)],
                                 ),
                               ),
-
                             if (_phase == _KinitoPhase.rolledPrivate) ...[
                               if (_specialEffectBanner != null)
                                 Container(
@@ -1199,7 +1189,6 @@ class _KinitoGameBoardState extends State<KinitoGameBoard> {
                                 }).toList(),
                               ),
                             ],
-
                             if (_phase == _KinitoPhase.waitingDecision) ...[
                               Text(
                                 '$_previousPlayer annonce :',
@@ -1233,7 +1222,6 @@ class _KinitoGameBoardState extends State<KinitoGameBoard> {
                                 ),
                               ),
                             ],
-
                             if (_phase == _KinitoPhase.revealed) ...[
                               Text(
                                 _verdictTitle ?? '',
@@ -1263,7 +1251,6 @@ class _KinitoGameBoardState extends State<KinitoGameBoard> {
                     ),
                   ),
                   const SizedBox(height: 14),
-
                   if (_phase == _KinitoPhase.readyToRoll)
                     _KinitoButton3D(
                       label: _isRolling ? 'SECOUSSE...' : 'SECOUER LES DÉS 🎲',
@@ -1271,7 +1258,6 @@ class _KinitoGameBoardState extends State<KinitoGameBoard> {
                       textColor: Colors.white,
                       onTap: _isRolling ? () {} : _rollDice,
                     ),
-
                   if (_phase == _KinitoPhase.readyToPeek)
                     _KinitoButton3D(
                       label: 'SOULEVER LE GOBELET 👀',
@@ -1279,7 +1265,6 @@ class _KinitoGameBoardState extends State<KinitoGameBoard> {
                       textColor: Colors.black,
                       onTap: _revealCupPrivate,
                     ),
-
                   if (_phase == _KinitoPhase.kinitoChallenge)
                     _KinitoButton3D(
                       label: _isRolling
@@ -1289,7 +1274,6 @@ class _KinitoGameBoardState extends State<KinitoGameBoard> {
                       textColor: Colors.white,
                       onTap: _isRolling ? () {} : _rollDice,
                     ),
-
                   if (_phase == _KinitoPhase.rolledPrivate)
                     (_realScore == 31)
                         ? Row(
@@ -1319,7 +1303,6 @@ class _KinitoGameBoardState extends State<KinitoGameBoard> {
                             textColor: Colors.black,
                             onTap: _confirmClaim,
                           ),
-
                   if (_phase == _KinitoPhase.waitingDecision)
                     Row(
                       children: [
@@ -1342,7 +1325,6 @@ class _KinitoGameBoardState extends State<KinitoGameBoard> {
                         ),
                       ],
                     ),
-
                   if (_phase == _KinitoPhase.revealed)
                     _KinitoButton3D(
                       label: 'NOUVELLE MANCHE 🚀',
@@ -1354,7 +1336,6 @@ class _KinitoGameBoardState extends State<KinitoGameBoard> {
               ),
             ),
           ),
-
           if (_toastMessage != null)
             Positioned.fill(
               child: IgnorePointer(
@@ -1393,9 +1374,6 @@ class _KinitoGameBoardState extends State<KinitoGameBoard> {
   }
 }
 
-// ==========================================
-// DESSIN DU GOBELET 3D EN CUIR COUSU (CASINO)
-// ==========================================
 class _CupPainter extends CustomPainter {
   const _CupPainter();
 
@@ -1411,7 +1389,6 @@ class _CupPainter extends CustomPainter {
     final bottomLeft = w * 0.06;
     final bottomRight = w * 0.94;
 
-    // 1. Corps principal galbé en cuir bordeaux/acajou 3D
     final bodyPath = Path()
       ..moveTo(topLeft, topY)
       ..lineTo(topRight, topY)
@@ -1440,7 +1417,6 @@ class _CupPainter extends CustomPainter {
     canvas.drawShadow(bodyPath, Colors.black, 14, true);
     canvas.drawPath(bodyPath, Paint()..shader = bodyGradient);
 
-    // 2. Reflet spéculaire vertical (effet cuir satiné)
     final glossPath = Path()
       ..moveTo(w * 0.31, topY + 6)
       ..lineTo(w * 0.42, topY + 6)
@@ -1462,7 +1438,6 @@ class _CupPainter extends CustomPainter {
         ).createShader(Rect.fromLTWH(0, 0, w, h)),
     );
 
-    // 3. Rebord doré / laiton en bas du gobelet
     final bandPath = Path()
       ..moveTo(bottomLeft + 3, bottomY - 12)
       ..arcToPoint(
@@ -1479,7 +1454,6 @@ class _CupPainter extends CustomPainter {
         ..strokeCap = StrokeCap.round,
     );
 
-    // 4. Couture fine dorée en pointillés au-dessus du rebord
     final stitchPaint = Paint()
       ..color = const Color(0xFFFFE082).withValues(alpha: 0.65)
       ..strokeWidth = 1.6
@@ -1491,7 +1465,6 @@ class _CupPainter extends CustomPainter {
       canvas.drawCircle(Offset(x, curveY), 1.1, stitchPaint);
     }
 
-    // 5. Dessus du gobelet (ellipse bombée en cuir sombre + liseré doré)
     final topRect = Rect.fromCenter(
       center: Offset(w * 0.5, topY),
       width: topRight - topLeft,
@@ -1518,7 +1491,6 @@ class _CupPainter extends CustomPainter {
         ..strokeWidth = 2.0,
     );
 
-    // 6. Petit emblème losange doré au centre du gobelet
     final cx = w * 0.5;
     final cy = h * 0.46;
     final emblem = Path()
@@ -1544,9 +1516,6 @@ class _CupPainter extends CustomPainter {
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
-// ==========================================
-// BOUTON 3D STYLE FIESTABOX
-// ==========================================
 class _KinitoButton3D extends StatefulWidget {
   final String label;
   final Color color;

@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import '../fiesta_mix/fiesta_mix_manager.dart';
 import '../season_theme.dart';
 import '../game_end_screen.dart';
 import '../player_avatar.dart';
@@ -44,7 +45,6 @@ Future<SeasonConfig> _loadCurrentSeason() async {
 // ==========================================
 class CartoonImageHelper {
   static const Map<String, String> _keywordToFluent3D = {
-    // Interactions & émotions
     'compliment': 'smiling_face_with_hearts_3d.png',
     'excuse': 'lying_face_3d.png',
     'éviter': 'person_running_3d_default.png',
@@ -74,8 +74,6 @@ class CartoonImageHelper {
     'menti': 'lying_face_3d.png',
     'triché': 'joker_3d.png',
     'tricher': 'joker_3d.png',
-
-    // Actions & Sport
     'pompe': 'person_lifting_weights_3d_default.png',
     'pompes': 'person_lifting_weights_3d_default.png',
     'squat': 'person_lifting_weights_3d_default.png',
@@ -96,8 +94,6 @@ class CartoonImageHelper {
     'opéra': 'performing_arts_3d.png',
     'guitare': 'guitar_3d.png',
     'batterie': 'drum_3d.png',
-
-    // Téléphone & Soirée
     'téléphone': 'mobile_phone_3d.png',
     'message': 'speech_balloon_3d.png',
     'sms': 'speech_balloon_3d.png',
@@ -111,8 +107,6 @@ class CartoonImageHelper {
     'verre': 'clinking_glasses_3d.png',
     'fête': 'party_popper_3d.png',
     'soirée': 'partying_face_3d.png',
-
-    // Animaux
     'poule': 'chicken_3d.png',
     'coq': 'rooster_3d.png',
     'chat': 'cat_face_3d.png',
@@ -129,8 +123,6 @@ class CartoonImageHelper {
     'requin': 'shark_3d.png',
     'abeille': 'honeybee_3d.png',
     'dinosaure': 't-rex_3d.png',
-
-    // Divers
     'robot': 'robot_3d.png',
     'astronaute': 'astronaut_3d_default.png',
     'lune': 'crescent_moon_3d.png',
@@ -267,7 +259,7 @@ class TruthOrDareSetupScreen extends StatelessWidget {
 class TruthOrDareGameBoard extends StatefulWidget {
   final List<String> initialPlayers;
   final SeasonConfig? season;
-  final int? maxRounds; // null = Illimité
+  final int? maxRounds;
 
   const TruthOrDareGameBoard({
     super.key,
@@ -414,7 +406,21 @@ class _TruthOrDareGameBoardState extends State<TruthOrDareGameBoard> {
   }
 
   void _nextPlayer() {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive &&
+        mix.mode == FiestaMixMode.fiveMinutes &&
+        mix.gameEndTime != null &&
+        DateTime.now().isAfter(mix.gameEndTime!)) {
+      mix.finishCurrentGame(context);
+      return;
+    }
+
     _roundsPlayed++;
+    if (mix.isActive && mix.mode == FiestaMixMode.oneRoundPerPlayer) {
+      mix.registerTurn(context);
+      if (!mounted || mix.currentTurn >= mix.players.length) return;
+    }
+
     if (widget.maxRounds != null && _roundsPlayed >= widget.maxRounds!) {
       _finishGame();
       return;
@@ -447,7 +453,6 @@ class _TruthOrDareGameBoardState extends State<TruthOrDareGameBoard> {
     });
   }
 
-  // REFUS : bandeau rapide 2 secondes puis joueur suivant automatique
   void _onChallengeRefused() {
     final player = _players[_currentPlayerIndex];
     _sipsTracker[player] = (_sipsTracker[player] ?? 0) + _currentPenalty;
@@ -464,7 +469,6 @@ class _TruthOrDareGameBoardState extends State<TruthOrDareGameBoard> {
     });
   }
 
-  // RÉUSSI : Pop-up 3D agrandi avec boutons - / + rectangulaires verticaux
   void _onChallengeSuccess() {
     final winner = _players[_currentPlayerIndex];
     final int sipsToGive = _currentPenalty;
@@ -972,8 +976,6 @@ class _TruthOrDareGameBoardState extends State<TruthOrDareGameBoard> {
                       ),
                     ],
                   ),
-
-                  // PRÉNOM EN HAUT UNIQUEMENT APRÈS LE CHOIX
                   AnimatedSize(
                     duration: const Duration(milliseconds: 300),
                     curve: Curves.easeOutCubic,
@@ -998,8 +1000,6 @@ class _TruthOrDareGameBoardState extends State<TruthOrDareGameBoard> {
                           )
                         : const SizedBox(height: 14),
                   ),
-
-                  // GRANDE CARTE 3D
                   Expanded(
                     child: LayoutBuilder(
                       builder: (context, constraints) {
@@ -1059,7 +1059,6 @@ class _TruthOrDareGameBoardState extends State<TruthOrDareGameBoard> {
                     ),
                   ),
                   const SizedBox(height: 18),
-
                   if (!_hasChosen) ...[
                     Row(
                       children: [
@@ -1109,8 +1108,6 @@ class _TruthOrDareGameBoardState extends State<TruthOrDareGameBoard> {
               ),
             ),
           ),
-
-          // BANNIÈRE TEMPORAIRE DE REFUS (2 SECONDES)
           if (_toastMessage != null)
             Positioned.fill(
               child: IgnorePointer(
@@ -1321,9 +1318,6 @@ class _TruthOrDareGameBoardState extends State<TruthOrDareGameBoard> {
   }
 }
 
-// ==========================================
-// BOUTON 3D STYLE FIESTABOX
-// ==========================================
 class _Button3D extends StatefulWidget {
   final String label;
   final Color color;

@@ -4,14 +4,12 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import '../fiesta_mix/fiesta_mix_manager.dart';
 import '../season_theme.dart';
 import '../game_end_screen.dart';
 import '../player_avatar.dart';
 import '../select_players_screen.dart';
 
-// ==========================================
-// 0. CONFIGURATION & UTILITAIRES PARTAGÉS
-// ==========================================
 const String kQuitteJsonUrl =
     'https://raw.githubusercontent.com/juliendalle74-design/FiestaBox/refs/heads/main/data/quitte_ou_double.json';
 
@@ -37,9 +35,7 @@ class _QuitteDataRepository {
           await prefs.setString(_cacheKey, jsonEncode(decoded));
         }
       }
-    } catch (_) {
-      // Hors ligne ou erreur réseau : on bascule sur le cache
-    }
+    } catch (_) {}
 
     if (remoteData == null) {
       final cached = prefs.getString(_cacheKey);
@@ -96,9 +92,6 @@ class _QuitteSavedPlayers {
   }
 }
 
-// ==========================================
-// 1. MINI-SECOURS LOCAL (SI 1ER LANCEMENT HORS LIGNE)
-// ==========================================
 const List<String> _fallbackFacile = [
   "Cite 3 marques de chocolat en moins de 5 secondes.",
   "Fais 5 sauts sur place en levant les bras très haut.",
@@ -117,9 +110,6 @@ const List<String> _fallbackDifficile = [
   "Montre la photo la plus embarrassante de toi sur ton téléphone.",
 ];
 
-// ==========================================
-// 2. ÉCRAN DE CONFIGURATION (CENTRALISÉ)
-// ==========================================
 class QuitteOuDoubleScreen extends StatelessWidget {
   const QuitteOuDoubleScreen({super.key});
 
@@ -146,13 +136,10 @@ class QuitteOuDoubleScreen extends StatelessWidget {
   }
 }
 
-// ==========================================
-// 3. ÉCRAN PRINCIPAL DU JEU (DESIGN 3D)
-// ==========================================
 class QuitteOuDoubleGameBoard extends StatefulWidget {
   final List<String> initialPlayers;
   final SeasonConfig? season;
-  final int? maxRounds; // null = Illimité
+  final int? maxRounds;
 
   const QuitteOuDoubleGameBoard({
     super.key,
@@ -166,6 +153,8 @@ class QuitteOuDoubleGameBoard extends StatefulWidget {
 }
 
 class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
+  static const int _maxLevel = 3;
+
   late SeasonConfig _season;
   late List<String> _players;
   final Map<String, int> _sipsTracker = {};
@@ -194,6 +183,8 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
 
   double _rotateX = 0.0;
   double _rotateY = 0.0;
+
+  bool get _canDouble => _currentLevel < _maxLevel;
 
   @override
   void initState() {
@@ -561,9 +552,13 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
   }
 
   void _doubler() {
+    if (!_canDouble) {
+      _quitter();
+      return;
+    }
     setState(() {
       _currentSips *= 2;
-      _currentLevel++;
+      _currentLevel = (_currentLevel + 1).clamp(1, _maxLevel);
       _defiLaunched = false;
       _defiSuccess = false;
       _currentDefi = "";
@@ -571,7 +566,23 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
   }
 
   void _nextPlayer() {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive &&
+        mix.mode == FiestaMixMode.fiveMinutes &&
+        mix.gameEndTime != null &&
+        DateTime.now().isAfter(mix.gameEndTime!)) {
+      _toastTimer?.cancel();
+      _introTimer?.cancel();
+      mix.finishCurrentGame(context);
+      return;
+    }
+
     _roundsPlayed++;
+    if (mix.isActive && mix.mode == FiestaMixMode.oneRoundPerPlayer) {
+      mix.registerTurn(context);
+      if (!mounted || mix.currentTurn >= mix.players.length) return;
+    }
+
     if (widget.maxRounds != null && _roundsPlayed >= widget.maxRounds!) {
       _finishGame();
       return;
@@ -601,9 +612,9 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
             children: [
               Text("1. Mise de départ : 2 gorgées.", style: TextStyle(color: Colors.white70, height: 1.4)),
               SizedBox(height: 8),
-              Text("2. Touche la carte pour révéler ton défi.", style: TextStyle(color: Colors.white70, height: 1.4)),
+              Text("2. Touche la carte pour révéler ton défi (Facile → Moyen → Difficile).", style: TextStyle(color: Colors.white70, height: 1.4)),
               SizedBox(height: 8),
-              Text("3. Si tu réussis : Quitte (distribue la cagnotte) ou Double (2 → 4 → 8 → 16...) !", style: TextStyle(color: Color(0xFF10B981), height: 1.4, fontWeight: FontWeight.bold)),
+              Text("3. Si tu réussis : Quitte ou Double jusqu'au 3e défi (2 → 4 → 8). Au 3e défi réussi, tu distribues direct !", style: TextStyle(color: Color(0xFF10B981), height: 1.4, fontWeight: FontWeight.bold)),
               SizedBox(height: 8),
               Text("4. Si tu échoues : tu bois toute la cagnotte accumulée !", style: TextStyle(color: Color(0xFFFF2A75), height: 1.4, fontWeight: FontWeight.bold)),
             ],
@@ -746,7 +757,10 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
 
     Color levelColor;
     String levelBadgeText;
-    if (_defiSuccess) {
+    if (_defiSuccess && !_canDouble) {
+      levelColor = const Color(0xFF10B981);
+      levelBadgeText = "3/3 RÉUSSI — DISTRIBUTION 🎉";
+    } else if (_defiSuccess) {
       levelColor = const Color(0xFF10B981);
       levelBadgeText = "DÉFI RÉUSSI 🎉";
     } else if (_currentLevel <= 1) {
@@ -757,7 +771,7 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
       levelBadgeText = "DÉFI MOYEN";
     } else {
       levelColor = const Color(0xFFFF2A75);
-      levelBadgeText = "DÉFI EXTRÊME";
+      levelBadgeText = "DÉFI DIFFICILE";
     }
 
     return Scaffold(
@@ -814,7 +828,7 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
                               overflow: TextOverflow.ellipsis,
                             ),
                             Text(
-                              '$roundText  •  NIVEAU $_currentLevel',
+                              '$roundText  •  DÉFI $_currentLevel/$_maxLevel',
                               style: TextStyle(
                                 color: s.primary,
                                 fontSize: 10.5,
@@ -835,18 +849,13 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
                       ),
                     ],
                   ),
-
                   if (_isPlayerIntro) ...[
                     Expanded(
                       child: Center(
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            PlayerAvatar(
-                              name: currentPlayerName,
-                              size: 112,
-                              borderColor: s.primary,
-                            ),
+                            PlayerAvatar(name: currentPlayerName, size: 112, borderColor: s.primary),
                             const SizedBox(height: 20),
                             Text(
                               "C'EST AU TOUR DE",
@@ -885,11 +894,7 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              PlayerAvatar(
-                                name: currentPlayerName,
-                                size: 46,
-                                borderColor: levelColor,
-                              ),
+                              PlayerAvatar(name: currentPlayerName, size: 46, borderColor: levelColor),
                               const SizedBox(width: 12),
                               Flexible(
                                 child: Text(
@@ -924,7 +929,6 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
                         ],
                       ),
                     ),
-
                     Expanded(
                       child: LayoutBuilder(
                         builder: (context, constraints) {
@@ -959,7 +963,6 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
                       ),
                     ),
                     const SizedBox(height: 16),
-
                     if (_defiLaunched && !_defiSuccess)
                       Row(
                         children: [
@@ -989,7 +992,7 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
                         textColor: Colors.black,
                         onTap: _flipAndGenerateDefi,
                       )
-                    else
+                    else if (_canDouble)
                       Row(
                         children: [
                           Expanded(
@@ -1010,13 +1013,19 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
                             ),
                           ),
                         ],
+                      )
+                    else
+                      _QuitteButton3D(
+                        label: 'DISTRIBUER (${_currentSips}g) 🎉',
+                        color: const Color(0xFF10B981),
+                        textColor: Colors.black,
+                        onTap: _quitter,
                       ),
                   ],
                 ],
               ),
             ),
           ),
-
           if (_toastMessage != null)
             Positioned.fill(
               child: IgnorePointer(
@@ -1130,7 +1139,9 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
                               )
                             : Text(
                                 _defiSuccess
-                                    ? "Bravo !\n\nChoisis en bas : QUITTER pour distribuer tes $_currentSips gorgées, ou DOUBLER pour tenter ${_currentSips * 2} gorgées !"
+                                    ? (_canDouble
+                                        ? "Bravo !\n\nChoisis en bas : QUITTER pour distribuer tes $_currentSips gorgées, ou DOUBLER pour tenter ${_currentSips * 2} gorgées !"
+                                        : "Grand chelem (3/3) !\n\nAppuie sur DISTRIBUER pour répartir tes $_currentSips gorgées.")
                                     : _currentDefi,
                                 textAlign: TextAlign.center,
                                 style: const TextStyle(
@@ -1154,9 +1165,6 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
   }
 }
 
-// ==========================================
-// BOUTON 3D STYLE FIESTABOX
-// ==========================================
 class _QuitteButton3D extends StatefulWidget {
   final String label;
   final Color color;
