@@ -12,7 +12,7 @@ class GameStatsService {
   static final Map<String, double> _averageRatings = {};
   static final Map<String, int> _ratingCounts = {};
 
-  static const List<String> _knownGames = [
+ static const List<String> _knownGames = [
     'action_verite',
     'tu_preferes',
     'chrono',
@@ -27,6 +27,7 @@ class GameStatsService {
     'dealer',
     'paroles',
     'blind_test',
+    'kinito',
   ];
 
   static Future<String> _getDeviceId() async {

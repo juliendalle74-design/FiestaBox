@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'ad_helper.dart';
 import 'fiesta_feedback.dart';
 import 'game_rules.dart';
@@ -87,6 +88,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   BannerAd? _bannerAd;
   bool _isBannerLoaded = false;
   InterstitialAd? _interstitialAd;
+  int _gamesLaunchedSinceAd = 0;
 
   late AnimationController _ambientController;
 
@@ -123,7 +125,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     await GameStatsService.loadAll();
     if (mounted) {
       setState(() {
-        _isPremium = kIsWeb || (prefs.getBool('is_premium') ?? false);
+        _isPremium = prefs.getBool('is_premium') ?? false;
       });
     }
   }
@@ -167,9 +169,15 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   }
 
   void _showInterstitialAd() {
-    if (!_isPremium && _interstitialAd != null && !kIsWeb) {
+    if (_isPremium || kIsWeb) return;
+
+    _gamesLaunchedSinceAd++;
+    if (_gamesLaunchedSinceAd < 2) return; // 1 pub toutes les 2 parties
+
+    if (_interstitialAd != null) {
       _interstitialAd!.show();
       _interstitialAd = null;
+      _gamesLaunchedSinceAd = 0;
       _loadAds();
     }
   }
@@ -315,7 +323,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'subtitle': 'Le jeu de dés où la Trémie cumule.',
         'icon': '🎲',
         'asset': 'assets/images/games/tremie.png',
-        'isPro': true,
+        'isPro': false,
         'players': '3+ joueurs',
         'category': 'Dés',
         'screen': const TremieSetupScreen(),
@@ -403,7 +411,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'subtitle': 'Thèmes, chrono 10s et duel d’équipes ou individuel.',
         'icon': '🎧',
         'asset': 'assets/images/games/blind_test.png',
-        'isPro': false,
+        'isPro': true,
         'players': '2+ joueurs',
         'category': 'Musique',
         'screen': const BlindTestScreen(),
@@ -414,7 +422,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'subtitle': '2 dés sous le gobelet : bluff ou vérité.',
         'icon': '🎲',
         'asset': 'assets/images/games/kinito.png',
-        'isPro': false,
+        'isPro': true,
         'players': '2+ joueurs',
         'category': 'Bluff',
         'screen': const KinitoSetupScreen(),
@@ -422,6 +430,14 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     ];
 
     final sortedGames = [...games]..sort((a, b) {
+      // 1. Si l'utilisateur n'est pas VIP : les jeux gratuits passent toujours AVANT les jeux PRO (cadenas)
+      if (!_isPremium) {
+        final aLocked = a['isPro'] == true ? 1 : 0;
+        final bLocked = b['isPro'] == true ? 1 : 0;
+        if (aLocked != bLocked) return aLocked.compareTo(bLocked);
+      }
+
+      // 2. Ensuite, on garde ton tri : jeux de saison -> nombre de parties -> note
       final aFeatured = _season.featuredGameKeys.contains(a['key']) ? 0 : 1;
       final bFeatured = _season.featuredGameKeys.contains(b['key']) ? 0 : 1;
       if (aFeatured != bFeatured) return aFeatured.compareTo(bFeatured);
@@ -484,7 +500,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // HEADER : LOGO + PARAMÈTRES + PRO/VIP
+                  // HEADER : LOGO + PARAMÈTRES + PRO/VIP (CLIQUABLE POUR TESTER)
                   Padding(
                     padding: const EdgeInsets.fromLTRB(20, 12, 20, 10),
                     child: Row(
@@ -523,7 +539,13 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                         ),
                         const SizedBox(width: 8),
                         InkWell(
-                          onTap: _openPaywall,
+                          onTap: () {
+                            if (_isPremium) {
+                              _setPremiumStatus(false); // Repasse en gratuit en 1 clic
+                            } else {
+                              _openPaywall();
+                            }
+                          },
                           borderRadius: BorderRadius.circular(14),
                           child: Container(
                             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
@@ -817,6 +839,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                           isFeatured: isFeatured,
                           badge: GameStatsService.getBadge(game['key']),
                           rating: GameStatsService.getAverageRating(game['key']),
+                          ratingCount: GameStatsService.getRatingCount(game['key']),
                           onTap: () => _openGameDetail(game),
                         );
                       },
@@ -865,6 +888,8 @@ class _GameDetailPageState extends State<GameDetailPage> {
     final game = widget.game;
     final gameKey = game['key'] as String;
     final userRating = GameStatsService.getUserRating(gameKey);
+    final avgRating = GameStatsService.getAverageRating(gameKey);
+    final ratingCount = GameStatsService.getRatingCount(gameKey);
     final playCount = GameStatsService.getPlayCount(gameKey);
     final ruleLines = GameRules.byKey[gameKey] ?? const [];
 
@@ -1001,14 +1026,18 @@ class _GameDetailPageState extends State<GameDetailPage> {
                               );
                             }),
                             const SizedBox(width: 8),
-                            Text(
-                              userRating == 0
-                                  ? 'Noter ce jeu'
-                                  : 'Ta note : $userRating/5',
-                              style: TextStyle(
-                                color: Colors.white.withValues(alpha: 0.75),
-                                fontSize: 12.5,
-                                fontWeight: FontWeight.w600,
+                            Flexible(
+                              child: Text(
+                                userRating == 0
+                                    ? (ratingCount > 0
+                                        ? 'Noter (${avgRating.toStringAsFixed(1)}/5 • $ratingCount avis)'
+                                        : 'Noter ce jeu')
+                                    : 'Ta note : $userRating/5 ($ratingCount vote${ratingCount > 1 ? 's' : ''})',
+                                style: TextStyle(
+                                  color: Colors.white.withValues(alpha: 0.75),
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ),
                           ],
@@ -1142,6 +1171,7 @@ class _Card3DModern extends StatefulWidget {
   final bool isFeatured;
   final String? badge;
   final double rating;
+  final int ratingCount;
   final VoidCallback onTap;
 
   const _Card3DModern({
@@ -1154,6 +1184,7 @@ class _Card3DModern extends StatefulWidget {
     required this.isFeatured,
     this.badge,
     this.rating = 0,
+    this.ratingCount = 0,
     required this.onTap,
   });
 
@@ -1319,7 +1350,9 @@ class _Card3DModernState extends State<_Card3DModern> {
                                             ),
                                             const SizedBox(width: 2),
                                             Text(
-                                              widget.rating.toStringAsFixed(1),
+                                              widget.ratingCount > 0
+                                                  ? '${widget.rating.toStringAsFixed(1)} (${widget.ratingCount})'
+                                                  : widget.rating.toStringAsFixed(1),
                                               style: const TextStyle(
                                                 color: Colors.white,
                                                 fontSize: 9.5,
@@ -1569,6 +1602,25 @@ class _PaywallPageState extends State<PaywallPage> {
                 child: const Text(
                   'Commencer l’essai gratuit',
                   style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+                ),
+              ),
+            ),
+            const SizedBox(height: 10),
+            TextButton(
+              onPressed: () async {
+                final uri = Uri.parse(
+                  defaultTargetPlatform == TargetPlatform.iOS
+                      ? 'https://apps.apple.com/account/subscriptions'
+                      : 'https://play.google.com/store/account/subscriptions',
+                );
+                await launchUrl(uri, mode: LaunchMode.externalApplication);
+              },
+              child: Text(
+                'Gérer ou annuler mon abonnement',
+                style: TextStyle(
+                  color: Colors.white.withValues(alpha: 0.65),
+                  fontSize: 13,
+                  decoration: TextDecoration.underline,
                 ),
               ),
             ),
