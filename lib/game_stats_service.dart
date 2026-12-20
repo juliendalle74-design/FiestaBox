@@ -28,6 +28,9 @@ class GameStatsService {
     'paroles',
     'blind_test',
     'kinito',
+    'roulette',
+    'bombe',
+    'tribunal',
   ];
 
   static Future<String> _getDeviceId() async {

@@ -108,6 +108,25 @@ class GameRules {
       GameRuleLine('• Doubles : la valeur du dé en gorgées !'),
       GameRuleLine('• 21 (Kinito) : CUL SEC ! 3 essais si tu crois, 1 seul si tu regardes.', color: Color(0xFFFF2A75), bold: true),
     ],
+    'roulette': [
+      GameRuleLine('1. Appuie sur la roue (ou sur le bouton) pour la faire tourner.'),
+      GameRuleLine('2. Applique immédiatement la malédiction tirée au sort !'),
+      GameRuleLine('• Gages, distributions, duels PFC ou immunité.', color: Color(0xFF10B981), bold: true),
+      GameRuleLine('• Si tu tombes sur « CUL SEC ! », c’est 5 grosses gorgées ou cul sec !', color: Color(0xFFFF2A75), bold: true),
+    ],
+    'bombe': [
+      GameRuleLine('1. Lance la bombe : un thème s’affiche à l’écran.'),
+      GameRuleLine('2. Cite une réponse valable puis passe vite le téléphone à ton voisin.'),
+      GameRuleLine('• Le chrono est caché (entre 8 et 25s) et les vibrations s’accélèrent.', color: Color(0xFFFFB800), bold: true),
+      GameRuleLine('• BOUM ! Celui qui tient le téléphone quand ça explose boit 4 gorgées !', color: Color(0xFFFF2A75), bold: true),
+    ],
+    'tribunal': [
+      GameRuleLine('1. Lisez le chef d’accusation et désignez le joueur concerné.'),
+      GameRuleLine('2. Lancez le chrono : l’accusé(e) a 20 secondes pour plaider sa cause.'),
+      GameRuleLine('3. Le reste du groupe vote pour le verdict :'),
+      GameRuleLine('• COUPABLE : l’accusé(e) boit 4 gorgées !', color: Color(0xFFFF2A75), bold: true),
+      GameRuleLine('• INNOCENT : tout le jury boit 2 gorgées pour fausse accusation !', color: Color(0xFF10B981), bold: true),
+    ],
   };
 
   /// Affiche les règles dans une pop-up (utilisable dans tous les jeux)

@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'ad_helper.dart';
 import 'fiesta_feedback.dart';
+import 'game_config_service.dart';
 import 'game_rules.dart';
 import 'game_stats_service.dart';
 import 'season_theme.dart';
@@ -29,6 +30,9 @@ import 'dealer/dealer.dart';
 import 'noblp/noblp_screen.dart';
 import 'blind_test/blind_test.dart';
 import 'kinito/kinito_screen.dart';
+import 'roulette/roulette_screen.dart';
+import 'bombe/bombe_screen.dart';
+import 'tribunal/tribunal_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -123,6 +127,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   Future<void> _loadPremiumStatus() async {
     final prefs = await SharedPreferences.getInstance();
     await GameStatsService.loadAll();
+    await GameConfigService.loadAll();
     if (mounted) {
       setState(() {
         _isPremium = prefs.getBool('is_premium') ?? false;
@@ -261,7 +266,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
 
   @override
   Widget build(BuildContext context) {
-    final List games = [
+    final List<Map<String, dynamic>> games = [
       {
         'key': 'action_verite',
         'title': 'Action / Vérité',
@@ -427,9 +432,53 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         'category': 'Bluff',
         'screen': const KinitoSetupScreen(),
       },
+      {
+        'key': 'roulette',
+        'title': 'Roulette de la Malédiction',
+        'subtitle': 'Tourne la roue : gages, duels et gorgées !',
+        'icon': '🎡',
+        'asset': 'assets/images/games/roulette.png',
+        'isPro': false,
+        'players': '2+ joueurs',
+        'category': 'Gages',
+        'screen': const RouletteScreen(),
+      },
+      {
+        'key': 'bombe',
+        'title': 'La Bombe',
+        'subtitle': 'Réponds vite et passe le téléphone avant BOUM !',
+        'icon': '💣',
+        'asset': 'assets/images/games/bombe.png',
+        'isPro': true,
+        'players': '2+ joueurs',
+        'category': 'Rapidité',
+        'screen': const BombeScreen(),
+      },
+      {
+        'key': 'tribunal',
+        'title': 'Le Tribunal',
+        'subtitle': 'Plaide ta cause 20s : coupable ou innocent ?',
+        'icon': '⚖️',
+        'asset': 'assets/images/games/tribunal.png',
+        'isPro': true,
+        'players': '3+ joueurs',
+        'category': 'Vote',
+        'screen': const TribunalScreen(),
+      },
     ];
 
-    final sortedGames = [...games]..sort((a, b) {
+    final visibleGames = games
+        .where((g) => GameConfigService.isEnabled(g['key'] as String))
+        .map((g) => {
+              ...g,
+              'isPro': GameConfigService.resolveIsPro(
+                g['key'] as String,
+                g['isPro'] == true,
+              ),
+            })
+        .toList();
+
+    final sortedGames = [...visibleGames]..sort((a, b) {
       // 1. Si l'utilisateur n'est pas VIP : les jeux gratuits passent toujours AVANT les jeux PRO (cadenas)
       if (!_isPremium) {
         final aLocked = a['isPro'] == true ? 1 : 0;

@@ -38,3 +38,4 @@ flutter:
     - assets/images/packs/
     - assets/audio/
     - assets/data/blind_test/
+    - shorebird.yaml
