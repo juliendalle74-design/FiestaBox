@@ -1,209 +1,857 @@
 [
   {
     "theme": "Pubs",
-    "label": "Pubs Cultes",
+    "label": "MacBook Air (Apple)",
+    "title": "New Soul",
+    "artist": "Yael Naim",
+    "query": "Yael Naim New Soul",
+    "rank": 750668,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "iPod (Apple)",
+    "title": "Are You Gonna Be My Girl",
+    "artist": "Jet",
+    "query": "Jet Are You Gonna Be My Girl",
+    "rank": 754555,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "iPod (Apple)",
+    "title": "Shut Up And Let Me Go",
+    "artist": "The Ting Tings",
+    "query": "The Ting Tings Shut Up And Let Me Go",
+    "rank": 698789,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "iPod Nano (Apple)",
+    "title": "1234",
+    "artist": "Feist",
+    "query": "Feist 1234",
+    "rank": 672635,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "iPod (Apple)",
+    "title": "Flathead",
+    "artist": "The Fratellis",
+    "query": "The Fratellis Flathead",
+    "rank": 448478,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "iPod (Apple)",
+    "title": "Walkie Talkie Man",
+    "artist": "Steriogram",
+    "query": "Steriogram Walkie Talkie Man",
+    "rank": 420000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Pubs",
+    "label": "iPod (Apple)",
+    "title": "Jerk It Out",
+    "artist": "Caesars",
+    "query": "Caesars Jerk It Out",
+    "rank": 680000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "iPod (Apple)",
+    "title": "Technologic",
+    "artist": "Daft Punk",
+    "query": "Daft Punk Technologic",
+    "rank": 610000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "iPhone (Apple)",
+    "title": "Chasing Pavements",
+    "artist": "Adele",
+    "query": "Adele Chasing Pavements",
+    "rank": 690000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "AirPods / Apple",
+    "title": "Down the Road",
+    "artist": "C2C",
+    "query": "C2C Down the Road",
+    "rank": 640000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Nutella",
     "title": "Glorious",
-    "artist": "Andreas Johnson • Liebling (France version)",
+    "artist": "Andreas Johnson",
     "query": "Andreas Johnson Glorious",
     "rank": 658091,
     "difficulty": "Facile"
   },
   {
     "theme": "Pubs",
-    "label": "Pubs Cultes",
-    "title": "Le Professionnel",
-    "artist": "Film Studio Orchestra de Rome",
-    "query": "Film Studio Orchestra de Rome Le Professionnel",
-    "rank": 556718,
+    "label": "Égoïste de Chanel",
+    "title": "Danse des Chevaliers (Roméo et Juliette)",
+    "artist": "Sergei Prokofiev",
+    "query": "Prokofiev Danse des Chevaliers",
+    "rank": 242962,
     "difficulty": "Facile"
   },
   {
     "theme": "Pubs",
-    "label": "Pubs Cultes",
-    "title": "Still D.R.E. (Win the Moon Race)",
-    "artist": "Soondclub",
-    "query": "Soondclub Still D.R.E. (Win the Moon Race)",
-    "rank": 470203,
+    "label": "J'adore de Dior",
+    "title": "Heavy Cross",
+    "artist": "Gossip",
+    "query": "Gossip Heavy Cross",
+    "rank": 710000,
     "difficulty": "Facile"
   },
   {
     "theme": "Pubs",
-    "label": "Pubs Cultes",
-    "title": "Philosofruit (d'amûre et d'eau fraîche)",
-    "artist": "SUPERMÛRE • Philosofruit (d'amûre et d'eau fraîche)",
-    "query": "SUPERMÛRE Philosofruit (d'amûre et d'eau fraîche)",
-    "rank": 445969,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Pubs",
-    "label": "Pubs Cultes",
-    "title": "Musique",
-    "artist": "Daft Punk",
-    "query": "Daft Punk Musique",
-    "rank": 412157,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Pubs",
-    "label": "Pubs Cultes",
-    "title": "Too Many Years",
-    "artist": "Kodak Black • Lil Big Pac",
-    "query": "Kodak Black Too Many Years",
-    "rank": 386874,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Pubs",
-    "label": "Pubs Cultes",
-    "title": "Chi mai (Le Professionnel)",
-    "artist": "Royal Film Orchestra",
-    "query": "Royal Film Orchestra Chi mai (Le Professionnel)",
-    "rank": 383639,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Pubs",
-    "label": "Pubs Cultes",
-    "title": "I See It, I Like It, I Want It",
-    "artist": "Shirley Ellis",
-    "query": "Shirley Ellis I See It, I Like It, I Want It",
-    "rank": 349963,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Pubs",
-    "label": "Pubs Cultes",
-    "title": "Kinder Bueno",
-    "artist": "Biffty • Souyegod",
-    "query": "Biffty Kinder Bueno",
-    "rank": 330571,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Pubs",
-    "label": "Pubs Cultes",
-    "title": "Je marche seul / Quand la musique est bonne / Au bout de mes rêves / Encore un matin (Live En public 1986)",
-    "artist": "Jean-Jacques Goldman",
-    "query": "Jean-Jacques Goldman Je marche seul / Quand la musique est bonne / Au bout de mes rêves / Encore un matin (Live En public 1986)",
-    "rank": 327996,
+    "label": "Miss Dior Chérie",
+    "title": "Moi je joue",
+    "artist": "Brigitte Bardot",
+    "query": "Brigitte Bardot Moi je joue",
+    "rank": 540000,
     "difficulty": "Moyen"
   },
   {
     "theme": "Pubs",
-    "label": "Pubs Cultes",
-    "title": "Le Ricard tube",
-    "artist": "Ricoune • Fêtes de Bayonne 2018",
-    "query": "Ricoune Le Ricard tube",
-    "rank": 241495,
+    "label": "Dior Homme",
+    "title": "Whole Lotta Love",
+    "artist": "Led Zeppelin",
+    "query": "Led Zeppelin Whole Lotta Love",
+    "rank": 760000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Sauvage de Dior",
+    "title": "Wild Thing",
+    "artist": "The Troggs",
+    "query": "The Troggs Wild Thing",
+    "rank": 580000,
     "difficulty": "Moyen"
   },
   {
     "theme": "Pubs",
-    "label": "Pubs Cultes",
-    "title": "Le Trouvère: Vedi ! Le fosche notturne spoglie (Extrait) (From the TV ad \"Carrefour: Grande Distribution\")",
-    "artist": "L'Orchestre National du Bolchoï • Les Classiques de la Pub",
-    "query": "L'Orchestre National du Bolchoï Le Trouvère: Vedi ! Le fosche notturne spoglie (Extrait) (From the TV ad \"Carrefour: Grande Distribution\")",
-    "rank": 146058,
+    "label": "La Vie Est Belle (Lancôme)",
+    "title": "Diamonds",
+    "artist": "Rihanna",
+    "query": "Rihanna Diamonds",
+    "rank": 850000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Invictus (Paco Rabanne)",
+    "title": "Power",
+    "artist": "Kanye West",
+    "query": "Kanye West Power",
+    "rank": 790000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "One Million (Paco Rabanne)",
+    "title": "Do I Wanna Know?",
+    "artist": "Arctic Monkeys",
+    "query": "Arctic Monkeys Do I Wanna Know?",
+    "rank": 820000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Black Opium (YSL)",
+    "title": "Jungle",
+    "artist": "Emma Louise",
+    "query": "Emma Louise Jungle",
+    "rank": 520000,
     "difficulty": "Moyen"
   },
   {
     "theme": "Pubs",
-    "label": "Pubs Cultes",
-    "title": "Public Sex for Boyd McDonald",
-    "artist": "Matmos • The Rose Has Teeth In The Mouth Of A Beast",
-    "query": "Matmos Public Sex for Boyd McDonald",
-    "rank": 145123,
+    "label": "Opium (Yves Saint Laurent)",
+    "title": "Requiem in D Minor: Lacrimosa",
+    "artist": "Wolfgang Amadeus Mozart",
+    "query": "Mozart Requiem Lacrimosa",
+    "rank": 69416,
     "difficulty": "Moyen"
   },
   {
     "theme": "Pubs",
-    "label": "Pubs Cultes",
+    "label": "Chanel N°5",
+    "title": "You're The One That I Want",
+    "artist": "Lo-Fang",
+    "query": "Lo-Fang You're The One That I Want",
+    "rank": 460000,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Loulou de Cacharel",
+    "title": "Pavane, Op. 50",
+    "artist": "Gabriel Fauré",
+    "query": "Gabriel Fauré Pavane",
+    "rank": 128959,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Amor Amor (Cacharel)",
+    "title": "Right Here, Right Now",
+    "artist": "Fatboy Slim",
+    "query": "Fatboy Slim Right Here Right Now",
+    "rank": 620000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Kenzo World",
+    "title": "Mutant Brain",
+    "artist": "Sam Spiegel & Ape Drums",
+    "query": "Sam Spiegel Mutant Brain",
+    "rank": 410000,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Levi's (Flat Eric)",
+    "title": "Flat Beat",
+    "artist": "Mr. Oizo",
+    "query": "Mr. Oizo Flat Beat",
+    "rank": 690000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Levi's",
+    "title": "Spaceman",
+    "artist": "Babylon Zoo",
+    "query": "Babylon Zoo Spaceman",
+    "rank": 490000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Levi's",
+    "title": "Boombastic",
+    "artist": "Shaggy",
+    "query": "Shaggy Boombastic",
+    "rank": 640000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Levi's",
+    "title": "Inside",
+    "artist": "Stiltskin",
+    "query": "Stiltskin Inside",
+    "rank": 430000,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Levi's / Renault",
+    "title": "Praise You",
+    "artist": "Fatboy Slim",
+    "query": "Fatboy Slim Praise You",
+    "rank": 590996,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Pubs",
+    "label": "CNP Assurances",
+    "title": "Suite pour orchestre de jazz No. 2: Valse No. 2",
+    "artist": "Dmitri Chostakovitch",
+    "query": "Chostakovitch Valse No 2",
+    "rank": 236887,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Kinder Maxi",
+    "title": "Peer Gynt Suite No. 1: Morning Mood (Le Matin)",
+    "artist": "Edvard Grieg",
+    "query": "Grieg Peer Gynt Morning Mood",
+    "rank": 139690,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Gillette",
+    "title": "Peer Gynt Suite No. 1: In the Hall of the Mountain King",
+    "artist": "Edvard Grieg",
+    "query": "Grieg In the Hall of the Mountain King",
+    "rank": 107436,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Badoit",
     "title": "Badoit",
-    "artist": "Badoit (musique de la pub interpretée par Adrienne Pauly) • Y'a d'la joie (musique de la pub interpretée par Adrienne Pauly)",
-    "query": "Badoit (musique de la pub interpretée par Adrienne Pauly) Badoit",
+    "artist": "Adrienne Pauly",
+    "query": "Badoit Adrienne Pauly",
     "rank": 137720,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Evian (Roller Babies)",
+    "title": "Rapper's Delight",
+    "artist": "The Sugarhill Gang",
+    "query": "The Sugarhill Gang Rapper's Delight",
+    "rank": 610000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Evian (Baby & Me)",
+    "title": "Here Comes The Hotstepper",
+    "artist": "Ini Kamoze",
+    "query": "Ini Kamoze Here Comes The Hotstepper",
+    "rank": 590000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Perrier",
+    "title": "Fais-moi mal Johnny",
+    "artist": "Magali Noël",
+    "query": "Magali Noël Fais-moi mal Johnny",
+    "rank": 350000,
     "difficulty": "Moyen"
   },
   {
     "theme": "Pubs",
-    "label": "Pubs Cultes",
-    "title": "Sardi Sardi Mat Pib Thand Kargi Red Bull",
-    "artist": "Kamlesh Dobwal • Sardi Sardi Mat Pib Thand Kargi Red Bull",
-    "query": "Kamlesh Dobwal Sardi Sardi Mat Pib Thand Kargi Red Bull",
-    "rank": 100000,
+    "label": "Perrier",
+    "title": "La Javanaise",
+    "artist": "Serge Gainsbourg",
+    "query": "Serge Gainsbourg La Javanaise",
+    "rank": 560000,
     "difficulty": "Moyen"
   },
   {
     "theme": "Pubs",
-    "label": "Pubs Cultes",
-    "title": "Bihar Wali Bijali",
-    "artist": "Bijali Rani • Bhojpuri Maal Pua",
-    "query": "Bijali Rani Bihar Wali Bijali",
-    "rank": 100000,
+    "label": "Coca-Cola",
+    "title": "Open Happiness",
+    "artist": "CeeLo Green",
+    "query": "CeeLo Green Open Happiness",
+    "rank": 400000,
     "difficulty": "Moyen"
   },
   {
     "theme": "Pubs",
-    "label": "Pubs Cultes",
-    "title": "Ma puberté (Remastered 2021)",
-    "artist": "Marcel et son Orchestre • Si t'en reveux, y'en re n'a (Remastered 2021)",
-    "query": "Marcel et son Orchestre Ma puberté (Remastered 2021)",
-    "rank": 77275,
+    "label": "Coca-Cola / Coupe du Monde",
+    "title": "Wavin' Flag",
+    "artist": "K'naan",
+    "query": "K'naan Wavin Flag",
+    "rank": 710000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Coca-Cola",
+    "title": "Taste The Feeling",
+    "artist": "Avicii & Conrad Sewell",
+    "query": "Avicii Taste The Feeling",
+    "rank": 660000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Orange / Coca-Cola",
+    "title": "Chupee",
+    "artist": "Cocoon",
+    "query": "Cocoon Chupee",
+    "rank": 703607,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Orange",
+    "title": "Danse Hongroise No. 5",
+    "artist": "Johannes Brahms",
+    "query": "Brahms Danse Hongroise No 5",
+    "rank": 138778,
     "difficulty": "Moyen"
   },
   {
     "theme": "Pubs",
-    "label": "Pubs Cultes",
-    "title": "Groupama (bonus track) (feat. Hooligangz)",
-    "artist": "Nairod • Groupama (bonus track) (feat. Hooligangz)",
-    "query": "Nairod Groupama (bonus track) (feat. Hooligangz)",
-    "rank": 54930,
+    "label": "Orange",
+    "title": "The Passenger",
+    "artist": "Iggy Pop",
+    "query": "Iggy Pop The Passenger",
+    "rank": 740000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Orange",
+    "title": "Young Folks",
+    "artist": "Peter Bjorn and John",
+    "query": "Peter Bjorn and John Young Folks",
+    "rank": 680000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Bouygues Telecom",
+    "title": "Mad About You",
+    "artist": "Hooverphonic",
+    "query": "Hooverphonic Mad About You",
+    "rank": 771821,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Bouygues Telecom (Noël)",
+    "title": "Come and Get Your Love",
+    "artist": "Redbone",
+    "query": "Redbone Come and Get Your Love",
+    "rank": 760000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "SFR",
+    "title": "Take It Easy",
+    "artist": "Mika",
+    "query": "Mika Relax Take It Easy",
+    "rank": 720000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Free Mobile",
+    "title": "Take a Walk",
+    "artist": "Passion Pit",
+    "query": "Passion Pit Take a Walk",
+    "rank": 540000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Renault / Volvic",
+    "title": "Island In The Sun",
+    "artist": "Weezer",
+    "query": "Weezer Island In The Sun",
+    "rank": 842489,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Renault / Citroën",
+    "title": "Black Horse And The Cherry Tree",
+    "artist": "KT Tunstall",
+    "query": "KT Tunstall Black Horse And The Cherry Tree",
+    "rank": 701691,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Renault",
+    "title": "Valse des fleurs (Casse-Noisette)",
+    "artist": "Piotr Ilitch Tchaïkovski",
+    "query": "Tchaikovski Casse-Noisette La valse des fleurs",
+    "rank": 346653,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Renault / EDF",
+    "title": "In This World",
+    "artist": "Moby",
+    "query": "Moby In This World",
+    "rank": 784864,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Renault",
+    "title": "La ritournelle",
+    "artist": "Sébastien Tellier",
+    "query": "Sébastien Tellier La ritournelle",
+    "rank": 386341,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Renault",
+    "title": "Johnny and Mary",
+    "artist": "Robert Palmer",
+    "query": "Robert Palmer Johnny and Mary",
+    "rank": 510000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Renault Clio",
+    "title": "Ca Plane Pour Moi",
+    "artist": "Plastic Bertrand",
+    "query": "Plastic Bertrand Ca Plane Pour Moi",
+    "rank": 590000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Peugeot 407",
+    "title": "Requiem: Dies Irae",
+    "artist": "Wolfgang Amadeus Mozart",
+    "query": "Mozart Requiem Dies Irae",
+    "rank": 98314,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Peugeot / Renault",
+    "title": "D.A.N.C.E.",
+    "artist": "Justice",
+    "query": "Justice D.A.N.C.E.",
+    "rank": 707610,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Peugeot",
+    "title": "Lisztomania",
+    "artist": "Phoenix",
+    "query": "Phoenix Lisztomania",
+    "rank": 620000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Peugeot / Royal Canin",
+    "title": "Le Professionnel (Chi Mai)",
+    "artist": "Ennio Morricone",
+    "query": "Ennio Morricone Chi Mai",
+    "rank": 146095,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Peugeot 206",
+    "title": "Husan",
+    "artist": "Bhangra Knights",
+    "query": "Bhangra Knights Husan",
+    "rank": 380000,
     "difficulty": "Difficile"
   },
   {
     "theme": "Pubs",
-    "label": "Pubs Cultes",
-    "title": "cetelem",
-    "artist": "ptitlouis • #spontanémusic",
-    "query": "ptitlouis cetelem",
-    "rank": 39475,
+    "label": "Citroën",
+    "title": "Fade Out Lines",
+    "artist": "The Avener",
+    "query": "The Avener Fade Out Lines",
+    "rank": 710000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Citroën C4",
+    "title": "Jacques Says",
+    "artist": "Les Rythmes Digitales",
+    "query": "Les Rythmes Digitales Jacques Your Body",
+    "rank": 410000,
     "difficulty": "Difficile"
   },
   {
     "theme": "Pubs",
-    "label": "Pubs Cultes",
-    "title": "M&M's",
-    "artist": "Gucci Mane • Money, Pounds, Ammunition",
-    "query": "Gucci Mane M&M's",
-    "rank": 38931,
+    "label": "Citroën",
+    "title": "Lust for Life",
+    "artist": "Iggy Pop",
+    "query": "Iggy Pop Lust for Life",
+    "rank": 690000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Mercedes",
+    "title": "I've got that tune",
+    "artist": "Chinese Man",
+    "query": "Chinese Man I've got that tune",
+    "rank": 666878,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Volkswagen",
+    "title": "Feeling Good",
+    "artist": "Nina Simone",
+    "query": "Nina Simone Feeling Good",
+    "rank": 790000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Volkswagen Golf",
+    "title": "Da Da Da",
+    "artist": "Trio",
+    "query": "Trio Da Da Da",
+    "rank": 560000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Audi",
+    "title": "Midnight City",
+    "artist": "M83",
+    "query": "M83 Midnight City",
+    "rank": 780000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "BMW",
+    "title": "Nightcall",
+    "artist": "Kavinsky",
+    "query": "Kavinsky Nightcall",
+    "rank": 810000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Honda",
+    "title": "Walking On A Dream",
+    "artist": "Empire Of The Sun",
+    "query": "Empire Of The Sun Walking On A Dream",
+    "rank": 720000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Carrefour",
+    "title": "Le trouvère (Chœur des forgerons)",
+    "artist": "Giuseppe Verdi",
+    "query": "Giuseppe Verdi Le trouvère Chœur des forgerons",
+    "rank": 251821,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Leclerc / Ford",
+    "title": "Happy Together",
+    "artist": "The Turtles",
+    "query": "The Turtles Happy Together",
+    "rank": 797981,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Intermarché (L'amour l'amour)",
+    "title": "L'amour l'amour l'amour",
+    "artist": "Mouloudji",
+    "query": "Mouloudji L'amour l'amour l'amour",
+    "rank": 480000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Intermarché (J'ai encore rêvé d'elle)",
+    "title": "J'ai encore rêvé d'elle",
+    "artist": "Il était une fois",
+    "query": "Il était une fois J'ai encore rêvé d'elle",
+    "rank": 590000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Crédit Agricole",
+    "title": "Petite musique de nuit (K. 525)",
+    "artist": "Wolfgang Amadeus Mozart",
+    "query": "Wolfgang Amadeus Mozart Petite musique de nuit",
+    "rank": 434544,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Pubs",
+    "label": "AG2R La Mondiale",
+    "title": "Le beau Danube bleu, Op. 314",
+    "artist": "Johann Strauss II",
+    "query": "Johann Strauss Le beau Danube bleu",
+    "rank": 188223,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Omo",
+    "title": "Le Carnaval des animaux",
+    "artist": "Camille Saint-Saëns",
+    "query": "Saint Saens Carnaval des animaux",
+    "rank": 207214,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Vania",
+    "title": "La traviata: Chœur des bohémiennes",
+    "artist": "Giuseppe Verdi",
+    "query": "Giuseppe Verdi Traviata Choeur des bohémiennes",
+    "rank": 196686,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Le Viennois de Nestlé",
+    "title": "Coppélia: Valse lente",
+    "artist": "Léo Delibes",
+    "query": "Delibes Coppelia Valse lente",
+    "rank": 187564,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Papier Toilette Lotus",
+    "title": "Le Lac des Cygnes: Danse des petits cygnes",
+    "artist": "Piotr Ilitch Tchaïkovski",
+    "query": "Tchaikovski Le lac des cygnes",
+    "rank": 506448,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Ferrero",
+    "title": "Casse-Noisette: Danse des Mirlitons",
+    "artist": "Piotr Ilitch Tchaïkovski",
+    "query": "Tchaikovski Danse des Mirlitons",
+    "rank": 115189,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Afflelou",
+    "title": "Les patineurs, Op. 183: Valse",
+    "artist": "Émile Waldteufel",
+    "query": "Waldteufel Les patineurs Valse",
+    "rank": 118199,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Reebok",
+    "title": "Carmina Burana: O Fortuna",
+    "artist": "Carl Orff",
+    "query": "Carl Orff O Fortuna",
+    "rank": 247665,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Puma / Advil",
+    "title": "Le Vol du bourdon",
+    "artist": "Nikolaï Rimski-Korsakov",
+    "query": "Rimski-Korsakov Le vol du bourdon",
+    "rank": 180632,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Eurovision / Pubs TV",
+    "title": "Te Deum (Prélude)",
+    "artist": "Marc-Antoine Charpentier",
+    "query": "Charpentier Te Deum Prelude",
+    "rank": 276859,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Delacre",
+    "title": "Serenade for Strings, Op. 22: Menuetto",
+    "artist": "Antonín Dvořák",
+    "query": "Dvorak Serenade for Strings Menuetto",
+    "rank": 176010,
     "difficulty": "Difficile"
   },
   {
     "theme": "Pubs",
-    "label": "Pubs Cultes",
-    "title": "Semende Dadane",
-    "artist": "Neno • POB Catur Arum",
-    "query": "Neno Semende Dadane",
-    "rank": 22278,
+    "label": "Clairefontaine",
+    "title": "Casse-Noisette: Pas de deux",
+    "artist": "Piotr Ilitch Tchaïkovski",
+    "query": "Tchaikovski Casse-Noisette Pas de deux",
+    "rank": 78735,
     "difficulty": "Difficile"
   },
   {
     "theme": "Pubs",
-    "label": "Pubs Cultes",
-    "title": "Muere Macri Muere (Canción para un Millonario) (En Vivo)",
-    "artist": "Minoría Activa • En Vivo en Floyd Pub Rosario 2018 (En Vivo)",
-    "query": "Minoría Activa Muere Macri Muere (Canción para un Millonario) (En Vivo)",
-    "rank": 18062,
-    "difficulty": "Difficile"
+    "label": "Nike",
+    "title": "Bitter Sweet Symphony",
+    "artist": "The Verve",
+    "query": "The Verve Bitter Sweet Symphony",
+    "rank": 810000,
+    "difficulty": "Facile"
   },
   {
     "theme": "Pubs",
-    "label": "Pubs Cultes",
-    "title": "Lecker Kölsch",
-    "artist": "Jonsøn • Lecker Kölsch",
-    "query": "Jonsøn Lecker Kölsch",
-    "rank": 15940,
-    "difficulty": "Difficile"
+    "label": "Nike (Coupe du Monde 98)",
+    "title": "Mas Que Nada",
+    "artist": "Sérgio Mendes",
+    "query": "Sergio Mendes Mas Que Nada",
+    "rank": 670000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Nike / FIFA",
+    "title": "Song 2",
+    "artist": "Blur",
+    "query": "Blur Song 2",
+    "rank": 750000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Nike / Adidas",
+    "title": "A Little Less Conversation (JXL Remix)",
+    "artist": "Elvis Presley",
+    "query": "Elvis Presley A Little Less Conversation JXL",
+    "rank": 690000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Adidas",
+    "title": "Run Boy Run",
+    "artist": "Woodkid",
+    "query": "Woodkid Run Boy Run",
+    "rank": 680000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Canal+ / Pubs TV",
+    "title": "Raid the Radio",
+    "artist": "General Elektriks",
+    "query": "General Elektriks Raid the Radio",
+    "rank": 490000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Pubs",
+    "label": "SNCF",
+    "title": "Que Sera",
+    "artist": "Wax Tailor",
+    "query": "Wax Tailor Que Sera",
+    "rank": 560000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Pubs",
+    "label": "Air France",
+    "title": "Rhapsody in Blue",
+    "artist": "George Gershwin",
+    "query": "George Gershwin Rhapsody in Blue",
+    "rank": 420000,
+    "difficulty": "Moyen"
   }
 ]

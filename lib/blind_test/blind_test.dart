@@ -59,7 +59,8 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
   static const String _playersKey = 'fiesta_saved_players';
   static const List<int> _trackLimitOptions = [50, 100, 150];
 
-  static const List<String> _catalogFiles = [
+static const List<String> _catalogFiles = [
+    'assets/data/blind_test/dessins_animes.json',
     'assets/data/blind_test/disney.json',
     'assets/data/blind_test/films.json',
     'assets/data/blind_test/jeux_video.json',
@@ -75,11 +76,12 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
     {'id': 'Difficile', 'color': Color(0xFFFF2A75), 'sec': '10s'},
   ];
 
-  static const List<Map<String, dynamic>  > _themeOptions = [
+  static const List<Map<String, dynamic>> _themeOptions = [
     {'id': 'Tout', 'title': 'Mélange total', 'icon': '🎲', 'desc': 'Tous les thèmes mélangés'},
     {'id': 'Musique', 'title': 'Musique', 'icon': '🎵', 'desc': 'Hits FR, rap, pop, funk, années 80...'},
     {'id': 'Séries', 'title': 'Séries & Animés', 'icon': '📺', 'desc': 'Génériques cultes de séries'},
     {'id': 'Disney', 'title': 'Disney', 'icon': '🏰', 'desc': 'Les classiques incontournables'},
+    {'id': 'Dessins Animés', 'title': 'Dessins Animés', 'icon': '🧸', 'desc': 'Génériques cultes en français'},
     {'id': 'Films', 'title': 'Films', 'icon': '🎬', 'desc': 'Bandes originales de cinéma'},
     {'id': 'Jeux Vidéo', 'title': 'Jeux Vidéo', 'icon': '🎮', 'desc': 'Bandes originales gaming'},
     {'id': 'Pubs', 'title': 'Pubs Cultes', 'icon': '📢', 'desc': 'Les jingles inoubliables'},

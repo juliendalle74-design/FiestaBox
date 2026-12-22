@@ -1,439 +1,205 @@
 [
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "The Hanging Tree (From \"The Hunger Games: Mockingjay\" Soundtrack)",
-    "artist": "James Newton Howard",
-    "query": "James Newton Howard The Hanging Tree (From \"The Hunger Games: Mockingjay\" Soundtrack)",
-    "rank": 907733,
+    "label": "The Legend of Zelda: Ocarina of Time",
+    "title": "Lost Woods",
+    "artist": "Video Game Players",
+    "query": "Video Game Players Lost Woods Ocarina of Time",
+    "rank": 493631,
     "difficulty": "Facile"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Video Games",
-    "artist": "Lana Del Rey",
-    "query": "Lana Del Rey Video Games",
-    "rank": 905111,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Song 2",
-    "artist": "Blur • Blur: The Best Of",
-    "query": "Blur Song 2",
-    "rank": 896833,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Lost Woods (From \"The Legend of Zelda: Ocarina of Time\")",
-    "artist": "Video Game Players • The Ocarina of Time Collection (Theme Songs From \"The Legend of Zelda\")",
-    "query": "Video Game Players Lost Woods (From \"The Legend of Zelda: Ocarina of Time\")",
-    "rank": 505695,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Resurrections",
-    "artist": "Lena Raine",
-    "query": "Lena Raine Resurrections",
-    "rank": 490255,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Gerudo Valley (From \"The Legend of Zelda: Ocarina of Time\")",
-    "artist": "Video Game Players • The Ocarina of Time Collection (Theme Songs From \"The Legend of Zelda\")",
-    "query": "Video Game Players Gerudo Valley (From \"The Legend of Zelda: Ocarina of Time\")",
+    "label": "The Legend of Zelda: Ocarina of Time",
+    "title": "Gerudo Valley",
+    "artist": "Video Game Players",
+    "query": "Video Game Players Gerudo Valley Ocarina of Time",
     "rank": 489169,
     "difficulty": "Facile"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "I'm Ready",
-    "artist": "Jaden",
-    "query": "Jaden I'm Ready",
-    "rank": 458701,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Zanarkand",
-    "artist": "Nobuo Uematsu • FINAL FANTASY X Original Soundtrack",
-    "query": "Nobuo Uematsu Zanarkand",
-    "rank": 452844,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Song of Storms (From \"The Legend of Zelda: Ocarina of Time\")",
+    "label": "The Legend of Zelda: Ocarina of Time",
+    "title": "Song of Storms",
     "artist": "Video Game Players",
-    "query": "Video Game Players Song of Storms (From \"The Legend of Zelda: Ocarina of Time\")",
+    "query": "Video Game Players Song of Storms Ocarina of Time",
     "rank": 449494,
     "difficulty": "Facile"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Great Fairy's Fountain (from \"The Legend of Zelda: Breath of the Wild\") (Epic Version)",
+    "label": "The Legend of Zelda: Breath of the Wild",
+    "title": "Great Fairy's Fountain",
     "artist": "L'orchestra Cinematique",
-    "query": "L'orchestra Cinematique Great Fairy's Fountain (from \"The Legend of Zelda: Breath of the Wild\") (Epic Version)",
+    "query": "L'orchestra Cinematique Great Fairy's Fountain Zelda",
     "rank": 435270,
     "difficulty": "Facile"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Title Theme (From \"The Legend of Zelda: Ocarina of Time\")",
-    "artist": "Video Game Players",
-    "query": "Video Game Players Title Theme (From \"The Legend of Zelda: Ocarina of Time\")",
-    "rank": 431449,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "In the Flood (feat. Ariana Gillis) (From \"Horizon Forbidden West\" Video Game Soundtrack)",
-    "artist": "Oleksa Lozowchuk",
-    "query": "Oleksa Lozowchuk In the Flood (feat. Ariana Gillis) (From \"Horizon Forbidden West\" Video Game Soundtrack)",
-    "rank": 419577,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Awake",
-    "artist": "Lena Raine",
-    "query": "Lena Raine Awake",
-    "rank": 416173,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Little Goth",
-    "artist": "Lena Raine",
-    "query": "Lena Raine Little Goth",
-    "rank": 413637,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Colin McRae Rally 2 Theme",
-    "artist": "Jonathan Colling",
-    "query": "Jonathan Colling Colin McRae Rally 2 Theme",
-    "rank": 403398,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Song of Storms (from \"The Legend of Zelda: Ocarina of Time\") (Epic Version)",
+    "label": "The Legend of Zelda",
+    "title": "Main Theme",
     "artist": "L'orchestra Cinematique",
-    "query": "L'orchestra Cinematique Song of Storms (from \"The Legend of Zelda: Ocarina of Time\") (Epic Version)",
-    "rank": 400697,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Graze the Roof",
-    "artist": "Laura Shigihara",
-    "query": "Laura Shigihara Graze the Roof",
-    "rank": 399457,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Postcard from Celeste Mountain",
-    "artist": "Lena Raine",
-    "query": "Lena Raine Postcard from Celeste Mountain",
-    "rank": 396811,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Come Alive",
-    "artist": "FMLYBND • Come Alive",
-    "query": "FMLYBND Come Alive",
-    "rank": 394736,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "The Last of Us (Astray)",
-    "artist": "Gustavo Santaolalla",
-    "query": "Gustavo Santaolalla The Last of Us (Astray)",
-    "rank": 394576,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "The Legend of Zelda - Main Theme (Epic Version)",
-    "artist": "L'orchestra Cinematique",
-    "query": "L'orchestra Cinematique The Legend of Zelda - Main Theme (Epic Version)",
+    "query": "L'orchestra Cinematique The Legend of Zelda Main Theme",
     "rank": 391484,
     "difficulty": "Facile"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Super Mario 64 – Dire Dire Docks",
-    "artist": "Vitamin String Quartet • Geek Wedding Forever, Vol. 3",
-    "query": "Vitamin String Quartet Super Mario 64 – Dire Dire Docks",
-    "rank": 390519,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "First Steps",
-    "artist": "Lena Raine",
-    "query": "Lena Raine First Steps",
-    "rank": 387749,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Kaer morhen (Live at Video Game Show 2016)",
-    "artist": "Marcin Przybyłowicz",
-    "query": "Marcin Przybyłowicz Kaer morhen (Live at Video Game Show 2016)",
-    "rank": 384876,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "SUBWAY SURFERS (Main Theme)",
-    "artist": "Subway Surfers • Greatest Hits 2020",
-    "query": "Subway Surfers SUBWAY SURFERS (Main Theme)",
-    "rank": 380589,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Scattered and Lost",
-    "artist": "Lena Raine",
-    "query": "Lena Raine Scattered and Lost",
-    "rank": 378007,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "House (From \"The Legend of Zelda: Ocarina of Time\")",
+    "label": "The Legend of Zelda: Ocarina of Time",
+    "title": "Kakariko Village",
     "artist": "Video Game Players",
-    "query": "Video Game Players House (From \"The Legend of Zelda: Ocarina of Time\")",
-    "rank": 377727,
-    "difficulty": "Facile"
+    "query": "Video Game Players Kakariko Village Ocarina of Time",
+    "rank": 318306,
+    "difficulty": "Moyen"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Quiet and Falling",
-    "artist": "Lena Raine",
-    "query": "Lena Raine Quiet and Falling",
-    "rank": 374102,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Great Fairy's Fountain (From \"The Legend of Zelda: Ocarina of Time\")",
-    "artist": "Video Game Players",
-    "query": "Video Game Players Great Fairy's Fountain (From \"The Legend of Zelda: Ocarina of Time\")",
-    "rank": 371662,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Reach for the Summit",
-    "artist": "Lena Raine",
-    "query": "Lena Raine Reach for the Summit",
-    "rank": 368685,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Nascence",
-    "artist": "Austin Wintory",
-    "query": "Austin Wintory Nascence",
-    "rank": 368678,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Confronting Myself",
-    "artist": "Lena Raine",
-    "query": "Lena Raine Confronting Myself",
-    "rank": 364536,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Aloy's Theme - Forbidden West (feat. Julie Elven) (From \"Horizon Forbidden West\" Video Game Soundtrack)",
-    "artist": "Joris de Man",
-    "query": "Joris de Man Aloy's Theme - Forbidden West (feat. Julie Elven) (From \"Horizon Forbidden West\" Video Game Soundtrack)",
-    "rank": 361949,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Prologue",
-    "artist": "Lena Raine",
-    "query": "Lena Raine Prologue",
-    "rank": 360776,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Reflection",
-    "artist": "Lena Raine",
-    "query": "Lena Raine Reflection",
-    "rank": 358658,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Checking In",
-    "artist": "Lena Raine",
-    "query": "Lena Raine Checking In",
-    "rank": 357008,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Loonboon",
-    "artist": "Laura Shigihara",
-    "query": "Laura Shigihara Loonboon",
-    "rank": 356182,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Memories and Dreams",
-    "artist": "Steve Gabry",
-    "query": "Steve Gabry Memories and Dreams",
-    "rank": 354723,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Starjump",
-    "artist": "Lena Raine",
-    "query": "Lena Raine Starjump",
-    "rank": 353152,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Madeline and Theo",
-    "artist": "Lena Raine",
-    "query": "Lena Raine Madeline and Theo",
-    "rank": 348682,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Grandma - Destruction",
-    "artist": "Kuniyuki Takahashi/Keiichi Okabe • NieR:Automata Original Soundtrack",
-    "query": "Kuniyuki Takahashi/Keiichi Okabe Grandma - Destruction",
-    "rank": 347519,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Gerudo Valley (from \"The Legend of Zelda: Ocarina of Time\") (Epic Version)",
+    "label": "The Legend of Zelda: Breath of the Wild",
+    "title": "Hyrule Castle",
     "artist": "L'orchestra Cinematique",
-    "query": "L'orchestra Cinematique Gerudo Valley (from \"The Legend of Zelda: Ocarina of Time\") (Epic Version)",
-    "rank": 344041,
-    "difficulty": "Facile"
+    "query": "L'orchestra Cinematique Hyrule Castle Breath of the Wild",
+    "rank": 312757,
+    "difficulty": "Moyen"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Temple of Time (From \"The Legend of Zelda: Ocarina of Time\")",
+    "label": "The Legend of Zelda: Majora's Mask",
+    "title": "Song of Healing",
     "artist": "Video Game Players",
-    "query": "Video Game Players Temple of Time (From \"The Legend of Zelda: Ocarina of Time\")",
-    "rank": 339547,
+    "query": "Video Game Players Song of Healing Majora's Mask",
+    "rank": 245603,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "The Legend of Zelda: Twilight Princess",
+    "title": "Midna's Lament",
+    "artist": "L'orchestra Cinematique",
+    "query": "L'orchestra Cinematique Midna's Lament Twilight Princess",
+    "rank": 281479,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "The Legend of Zelda: Link's Awakening",
+    "title": "Tal Tal Heights",
+    "artist": "L'orchestra Cinematique",
+    "query": "L'orchestra Cinematique Tal Tal Heights Zelda",
+    "rank": 318744,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Pokémon",
+    "title": "Pokémon Theme (Gotta Catch 'Em All)",
+    "artist": "Pokémon",
+    "query": "Pokémon Theme Gotta Catch Em All",
+    "rank": 492240,
     "difficulty": "Facile"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Silver For Monsters (Live at Video Game Show 2016)",
-    "artist": "Marcin Przybyłowicz",
-    "query": "Marcin Przybyłowicz Silver For Monsters (Live at Video Game Show 2016)",
-    "rank": 336277,
+    "label": "Pokémon Noir & Blanc",
+    "title": "Cynthia's Theme",
+    "artist": "The Zame",
+    "query": "The Zame Cynthia's Theme Pokemon Black White",
+    "rank": 133443,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Super Mario Bros.",
+    "title": "Main Theme",
+    "artist": "Eflavia",
+    "query": "Super Mario Bros Main Theme",
+    "rank": 450000,
     "difficulty": "Facile"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Your Journey Awaits...",
-    "artist": "J Scott Rakozy",
-    "query": "J Scott Rakozy Your Journey Awaits...",
-    "rank": 336095,
+    "label": "Super Mario 64",
+    "title": "Title Theme",
+    "artist": "Arcade Games Online Project",
+    "query": "Super Mario 64 Title Theme",
+    "rank": 178700,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Super Mario Odyssey",
+    "title": "Fossil Falls",
+    "artist": "The Greatest Bits",
+    "query": "The Greatest Bits Super Mario Odyssey Fossil Falls",
+    "rank": 244210,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Super Mario 3D World",
+    "title": "Main Theme",
+    "artist": "Arcade Player",
+    "query": "Arcade Player Super Mario 3D World Main Theme",
+    "rank": 142930,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Super Mario World",
+    "title": "Ending Theme",
+    "artist": "String Player Gamer",
+    "query": "String Player Gamer Super Mario World Ending Theme",
+    "rank": 193122,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Luigi's Mansion 3",
+    "title": "Main Theme",
+    "artist": "Studio Nicktendo",
+    "query": "Studio Nicktendo Luigis Mansion 3 Main Theme",
+    "rank": 266530,
     "difficulty": "Facile"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "ARC Raiders",
-    "artist": "Patrik Andrén",
-    "query": "Patrik Andrén ARC Raiders",
-    "rank": 334089,
+    "label": "Wii Sports",
+    "title": "Wii Sports Theme",
+    "artist": "The Greatest Bits",
+    "query": "The Greatest Bits Wii Sports Theme",
+    "rank": 250299,
     "difficulty": "Facile"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Dragon Age Origins",
-    "artist": "EA Games Soundtrack",
-    "query": "EA Games Soundtrack Dragon Age Origins",
-    "rank": 328743,
+    "label": "Nintendo Wii (Chaîne Mii)",
+    "title": "Mii Channel Theme",
+    "artist": "The Greatest Bits",
+    "query": "The Greatest Bits Mii Channel Theme",
+    "rank": 121557,
     "difficulty": "Facile"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Golden",
-    "artist": "Lena Raine",
-    "query": "Lena Raine Golden",
-    "rank": 325363,
-    "difficulty": "Facile"
+    "label": "Nintendo DSi",
+    "title": "DSi Shop Theme",
+    "artist": "The Greatest Bits",
+    "query": "The Greatest Bits Nintendo DSi Shop Theme",
+    "rank": 95436,
+    "difficulty": "Moyen"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
+    "label": "Nintendo GameCube",
+    "title": "Menu Music",
+    "artist": "Arcade Player",
+    "query": "Arcade Player Nintendo GameCube Menu Music",
+    "rank": 22301,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Tetris",
     "title": "Tetris Theme",
     "artist": "Video Game Players",
     "query": "Video Game Players Tetris Theme",
@@ -442,538 +208,7 @@
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Tal Tal Heights (from \"The Legend of Zelda: Link's Awakening\") (Epic Version)",
-    "artist": "L'orchestra Cinematique",
-    "query": "L'orchestra Cinematique Tal Tal Heights (from \"The Legend of Zelda: Link's Awakening\") (Epic Version)",
-    "rank": 318744,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Kakariko Village (From \"The Legend of Zelda: Ocarina of Time\")",
-    "artist": "Video Game Players",
-    "query": "Video Game Players Kakariko Village (From \"The Legend of Zelda: Ocarina of Time\")",
-    "rank": 318306,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Left Behind",
-    "artist": "Gustavo Santaolalla",
-    "query": "Gustavo Santaolalla Left Behind",
-    "rank": 317702,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Slytherin Common Room",
-    "artist": "J Scott Rakozy",
-    "query": "J Scott Rakozy Slytherin Common Room",
-    "rank": 315985,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Market (From \"The Legend of Zelda: Ocarina of Time\")",
-    "artist": "Video Game Players",
-    "query": "Video Game Players Market (From \"The Legend of Zelda: Ocarina of Time\")",
-    "rank": 313280,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Hyrule Castle (from \"The Legend of Zelda: Breath of the Wild\") (Epic Version)",
-    "artist": "L'orchestra Cinematique",
-    "query": "L'orchestra Cinematique Hyrule Castle (from \"The Legend of Zelda: Breath of the Wild\") (Epic Version)",
-    "rank": 312757,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Exhale",
-    "artist": "Lena Raine",
-    "query": "Lena Raine Exhale",
-    "rank": 311740,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Fairy Flying (Navi the Fairy Theme) [From \"The Legend of Zelda: Ocarina of Time\"]",
-    "artist": "Video Game Players",
-    "query": "Video Game Players Fairy Flying (Navi the Fairy Theme) [From \"The Legend of Zelda: Ocarina of Time\"]",
-    "rank": 311616,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Home",
-    "artist": "Steve Gabry",
-    "query": "Steve Gabry Home",
-    "rank": 310230,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "He Mele No Lilo",
-    "artist": "Gameloft",
-    "query": "Gameloft He Mele No Lilo",
-    "rank": 309804,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Haven",
-    "artist": "chuck e. myers 'sea'",
-    "query": "chuck e. myers 'sea' Haven",
-    "rank": 309722,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Grasslands Vivarium",
-    "artist": "chuck e. myers 'sea'",
-    "query": "chuck e. myers 'sea' Grasslands Vivarium",
-    "rank": 308426,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Glider (from \"Sable\" Original Video Game Soundtrack)",
-    "artist": "Japanese Breakfast",
-    "query": "Japanese Breakfast Glider (from \"Sable\" Original Video Game Soundtrack)",
-    "rank": 308175,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Tranquility",
-    "artist": "Bear McCreary",
-    "query": "Bear McCreary Tranquility",
-    "rank": 308106,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "In the Mirror",
-    "artist": "Lena Raine",
-    "query": "Lena Raine In the Mirror",
-    "rank": 307824,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "All Gone (Seasons)",
-    "artist": "Gustavo Santaolalla",
-    "query": "Gustavo Santaolalla All Gone (Seasons)",
-    "rank": 306727,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Spirit of Hospitality",
-    "artist": "Lena Raine",
-    "query": "Lena Raine Spirit of Hospitality",
-    "rank": 306507,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Gryffindor Common Room",
-    "artist": "J Scott Rakozy",
-    "query": "J Scott Rakozy Gryffindor Common Room",
-    "rank": 305402,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Zombies on Your Lawn",
-    "artist": "Laura Shigihara",
-    "query": "Laura Shigihara Zombies on Your Lawn",
-    "rank": 304467,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "What You’re Made Of (From “Azur Lane” Original Video Game Soundtrack)",
-    "artist": "Lindsey Stirling",
-    "query": "Lindsey Stirling What You’re Made Of (From “Azur Lane” Original Video Game Soundtrack)",
-    "rank": 303541,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Anxiety",
-    "artist": "Lena Raine",
-    "query": "Lena Raine Anxiety",
-    "rank": 303305,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Coastal Vivarium",
-    "artist": "J Scott Rakozy",
-    "query": "J Scott Rakozy Coastal Vivarium",
-    "rank": 303034,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Empire's Finest",
-    "artist": "Gordy Haab",
-    "query": "Gordy Haab Empire's Finest",
-    "rank": 302064,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Kirby Gourmet Race Theme (From \"Kirby Super Star\")",
-    "artist": "Video Game Players",
-    "query": "Video Game Players Kirby Gourmet Race Theme (From \"Kirby Super Star\")",
-    "rank": 301445,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Mortal Kombat 1 Main Theme (Original Video Game Soundtrack)",
-    "artist": "Boris Harizanov",
-    "query": "Boris Harizanov Mortal Kombat 1 Main Theme (Original Video Game Soundtrack)",
-    "rank": 301324,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Breath of the Wild (from \"The Legend of Zelda: Breath of the Wild\") (Epic Version)",
-    "artist": "L'orchestra Cinematique",
-    "query": "L'orchestra Cinematique Breath of the Wild (from \"The Legend of Zelda: Breath of the Wild\") (Epic Version)",
-    "rank": 301010,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Angry Birds Theme",
-    "artist": "Ari Pulkkinen • Angry Birds (Original Game Soundtrack) [Extended Edition]",
-    "query": "Ari Pulkkinen Angry Birds Theme",
-    "rank": 297720,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Heart of the Mountain",
-    "artist": "Lena Raine",
-    "query": "Lena Raine Heart of the Mountain",
-    "rank": 297332,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "'O Death' Theme",
-    "artist": "Jeff Grace",
-    "query": "Jeff Grace 'O Death' Theme",
-    "rank": 297079,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "A Portrait of Love",
-    "artist": "chuck e. myers 'sea'",
-    "query": "chuck e. myers 'sea' A Portrait of Love",
-    "rank": 296519,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Grasswalk",
-    "artist": "Laura Shigihara",
-    "query": "Laura Shigihara Grasswalk",
-    "rank": 295520,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Caring for a Puffskein",
-    "artist": "J Scott Rakozy",
-    "query": "J Scott Rakozy Caring for a Puffskein",
-    "rank": 294698,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Hyrule Castle Courtyard (From \"The Legend of Zelda: Ocarina of Time\")",
-    "artist": "Video Game Players",
-    "query": "Video Game Players Hyrule Castle Courtyard (From \"The Legend of Zelda: Ocarina of Time\")",
-    "rank": 294615,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Contemplation",
-    "artist": "chuck e. myers 'sea'",
-    "query": "chuck e. myers 'sea' Contemplation",
-    "rank": 293444,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Gateways to the Far Stars",
-    "artist": "J Scott Rakozy",
-    "query": "J Scott Rakozy Gateways to the Far Stars",
-    "rank": 293265,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Greater Together (Album Version)",
-    "artist": "John Paesano",
-    "query": "John Paesano Greater Together (Album Version)",
-    "rank": 293184,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Green Hill Zone Theme (From \"Sonic the Hedgehog\")",
-    "artist": "Video Game Players",
-    "query": "Video Game Players Green Hill Zone Theme (From \"Sonic the Hedgehog\")",
-    "rank": 292472,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Team up!",
-    "artist": "Patrik Andrén",
-    "query": "Patrik Andrén Team up!",
-    "rank": 292079,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "First Confluence",
-    "artist": "Austin Wintory",
-    "query": "Austin Wintory First Confluence",
-    "rank": 291199,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "The Dalish Elves' Encampment",
-    "artist": "EA Games Soundtrack",
-    "query": "EA Games Soundtrack The Dalish Elves' Encampment",
-    "rank": 290738,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Sorting Hat Ceremony",
-    "artist": "J Scott Rakozy",
-    "query": "J Scott Rakozy Sorting Hat Ceremony",
-    "rank": 290615,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Deku Tree (From \"The Legend of Zelda: Ocarina of Time\")",
-    "artist": "Video Game Players",
-    "query": "Video Game Players Deku Tree (From \"The Legend of Zelda: Ocarina of Time\")",
-    "rank": 290312,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "The Party Camp",
-    "artist": "EA Games Soundtrack",
-    "query": "EA Games Soundtrack The Party Camp",
-    "rank": 289571,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Tavern Music",
-    "artist": "Inon Zur",
-    "query": "Inon Zur Tavern Music",
-    "rank": 289349,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Kay Vess, The Outlaw",
-    "artist": "Wilbert Roget, II",
-    "query": "Wilbert Roget, II Kay Vess, The Outlaw",
-    "rank": 289308,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Geralt Of Rivia (Live at Video Game Show 2016)",
-    "artist": "Marcin Przybyłowicz",
-    "query": "Marcin Przybyłowicz Geralt Of Rivia (Live at Video Game Show 2016)",
-    "rank": 288460,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Threshold",
-    "artist": "Austin Wintory",
-    "query": "Austin Wintory Threshold",
-    "rank": 288291,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Holly's Theme",
-    "artist": "Stephan Schütze",
-    "query": "Stephan Schütze Holly's Theme",
-    "rank": 285843,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Rivals 'Til the End (Chrissy Costanza Version)",
-    "artist": "Chrissy Costanza",
-    "query": "Chrissy Costanza Rivals 'Til the End (Chrissy Costanza Version)",
-    "rank": 285670,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Hogwarts' Best & Brightest",
-    "artist": "J Scott Rakozy",
-    "query": "J Scott Rakozy Hogwarts' Best & Brightest",
-    "rank": 283256,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Midna's Lament (from \"The Legend of Zelda: Twilight Princess\") (Epic Version)",
-    "artist": "L'orchestra Cinematique",
-    "query": "L'orchestra Cinematique Midna's Lament (from \"The Legend of Zelda: Twilight Princess\") (Epic Version)",
-    "rank": 281479,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Christmas Eve",
-    "artist": "Stephan Schütze",
-    "query": "Stephan Schütze Christmas Eve",
-    "rank": 281360,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Where the Light Goes",
-    "artist": "Josh Kramer",
-    "query": "Josh Kramer Where the Light Goes",
-    "rank": 280908,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "The Pioneers",
-    "artist": "Patrik Andrén",
-    "query": "Patrik Andrén The Pioneers",
-    "rank": 280825,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "The Room of Requirement",
-    "artist": "J Scott Rakozy",
-    "query": "J Scott Rakozy The Room of Requirement",
-    "rank": 279272,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "This Is What You Are",
-    "artist": "Keith Power",
-    "query": "Keith Power This Is What You Are",
-    "rank": 279167,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "The Legend of Zelda - Main Theme (Piano Rendition)",
-    "artist": "The Blue Notes",
-    "query": "The Blue Notes The Legend of Zelda - Main Theme (Piano Rendition)",
-    "rank": 278870,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Hawke Family Theme",
-    "artist": "Inon Zur",
-    "query": "Inon Zur Hawke Family Theme",
-    "rank": 278201,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Focus on What You Need",
-    "artist": "chuck e. myers 'sea'",
-    "query": "chuck e. myers 'sea' Focus on What You Need",
-    "rank": 277372,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
+    "label": "Pac-Man",
     "title": "Pac-Man Theme",
     "artist": "Video Game Players",
     "query": "Video Game Players Pac-Man Theme",
@@ -982,223 +217,70 @@
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "The World on Her Shoulders (feat. Julie Elven) (From \"Horizon Forbidden West\" Video Game Soundtrack)",
-    "artist": "Joris de Man",
-    "query": "Joris de Man The World on Her Shoulders (feat. Julie Elven) (From \"Horizon Forbidden West\" Video Game Soundtrack)",
-    "rank": 276309,
+    "label": "Sonic the Hedgehog",
+    "title": "Green Hill Zone Theme",
+    "artist": "Video Game Players",
+    "query": "Video Game Players Green Hill Zone Sonic",
+    "rank": 292472,
     "difficulty": "Facile"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "A Focused Mind",
-    "artist": "Alexander Horowitz",
-    "query": "Alexander Horowitz A Focused Mind",
-    "rank": 276141,
+    "label": "Minecraft",
+    "title": "Minecraft Theme",
+    "artist": "Emanuel Stevens",
+    "query": "Emanuel Stevens Minecraft Theme",
+    "rank": 483380,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "The Last of Us",
+    "title": "The Last of Us (Astray)",
+    "artist": "Gustavo Santaolalla",
+    "query": "Gustavo Santaolalla The Last of Us",
+    "rank": 394576,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "The Witcher 3: Wild Hunt",
+    "title": "Kaer Morhen",
+    "artist": "Marcin Przybyłowicz",
+    "query": "Marcin Przybylowicz Kaer Morhen Witcher 3",
+    "rank": 384876,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "The Witcher 3: Wild Hunt",
+    "title": "Silver For Monsters",
+    "artist": "Marcin Przybyłowicz",
+    "query": "Marcin Przybylowicz Silver For Monsters Witcher 3",
+    "rank": 336277,
     "difficulty": "Moyen"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "How to Care for a Beast",
-    "artist": "J Scott Rakozy",
-    "query": "J Scott Rakozy How to Care for a Beast",
-    "rank": 275985,
+    "label": "The Witcher 3: Wild Hunt",
+    "title": "Geralt Of Rivia",
+    "artist": "Marcin Przybyłowicz",
+    "query": "Marcin Przybylowicz Geralt of Rivia Witcher 3",
+    "rank": 288460,
     "difficulty": "Moyen"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "I Was Born for This",
-    "artist": "Austin Wintory",
-    "query": "Austin Wintory I Was Born for This",
-    "rank": 275731,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Honeydukes",
+    "label": "Hogwarts Legacy",
+    "title": "Overture to the Unwritten",
     "artist": "chuck e. myers 'sea'",
-    "query": "chuck e. myers 'sea' Honeydukes",
-    "rank": 275384,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Spider-Man",
-    "artist": "John Paesano",
-    "query": "John Paesano Spider-Man",
-    "rank": 274325,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "The Rust Belt",
-    "artist": "Patrik Andrén",
-    "query": "Patrik Andrén The Rust Belt",
-    "rank": 273889,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Speranza",
-    "artist": "Patrik Andrén",
-    "query": "Patrik Andrén Speranza",
-    "rank": 273886,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Overture to the Unwritten (from \"Hogwarts Legacy\")",
-    "artist": "chuck e. myers 'sea'",
-    "query": "chuck e. myers 'sea' Overture to the Unwritten (from \"Hogwarts Legacy\")",
+    "query": "Overture to the Unwritten Hogwarts Legacy",
     "rank": 272046,
-    "difficulty": "Moyen"
+    "difficulty": "Facile"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Video Games (from \"Westworld: Season 4\")",
-    "artist": "Ramin Djawadi",
-    "query": "Ramin Djawadi Video Games (from \"Westworld: Season 4\")",
-    "rank": 271518,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "The Wolf And The Swallow (Live at Video Game Show 2016)",
-    "artist": "Marcin Przybyłowicz",
-    "query": "Marcin Przybyłowicz The Wolf And The Swallow (Live at Video Game Show 2016)",
-    "rank": 271081,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Seeking the Keepers",
-    "artist": "chuck e. myers 'sea'",
-    "query": "chuck e. myers 'sea' Seeking the Keepers",
-    "rank": 270721,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "(Sanitys Fall) Singular",
-    "artist": "Steve Gabry",
-    "query": "Steve Gabry (Sanitys Fall) Singular",
-    "rank": 269748,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Ladies Of The Woods (Live at Video Game Show 2016)",
-    "artist": "Marcin Przybyłowicz",
-    "query": "Marcin Przybyłowicz Ladies Of The Woods (Live at Video Game Show 2016)",
-    "rank": 269449,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Apotheosis",
-    "artist": "Austin Wintory",
-    "query": "Austin Wintory Apotheosis",
-    "rank": 269108,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "The Four Houses",
-    "artist": "J Scott Rakozy",
-    "query": "J Scott Rakozy The Four Houses",
-    "rank": 268654,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "I'm Your GPU (From \"Astro's Playroom\" Soundtrack)",
-    "artist": "Kenneth C M Young",
-    "query": "Kenneth C M Young I'm Your GPU (From \"Astro's Playroom\" Soundtrack)",
-    "rank": 268070,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Aire on the Side of Love",
-    "artist": "chuck e. myers 'sea'",
-    "query": "chuck e. myers 'sea' Aire on the Side of Love",
-    "rank": 267027,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Q-4D Hammerhead",
-    "artist": "Jeremy Sahl",
-    "query": "Jeremy Sahl Q-4D Hammerhead",
-    "rank": 266795,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Luigis Mansion 3: Main Theme",
-    "artist": "Studio Nicktendo",
-    "query": "Studio Nicktendo Luigis Mansion 3: Main Theme",
-    "rank": 266530,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "My Dearest Friends",
-    "artist": "Lena Raine",
-    "query": "Lena Raine My Dearest Friends",
-    "rank": 264632,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Hall of the Keepers",
-    "artist": "chuck e. myers 'sea'",
-    "query": "chuck e. myers 'sea' Hall of the Keepers",
-    "rank": 264041,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "The Road of Trials",
-    "artist": "Austin Wintory",
-    "query": "Austin Wintory The Road of Trials",
-    "rank": 264034,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Hufflepuff Common Room",
-    "artist": "J Scott Rakozy",
-    "query": "J Scott Rakozy Hufflepuff Common Room",
-    "rank": 262247,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
+    "label": "Hogwarts Legacy",
     "title": "Soaring over Hogwarts",
     "artist": "J Scott Rakozy",
     "query": "J Scott Rakozy Soaring over Hogwarts",
@@ -1207,1604 +289,1127 @@
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "The House Cup",
-    "artist": "J Scott Rakozy",
-    "query": "J Scott Rakozy The House Cup",
-    "rank": 261298,
+    "label": "Horizon Forbidden West",
+    "title": "Aloy's Theme - Forbidden West",
+    "artist": "Joris de Man",
+    "query": "Joris de Man Aloy's Theme Horizon Forbidden West",
+    "rank": 361949,
     "difficulty": "Moyen"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Everybody Grab a Broom",
-    "artist": "J Scott Rakozy",
-    "query": "J Scott Rakozy Everybody Grab a Broom",
-    "rank": 261132,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "The Call",
-    "artist": "Austin Wintory",
-    "query": "Austin Wintory The Call",
-    "rank": 258575,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Engraved in Myth",
-    "artist": "Tatsuya Yano",
-    "query": "Tatsuya Yano Engraved in Myth",
-    "rank": 258308,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Miriam's Memory",
-    "artist": "chuck e. myers 'sea'",
-    "query": "chuck e. myers 'sea' Miriam's Memory",
-    "rank": 257635,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Lazy Daydream (From \"Flower\" Game Soundtrack)",
-    "artist": "Vincent Diamante",
-    "query": "Vincent Diamante Lazy Daydream (From \"Flower\" Game Soundtrack)",
-    "rank": 256972,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Darkest Dungeon (Theme)",
-    "artist": "Stuart Chatwood",
-    "query": "Stuart Chatwood Darkest Dungeon (Theme)",
-    "rank": 256732,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Farewell, Old Friend (Live at Video Game Show 2016)",
-    "artist": "Marcin Przybyłowicz",
-    "query": "Marcin Przybyłowicz Farewell, Old Friend (Live at Video Game Show 2016)",
-    "rank": 256176,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "The Greenhouse",
-    "artist": "J Scott Rakozy",
-    "query": "J Scott Rakozy The Greenhouse",
-    "rank": 255808,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Atonement",
-    "artist": "Austin Wintory",
-    "query": "Austin Wintory Atonement",
-    "rank": 255800,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Whatever Comes (feat. Julie Elven & Melissa R. Kaplan) (From \"Horizon Forbidden West\" Video Game Soundtrack)",
+    "label": "Horizon Forbidden West",
+    "title": "In the Flood",
     "artist": "Oleksa Lozowchuk",
-    "query": "Oleksa Lozowchuk Whatever Comes (feat. Julie Elven & Melissa R. Kaplan) (From \"Horizon Forbidden West\" Video Game Soundtrack)",
-    "rank": 254904,
+    "query": "Oleksa Lozowchuk In the Flood Horizon Forbidden West",
+    "rank": 419577,
     "difficulty": "Moyen"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "The Room of Hidden Things",
-    "artist": "Alexander Horowitz",
-    "query": "Alexander Horowitz The Room of Hidden Things",
-    "rank": 251987,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Hog's Head Jig",
-    "artist": "chuck e. myers 'sea'",
-    "query": "chuck e. myers 'sea' Hog's Head Jig",
-    "rank": 251787,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "In the Flood (From \"Horizon Forbidden West\" Video Game Soundtrack - Lovisa's Version)",
-    "artist": "Lovisa Bergdahl",
-    "query": "Lovisa Bergdahl In the Flood (From \"Horizon Forbidden West\" Video Game Soundtrack - Lovisa's Version)",
-    "rank": 251665,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Combat in the Ruins",
-    "artist": "Stuart Chatwood",
-    "query": "Stuart Chatwood Combat in the Ruins",
-    "rank": 251123,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Wii Sports Theme (From \"Nintendo Wii\")",
-    "artist": "The Greatest Bits",
-    "query": "The Greatest Bits Wii Sports Theme (From \"Nintendo Wii\")",
-    "rank": 250299,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
+    "label": "Plants vs. Zombies",
     "title": "Crazy Dave (Intro Theme)",
     "artist": "Laura Shigihara",
-    "query": "Laura Shigihara Crazy Dave (Intro Theme)",
+    "query": "Laura Shigihara Crazy Dave Plants vs Zombies",
     "rank": 250095,
-    "difficulty": "Moyen"
+    "difficulty": "Facile"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "City of Toledo",
-    "artist": "Patrik Andrén",
-    "query": "Patrik Andrén City of Toledo",
-    "rank": 248322,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Ravenclaw Common Room",
-    "artist": "J Scott Rakozy",
-    "query": "J Scott Rakozy Ravenclaw Common Room",
-    "rank": 248136,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Silent Night",
-    "artist": "Stephan Schütze",
-    "query": "Stephan Schütze Silent Night",
-    "rank": 247357,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Call of Destiny",
-    "artist": "Josh Kramer",
-    "query": "Josh Kramer Call of Destiny",
-    "rank": 247325,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "A World I Built For You",
-    "artist": "Joel Tumelty",
-    "query": "Joel Tumelty A World I Built For You",
-    "rank": 247173,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Potting Mandrakes",
-    "artist": "J Scott Rakozy",
-    "query": "J Scott Rakozy Potting Mandrakes",
-    "rank": 246313,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Lelianna's Song",
-    "artist": "EA Games Soundtrack",
-    "query": "EA Games Soundtrack Lelianna's Song",
-    "rank": 245995,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Song of Healing (From \"The Legend of Zelda: Majora's Mask\")",
-    "artist": "Video Game Players",
-    "query": "Video Game Players Song of Healing (From \"The Legend of Zelda: Majora's Mask\")",
-    "rank": 245603,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Bit of Good (Bit of Bad)",
-    "artist": "Star-Lord Band",
-    "query": "Star-Lord Band Bit of Good (Bit of Bad)",
-    "rank": 244761,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Red Lagoon",
-    "artist": "Patrik Andrén",
-    "query": "Patrik Andrén Red Lagoon",
-    "rank": 244614,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Super Mario Odyssey theme (Fossil Falls)",
-    "artist": "The Greatest Bits",
-    "query": "The Greatest Bits Super Mario Odyssey theme (Fossil Falls)",
-    "rank": 244210,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Swing",
-    "artist": "EARTHGANG",
-    "query": "EARTHGANG Swing",
-    "rank": 242113,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Fleeting",
-    "artist": "Gustavo Santaolalla",
-    "query": "Gustavo Santaolalla Fleeting",
-    "rank": 241001,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Morning at Marunweem Lake",
-    "artist": "Peter Murray",
-    "query": "Peter Murray Morning at Marunweem Lake",
-    "rank": 240782,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Built to Kill (From \"Horizon Forbidden West\" Video Game Soundtrack)",
-    "artist": "Oleksa Lozowchuk",
-    "query": "Oleksa Lozowchuk Built to Kill (From \"Horizon Forbidden West\" Video Game Soundtrack)",
-    "rank": 240361,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Pelican Town",
-    "artist": "ConcernedApe • Stardew Valley (Original Game Soundtrack)",
-    "query": "ConcernedApe Pelican Town",
-    "rank": 240015,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Ollivander's Wand Shop",
-    "artist": "Peter Murray",
-    "query": "Peter Murray Ollivander's Wand Shop",
-    "rank": 239656,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Second Confluence",
-    "artist": "Austin Wintory",
-    "query": "Austin Wintory Second Confluence",
-    "rank": 239060,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "The Wanderer (Prologue)",
-    "artist": "Patrik Andrén",
-    "query": "Patrik Andrén The Wanderer (Prologue)",
-    "rank": 238171,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Watch Me Shine",
-    "artist": "Star-Lord Band",
-    "query": "Star-Lord Band Watch Me Shine",
-    "rank": 237999,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Main Menu Theme",
-    "artist": "Ippei Torii",
-    "query": "Ippei Torii Main Menu Theme",
-    "rank": 236376,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "A Lost Friend",
-    "artist": "J Scott Rakozy",
-    "query": "J Scott Rakozy A Lost Friend",
-    "rank": 236305,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Leaving the World Behind",
-    "artist": "Patrik Andrén",
-    "query": "Patrik Andrén Leaving the World Behind",
-    "rank": 235131,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Call of Duty Modern Warfare 2: Theme : Call of Duty Modern Warfare 2: Theme",
-    "artist": "Andrew Skeet • The Greatest Video Game Music",
-    "query": "Andrew Skeet Call of Duty Modern Warfare 2: Theme : Call of Duty Modern Warfare 2: Theme",
-    "rank": 234905,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "A Fitting New Home",
-    "artist": "J Scott Rakozy",
-    "query": "J Scott Rakozy A Fitting New Home",
-    "rank": 234343,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Fig's Search",
-    "artist": "chuck e. myers 'sea'",
-    "query": "chuck e. myers 'sea' Fig's Search",
-    "rank": 234342,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "All Roads Lead to Hogsmeade",
-    "artist": "Peter Murray",
-    "query": "Peter Murray All Roads Lead to Hogsmeade",
-    "rank": 232839,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Fourth Confluence",
-    "artist": "Austin Wintory",
-    "query": "Austin Wintory Fourth Confluence",
-    "rank": 232721,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Shelter from the Storm (From \"Horizon Forbidden West\" Video Game Soundtrack)",
-    "artist": "Joris de Man",
-    "query": "Joris de Man Shelter from the Storm (From \"Horizon Forbidden West\" Video Game Soundtrack)",
-    "rank": 231583,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "New York's Only Spider-Man",
-    "artist": "John Paesano",
-    "query": "John Paesano New York's Only Spider-Man",
-    "rank": 231572,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Monkey Island Theme",
-    "artist": "Michael Z. Land",
-    "query": "Michael Z. Land Monkey Island Theme",
-    "rank": 230060,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "CPU Plaza (From \"Astro's Playroom\" Soundtrack)",
-    "artist": "Kenneth C M Young",
-    "query": "Kenneth C M Young CPU Plaza (From \"Astro's Playroom\" Soundtrack)",
-    "rank": 228172,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "ARC Invasion",
-    "artist": "Patrik Andrén",
-    "query": "Patrik Andrén ARC Invasion",
-    "rank": 228159,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Sir Galahad (From \"The Order: 1886\" Video Game Soundtrack)",
-    "artist": "Jason Graves",
-    "query": "Jason Graves Sir Galahad (From \"The Order: 1886\" Video Game Soundtrack)",
-    "rank": 227318,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "See You After Class",
-    "artist": "J Scott Rakozy",
-    "query": "J Scott Rakozy See You After Class",
-    "rank": 227272,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Isidora's Pain",
-    "artist": "chuck e. myers 'sea'",
-    "query": "chuck e. myers 'sea' Isidora's Pain",
-    "rank": 227269,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Ghost",
-    "artist": "Star-Lord Band",
-    "query": "Star-Lord Band Ghost",
-    "rank": 227080,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Legacy of Magic",
-    "artist": "J Scott Rakozy",
-    "query": "J Scott Rakozy Legacy of Magic",
-    "rank": 226637,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Accio!",
-    "artist": "J Scott Rakozy",
-    "query": "J Scott Rakozy Accio!",
-    "rank": 225979,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Ruins of a Noted Seer",
-    "artist": "chuck e. myers 'sea'",
-    "query": "chuck e. myers 'sea' Ruins of a Noted Seer",
-    "rank": 224692,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Geometry Dash (Stereo Madness)",
-    "artist": "Pianoscapes Dreamer • Geometry Dash (Stereo Madness)",
-    "query": "Pianoscapes Dreamer Geometry Dash (Stereo Madness)",
-    "rank": 224336,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Guardians Awaken",
-    "artist": "chuck e. myers 'sea'",
-    "query": "chuck e. myers 'sea' Guardians Awaken",
-    "rank": 223788,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Earn The Number",
-    "artist": "The Flight",
-    "query": "The Flight Earn The Number",
-    "rank": 223432,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Dawkin's Suite",
-    "artist": "Lorne Balfe",
-    "query": "Lorne Balfe Dawkin's Suite",
-    "rank": 223373,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "The Hamlet",
-    "artist": "Stuart Chatwood",
-    "query": "Stuart Chatwood The Hamlet",
-    "rank": 222392,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Scavengers",
-    "artist": "Patrik Andrén",
-    "query": "Patrik Andrén Scavengers",
-    "rank": 219905,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "You've Made Your Choice",
-    "artist": "Peter Murray",
-    "query": "Peter Murray You've Made Your Choice",
-    "rank": 218679,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Infinite Space",
-    "artist": "Patrik Andrén",
-    "query": "Patrik Andrén Infinite Space",
-    "rank": 218638,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "A Proper Hogwarts Welcome",
-    "artist": "J Scott Rakozy",
-    "query": "J Scott Rakozy A Proper Hogwarts Welcome",
-    "rank": 217925,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Brainiac Maniac",
+    "label": "Plants vs. Zombies",
+    "title": "Zombies on Your Lawn",
     "artist": "Laura Shigihara",
-    "query": "Laura Shigihara Brainiac Maniac",
-    "rank": 216934,
+    "query": "Laura Shigihara Zombies on Your Lawn",
+    "rank": 304467,
     "difficulty": "Moyen"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Battlefield 6 \"Warsaw\" Theme",
-    "artist": "Henry Jackman",
-    "query": "Henry Jackman Battlefield 6 \"Warsaw\" Theme",
-    "rank": 215034,
+    "label": "Plants vs. Zombies",
+    "title": "Graze the Roof",
+    "artist": "Laura Shigihara",
+    "query": "Laura Shigihara Graze the Roof",
+    "rank": 399457,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Celeste",
+    "title": "Resurrections",
+    "artist": "Lena Raine",
+    "query": "Lena Raine Resurrections Celeste",
+    "rank": 490255,
     "difficulty": "Moyen"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Mysteries of the Cosmos",
-    "artist": "J Scott Rakozy",
-    "query": "J Scott Rakozy Mysteries of the Cosmos",
-    "rank": 209075,
+    "label": "Celeste",
+    "title": "First Steps",
+    "artist": "Lena Raine",
+    "query": "Lena Raine First Steps Celeste",
+    "rank": 387749,
     "difficulty": "Moyen"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Final Confluence",
+    "label": "Celeste",
+    "title": "Reach for the Summit",
+    "artist": "Lena Raine",
+    "query": "Lena Raine Reach for the Summit Celeste",
+    "rank": 368685,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Journey",
+    "title": "Nascence",
     "artist": "Austin Wintory",
-    "query": "Austin Wintory Final Confluence",
-    "rank": 207176,
+    "query": "Austin Wintory Nascence Journey",
+    "rank": 368678,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Journey",
+    "title": "I Was Born for This",
+    "artist": "Austin Wintory",
+    "query": "Austin Wintory I Was Born for This Journey",
+    "rank": 275731,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Astro's Playroom",
+    "title": "I Am Astro Bot",
+    "artist": "Kenneth C M Young",
+    "query": "Kenneth C M Young I Am Astro Bot",
+    "rank": 294535,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Astro's Playroom",
+    "title": "I'm Your GPU",
+    "artist": "Kenneth C M Young",
+    "query": "Kenneth C M Young I'm Your GPU Astro's Playroom",
+    "rank": 268070,
     "difficulty": "Moyen"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Dragon Age 2 Main Theme",
-    "artist": "Inon Zur",
-    "query": "Inon Zur Dragon Age 2 Main Theme",
-    "rank": 205325,
+    "label": "Marvel's Spider-Man",
+    "title": "Spider-Man",
+    "artist": "John Paesano",
+    "query": "John Paesano Spider-Man",
+    "rank": 274325,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Marvel's Spider-Man 2",
+    "title": "Greater Together",
+    "artist": "John Paesano",
+    "query": "John Paesano Greater Together Spider-Man 2",
+    "rank": 293184,
     "difficulty": "Moyen"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Forbidden Forest Waltz",
-    "artist": "chuck e. myers 'sea'",
-    "query": "chuck e. myers 'sea' Forbidden Forest Waltz",
-    "rank": 203455,
+    "label": "Mortal Kombat 1",
+    "title": "Main Theme",
+    "artist": "Boris Harizanov",
+    "query": "Boris Harizanov Mortal Kombat 1 Main Theme",
+    "rank": 301324,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Street Fighter II",
+    "title": "Title Theme",
+    "artist": "Arcade Games Online Project",
+    "query": "Street Fighter 2 Title Theme",
+    "rank": 100000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Street Fighter II",
+    "title": "Ryu's Theme",
+    "artist": "Emanuel Stevens",
+    "query": "Street Fighter 2 Ryu's Theme",
+    "rank": 54340,
     "difficulty": "Moyen"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Welcome to Arrakis",
-    "artist": "Knut Avenstroup Haugen",
-    "query": "Knut Avenstroup Haugen Welcome to Arrakis",
-    "rank": 196881,
+    "label": "Street Fighter II",
+    "title": "Guile's Theme",
+    "artist": "Arcade Games Online Project",
+    "query": "Street Fighter 2 Guile Theme",
+    "rank": 82380,
     "difficulty": "Moyen"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Super Mario World Ending Theme",
-    "artist": "String Player Gamer",
-    "query": "String Player Gamer Super Mario World Ending Theme",
-    "rank": 193122,
+    "label": "Street Fighter II",
+    "title": "Chun-Li's Theme",
+    "artist": "Arcade Games Online Project",
+    "query": "Street Fighter 2 Chun-Li Theme",
+    "rank": 24950,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Kirby Super Star",
+    "title": "Gourmet Race Theme",
+    "artist": "Video Game Players",
+    "query": "Video Game Players Kirby Gourmet Race Theme",
+    "rank": 301445,
     "difficulty": "Moyen"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Starting to Fly (Original Video Game Soundtrack)",
-    "artist": "Paweł Górniak",
-    "query": "Paweł Górniak Starting to Fly (Original Video Game Soundtrack)",
-    "rank": 182372,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "A Flower Blooming in the Slums (from FFVII 'Aerith's Theme')",
-    "artist": "Nobuo Uematsu • CRISIS CORE -FINAL FANTASY VII- Original Soundtrack",
-    "query": "Nobuo Uematsu A Flower Blooming in the Slums (from FFVII 'Aerith's Theme')",
-    "rank": 173909,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Star Fox (Corneria)",
-    "artist": "Blue Brew Music • Star Fox (Corneria)",
-    "query": "Blue Brew Music Star Fox (Corneria)",
-    "rank": 166042,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Final Fantasy VII Main Theme (From \"Final Fantasy VII\")",
-    "artist": "Mother 2 • Final Fantasy 7 Remake",
-    "query": "Mother 2 Final Fantasy VII Main Theme (From \"Final Fantasy VII\")",
-    "rank": 165711,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Don't Be So Serious (From \"Death Stranding\")",
-    "artist": "Jimmy's Atelier • Don't Be So Serious (From \"Death Stranding\")",
-    "query": "Jimmy's Atelier Don't Be So Serious (From \"Death Stranding\")",
-    "rank": 164896,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Fi´s Theme",
-    "artist": "Jokabi",
-    "query": "Jokabi Fi´s Theme",
-    "rank": 163071,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Theme Shop (Nintendo 3DS)",
-    "artist": "Lordict",
-    "query": "Lordict Theme Shop (Nintendo 3DS)",
-    "rank": 162379,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Splatoon (Main Theme)",
+    "label": "Splatoon",
+    "title": "Main Theme",
     "artist": "Arcade Player",
-    "query": "Arcade Player Splatoon (Main Theme)",
+    "query": "Arcade Player Splatoon Main Theme",
     "rank": 137747,
     "difficulty": "Moyen"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Anticipating Rookwood",
-    "artist": "chuck e. myers 'sea'",
-    "query": "chuck e. myers 'sea' Anticipating Rookwood",
-    "rank": 128881,
-    "difficulty": "Moyen"
+    "label": "Animal Crossing: New Horizons",
+    "title": "Theme Song",
+    "artist": "møon lofi beats",
+    "query": "Animal Crossing New Horizons Theme Song",
+    "rank": 210130,
+    "difficulty": "Facile"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Donkey Kong Country Theme",
-    "artist": "Video Game Players • Classic Video Game Songs",
-    "query": "Video Game Players Donkey Kong Country Theme",
-    "rank": 126689,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Super Mario Galaxy (Gusty Garden Galaxy)",
-    "artist": "Blue Brew Music • Super Mario Galaxy (Gusty Garden Galaxy)",
-    "query": "Blue Brew Music Super Mario Galaxy (Gusty Garden Galaxy)",
-    "rank": 124422,
-    "difficulty": "Moyen"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Mii Channel Theme (From \"Nintendo Wii\")",
-    "artist": "Moisés Nieto",
-    "query": "Moisés Nieto Mii Channel Theme (From \"Nintendo Wii\")",
-    "rank": 121557,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Battlefield 1942 Theme (Original Intro)",
-    "artist": "Joel Eriksson • Battlefield 1942 Theme (Original Intro)",
-    "query": "Joel Eriksson Battlefield 1942 Theme (Original Intro)",
-    "rank": 112120,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Tetris Theme (lofi version)",
-    "artist": "ControllerFi",
-    "query": "ControllerFi Tetris Theme (lofi version)",
-    "rank": 111238,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Mii Channel Theme",
-    "artist": "Little Songbird",
-    "query": "Little Songbird Mii Channel Theme",
-    "rank": 105812,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Castlevania Bloody Tears",
-    "artist": "Charlie Parra Del Riego • Videogames go metal",
-    "query": "Charlie Parra Del Riego Castlevania Bloody Tears",
-    "rank": 104308,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Simple And Clean (From \"Kingdom Hearts\") (Metal Version)",
-    "artist": "LongestSoloEver • Simple And Clean (From \"Kingdom Hearts\") (Metal Version)",
-    "query": "LongestSoloEver Simple And Clean (From \"Kingdom Hearts\") (Metal Version)",
-    "rank": 101831,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Ballad of the Goddess (Sleepy Felt Piano)",
-    "artist": "DarkNuck • The Legend of Zelda: Skyward Sword (Sleepy Felt Piano)",
-    "query": "DarkNuck Ballad of the Goddess (Sleepy Felt Piano)",
-    "rank": 101649,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Noir Darkjazz",
-    "artist": "Semitonic",
-    "query": "Semitonic Noir Darkjazz",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Lets Talk About It",
-    "artist": "ARCTIC",
-    "query": "ARCTIC Lets Talk About It",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Credits",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project Credits",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Everything Looks Like Spiders",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project Everything Looks Like Spiders",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Boss Fight Heavy Metal",
-    "artist": "Semitonic",
-    "query": "Semitonic Boss Fight Heavy Metal",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Transparent",
-    "artist": "ARCTIC",
-    "query": "ARCTIC Transparent",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Prologue",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project Prologue",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Super Ultra",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project Super Ultra",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Tunnel Rats",
-    "artist": "Burnzy 8B",
-    "query": "Burnzy 8B Tunnel Rats",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Something Cool",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project Something Cool",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Mind Over Matter",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project Mind Over Matter",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Lets Talk About Storm",
-    "artist": "ARCTIC",
-    "query": "ARCTIC Lets Talk About Storm",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Totally Fuzz",
-    "artist": "ARCTIC",
-    "query": "ARCTIC Totally Fuzz",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Wish Upon a Star",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project Wish Upon a Star",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Wizards Curse",
-    "artist": "Burnzy 8B",
-    "query": "Burnzy 8B Wizards Curse",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "The Red Knight Returns",
-    "artist": "Burnzy 8B",
-    "query": "Burnzy 8B The Red Knight Returns",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Level Up!!",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project Level Up!!",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Ending",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project Ending",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "What Is This Cat?",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project What Is This Cat?",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Science Fiction",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project Science Fiction",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Your Hometown",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project Your Hometown",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Stem 140",
-    "artist": "ARCTIC",
-    "query": "ARCTIC Stem 140",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Friendship",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project Friendship",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Cicadas or Crickets at Mand's Place",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project Cicadas or Crickets at Mand's Place",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Start Menu",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project Start Menu",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Centaurs",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project Centaurs",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Prometheus Peak",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project Prometheus Peak",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Haunted Haus",
-    "artist": "Burnzy 8B",
-    "query": "Burnzy 8B Haunted Haus",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Internet Defender",
-    "artist": "Semitonic",
-    "query": "Semitonic Internet Defender",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Angels",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project Angels",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Dragon Dance",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project Dragon Dance",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Electric Beat",
-    "artist": "ARCTIC",
-    "query": "ARCTIC Electric Beat",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Game Over",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project Game Over",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Magic Abilities",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project Magic Abilities",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Mike and Linda's Farm",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project Mike and Linda's Farm",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Victory!",
-    "artist": "Burnzy 8B",
-    "query": "Burnzy 8B Victory!",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Underground",
-    "artist": "ARCTIC",
-    "query": "ARCTIC Underground",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Hyper Cowboy",
-    "artist": "ARCTIC",
-    "query": "ARCTIC Hyper Cowboy",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Sneaky Palace",
-    "artist": "ARCTIC",
-    "query": "ARCTIC Sneaky Palace",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Jesters",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project Jesters",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Route 101",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project Route 101",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Why Does the Moon Glow?",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project Why Does the Moon Glow?",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Video Game Soundtrack",
-    "artist": "Rockstar DJ",
-    "query": "Rockstar DJ Video Game Soundtrack",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Daneumeron",
-    "artist": "Semitonic",
-    "query": "Semitonic Daneumeron",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Ending Theme",
-    "artist": "Xeen Music",
-    "query": "Xeen Music Ending Theme",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Creepy Forest",
-    "artist": "Burnzy 8B",
-    "query": "Burnzy 8B Creepy Forest",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Farewell",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project Farewell",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Sadville",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project Sadville",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Dr. Devil's Theme",
-    "artist": "namco LEGENDARY",
-    "query": "namco LEGENDARY Dr. Devil's Theme",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Proto Man Theme (feat. Fresh C) (Nintendo Version)",
-    "artist": "Quixxotik",
-    "query": "Quixxotik Proto Man Theme (feat. Fresh C) (Nintendo Version)",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Opening",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project Opening",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Sunsets Kisses",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project Sunsets Kisses",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Wizards",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project Wizards",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Video Game Soundtrack",
-    "artist": "Geniuscar",
-    "query": "Geniuscar Video Game Soundtrack",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "VS Theme (from Nintendo World Cup) (Accordion version)",
-    "artist": "PlayAccordion",
-    "query": "PlayAccordion VS Theme (from Nintendo World Cup) (Accordion version)",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Losertown",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project Losertown",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "City of Suffering and Torment",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project City of Suffering and Torment",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Purrfect Chaos",
-    "artist": "Semitonic",
-    "query": "Semitonic Purrfect Chaos",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Icebreaker",
-    "artist": "Semitonic",
-    "query": "Semitonic Icebreaker",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Trooper Support",
-    "artist": "Semitonic",
-    "query": "Semitonic Trooper Support",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Main Menu",
-    "artist": "Burnzy 8B",
-    "query": "Burnzy 8B Main Menu",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Penelope",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project Penelope",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Tower of Bad Thoughts and Big Heads",
-    "artist": "Athens Youth Project",
-    "query": "Athens Youth Project Tower of Bad Thoughts and Big Heads",
-    "rank": 100000,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Nintendo DSi Shop Theme",
-    "artist": "The Greatest Bits",
-    "query": "The Greatest Bits Nintendo DSi Shop Theme",
-    "rank": 95436,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Enlightening the World (Mordekai) [feat. Undercode]",
-    "artist": "Damjan Mravunac",
-    "query": "Damjan Mravunac Enlightening the World (Mordekai) [feat. Undercode]",
-    "rank": 94585,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Menu Theme (Super Smash Bros. for Wii U)",
-    "artist": "Arcade Player",
-    "query": "Arcade Player Menu Theme (Super Smash Bros. for Wii U)",
-    "rank": 93250,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Overworld Peaceful",
-    "artist": "Nintentunes",
-    "query": "Nintentunes Overworld Peaceful",
-    "rank": 93017,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Mii Channel Theme (From \"Nintendo Wii\") (Piano)",
-    "artist": "Tim Burnelis",
-    "query": "Tim Burnelis Mii Channel Theme (From \"Nintendo Wii\") (Piano)",
-    "rank": 83097,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Video Game Soundtrack (Tiny Room Sessions)",
-    "artist": "Greg Spero",
-    "query": "Greg Spero Video Game Soundtrack (Tiny Room Sessions)",
-    "rank": 80586,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Main Theme (Nintendo eShop)",
-    "artist": "Lordict",
-    "query": "Lordict Main Theme (Nintendo eShop)",
-    "rank": 75967,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Step Theme (Activity Log)",
-    "artist": "Lordict",
-    "query": "Lordict Step Theme (Activity Log)",
-    "rank": 75826,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Title Theme (Metroid)",
-    "artist": "Jonas Lefvert",
-    "query": "Jonas Lefvert Title Theme (Metroid)",
-    "rank": 73980,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Colgera Theme (Orchestral Version)",
-    "artist": "Nintentunes",
-    "query": "Nintentunes Colgera Theme (Orchestral Version)",
-    "rank": 72778,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Spider-Man PS4 Main Theme (From \"Marvel's Spider-Man\")",
-    "artist": "Beyond The Guitar • Guitar Covers, Vol. 4",
-    "query": "Beyond The Guitar Spider-Man PS4 Main Theme (From \"Marvel's Spider-Man\")",
-    "rank": 68570,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "F-Zero - Mute City",
-    "artist": "Game & Sound • Game & Sound: VGM Covers, Vol. 2",
-    "query": "Game & Sound F-Zero - Mute City",
-    "rank": 67356,
-    "difficulty": "Difficile"
-  },
-  {
-    "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
+    "label": "Animal Crossing",
     "title": "The Roost / Café Theme",
     "artist": "Little Songbird",
-    "query": "Little Songbird The Roost / Café Theme",
+    "query": "Animal Crossing The Roost Cafe Theme",
     "rank": 62679,
     "difficulty": "Difficile"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Super Mario 3d Land Title Theme Acapella",
+    "label": "Super Smash Bros.",
+    "title": "Menu Theme",
+    "artist": "Arcade Player",
+    "query": "Super Smash Bros Wii U Menu Theme",
+    "rank": 93250,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Donkey Kong",
+    "title": "Donkey Kong Theme",
+    "artist": "ControllerFi",
+    "query": "Donkey Kong Theme",
+    "rank": 142000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Yoshi's Island",
+    "title": "Title Theme",
     "artist": "String Player Gamer",
-    "query": "String Player Gamer Super Mario 3d Land Title Theme Acapella",
-    "rank": 55524,
+    "query": "String Player Gamer Yoshi's Island Title Theme",
+    "rank": 32154,
     "difficulty": "Difficile"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Wii Sports Theme",
-    "artist": "Little Songbird",
-    "query": "Little Songbird Wii Sports Theme",
-    "rank": 51523,
+    "label": "Dragon Age: Origins",
+    "title": "Main Theme",
+    "artist": "EA Games Soundtrack",
+    "query": "EA Games Soundtrack Dragon Age Origins",
+    "rank": 328743,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Dragon Age II",
+    "title": "Main Theme",
+    "artist": "Inon Zur",
+    "query": "Inon Zur Dragon Age 2 Main Theme",
+    "rank": 205325,
     "difficulty": "Difficile"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Brinstar 2",
-    "artist": "Arcade Player • Super Metroid: Iconic Themes",
-    "query": "Arcade Player Brinstar 2",
-    "rank": 39970,
+    "label": "Darkest Dungeon",
+    "title": "Theme",
+    "artist": "Stuart Chatwood",
+    "query": "Stuart Chatwood Darkest Dungeon Theme",
+    "rank": 256732,
     "difficulty": "Difficile"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Kingdom Hearts - Dearly Beloved",
-    "artist": "Michael Tai • Piano / Instrumental Works: Video Game Themes, Vol. I",
-    "query": "Michael Tai Kingdom Hearts - Dearly Beloved",
-    "rank": 34417,
+    "label": "The Secret of Monkey Island",
+    "title": "Monkey Island Theme",
+    "artist": "Michael Z. Land",
+    "query": "Michael Z Land Monkey Island Theme",
+    "rank": 230060,
     "difficulty": "Difficile"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Horizon Zero Dawn (Aloy's Theme)",
-    "artist": "Blue Brew Music • Horizon Zero Dawn (Aloy's Theme)",
-    "query": "Blue Brew Music Horizon Zero Dawn (Aloy's Theme)",
-    "rank": 32871,
+    "label": "Dr. Mario",
+    "title": "Fever Theme",
+    "artist": "Arcade Games Online Project",
+    "query": "Dr Mario Fever Theme",
+    "rank": 78762,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "DuckTales",
+    "title": "Moon Theme",
+    "artist": "Eflavia",
+    "query": "DuckTales Moon Theme",
+    "rank": 26544,
     "difficulty": "Difficile"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Dom säger",
-    "artist": "Dollar Bill • Olagliga Beats",
-    "query": "Dollar Bill Dom säger",
-    "rank": 31812,
+    "label": "Castlevania II: Simon's Quest",
+    "title": "Within these Castle Walls",
+    "artist": "daigoro789",
+    "query": "Castlevania II Within these Castle Walls",
+    "rank": 10222,
     "difficulty": "Difficile"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Hollow Knight Greenpath (feat. Hanavelt)",
-    "artist": "AyeitsMause • Hollow Knight Greenpath (feat. Hanavelt)",
-    "query": "AyeitsMause Hollow Knight Greenpath (feat. Hanavelt)",
-    "rank": 26864,
+    "label": "Prince of Persia",
+    "title": "Title Theme",
+    "artist": "Eflavia",
+    "query": "Prince of Persia Title Theme",
+    "rank": 27928,
     "difficulty": "Difficile"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Super Mario Odyssey - Jump Up Super Star",
-    "artist": "Video Games Theme • Video Games Live",
-    "query": "Video Games Theme Super Mario Odyssey - Jump Up Super Star",
-    "rank": 26323,
+    "label": "Final Fantasy",
+    "title": "Town Theme",
+    "artist": "Jonas Lefvert",
+    "query": "Final Fantasy Town Theme",
+    "rank": 21541,
     "difficulty": "Difficile"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Uncharted - Nate's Theme",
-    "artist": "Ben Morfitt (SquidPhysics) • Squidography, Vol. II",
-    "query": "Ben Morfitt (SquidPhysics) Uncharted - Nate's Theme",
-    "rank": 25257,
+    "label": "Punch-Out!!",
+    "title": "Fight Theme",
+    "artist": "Jonas Lefvert",
+    "query": "Punch Out Fight Theme",
+    "rank": 30358,
     "difficulty": "Difficile"
   },
   {
     "theme": "Jeux Vidéo",
-    "label": "Jeux Vidéo",
-    "title": "Fifa 18 Supercut",
-    "artist": "Norman Dück • Fifa 18 Supercut",
-    "query": "Norman Dück Fifa 18 Supercut",
-    "rank": 1219,
+    "label": "Nintendogs",
+    "title": "Dog Theme",
+    "artist": "Arcade Games Online Band",
+    "query": "Nintendogs Dog Theme",
+    "rank": 75394,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "The Order: 1886",
+    "title": "Sir Galahad",
+    "artist": "Jason Graves",
+    "query": "Jason Graves Sir Galahad The Order 1886",
+    "rank": 227318,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Star Wars Outlaws",
+    "title": "Kay Vess, The Outlaw",
+    "artist": "Wilbert Roget, II",
+    "query": "Wilbert Roget Kay Vess The Outlaw Star Wars Outlaws",
+    "rank": 289308,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Colin McRae Rally 2.0",
+    "title": "Main Theme",
+    "artist": "Jonathan Colling",
+    "query": "Jonathan Colling Colin McRae Rally 2 Theme",
+    "rank": 403398,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Star Fox",
+    "title": "Corneria Theme",
+    "artist": "ControllerFi",
+    "query": "Star Fox Corneria Theme",
+    "rank": 37725,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Sally Face",
+    "title": "Memories and Dreams",
+    "artist": "Steve Gabry",
+    "query": "Steve Gabry Memories and Dreams Sally Face",
+    "rank": 354723,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Warframe",
+    "title": "This Is What You Are",
+    "artist": "Keith Power",
+    "query": "Keith Power This Is What You Are Warframe",
+    "rank": 279167,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Flower",
+    "title": "Lazy Daydream",
+    "artist": "Vincent Diamante",
+    "query": "Vincent Diamante Lazy Daydream Flower",
+    "rank": 256972,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Sable",
+    "title": "Glider",
+    "artist": "Japanese Breakfast",
+    "query": "Japanese Breakfast Glider Sable",
+    "rank": 308175,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Halo",
+    "title": "Halo Theme (Mjolnir Mix)",
+    "artist": "Martin O'Donnell & Michael Salvatori",
+    "query": "Martin O'Donnell Halo Theme",
+    "rank": 495000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "The Elder Scrolls V: Skyrim",
+    "title": "Dragonborn",
+    "artist": "Jeremy Soule",
+    "query": "Jeremy Soule Dragonborn Skyrim",
+    "rank": 540000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Undertale",
+    "title": "MEGALOVANIA",
+    "artist": "Toby Fox",
+    "query": "Toby Fox Megalovania Undertale",
+    "rank": 680000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Undertale",
+    "title": "Hopes and Dreams",
+    "artist": "Toby Fox",
+    "query": "Toby Fox Hopes and Dreams",
+    "rank": 420000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Grand Theft Auto: San Andreas",
+    "title": "Theme Song",
+    "artist": "Michael Hunter",
+    "query": "Michael Hunter San Andreas Theme",
+    "rank": 620000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Grand Theft Auto IV",
+    "title": "Soviet Connection",
+    "artist": "Michael Hunter",
+    "query": "Michael Hunter Soviet Connection GTA 4",
+    "rank": 460000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "God of War",
+    "title": "God of War",
+    "artist": "Bear McCreary",
+    "query": "Bear McCreary God of War",
+    "rank": 510000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "God of War Ragnarök",
+    "title": "Blood Upon the Snow",
+    "artist": "Hozier & Bear McCreary",
+    "query": "Hozier Bear McCreary Blood Upon the Snow",
+    "rank": 580000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Assassin's Creed II",
+    "title": "Ezio's Family",
+    "artist": "Jesper Kyd",
+    "query": "Jesper Kyd Ezio's Family",
+    "rank": 560000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Assassin's Creed IV: Black Flag",
+    "title": "Main Theme",
+    "artist": "Brian Tyler",
+    "query": "Brian Tyler Assassin's Creed IV Black Flag",
+    "rank": 380000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Uncharted",
+    "title": "Nate's Theme",
+    "artist": "Greg Edmonson",
+    "query": "Greg Edmonson Nate's Theme Uncharted",
+    "rank": 440000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Cyberpunk 2077",
+    "title": "I Really Want to Stay at Your House",
+    "artist": "Rosa Walton",
+    "query": "Rosa Walton I Really Want to Stay at Your House",
+    "rank": 710000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Cyberpunk 2077",
+    "title": "The Rebel Path",
+    "artist": "P.T. Adamczyk",
+    "query": "PT Adamczyk The Rebel Path Cyberpunk",
+    "rank": 450000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Doom",
+    "title": "BFG Division",
+    "artist": "Mick Gordon",
+    "query": "Mick Gordon BFG Division Doom",
+    "rank": 520000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Doom Eternal",
+    "title": "The Only Thing They Fear Is You",
+    "artist": "Mick Gordon",
+    "query": "Mick Gordon The Only Thing They Fear Is You",
+    "rank": 490000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Call of Duty: Modern Warfare 2",
+    "title": "Opening Titles",
+    "artist": "Hans Zimmer",
+    "query": "Hans Zimmer Modern Warfare 2 Opening Titles",
+    "rank": 410000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Battlefield 1942",
+    "title": "Main Theme",
+    "artist": "Joel Eriksson",
+    "query": "Battlefield 1942 Main Theme",
+    "rank": 430000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Metal Gear Solid",
+    "title": "Main Theme",
+    "artist": "TAPPY",
+    "query": "Metal Gear Solid Main Theme",
+    "rank": 400000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Metal Gear Solid 3",
+    "title": "Snake Eater",
+    "artist": "Cynthia Harrell",
+    "query": "Cynthia Harrell Snake Eater",
+    "rank": 390000,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Final Fantasy VII",
+    "title": "One-Winged Angel",
+    "artist": "Nobuo Uematsu",
+    "query": "Nobuo Uematsu One Winged Angel",
+    "rank": 470000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Final Fantasy X",
+    "title": "To Zanarkand",
+    "artist": "Nobuo Uematsu",
+    "query": "Nobuo Uematsu To Zanarkand",
+    "rank": 410000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Kingdom Hearts",
+    "title": "Simple And Clean",
+    "artist": "Hikaru Utada",
+    "query": "Hikaru Utada Simple and Clean",
+    "rank": 530000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Kingdom Hearts",
+    "title": "Dearly Beloved",
+    "artist": "Yoko Shimomura",
+    "query": "Yoko Shimomura Dearly Beloved",
+    "rank": 430000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Persona 5",
+    "title": "Last Surprise",
+    "artist": "Lyn",
+    "query": "Lyn Last Surprise Persona 5",
+    "rank": 460000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Persona 5",
+    "title": "Beneath the Mask",
+    "artist": "Lyn",
+    "query": "Lyn Beneath the Mask Persona 5",
+    "rank": 410000,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Red Dead Redemption 2",
+    "title": "Unshaken",
+    "artist": "D'Angelo",
+    "query": "D'Angelo Unshaken Red Dead Redemption 2",
+    "rank": 550000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Red Dead Redemption 2",
+    "title": "American Venom",
+    "artist": "Woody Jackson",
+    "query": "Woody Jackson American Venom",
+    "rank": 430000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Dark Souls III",
+    "title": "Main Theme",
+    "artist": "Yuka Kitamura",
+    "query": "Yuka Kitamura Dark Souls 3 Main Theme",
+    "rank": 380000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Elden Ring",
+    "title": "Main Theme (The Final Battle)",
+    "artist": "Tsukasa Saitoh",
+    "query": "Elden Ring Main Theme",
+    "rank": 490000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Bloodborne",
+    "title": "Cleric Beast",
+    "artist": "Ryan Amon",
+    "query": "Ryan Amon Cleric Beast Bloodborne",
+    "rank": 360000,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Hollow Knight",
+    "title": "Greenpath",
+    "artist": "Christopher Larkin",
+    "query": "Christopher Larkin Greenpath Hollow Knight",
+    "rank": 370000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Hollow Knight",
+    "title": "Dirtmouth",
+    "artist": "Christopher Larkin",
+    "query": "Christopher Larkin Dirtmouth Hollow Knight",
+    "rank": 390000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Cuphead",
+    "title": "Floral Fury",
+    "artist": "Kristofer Maddigan",
+    "query": "Kristofer Maddigan Floral Fury Cuphead",
+    "rank": 380000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Portal",
+    "title": "Still Alive",
+    "artist": "Jonathan Coulton",
+    "query": "Jonathan Coulton Still Alive Portal",
+    "rank": 480000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Portal 2",
+    "title": "Want You Gone",
+    "artist": "Jonathan Coulton",
+    "query": "Jonathan Coulton Want You Gone",
+    "rank": 360000,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Silent Hill 2",
+    "title": "Theme of Laura",
+    "artist": "Akira Yamaoka",
+    "query": "Akira Yamaoka Theme of Laura Silent Hill 2",
+    "rank": 400000,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "NieR: Automata",
+    "title": "Weight of the World",
+    "artist": "Keiichi Okabe",
+    "query": "Keiichi Okabe Weight of the World Nier Automata",
+    "rank": 420000,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Mass Effect 3",
+    "title": "Leaving Earth",
+    "artist": "Clint Mansell",
+    "query": "Clint Mansell Leaving Earth Mass Effect",
+    "rank": 390000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Fallout 4",
+    "title": "Main Theme",
+    "artist": "Inon Zur",
+    "query": "Inon Zur Fallout 4 Main Theme",
+    "rank": 410000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "League of Legends",
+    "title": "Legends Never Die",
+    "artist": "Against The Current",
+    "query": "Against The Current Legends Never Die",
+    "rank": 750000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "League of Legends",
+    "title": "Warriors",
+    "artist": "Imagine Dragons",
+    "query": "Imagine Dragons Warriors",
+    "rank": 800000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "League of Legends",
+    "title": "POP/STARS",
+    "artist": "K/DA",
+    "query": "K/DA POP STARS",
+    "rank": 720000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Subway Surfers",
+    "title": "Main Theme",
+    "artist": "Subway Surfers",
+    "query": "Subway Surfers Theme",
+    "rank": 470000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Angry Birds",
+    "title": "Main Theme",
+    "artist": "Ari Pulkkinen",
+    "query": "Ari Pulkkinen Angry Birds Theme",
+    "rank": 450000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Dofus",
+    "title": "Astrub",
+    "artist": "Guillaume Pladys",
+    "query": "Dofus Astrub Guillaume Pladys",
+    "rank": 290000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Baldur's Gate 3",
+    "title": "Down by the River",
+    "artist": "Borislav Slavov",
+    "query": "Borislav Slavov Down by the River Baldur's Gate 3",
+    "rank": 440000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Stardew Valley",
+    "title": "Stardew Valley Overture",
+    "artist": "ConcernedApe",
+    "query": "ConcernedApe Stardew Valley Overture",
+    "rank": 410000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Rocket League",
+    "title": "Breathing Underwater (Ether Remix)",
+    "artist": "Hollywood Principle",
+    "query": "Hollywood Principle Breathing Underwater",
+    "rank": 460000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Super Smash Bros. Brawl",
+    "title": "Main Theme",
+    "artist": "Nobuo Uematsu",
+    "query": "Super Smash Bros Brawl Main Theme",
+    "rank": 420000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Rayman",
+    "title": "Betilla the Fairy",
+    "artist": "Rémi Gazel",
+    "query": "Rayman Betilla the Fairy",
+    "rank": 260000,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Crash Bandicoot",
+    "title": "Main Theme",
+    "artist": "Josh Mancell",
+    "query": "Crash Bandicoot Main Theme",
+    "rank": 480000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Spyro the Dragon",
+    "title": "Main Theme",
+    "artist": "Stewart Copeland",
+    "query": "Spyro the Dragon Main Theme",
+    "rank": 350000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Tomb Raider",
+    "title": "Main Theme",
+    "artist": "Nathan McCree",
+    "query": "Tomb Raider Main Theme Nathan McCree",
+    "rank": 370000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Resident Evil 2",
+    "title": "Safe Room",
+    "artist": "Masami Ueda",
+    "query": "Resident Evil 2 Safe Room Theme",
+    "rank": 310000,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Devil May Cry 5",
+    "title": "Bury the Light",
+    "artist": "Casey Edwards & Victor Borba",
+    "query": "Casey Edwards Bury the Light",
+    "rank": 590000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Tekken 3",
+    "title": "Jin Kazama Theme",
+    "artist": "Nobuyoshi Sano",
+    "query": "Tekken 3 Jin Kazama Theme",
+    "rank": 320000,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Mario Kart Wii",
+    "title": "Coconut Mall",
+    "artist": "Asuka Ohta",
+    "query": "Mario Kart Coconut Mall",
+    "rank": 490000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Mario Kart 8",
+    "title": "Rainbow Road",
+    "artist": "Shiho Fujii",
+    "query": "Mario Kart 8 Rainbow Road",
+    "rank": 430000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Super Mario Galaxy",
+    "title": "Gusty Garden Galaxy",
+    "artist": "Mahito Yokota",
+    "query": "Super Mario Galaxy Gusty Garden Galaxy",
+    "rank": 410000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Luigi's Mansion",
+    "title": "Main Theme",
+    "artist": "Kazumi Totaka",
+    "query": "Luigi's Mansion Main Theme",
+    "rank": 420000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Donkey Kong Country",
+    "title": "Aquatic Ambience",
+    "artist": "David Wise",
+    "query": "David Wise Aquatic Ambience Donkey Kong",
+    "rank": 360000,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "The Sims",
+    "title": "Build Mode 1",
+    "artist": "Jerry Martin",
+    "query": "The Sims Build Mode 1",
+    "rank": 440000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "World of Warcraft",
+    "title": "Legends of Azeroth",
+    "artist": "Jason Hayes",
+    "query": "Jason Hayes Legends of Azeroth World of Warcraft",
+    "rank": 430000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Overwatch",
+    "title": "Overwatch Theme",
+    "artist": "Derek Duke & Neal Acree",
+    "query": "Overwatch Main Theme",
+    "rank": 470000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Valorant",
+    "title": "Die For You",
+    "artist": "Grabbitz",
+    "query": "Grabbitz Die For You Valorant",
+    "rank": 680000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Arcane / League of Legends",
+    "title": "Enemy",
+    "artist": "Imagine Dragons & JID",
+    "query": "Imagine Dragons Enemy",
+    "rank": 890000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Borderlands 2",
+    "title": "Short Change Hero",
+    "artist": "The Heavy",
+    "query": "The Heavy Short Change Hero",
+    "rank": 610000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Life Is Strange",
+    "title": "Obstacles",
+    "artist": "Syd Matters",
+    "query": "Syd Matters Obstacles Life is Strange",
+    "rank": 520000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Detroit: Become Human",
+    "title": "Kara Main Theme",
+    "artist": "Philip Sheppard",
+    "query": "Philip Sheppard Kara Main Theme Detroit",
+    "rank": 390000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Death Stranding",
+    "title": "Don't Be So Serious",
+    "artist": "Low Roar",
+    "query": "Low Roar Don't Be So Serious",
+    "rank": 510000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Need for Speed: Underground",
+    "title": "Get Low",
+    "artist": "Lil Jon & The East Side Boyz",
+    "query": "Lil Jon Get Low",
+    "rank": 710000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Need for Speed: Most Wanted",
+    "title": "Decadence",
+    "artist": "Disturbed",
+    "query": "Disturbed Decadence",
+    "rank": 640000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "FIFA 12",
+    "title": "Call It What You Want",
+    "artist": "Foster The People",
+    "query": "Foster The People Call It What You Want",
+    "rank": 620000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "FIFA 14",
+    "title": "Love Me Again",
+    "artist": "John Newman",
+    "query": "John Newman Love Me Again",
+    "rank": 780000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Grand Theft Auto V",
+    "title": "Sleepwalking",
+    "artist": "The Chain Gang of 1974",
+    "query": "The Chain Gang of 1974 Sleepwalking",
+    "rank": 540000,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Grand Theft Auto: Vice City",
+    "title": "Main Theme",
+    "artist": "Lex Horton",
+    "query": "GTA Vice City Theme",
+    "rank": 460000,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Chrono Trigger",
+    "title": "Main Theme",
+    "artist": "Yasunori Mitsuda",
+    "query": "Yasunori Mitsuda Chrono Trigger Main Theme",
+    "rank": 330000,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Shadow of the Colossus",
+    "title": "The Opened Way",
+    "artist": "Kow Otani",
+    "query": "Kow Otani The Opened Way",
+    "rank": 300000,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Outer Wilds",
+    "title": "Travelers",
+    "artist": "Andrew Prahlow",
+    "query": "Andrew Prahlow Travelers Outer Wilds",
+    "rank": 380000,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Jeux Vidéo",
+    "label": "Hades",
+    "title": "Good Riddance",
+    "artist": "Darren Korb",
+    "query": "Darren Korb Good Riddance Hades",
+    "rank": 410000,
     "difficulty": "Difficile"
   }
 ]
