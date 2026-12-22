@@ -605,7 +605,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                           child: Align(
                             alignment: Alignment.centerLeft,
                             child: Image.asset(
-                              'assets/images/FiestaBox.png',
+                              'assets/images/fiestabox_banner.png',
                               height: 46,
                               fit: BoxFit.contain,
                               errorBuilder: (_, _, _) => const Text(

@@ -75,7 +75,7 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
     {'id': 'Difficile', 'color': Color(0xFFFF2A75), 'sec': '10s'},
   ];
 
-  static const List<Map<String, dynamic>> _themeOptions = [
+  static const List<Map<String, dynamic>  > _themeOptions = [
     {'id': 'Tout', 'title': 'Mélange total', 'icon': '🎲', 'desc': 'Tous les thèmes mélangés'},
     {'id': 'Musique', 'title': 'Musique', 'icon': '🎵', 'desc': 'Hits FR, rap, pop, funk, années 80...'},
     {'id': 'Séries', 'title': 'Séries & Animés', 'icon': '📺', 'desc': 'Génériques cultes de séries'},
@@ -1197,17 +1197,15 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
     final showMusicLabels = _selectedThemes.contains('Musique') && _availableMusicLabels.isNotEmpty;
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 10, 20, 18),
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Mode de jeu', style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900)),
-          const SizedBox(height: 8),
           Row(
             children: [
               Expanded(
                 child: _ModeToggleButton(
-                  label: '👥 Équipes (A / B)',
+                  label: '👥 Équipes',
                   selected: _isTeamMode,
                   color: s.primary,
                   surface: s.surface,
@@ -1217,7 +1215,7 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                   },
                 ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 8),
               Expanded(
                 child: _ModeToggleButton(
                   label: '🙋 Individuel',
@@ -1233,50 +1231,48 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
             ],
           ),
           if (!_isTeamMode) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: 8),
             SizedBox(
               width: double.infinity,
               child: OutlinedButton.icon(
                 style: OutlinedButton.styleFrom(
                   foregroundColor: Colors.white,
                   side: BorderSide(color: s.primary.withValues(alpha: 0.7)),
-                  padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 12),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
                 onPressed: _openPlayerSelector,
-                icon: Icon(Icons.group_rounded, color: s.primary),
+                icon: Icon(Icons.group_rounded, color: s.primary, size: 18),
                 label: Text(
-                  _players.isEmpty ? 'Sélectionner les joueurs (min. 2)' : 'Gérer les joueurs (${_players.length})',
-                  style: const TextStyle(fontWeight: FontWeight.w800),
+                  _players.isEmpty ? 'Joueurs (min. 2)' : 'Joueurs (${_players.length})',
+                  style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13),
                 ),
               ),
             ),
           ],
-          const SizedBox(height: 14),
-          const Text('Nombre d’extraits', style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900)),
-          const SizedBox(height: 8),
+          const SizedBox(height: 10),
           Row(
             children: _trackLimitOptions.map((limit) {
               final selected = _selectedTrackLimit == limit;
               return Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 3),
+                  padding: const EdgeInsets.symmetric(horizontal: 2.5),
                   child: GestureDetector(
                     onTap: () {
                       FiestaFeedback.vibrateLight();
                       setState(() => _selectedTrackLimit = limit);
                     },
                     child: Container(
-                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      padding: const EdgeInsets.symmetric(vertical: 7),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: selected ? s.primary.withValues(alpha: 0.28) : s.surface.withValues(alpha: 0.8),
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: selected ? s.primary : Colors.white.withValues(alpha: 0.14), width: selected ? 2 : 1),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: selected ? s.primary : Colors.white.withValues(alpha: 0.14), width: selected ? 1.8 : 1),
                       ),
                       child: Text(
-                        '$limit extraits',
-                        style: TextStyle(color: selected ? Colors.white : Colors.white70, fontWeight: FontWeight.w800, fontSize: 12.5),
+                        '$limit titres',
+                        style: TextStyle(color: selected ? Colors.white : Colors.white70, fontWeight: FontWeight.w800, fontSize: 12),
                       ),
                     ),
                   ),
@@ -1284,8 +1280,6 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
               );
             }).toList(),
           ),
-          const SizedBox(height: 14),
-          const Text('Difficulté des musiques', style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900)),
           const SizedBox(height: 8),
           Row(
             children: _difficultyOptions.map((diff) {
@@ -1295,26 +1289,32 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
               final selected = _selectedDifficulty == id;
               return Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 3),
+                  padding: const EdgeInsets.symmetric(horizontal: 2.5),
                   child: GestureDetector(
                     onTap: () {
                       FiestaFeedback.vibrateLight();
                       setState(() => _selectedDifficulty = id);
                     },
                     child: Container(
-                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      padding: const EdgeInsets.symmetric(vertical: 6),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: selected ? color.withValues(alpha: 0.28) : s.surface.withValues(alpha: 0.8),
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: selected ? color : Colors.white.withValues(alpha: 0.14), width: selected ? 2 : 1),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: selected ? color : Colors.white.withValues(alpha: 0.14), width: selected ? 1.8 : 1),
                       ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text(id, style: TextStyle(color: selected ? Colors.white : Colors.white70, fontWeight: FontWeight.w800, fontSize: 12.5)),
-                          const SizedBox(height: 2),
-                          Text(sec, style: TextStyle(color: selected ? color : Colors.white38, fontWeight: FontWeight.w900, fontSize: 10.5)),
+                          Flexible(
+                            child: Text(
+                              id,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(color: selected ? Colors.white : Colors.white70, fontWeight: FontWeight.w800, fontSize: 11.5),
+                            ),
+                          ),
+                          const SizedBox(width: 3),
+                          Text(sec, style: TextStyle(color: selected ? color : Colors.white38, fontWeight: FontWeight.w900, fontSize: 10)),
                         ],
                       ),
                     ),
@@ -1323,9 +1323,9 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
               );
             }).toList(),
           ),
-          const SizedBox(height: 16),
-          const Text('Choisis tes catégories', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w900)),
           const SizedBox(height: 10),
+          const Text('Catégories', style: TextStyle(color: Colors.white, fontSize: 14.5, fontWeight: FontWeight.w900)),
+          const SizedBox(height: 6),
           Expanded(
             child: ListView(
               physics: const BouncingScrollPhysics(),
@@ -1334,7 +1334,7 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                 final selected = _selectedThemes.contains(id);
                 final count = _countForTheme(id);
                 return Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
+                  padding: const EdgeInsets.only(bottom: 6),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -1360,79 +1360,92 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                           });
                         },
                         child: Container(
-                          padding: const EdgeInsets.all(14),
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
                           decoration: BoxDecoration(
                             color: selected ? s.primary.withValues(alpha: 0.22) : s.surface.withValues(alpha: 0.85),
-                            borderRadius: BorderRadius.circular(18),
-                            border: Border.all(color: selected ? s.primary : Colors.white.withValues(alpha: 0.12), width: selected ? 2 : 1),
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(color: selected ? s.primary : Colors.white.withValues(alpha: 0.12), width: selected ? 1.8 : 1),
                           ),
                           child: Row(
                             children: [
-                              Text(opt['icon'] as String, style: const TextStyle(fontSize: 26)),
-                              const SizedBox(width: 14),
+                              Text(opt['icon'] as String, style: const TextStyle(fontSize: 20)),
+                              const SizedBox(width: 10),
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text('${opt['title']} ($count)', style: const TextStyle(color: Colors.white, fontSize: 15.5, fontWeight: FontWeight.w800)),
-                                    const SizedBox(height: 2),
-                                    Text(opt['desc'] as String, style: TextStyle(color: Colors.white.withValues(alpha: 0.65), fontSize: 12)),
+                                    Text('${opt['title']} ($count)', style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w800)),
+                                    Text(opt['desc'] as String, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.white.withValues(alpha: 0.62), fontSize: 11)),
                                   ],
                                 ),
                               ),
-                              Icon(selected ? Icons.check_circle_rounded : Icons.circle_outlined, color: selected ? s.primary : Colors.white30),
+                              Icon(selected ? Icons.check_circle_rounded : Icons.circle_outlined, size: 20, color: selected ? s.primary : Colors.white30),
                             ],
                           ),
                         ),
                       ),
                       if (id == 'Musique' && showMusicLabels) ...[
-                        const SizedBox(height: 8),
-                        Wrap(
-                          spacing: 8,
-                          runSpacing: 6,
-                          children: _availableMusicLabels.map((label) {
-                            final isSel = _selectedLabels.contains(label);
-                            final lCount = _countForLabel(label);
-                            return FilterChip(
-                              label: Text('$label ($lCount)'),
-                              selected: isSel,
-                              selectedColor: s.primary.withValues(alpha: 0.35),
-                              checkmarkColor: Colors.white,
-                              backgroundColor: s.surface.withValues(alpha: 0.8),
-                              labelStyle: TextStyle(color: isSel ? Colors.white : Colors.white70, fontWeight: FontWeight.w700, fontSize: 12),
-                              side: BorderSide(color: isSel ? s.primary : Colors.white24),
-                              onSelected: (val) {
-                                FiestaFeedback.vibrateLight();
-                                setState(() {
-                                  if (val) {
-                                    _selectedLabels.add(label);
-                                  } else {
-                                    _selectedLabels.remove(label);
-                                  }
-                                });
-                              },
-                            );
-                          }).toList(),
-                        ),
-                      ],
+  const SizedBox(height: 5),
+  Wrap(
+    spacing: 5,
+    runSpacing: 4,
+    children: _availableMusicLabels.map((label) {
+      final isSel = _selectedLabels.contains(label);
+      final lCount = _countForLabel(label);
+      return GestureDetector(
+        onTap: () {
+          FiestaFeedback.vibrateLight();
+          setState(() {
+            if (_selectedLabels.contains(label)) {
+              _selectedLabels.remove(label);
+            } else {
+              _selectedLabels.add(label);
+            }
+          });
+        },
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          decoration: BoxDecoration(
+            color: isSel
+                ? s.primary.withValues(alpha: 0.35)
+                : s.surface.withValues(alpha: 0.85),
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(
+              color: isSel ? s.primary : Colors.white24,
+              width: isSel ? 1.5 : 1,
+            ),
+          ),
+          child: Text(
+            '$label ($lCount)',
+            style: TextStyle(
+              color: isSel ? Colors.white : Colors.white70,
+              fontWeight: FontWeight.w700,
+              fontSize: 10.5,
+            ),
+          ),
+        ),
+      );
+    }).toList(),
+  ),
+],
                     ],
                   ),
                 );
               }).toList(),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 8),
           SizedBox(
             width: double.infinity,
-            height: 54,
+            height: 50,
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor: s.primary,
                 foregroundColor: Colors.black,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
               ),
               onPressed: _startGame,
-              child: const Text('LANCER LA PARTIE', style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w900, letterSpacing: 0.8)),
+              child: const Text('LANCER LA PARTIE', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900, letterSpacing: 0.8)),
             ),
           ),
         ],
@@ -1667,14 +1680,14 @@ class _ModeToggleButton extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 11),
+        padding: const EdgeInsets.symmetric(vertical: 9),
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: selected ? color.withValues(alpha: 0.28) : surface.withValues(alpha: 0.82),
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: selected ? color : Colors.white.withValues(alpha: 0.14), width: selected ? 2 : 1),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: selected ? color : Colors.white.withValues(alpha: 0.14), width: selected ? 1.8 : 1),
         ),
-        child: Text(label, style: TextStyle(color: selected ? Colors.white : Colors.white70, fontWeight: FontWeight.w800, fontSize: 13)),
+        child: Text(label, style: TextStyle(color: selected ? Colors.white : Colors.white70, fontWeight: FontWeight.w800, fontSize: 12.5)),
       ),
     );
   }

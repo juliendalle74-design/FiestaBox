@@ -59,7 +59,7 @@ Future<bool> confirmDoubleQuit(
       ),
       content: const Text(
         'Dernière vérification : la session sera fermée et le cumul en cours sera perdu si tu quittes maintenant.',
-        style: const TextStyle(color: Colors.white70, height: 1.4),
+        style: TextStyle(color: Colors.white70, height: 1.4),
       ),
       actions: [
         TextButton(
