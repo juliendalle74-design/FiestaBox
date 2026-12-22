@@ -236,15 +236,6 @@
   {
     "theme": "Noël",
     "label": "Noël",
-    "title": "Happy Xmas (War Is Over)",
-    "artist": "Céline Dion",
-    "query": "Céline Dion Happy Xmas (War Is Over)",
-    "rank": 908264,
-    "difficulty": "Facile"
-  },
-  {
-    "theme": "Noël",
-    "label": "Noël",
     "title": "It's Beginning To Look Like Christmas (with The Fontaine Sisters)",
     "artist": "Perry Como",
     "query": "Perry Como It's Beginning To Look Like Christmas (with The Fontaine Sisters)",
@@ -299,6 +290,15 @@
   {
     "theme": "Noël",
     "label": "Noël",
+    "title": "Blue Christmas",
+    "artist": "Elvis Presley",
+    "query": "Elvis Presley Blue Christmas",
+    "rank": 822095,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
     "title": "Noël à Paris",
     "artist": "Charles Aznavour",
     "query": "Charles Aznavour Noël à Paris",
@@ -326,6 +326,15 @@
   {
     "theme": "Noël",
     "label": "Noël",
+    "title": "Il est né le divin enfant (Remasterisé en 2018)",
+    "artist": "Tino Rossi",
+    "query": "Tino Rossi Il est né le divin enfant (Remasterisé en 2018)",
+    "rank": 738284,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
     "title": "Petit garçon",
     "artist": "Henri Dès",
     "query": "Henri Dès Petit garçon",
@@ -339,6 +348,15 @@
     "artist": "Masha et Michka",
     "query": "Masha et Michka Le petit renne au nez rouge",
     "rank": 721480,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "White Christmas",
+    "artist": "Nana Mouskouri",
+    "query": "Nana Mouskouri White Christmas",
+    "rank": 717841,
     "difficulty": "Facile"
   },
   {
@@ -380,6 +398,15 @@
   {
     "theme": "Noël",
     "label": "Noël",
+    "title": "Must Be Santa",
+    "artist": "Bob Dylan",
+    "query": "Bob Dylan Must Be Santa",
+    "rank": 647209,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
     "title": "The Little Drummer Boy",
     "artist": "Johnny Cash",
     "query": "Johnny Cash The Little Drummer Boy",
@@ -402,6 +429,15 @@
     "artist": "Tino Rossi",
     "query": "Tino Rossi Le Noël des petits Santons (Remasterisé en 2018)",
     "rank": 630050,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "L'enfant au tambour",
+    "artist": "Nana Mouskouri",
+    "query": "Nana Mouskouri L'enfant au tambour",
+    "rank": 625889,
     "difficulty": "Facile"
   },
   {
@@ -434,6 +470,24 @@
   {
     "theme": "Noël",
     "label": "Noël",
+    "title": "Petit garçon",
+    "artist": "Elsa Esnoult",
+    "query": "Elsa Esnoult Petit garçon",
+    "rank": 569801,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Minuit Chretien",
+    "artist": "Nana Mouskouri",
+    "query": "Nana Mouskouri Minuit Chretien",
+    "rank": 563095,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
     "title": "Petit Papa Noël",
     "artist": "Dalida",
     "query": "Dalida Petit Papa Noël",
@@ -447,6 +501,51 @@
     "artist": "Roch Voisine",
     "query": "Roch Voisine Mon beau sapin",
     "rank": 540898,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Tant qu'il y aura Noël",
+    "artist": "Elsa Esnoult",
+    "query": "Elsa Esnoult Tant qu'il y aura Noël",
+    "rank": 516125,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Ave Maria",
+    "artist": "Nana Mouskouri",
+    "query": "Nana Mouskouri Ave Maria",
+    "rank": 486037,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Mon premier Noël avec toi",
+    "artist": "Elsa Esnoult",
+    "query": "Elsa Esnoult Mon premier Noël avec toi",
+    "rank": 479312,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Christmas Kisses",
+    "artist": "Ray Anthony",
+    "query": "Ray Anthony Christmas Kisses",
+    "rank": 476035,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Stille Nacht Heilige Nacht (Album Version)",
+    "artist": "Nana Mouskouri",
+    "query": "Nana Mouskouri Stille Nacht Heilige Nacht (Album Version)",
+    "rank": 471916,
     "difficulty": "Facile"
   },
   {
@@ -479,6 +578,33 @@
   {
     "theme": "Noël",
     "label": "Noël",
+    "title": "Deck The Hall With Boughs Of Holly",
+    "artist": "Nana Mouskouri",
+    "query": "Nana Mouskouri Deck The Hall With Boughs Of Holly",
+    "rank": 453788,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Un Noël tous ensemble",
+    "artist": "Elsa Esnoult",
+    "query": "Elsa Esnoult Un Noël tous ensemble",
+    "rank": 452766,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Petit garçon",
+    "artist": "Nana Mouskouri",
+    "query": "Nana Mouskouri Petit garçon",
+    "rank": 448414,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
     "title": "Vive le vent",
     "artist": "HeyKids Comptine Pour Bébé",
     "query": "HeyKids Comptine Pour Bébé Vive le vent",
@@ -506,6 +632,15 @@
   {
     "theme": "Noël",
     "label": "Noël",
+    "title": "Sanctus (Album Version)",
+    "artist": "Nana Mouskouri",
+    "query": "Nana Mouskouri Sanctus (Album Version)",
+    "rank": 434361,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
     "title": "Mon beau sapin",
     "artist": "HeyKids Comptine Pour Bébé",
     "query": "HeyKids Comptine Pour Bébé Mon beau sapin",
@@ -524,6 +659,24 @@
   {
     "theme": "Noël",
     "label": "Noël",
+    "title": "All I Want for Christmas Is You",
+    "artist": "Elsa Esnoult",
+    "query": "Elsa Esnoult All I Want for Christmas Is You",
+    "rank": 426325,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Mille Cherubini In Coro (Album Version)",
+    "artist": "Nana Mouskouri",
+    "query": "Nana Mouskouri Mille Cherubini In Coro (Album Version)",
+    "rank": 426231,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
     "title": "Douce nuit, sainte nuit",
     "artist": "HeyKids Comptine Pour Bébé",
     "query": "HeyKids Comptine Pour Bébé Douce nuit, sainte nuit",
@@ -533,10 +686,55 @@
   {
     "theme": "Noël",
     "label": "Noël",
+    "title": "Kalin Imeran (Album Version)",
+    "artist": "Nana Mouskouri",
+    "query": "Nana Mouskouri Kalin Imeran (Album Version)",
+    "rank": 423759,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Douce nuit",
+    "artist": "Elsa Esnoult",
+    "query": "Elsa Esnoult Douce nuit",
+    "rank": 423641,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
     "title": "Jingle Bell Rock",
     "artist": "Les Kids",
     "query": "Les Kids Jingle Bell Rock",
     "rank": 421375,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "O Come All Ye Faithful (Album Version)",
+    "artist": "Nana Mouskouri",
+    "query": "Nana Mouskouri O Come All Ye Faithful (Album Version)",
+    "rank": 419291,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Hark The Herald Angels Sing (Album Version)",
+    "artist": "Nana Mouskouri",
+    "query": "Nana Mouskouri Hark The Herald Angels Sing (Album Version)",
+    "rank": 416016,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Petit papa Noël",
+    "artist": "Elsa Esnoult",
+    "query": "Elsa Esnoult Petit papa Noël",
+    "rank": 414194,
     "difficulty": "Facile"
   },
   {
@@ -560,6 +758,24 @@
   {
     "theme": "Noël",
     "label": "Noël",
+    "title": "O Tannenbaum (Album Version)",
+    "artist": "Nana Mouskouri",
+    "query": "Nana Mouskouri O Tannenbaum (Album Version)",
+    "rank": 408164,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Noël blanc (White Christmas)",
+    "artist": "Elsa Esnoult",
+    "query": "Elsa Esnoult Noël blanc (White Christmas)",
+    "rank": 407447,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
     "title": "Mon beau sapin, roi des forêts",
     "artist": "Titia&Gg",
     "query": "Titia&Gg Mon beau sapin, roi des forêts",
@@ -578,10 +794,46 @@
   {
     "theme": "Noël",
     "label": "Noël",
+    "title": "God Rest Ye Merry Gentlemen (Album Version)",
+    "artist": "Nana Mouskouri",
+    "query": "Nana Mouskouri God Rest Ye Merry Gentlemen (Album Version)",
+    "rank": 399514,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
     "title": "Les Rois Mages sont en route",
     "artist": "HeyKids Comptine Pour Bébé",
     "query": "HeyKids Comptine Pour Bébé Les Rois Mages sont en route",
     "rank": 398825,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Noël (Brahms)",
+    "artist": "Elsa Esnoult",
+    "query": "Elsa Esnoult Noël (Brahms)",
+    "rank": 398087,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Vive le vent",
+    "artist": "Elsa Esnoult",
+    "query": "Elsa Esnoult Vive le vent",
+    "rank": 396680,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Ich Steh An Deiner Krippe Hier (Album Version)",
+    "artist": "Nana Mouskouri",
+    "query": "Nana Mouskouri Ich Steh An Deiner Krippe Hier (Album Version)",
+    "rank": 396519,
     "difficulty": "Facile"
   },
   {
@@ -600,6 +852,24 @@
     "artist": "Dylan Clarke",
     "query": "Dylan Clarke Aïcha",
     "rank": 390077,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "O Du Frohliche",
+    "artist": "Nana Mouskouri",
+    "query": "Nana Mouskouri O Du Frohliche",
+    "rank": 389328,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Panis Angelicus",
+    "artist": "Nana Mouskouri",
+    "query": "Nana Mouskouri Panis Angelicus",
+    "rank": 385201,
     "difficulty": "Facile"
   },
   {
@@ -677,6 +947,15 @@
   {
     "theme": "Noël",
     "label": "Noël",
+    "title": "Last Christmas",
+    "artist": "Elsa Esnoult",
+    "query": "Elsa Esnoult Last Christmas",
+    "rank": 367758,
+    "difficulty": "Facile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
     "title": "La course de luge",
     "artist": "HeyKids Comptine Pour Bébé",
     "query": "HeyKids Comptine Pour Bébé La course de luge",
@@ -690,7 +969,43 @@
     "artist": "HeyKids Comptine Pour Bébé",
     "query": "HeyKids Comptine Pour Bébé Décorons le joli sapin",
     "rank": 365204,
-    "difficulty": "Facile"
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Kyrie",
+    "artist": "Nana Mouskouri",
+    "query": "Nana Mouskouri Kyrie",
+    "rank": 363014,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Requin de Noël",
+    "artist": "Little Baby Bum Comptines Amis",
+    "query": "Little Baby Bum Comptines Amis Requin de Noël",
+    "rank": 359944,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "O Freudenreicher Tag",
+    "artist": "Nana Mouskouri",
+    "query": "Nana Mouskouri O Freudenreicher Tag",
+    "rank": 356286,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Guten Abend Gut Nacht",
+    "artist": "Nana Mouskouri",
+    "query": "Nana Mouskouri Guten Abend Gut Nacht",
+    "rank": 354843,
+    "difficulty": "Moyen"
   },
   {
     "theme": "Noël",
@@ -699,7 +1014,7 @@
     "artist": "Miraculous",
     "query": "Miraculous Miraculous: Ladybug & Chat Noir - Partie 2",
     "rank": 353849,
-    "difficulty": "Facile"
+    "difficulty": "Moyen"
   },
   {
     "theme": "Noël",
@@ -708,7 +1023,7 @@
     "artist": "Miraculous",
     "query": "Miraculous Miraculous: Ladybug & Chat Noir - Partie 1",
     "rank": 350724,
-    "difficulty": "Facile"
+    "difficulty": "Moyen"
   },
   {
     "theme": "Noël",
@@ -717,7 +1032,16 @@
     "artist": "Little Baby Bum Comptines Amis",
     "query": "Little Baby Bum Comptines Amis Compter les choses gelées",
     "rank": 350228,
-    "difficulty": "Facile"
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Chanson des gâteaux de Noël",
+    "artist": "Little Baby Bum Comptines Amis",
+    "query": "Little Baby Bum Comptines Amis Chanson des gâteaux de Noël",
+    "rank": 348728,
+    "difficulty": "Moyen"
   },
   {
     "theme": "Noël",
@@ -731,10 +1055,37 @@
   {
     "theme": "Noël",
     "label": "Noël",
+    "title": "Under the Mistletoe",
+    "artist": "Elsa Esnoult",
+    "query": "Elsa Esnoult Under the Mistletoe",
+    "rank": 347592,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "All Through The Night (Album Version)",
+    "artist": "Nana Mouskouri",
+    "query": "Nana Mouskouri All Through The Night (Album Version)",
+    "rank": 345290,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
     "title": "Super maman d'hiver !",
     "artist": "Little Baby Bum Comptines Amis",
     "query": "Little Baby Bum Comptines Amis Super maman d'hiver !",
     "rank": 344799,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Jingle Bells",
+    "artist": "Elsa Esnoult",
+    "query": "Elsa Esnoult Jingle Bells",
+    "rank": 344521,
     "difficulty": "Moyen"
   },
   {
@@ -785,6 +1136,15 @@
   {
     "theme": "Noël",
     "label": "Noël",
+    "title": "La Danse de Noël",
+    "artist": "Nessa's PlayHouse en Français",
+    "query": "Nessa's PlayHouse en Français La Danse de Noël",
+    "rank": 332265,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
     "title": "Miraculous: Ladybug & Chat Noir - Partie 3",
     "artist": "Miraculous",
     "query": "Miraculous Miraculous: Ladybug & Chat Noir - Partie 3",
@@ -821,6 +1181,15 @@
   {
     "theme": "Noël",
     "label": "Noël",
+    "title": "Santa Tell Me",
+    "artist": "Elsa Esnoult",
+    "query": "Elsa Esnoult Santa Tell Me",
+    "rank": 320833,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
     "title": "Un homme heureux",
     "artist": "Samuel Jacobs",
     "query": "Samuel Jacobs Un homme heureux",
@@ -834,6 +1203,15 @@
     "artist": "Little Baby Bum Comptines Amis",
     "query": "Little Baby Bum Comptines Amis Chante un air de Noël",
     "rank": 319999,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Let It Snow",
+    "artist": "Elsa Esnoult",
+    "query": "Elsa Esnoult Let It Snow",
+    "rank": 313788,
     "difficulty": "Moyen"
   },
   {
@@ -870,6 +1248,15 @@
     "artist": "Jazz Cat - Français",
     "query": "Jazz Cat - Français It's Beginning To Look A Lot Like Christmas (Anglais)",
     "rank": 302206,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "We Wish You A Merry Christmas (Anglais)",
+    "artist": "Jazz Cat - Français",
+    "query": "Jazz Cat - Français We Wish You A Merry Christmas (Anglais)",
+    "rank": 301036,
     "difficulty": "Moyen"
   },
   {
@@ -1019,6 +1406,15 @@
   {
     "theme": "Noël",
     "label": "Noël",
+    "title": "Très Loin Dans une Crèche",
+    "artist": "Chansons Noel",
+    "query": "Chansons Noel Très Loin Dans une Crèche",
+    "rank": 276091,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
     "title": "Have Yourself A Merry Little Christmas (Anglais)",
     "artist": "Jazz Cat - Français",
     "query": "Jazz Cat - Français Have Yourself A Merry Little Christmas (Anglais)",
@@ -1046,10 +1442,28 @@
   {
     "theme": "Noël",
     "label": "Noël",
+    "title": "Mon beau sapin",
+    "artist": "Les Choeurs De Noël",
+    "query": "Les Choeurs De Noël Mon beau sapin",
+    "rank": 274270,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
     "title": "Je sais pas",
     "artist": "Mathilde Bertrand",
     "query": "Mathilde Bertrand Je sais pas",
     "rank": 272281,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Ô Peuple Fidèle",
+    "artist": "Chansons Noel",
+    "query": "Chansons Noel Ô Peuple Fidèle",
+    "rank": 272196,
     "difficulty": "Moyen"
   },
   {
@@ -1086,6 +1500,15 @@
     "artist": "Alexia Le gall",
     "query": "Alexia Le gall Sensualité",
     "rank": 269125,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Parer les Salles",
+    "artist": "Chansons Noel",
+    "query": "Chansons Noel Parer les Salles",
+    "rank": 268761,
     "difficulty": "Moyen"
   },
   {
@@ -1158,6 +1581,24 @@
     "artist": "Victor Lemaire",
     "query": "Victor Lemaire Dis-moi",
     "rank": 261719,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "O Tannenbaum",
+    "artist": "Stan Kenton",
+    "query": "Stan Kenton O Tannenbaum",
+    "rank": 259461,
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Ecoutez le Chant des Anges",
+    "artist": "Chansons Noel",
+    "query": "Chansons Noel Ecoutez le Chant des Anges",
+    "rank": 259439,
     "difficulty": "Moyen"
   },
   {
@@ -1446,7 +1887,7 @@
     "artist": "Chansons Noel",
     "query": "Chansons Noel Oh Sainte Nuit",
     "rank": 223930,
-    "difficulty": "Difficile"
+    "difficulty": "Moyen"
   },
   {
     "theme": "Noël",
@@ -1455,7 +1896,7 @@
     "artist": "Chansons Noel",
     "query": "Chansons Noel Joie au Monde",
     "rank": 223084,
-    "difficulty": "Difficile"
+    "difficulty": "Moyen"
   },
   {
     "theme": "Noël",
@@ -1464,7 +1905,16 @@
     "artist": "Peppa Pig (Français)",
     "query": "Peppa Pig (Français) Les douze jours de Noël",
     "rank": 221386,
-    "difficulty": "Difficile"
+    "difficulty": "Moyen"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Petit Papa Noel",
+    "artist": "Chants et chansons de Noël",
+    "query": "Chants et chansons de Noël Petit Papa Noel",
+    "rank": 219828,
+    "difficulty": "Moyen"
   },
   {
     "theme": "Noël",
@@ -1473,7 +1923,7 @@
     "artist": "Jazz Cat - Français",
     "query": "Jazz Cat - Français Winter Night (Saxophone)",
     "rank": 219771,
-    "difficulty": "Difficile"
+    "difficulty": "Moyen"
   },
   {
     "theme": "Noël",
@@ -1514,10 +1964,37 @@
   {
     "theme": "Noël",
     "label": "Noël",
+    "title": "Nuit Silencieuse",
+    "artist": "Chansons Noel",
+    "query": "Chansons Noel Nuit Silencieuse",
+    "rank": 211386,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Vive le Vent",
+    "artist": "Chanson De Noël 4K",
+    "query": "Chanson De Noël 4K Vive le Vent",
+    "rank": 209833,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
     "title": "Retour",
     "artist": "Niels Simon",
     "query": "Niels Simon Retour",
     "rank": 209317,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Douze Jours de Noel",
+    "artist": "Chansons Noel",
+    "query": "Chansons Noel Douze Jours de Noel",
+    "rank": 208962,
     "difficulty": "Difficile"
   },
   {
@@ -1554,6 +2031,15 @@
     "artist": "Rose Muller",
     "query": "Rose Muller Vivre",
     "rank": 201284,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Noël Céleste Français",
+    "artist": "Chants de Noël Musique Académie",
+    "query": "Chants de Noël Musique Académie Noël Céleste Français",
+    "rank": 199350,
     "difficulty": "Difficile"
   },
   {
@@ -1631,6 +2117,15 @@
   {
     "theme": "Noël",
     "label": "Noël",
+    "title": "Pigalle",
+    "artist": "Georges Ulmer",
+    "query": "Georges Ulmer Pigalle",
+    "rank": 190559,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
     "title": "Petit papa Noël",
     "artist": "Tino Rossi",
     "query": "Tino Rossi Petit papa Noël",
@@ -1640,10 +2135,37 @@
   {
     "theme": "Noël",
     "label": "Noël",
+    "title": "Let It Snow",
+    "artist": "Christmas Hits Group",
+    "query": "Christmas Hits Group Let It Snow",
+    "rank": 184648,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
     "title": "Requins de Noël",
     "artist": "Pinkfong en Français",
     "query": "Pinkfong en Français Requins de Noël",
     "rank": 183122,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "All I Want for Christmas is You",
+    "artist": "Jimmy Elf and the Blue Flakes",
+    "query": "Jimmy Elf and the Blue Flakes All I Want for Christmas is You",
+    "rank": 181298,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "La marche des anges",
+    "artist": "Les Compagnons De La Chanson",
+    "query": "Les Compagnons De La Chanson La marche des anges",
+    "rank": 180179,
     "difficulty": "Difficile"
   },
   {
@@ -1685,6 +2207,15 @@
   {
     "theme": "Noël",
     "label": "Noël",
+    "title": "Christmas City",
+    "artist": "Stuart Roslyn",
+    "query": "Stuart Roslyn Christmas City",
+    "rank": 178903,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
     "title": "Chanson de bonhomme de neige",
     "artist": "Peppa Pig (Français)",
     "query": "Peppa Pig (Français) Chanson de bonhomme de neige",
@@ -1698,6 +2229,15 @@
     "artist": "Ethan Bébert",
     "query": "Ethan Bébert Regarde-toi",
     "rank": 178747,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Qu'Est-ce Qu'On Attend Pour Être Heureux",
+    "artist": "Ray Ventura Et Ses Collégiens",
+    "query": "Ray Ventura Et Ses Collégiens Qu'Est-ce Qu'On Attend Pour Être Heureux",
+    "rank": 178324,
     "difficulty": "Difficile"
   },
   {
@@ -1739,10 +2279,37 @@
   {
     "theme": "Noël",
     "label": "Noël",
+    "title": "L’Hiver des Petits",
+    "artist": "Chants de Noël Français",
+    "query": "Chants de Noël Français L’Hiver des Petits",
+    "rank": 177273,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Douce nuit, sainte nuit",
+    "artist": "Yvette Giraud",
+    "query": "Yvette Giraud Douce nuit, sainte nuit",
+    "rank": 176379,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
     "title": "La famille de marionnettes à doigts",
     "artist": "Peppa Pig (Français)",
     "query": "Peppa Pig (Français) La famille de marionnettes à doigts",
     "rank": 175959,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "O Come, All Ye Faithful",
+    "artist": "Christmas Hits,Christmas Songs & Christmas",
+    "query": "Christmas Hits,Christmas Songs & Christmas O Come, All Ye Faithful",
+    "rank": 175899,
     "difficulty": "Difficile"
   },
   {
@@ -1766,6 +2333,15 @@
   {
     "theme": "Noël",
     "label": "Noël",
+    "title": "Les cloches de Noël",
+    "artist": "Les petits chanteurs de Saint-Charles de Versailles",
+    "query": "Les petits chanteurs de Saint-Charles de Versailles Les cloches de Noël",
+    "rank": 173352,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
     "title": "Celui Qui S'en Va",
     "artist": "Damia",
     "query": "Damia Celui Qui S'en Va",
@@ -1775,10 +2351,28 @@
   {
     "theme": "Noël",
     "label": "Noël",
+    "title": "Mon Coeur Est Un Violon",
+    "artist": "Lucienne Boyer",
+    "query": "Lucienne Boyer Mon Coeur Est Un Violon",
+    "rank": 171264,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
     "title": "Jesu, Joy of Man's Desiring",
     "artist": "Christmas Hits",
     "query": "Christmas Hits Jesu, Joy of Man's Desiring",
     "rank": 169640,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Santa Looked a Lot Like Daddy",
+    "artist": "Brad Paisley",
+    "query": "Brad Paisley Santa Looked a Lot Like Daddy",
+    "rank": 167997,
     "difficulty": "Difficile"
   },
   {
@@ -1806,6 +2400,24 @@
     "artist": "The Weavers",
     "query": "The Weavers We Wish You A Merry Christmas",
     "rank": 167545,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Au loin, dans l’étable",
+    "artist": "Joyeux Noel et Bonne Annee",
+    "query": "Joyeux Noel et Bonne Annee Au loin, dans l’étable",
+    "rank": 166912,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Ah! Si Vous Connaissiez Ma Poule!",
+    "artist": "Maurice Chevalier",
+    "query": "Maurice Chevalier Ah! Si Vous Connaissiez Ma Poule!",
+    "rank": 166529,
     "difficulty": "Difficile"
   },
   {
@@ -1842,6 +2454,15 @@
     "artist": "The Christmas Hit Makers",
     "query": "The Christmas Hit Makers Rockin' Around The Christmas Tree",
     "rank": 163996,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Christmas Magic",
+    "artist": "Frankie Avalon",
+    "query": "Frankie Avalon Christmas Magic",
+    "rank": 163952,
     "difficulty": "Difficile"
   },
   {
@@ -1892,6 +2513,15 @@
   {
     "theme": "Noël",
     "label": "Noël",
+    "title": "Un enfant de toi pour Noël",
+    "artist": "Charles Aznavour",
+    "query": "Charles Aznavour Un enfant de toi pour Noël",
+    "rank": 160803,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
     "title": "Let It Snow! Let It Snow! Let It Snow!",
     "artist": "Santa Baby",
     "query": "Santa Baby Let It Snow! Let It Snow! Let It Snow!",
@@ -1905,6 +2535,15 @@
     "artist": "Christmas Hitters",
     "query": "Christmas Hitters Stop The Calvary",
     "rank": 160747,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Premier Rendez-Vous",
+    "artist": "Danielle Darrieux",
+    "query": "Danielle Darrieux Premier Rendez-Vous",
+    "rank": 160278,
     "difficulty": "Difficile"
   },
   {
@@ -1946,10 +2585,37 @@
   {
     "theme": "Noël",
     "label": "Noël",
+    "title": "Le Père Noël d'Été",
+    "artist": "Pinkfong en Français",
+    "query": "Pinkfong en Français Le Père Noël d'Été",
+    "rank": 157921,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
     "title": "La promenade en traîneau",
     "artist": "Les Quatre De Paris",
     "query": "Les Quatre De Paris La promenade en traîneau",
     "rank": 157796,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Noël Zen Français",
+    "artist": "Chants de Noël Français",
+    "query": "Chants de Noël Français Noël Zen Français",
+    "rank": 157551,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Sérénade Sans Espoir",
+    "artist": "Lucienne Delyle",
+    "query": "Lucienne Delyle Sérénade Sans Espoir",
+    "rank": 157446,
     "difficulty": "Difficile"
   },
   {
@@ -1968,6 +2634,15 @@
     "artist": "Charles Trenet",
     "query": "Charles Trenet Ménilmontant",
     "rank": 156339,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Noël Rire & Musique",
+    "artist": "Chants de Noël Français",
+    "query": "Chants de Noël Français Noël Rire & Musique",
+    "rank": 156249,
     "difficulty": "Difficile"
   },
   {
@@ -2045,10 +2720,28 @@
   {
     "theme": "Noël",
     "label": "Noël",
+    "title": "Le Loup, La Biche Et Le Chevalier (Une Chanson Douce)",
+    "artist": "Henri Salvador",
+    "query": "Henri Salvador Le Loup, La Biche Et Le Chevalier (Une Chanson Douce)",
+    "rank": 151596,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
     "title": "White Christmas",
     "artist": "Elvis Presley",
     "query": "Elvis Presley White Christmas",
     "rank": 151456,
+    "difficulty": "Difficile"
+  },
+  {
+    "theme": "Noël",
+    "label": "Noël",
+    "title": "Danser Autour du Vert Sapin",
+    "artist": "Jazz Cat - Français",
+    "query": "Jazz Cat - Français Danser Autour du Vert Sapin",
+    "rank": 150787,
     "difficulty": "Difficile"
   }
 ]

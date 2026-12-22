@@ -5766,6 +5766,594 @@
       "b": "Remporter le prix Nobel",
       "sips": 3,
       "tags": []
+    },
+    {
+      "id": "tp_1797962327525_0",
+      "a": "Seulement manger",
+      "b": "Seulement boire",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_1",
+      "a": "Préféreriez-vous vous habiller uniquement avec des styles célèbres il y a 15 ans",
+      "b": "Vous habiller uniquement comme vous le faisiez quand vous aviez 15 ans",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_2",
+      "a": "Toujours courir",
+      "b": "Toujours ramper",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_3",
+      "a": "Préféreriez-vous dormir 3 heures par jour",
+      "b": "15 heures par jour",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_4",
+      "a": "Préféreriez-vous être craint de tous",
+      "b": "Être aimé de tous",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_5",
+      "a": "Préféreriez-vous réparer quelque chose que vous avez cassé",
+      "b": "Le remplacer",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_6",
+      "a": "Préféreriez-vous être un héros local",
+      "b": "Une célébrité de niveau C que personne n’aime vraiment",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_7",
+      "a": "Perdre vos clés",
+      "b": "Perdre votre téléphone portable",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_8",
+      "a": "Préféreriez-vous être immortel",
+      "b": "Mourir maintenant",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_9",
+      "a": "Préféreriez-vous être extrêmement peu attrayant",
+      "b": "Extrêmement attrayant, mais avoir une main qui sent le caca",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_10",
+      "a": "Préféreriez-vous manger uniquement des restes réchauffés pour le reste de votre vie",
+      "b": "Payer pour aller manger au restaurant à chaque repas pour le reste de votre vie",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_11",
+      "a": "Si vous étiez bloqué sur une île déserte, tenteriez-vous de vous échapper",
+      "b": "D'y rester et souhaiteriez-vous être retrouvé",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_12",
+      "a": "Préféreriez-vous avoir une chambre à gelée",
+      "b": "Une chambre à oreillers",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_13",
+      "a": "Préféreriez-vous avoir des bras énormes et des jambes faibles",
+      "b": "Des jambes énormes et des bras faibles",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_14",
+      "a": "Manger un hamburger",
+      "b": "Un hot-dog",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_15",
+      "a": "Préféreriez-vous tabasser un homme de 7 ans",
+      "b": "Tabasser un homme de 77 ans",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_16",
+      "a": "Auriez-vous préféré aller à Poudlard",
+      "b": "Suivre une formation auprès d'Obi-Wan Kenobi",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_17",
+      "a": "Préféreriez-vous vous faire tuer par votre partenaire",
+      "b": "Vous faire tuer par votre meilleur ami",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_18",
+      "a": "Préféreriez-vous connaître l’heure et le lieu exacts de votre propre mort",
+      "b": "De celle de tous ceux qui vous entourent",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_19",
+      "a": "Préféreriez-vous être un personnage de votre jeu préféré",
+      "b": "Un membre de votre groupe préféré",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_20",
+      "a": "Parler un peu trop fort",
+      "b": "Parler un peu trop doucement",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_21",
+      "a": "Préféreriez-vous tuer une personne que vous connaissez",
+      "b": "Tuer trois inconnus",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_22",
+      "a": "Préféreriez-vous être un génie antisocial",
+      "b": "Être populaire mais inintelligent",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_23",
+      "a": "Préféreriez-vous ne plus jamais avoir à faire les courses",
+      "b": "Ne plus jamais avoir à faire la lessive",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_24",
+      "a": "Posséder un cheval en ville",
+      "b": "Posséder un chat à la campagne",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_25",
+      "a": "Préféreriez-vous être stupide et avoir un enfant brillant",
+      "b": "Être brillant et avoir un enfant stupide",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_26",
+      "a": "Être allergique aux bébés",
+      "b": "Être allergique aux personnes âgées",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_27",
+      "a": "Préféreriez-vous avoir des gaz à chaque fois que vous êtes à proximité du sexe qui vous attire",
+      "b": "Roter après chaque baiser",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_28",
+      "a": "Préféreriez-vous vivre sans votre téléphone portable",
+      "b": "Vivre sans votre iPod",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_29",
+      "a": "Préféreriez-vous sortir avec votre célébrité préférée",
+      "b": "Avec votre petit ami/petite amie/autre significatif",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_30",
+      "a": "Préféreriez-vous que des paparazzi vous suivent partout",
+      "b": "Révèlent un autre secret sur vous-même dans une chronique hebdomadaire",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_31",
+      "a": "Préféreriez-vous faire face à une attaque de zombies",
+      "b": "À une attaque de requin",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_32",
+      "a": "Préféreriez-vous diriger le seul zoo pour enfants de licornes au monde",
+      "b": "Toujours avoir la voiture de vos rêves",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_33",
+      "a": "Marcher pieds nus dans une usine de Lego",
+      "b": "Sur des charbons ardents",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_34",
+      "a": "Porter le nom d’une voiture",
+      "b": "D’un fruit/légume",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_35",
+      "a": "Préféreriez-vous être un échec",
+      "b": "Laisser les gens penser que vous réussissez même si vous ne l’avez pas mérité.",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_36",
+      "a": "Préféreriez-vous hériter de 20 millions de dollars",
+      "b": "Travailler dur pour 50 millions de dollars.",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_37",
+      "a": "Préféreriez-vous ne plus jamais pouvoir rire",
+      "b": "Ne plus jamais pouvoir sourire",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_38",
+      "a": "Préféreriez-vous ne plus jamais écouter de musique",
+      "b": "Ne plus jamais jouer à des jeux vidéo",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_39",
+      "a": "Préféreriez-vous être un cyborg",
+      "b": "Être une fusion animal-humain.",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_40",
+      "a": "Préféreriez-vous pouvoir uniquement vous asseoir",
+      "b": "Vous tenir debout",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_41",
+      "a": "Ne rien manger pendant deux jours",
+      "b": "Manger le même repas pendant un mois",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_42",
+      "a": "Dormir dans un lit de bronzage",
+      "b": "Une petite valise pendant un mois",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_43",
+      "a": "Préféreriez-vous être Calvin",
+      "b": "Hobbes de la bande dessinée",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_44",
+      "a": "Préféreriez-vous écouter uniquement de la musique de cornemuse",
+      "b": "Uniquement de la musique de banjo",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_45",
+      "a": "Préféreriez-vous constamment trébucher en marchant",
+      "b": "Trébucher constamment en parlant",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_46",
+      "a": "Vivre une apocalypse zombie",
+      "b": "Une invasion extraterrestre",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_47",
+      "a": "Préféreriez-vous avoir une maison moyenne au milieu d’une ville",
+      "b": "Avoir un manoir à des kilomètres de la civilisation",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_48",
+      "a": "Préféreriez-vous avancer de 10 ans dans votre vie",
+      "b": "Reculer de 10 ans dans votre vie",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_49",
+      "a": "Préféreriez-vous vivre normalement",
+      "b": "Que les NEXT 5 préféreriez-vous devenir réalité",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_50",
+      "a": "Avoir le prénom Réfrigérateur",
+      "b": "Avoir le prénom Lave-vaisselle",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_51",
+      "a": "Préféreriez-vous être un footballeur riche mais stupide",
+      "b": "Un génie mais un pauvre scientifique",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_52",
+      "a": "Préféreriez-vous que votre animal de compagnie actuel vive aussi longtemps que vous",
+      "b": "Redonner vie à un ancien animal de compagnie",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_53",
+      "a": "Préféreriez-vous ne pas pouvoir porter de vêtements",
+      "b": "Ne pas pouvoir parler",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_54",
+      "a": "Préféreriez-vous être 1 pied plus petit",
+      "b": "1 pied plus grand que vous ne l'êtes actuellement",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_55",
+      "a": "Vous préférez avoir les cheveux jusqu'au sol et ne plus jamais les couper",
+      "b": "Vous raser la tête tous les matins",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_56",
+      "a": "Préféreriez-vous appeler la police mais elle n'arrive pas à temps",
+      "b": "Intervenir et sauver une vie mais subir un passage à tabac tout aussi horrible",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_57",
+      "a": "Voir flou tout le temps",
+      "b": "Tout voir en noir et blanc",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_58",
+      "a": "Préféreriez-vous rester coincé seul dans un ascenseur pendant 53 heures",
+      "b": "Être le seul survivant en tant qu'otage dans une banque",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_59",
+      "a": "Vous brosser les dents une fois par an",
+      "b": "Vous doucher une fois par mois",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_60",
+      "a": "Préféreriez-vous sortir avec quelqu'un de sucré",
+      "b": "D'épicé",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_61",
+      "a": "Préféreriez-vous réapprendre à marcher",
+      "b": "Connaître chaque date de l’histoire et pourquoi elles étaient importantes.",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_62",
+      "a": "Être un requin",
+      "b": "Un dauphin",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_63",
+      "a": "Préféreriez-vous vous promener nu dans le centre commercial",
+      "b": "Vous promener nu dans votre école ou votre lieu de travail",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_64",
+      "a": "Dormir sans couverture",
+      "b": "Sans oreillers",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_65",
+      "a": "Préféreriez-vous vivre seul dans la nature",
+      "b": "Vivre dans une ville en tant que sans-abri.",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_66",
+      "a": "Toujours avoir de la boue dans vos chaussures",
+      "b": "Toujours avoir un caillou dans votre chaussure",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_67",
+      "a": "Préféreriez-vous connaître l’histoire de chaque objet que vous avez touché",
+      "b": "Pouvoir parler aux animaux",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_68",
+      "a": "Préféreriez-vous avoir les cheveux jusqu'aux genoux",
+      "b": "Avoir un mohawk de 1 pied de haut",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_69",
+      "a": "Préféreriez-vous fréquenter Harvard",
+      "b": "Yale",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_70",
+      "a": "Manger chaque repas mélangé à de la sauce Carbonara",
+      "b": "Mélanger chaque boisson avec Four Loco",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_71",
+      "a": "Préféreriez-vous jurer indéfiniment sur chaque phrase",
+      "b": "Avoir constamment la main dans votre pantalon",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_72",
+      "a": "Préféreriez-vous être comme vous êtes maintenant",
+      "b": "Avoir 100 millions de dollars et 5 % de chances de mourir instantanément",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_73",
+      "a": "Passer vos derniers moments en famille",
+      "b": "Faire quelque chose de fou que vous avez toujours voulu faire",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_74",
+      "a": "En vous préparant, préféreriez-vous ne jamais pouvoir vous regarder dans le miroir",
+      "b": "Vous habiller dans le noir complet",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_75",
+      "a": "Préféreriez-vous vivre jusqu’à 120 ans sans rien accomplir",
+      "b": "Vivre jusqu’à 50 ans et réaliser des réalisations qui changeront le monde",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_76",
+      "a": "Préféreriez-vous ne jamais vieillir mentalement",
+      "b": "Physiquement",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_77",
+      "a": "Préféreriez-vous perdre la tête",
+      "b": "Perdre votre partenaire",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_78",
+      "a": "Vous préférez apprendre instantanément le piano",
+      "b": "La guitare parfaitement",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_79",
+      "a": "Pour 2 000 $, préférez-vous passer la nuit dans un asile hanté",
+      "b": "Monter sur des montagnes russes effrayantes (mais cassées)",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_80",
+      "a": "Avoir des cheveux longs bouclés",
+      "b": "Des cheveux courts et raides",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_81",
+      "a": "Préféreriez-vous être aveugle avec des capacités musicales étonnantes",
+      "b": "Sourd avec des capacités artistiques étonnantes ? WYR",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_82",
+      "a": "Si vous étiez coincé dans les bois, préféreriez-vous avoir un tomahawk",
+      "b": "Un couteau",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797962327525_83",
+      "a": "Préféreriez-vous être riche",
+      "b": "Être célèbre",
+      "sips": 2,
+      "tags": []
     }
   ]
 }

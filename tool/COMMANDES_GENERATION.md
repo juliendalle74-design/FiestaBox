@@ -1,6 +1,11 @@
 # Commandes de génération — FiestaBox
 
 À lancer dans **PowerShell**, depuis la racine du projet `FiestaBox`.
+ 
+        Tous generer 
+ dart run tool/boost_all_games.dart
+
+
 
 ```powershell
 # 1. Blind Test (+100 titres par catégorie, sans doublon)

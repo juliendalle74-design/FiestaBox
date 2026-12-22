@@ -3326,6 +3326,256 @@
       "id": "act_1797952963003_49",
       "text": "Fais un compliment sincère à le joueur à ta gauche en le regardant dans les yeux pendant 15 secondes.",
       "sips": 3
+    },
+    {
+      "id": "act_1797961622808_0",
+      "text": "Send a picture of your pet.",
+      "sips": 3
+    },
+    {
+      "id": "act_1797961622808_1",
+      "text": "Send a meme you've made",
+      "sips": 2
+    },
+    {
+      "id": "act_1797961622808_2",
+      "text": "Text your best friend \"something crazy just happened\" and don't respond",
+      "sips": 3
+    },
+    {
+      "id": "act_1797961622808_3",
+      "text": "Send a photo of your desk",
+      "sips": 3
+    },
+    {
+      "id": "act_1797961622808_4",
+      "text": "Show everyone your frequently used emoji list.",
+      "sips": 2
+    },
+    {
+      "id": "act_1797961622808_5",
+      "text": "Eat a packet of hot sauce.",
+      "sips": 3
+    },
+    {
+      "id": "act_1797961622808_6",
+      "text": "Describe the object closest to you until the group guesses the object.",
+      "sips": 5
+    },
+    {
+      "id": "act_1797961622808_7",
+      "text": "Tell the group about your worst experience on a date.",
+      "sips": 3
+    },
+    {
+      "id": "act_1797961622808_8",
+      "text": "Switch to Discord light mode for the rest of the day",
+      "sips": 2
+    },
+    {
+      "id": "act_1797961622808_9",
+      "text": "Do whatever someone else wants for the rest of the day.",
+      "sips": 3
+    },
+    {
+      "id": "act_1797961622808_10",
+      "text": "Text the third person in your message history 'last night was great' with a heart.",
+      "sips": 3
+    },
+    {
+      "id": "act_1797961622808_11",
+      "text": "Change your Discord PFP to whatever the group decides.",
+      "sips": 5
+    },
+    {
+      "id": "act_1797961622808_12",
+      "text": "Send a song you're embarrassed to listen to",
+      "sips": 2
+    },
+    {
+      "id": "act_1797961622808_13",
+      "text": "Eat an ice cube",
+      "sips": 5
+    },
+    {
+      "id": "act_1797961622808_14",
+      "text": "Name as many types of food as you can",
+      "sips": 3
+    },
+    {
+      "id": "act_1797961622808_15",
+      "text": "Spin around 10 times and try to walk straight.",
+      "sips": 3
+    },
+    {
+      "id": "act_1797961622808_16",
+      "text": "Kiss someone for 1 minute.",
+      "sips": 3
+    },
+    {
+      "id": "act_1797961622808_17",
+      "text": "Breakdance for the group.",
+      "sips": 3
+    },
+    {
+      "id": "act_1797961622808_18",
+      "text": "Let the group look through your phone for 30 seconds.",
+      "sips": 3
+    },
+    {
+      "id": "act_1797961622808_19",
+      "text": "Show everyone the funniest meme in your camera roll.",
+      "sips": 3
+    },
+    {
+      "id": "act_1797961622808_20",
+      "text": "Sit on one person's lap for two minutes.",
+      "sips": 5
+    },
+    {
+      "id": "act_1797961622808_21",
+      "text": "Send a sentence without the words: but, a, the, or",
+      "sips": 3
+    },
+    {
+      "id": "act_1797961622808_22",
+      "text": "Kiss the person to your left, either on the hand or cheek.",
+      "sips": 3
+    },
+    {
+      "id": "act_1797961622808_23",
+      "text": "Close your eyes and send a blind message to a random person",
+      "sips": 4
+    },
+    {
+      "id": "act_1797961622808_24",
+      "text": "Act like an animal for the next minute",
+      "sips": 3
+    },
+    {
+      "id": "act_1797961622808_25",
+      "text": "Prank call your crush",
+      "sips": 2
+    },
+    {
+      "id": "act_1797961622808_26",
+      "text": "Have everyone here list something they like about you",
+      "sips": 3
+    },
+    {
+      "id": "act_1797961622808_27",
+      "text": "Imitate a behaviour of who you like.",
+      "sips": 3
+    },
+    {
+      "id": "act_1797961622808_28",
+      "text": "Name one thing you would change about each person here.",
+      "sips": 3
+    },
+    {
+      "id": "act_1797961622808_29",
+      "text": "Send a Snapchat to your ex.",
+      "sips": 4
+    },
+    {
+      "id": "act_1797961622808_30",
+      "text": "Pretend to be another player for the next round",
+      "sips": 3
+    },
+    {
+      "id": "act_1797961622808_31",
+      "text": "Prank call your best friend",
+      "sips": 3
+    },
+    {
+      "id": "act_1797961622808_32",
+      "text": "Tell your crush that you don't love them.",
+      "sips": 2
+    },
+    {
+      "id": "act_1797961622808_33",
+      "text": "Send the pleading emoji to the 2nd person in your DMs",
+      "sips": 4
+    },
+    {
+      "id": "act_1797961622808_34",
+      "text": "Screen share your search history from today.",
+      "sips": 3
+    },
+    {
+      "id": "act_1797961622808_35",
+      "text": "Send your favorite joke",
+      "sips": 4
+    },
+    {
+      "id": "act_1797961622808_36",
+      "text": "Text your ex and ask them 'How's it going?'.",
+      "sips": 5
+    },
+    {
+      "id": "act_1797961622808_37",
+      "text": "Tell the last person you texted that you're pregnant/got someone pregnant.",
+      "sips": 4
+    },
+    {
+      "id": "act_1797961622808_38",
+      "text": "Pretend to date someone for a day.",
+      "sips": 3
+    },
+    {
+      "id": "act_1797961622808_39",
+      "text": "Send a photo of where you are",
+      "sips": 3
+    },
+    {
+      "id": "act_1797961622808_40",
+      "text": "Rickroll someone",
+      "sips": 3
+    },
+    {
+      "id": "act_1797961622808_41",
+      "text": "Show everyone the last YouTube video you watched.",
+      "sips": 3
+    },
+    {
+      "id": "act_1797961622808_42",
+      "text": "Tell your best friend that you're a furry",
+      "sips": 2
+    },
+    {
+      "id": "act_1797961622808_43",
+      "text": "Yell a swear word really loudly",
+      "sips": 3
+    },
+    {
+      "id": "act_1797961622808_44",
+      "text": "Play the last song you listened to. No lying!",
+      "sips": 2
+    },
+    {
+      "id": "act_1797961622808_45",
+      "text": "Let someone go through your Amazon purchase history and read it out to the group.",
+      "sips": 4
+    },
+    {
+      "id": "act_1797961622808_46",
+      "text": "Let someone go through your YouTube history and read it out to the group.",
+      "sips": 3
+    },
+    {
+      "id": "act_1797961622808_47",
+      "text": "Take a shot of lemon juice, and take one more every time someone picks dare.",
+      "sips": 3
+    },
+    {
+      "id": "act_1797961622808_48",
+      "text": "Tiens-toi sur un pied en comptant à l'envers pendant 10 secondes.",
+      "sips": 3
+    },
+    {
+      "id": "act_1797961622808_49",
+      "text": "Échange ta place avec le joueur à ta droite et garde sa posture pendant 15 secondes.",
+      "sips": 5
     }
   ],
   "verites": [
@@ -4012,6 +4262,256 @@
       "id": "ver_1797952963003_49",
       "text": "Quelle est ta plus grande honte à l'école dont personne n'est au courant ici ?",
       "sips": 3
+    },
+    {
+      "id": "ver_1797961622808_0",
+      "text": "How many chances do you give a person before you write them off?",
+      "sips": 4
+    },
+    {
+      "id": "ver_1797961622808_1",
+      "text": "Who do you simp for?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1797961622808_2",
+      "text": "What animal are you most scared of?",
+      "sips": 2
+    },
+    {
+      "id": "ver_1797961622808_3",
+      "text": "What is the worst dream that you have had?",
+      "sips": 5
+    },
+    {
+      "id": "ver_1797961622808_4",
+      "text": "If you could accomplish three things in life what would they be?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1797961622808_5",
+      "text": "How do you feel about social media?",
+      "sips": 4
+    },
+    {
+      "id": "ver_1797961622808_6",
+      "text": "When is the last time you cried?",
+      "sips": 4
+    },
+    {
+      "id": "ver_1797961622808_7",
+      "text": "If you woke up one day to find out that you had become invisible, what is the first thing that you would do?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1797961622808_8",
+      "text": "Did you ever try to fake your report card grades?",
+      "sips": 5
+    },
+    {
+      "id": "ver_1797961622808_9",
+      "text": "If you had the choice to live on your own right now, would you do it?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1797961622808_10",
+      "text": "Have you ever broken a bone?",
+      "sips": 4
+    },
+    {
+      "id": "ver_1797961622808_11",
+      "text": "Have you ever let someone else get punished for something you did?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1797961622808_12",
+      "text": "Would you ever get a tattoo?",
+      "sips": 4
+    },
+    {
+      "id": "ver_1797961622808_13",
+      "text": "Who are 5 famous people that you would like to have dinner with? They can either be dead or alive.",
+      "sips": 2
+    },
+    {
+      "id": "ver_1797961622808_14",
+      "text": "Do you brush your teeth twice a day?",
+      "sips": 4
+    },
+    {
+      "id": "ver_1797961622808_15",
+      "text": "Do you sneak snacks when nobody’s looking?",
+      "sips": 2
+    },
+    {
+      "id": "ver_1797961622808_16",
+      "text": "What is your secret talent if you have one?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1797961622808_17",
+      "text": "What's the stupidest thing you've ever done?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1797961622808_18",
+      "text": "What's something that you believe that most other people don't?",
+      "sips": 4
+    },
+    {
+      "id": "ver_1797961622808_19",
+      "text": "If you could only save one of your parents from certain death, which would you pick?",
+      "sips": 4
+    },
+    {
+      "id": "ver_1797961622808_20",
+      "text": "Who's your idol?",
+      "sips": 4
+    },
+    {
+      "id": "ver_1797961622808_21",
+      "text": "What song currently speaks to you the most?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1797961622808_22",
+      "text": "When was the last time you exercised?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1797961622808_23",
+      "text": "What's something that is common today that humans will be embarrassed about doing in 50 years?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1797961622808_24",
+      "text": "What's the first letter of your crush's name?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1797961622808_25",
+      "text": "What's a food you vow never to eat?",
+      "sips": 4
+    },
+    {
+      "id": "ver_1797961622808_26",
+      "text": "What is the last letter in the name of your crush?",
+      "sips": 4
+    },
+    {
+      "id": "ver_1797961622808_27",
+      "text": "Have you ever practiced kissing on something/someone?",
+      "sips": 5
+    },
+    {
+      "id": "ver_1797961622808_28",
+      "text": "Are you often hard on yourself?",
+      "sips": 5
+    },
+    {
+      "id": "ver_1797961622808_29",
+      "text": "Are you currently where you want to be in life?",
+      "sips": 4
+    },
+    {
+      "id": "ver_1797961622808_30",
+      "text": "Who in your opinion is the lamest celebrity?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1797961622808_31",
+      "text": "Have you ever laughed at a totally inappropriate moment?",
+      "sips": 5
+    },
+    {
+      "id": "ver_1797961622808_32",
+      "text": "What's the biggest wager you've ever made?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1797961622808_33",
+      "text": "Who here would you trust all your memories with?",
+      "sips": 5
+    },
+    {
+      "id": "ver_1797961622808_34",
+      "text": "Do you think you're attractive?",
+      "sips": 2
+    },
+    {
+      "id": "ver_1797961622808_35",
+      "text": "Have you ever considered cheating?",
+      "sips": 5
+    },
+    {
+      "id": "ver_1797961622808_36",
+      "text": "If you had the choice to go back in time or into the future, which would you choose?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1797961622808_37",
+      "text": "What makes you happy?",
+      "sips": 4
+    },
+    {
+      "id": "ver_1797961622808_38",
+      "text": "What one thing are you always losing track of?",
+      "sips": 5
+    },
+    {
+      "id": "ver_1797961622808_39",
+      "text": "What's the best part about having/not having siblings?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1797961622808_40",
+      "text": "Have you ever been tempted to cheat on someone?",
+      "sips": 2
+    },
+    {
+      "id": "ver_1797961622808_41",
+      "text": "What animal most resembles your personality?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1797961622808_42",
+      "text": "If you had to choose, who would you pick to exchange your girlfriend/boyfriend with?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1797961622808_43",
+      "text": "Are you scared of bugs?",
+      "sips": 4
+    },
+    {
+      "id": "ver_1797961622808_44",
+      "text": "If you were allowed to marry more than one person, would you?",
+      "sips": 2
+    },
+    {
+      "id": "ver_1797961622808_45",
+      "text": "What smell always brings back some type of memory?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1797961622808_46",
+      "text": "Did you ever stay in a relationship because of money?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1797961622808_47",
+      "text": "If you could live anywhere in the world, where would it be?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1797961622808_48",
+      "text": "If you could know one thing from the past, what would it be?",
+      "sips": 5
+    },
+    {
+      "id": "ver_1797961622808_49",
+      "text": "Have you hidden test results?",
+      "sips": 2
     }
   ]
 }
