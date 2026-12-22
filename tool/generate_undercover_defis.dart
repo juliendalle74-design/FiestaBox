@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 /// Nombre de NOUVEAUX défis à ajouter par camp à chaque exécution.
-const int targetNewCivilsLose = 200;
-const int targetNewUndercoversLose = 200;
+const int targetNewCivilsLose = 0;
+const int targetNewUndercoversLose = 100;
 
 String _normalize(String text) =>
     text.trim().toLowerCase().replaceAll(RegExp(r'\s+'), ' ');

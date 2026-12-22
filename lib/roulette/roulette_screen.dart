@@ -47,6 +47,38 @@ Color _parseHexColor(String hex, {Color fallback = const Color(0xFF7C3AED)}) {
   return fallback;
 }
 
+/// Nettoie les entités HTML issues de Google Translate (ex: &#160;).
+String _cleanHtmlEntities(String text) {
+  return text
+      .replaceAll('&#160;', ' ')
+      .replaceAll('&nbsp;', ' ')
+      .replaceAll('&amp;', '&')
+      .replaceAll('&quot;', '"')
+      .replaceAll('&#39;', "'")
+      .replaceAll('&apos;', "'")
+      .replaceAll('&lt;', '<')
+      .replaceAll('&gt;', '>')
+      .replaceAll(RegExp(r'\s+'), ' ')
+      .trim();
+}
+
+/// Extrait un nombre de gorgées depuis le label ou le détail (fallback = 2).
+int _extractSipsFromText(String label, String detail, {int fallback = 2}) {
+  final matchLabel = RegExp(r'\d+').firstMatch(label);
+  if (matchLabel != null) {
+    final v = int.tryParse(matchLabel.group(0)!);
+    if (v != null && v > 0 && v <= 15) return v;
+  }
+  final matchDetail =
+      RegExp(r'(\d+)\s*(?:grosse[s]?\s*)?gorg[ée]e', caseSensitive: false)
+          .firstMatch(detail);
+  if (matchDetail != null) {
+    final v = int.tryParse(matchDetail.group(1)!);
+    if (v != null && v > 0 && v <= 15) return v;
+  }
+  return fallback;
+}
+
 String _getSliceEmoji(String label, {String? jsonEmoji}) {
   if (jsonEmoji != null && jsonEmoji.trim().isNotEmpty) {
     return jsonEmoji.trim();
@@ -62,6 +94,8 @@ String _getSliceEmoji(String label, {String? jsonEmoji}) {
   if (upper.contains('IMMUNIT')) return '🛡️';
   if (upper.contains('VOIX')) return '🎤';
   if (upper.contains('EXPRESS')) return '⚡';
+  if (upper.contains('VÉRITÉ') || upper.contains('VERITE')) return '🔥';
+  if (upper.contains('DÉFI') || upper.contains('DEFI')) return '🎲';
   if (upper.contains('CIBLE')) return '🎯';
   return '🎲';
 }
@@ -80,8 +114,18 @@ class _WheelSlice {
   final String detail;
   final Color color;
   final String emoji;
-  const _WheelSlice(this.label, this.detail, this.color, {this.emoji = ''});
+  final int sips;
 
+  const _WheelSlice(
+    this.label,
+    this.detail,
+    this.color, {
+    this.emoji = '',
+    this.sips = 0,
+  });
+
+  int get effectiveSips =>
+      sips > 0 ? sips : _extractSipsFromText(label, detail, fallback: 2);
   String get displayEmoji => _getSliceEmoji(label, jsonEmoji: emoji);
   String get shortHint => _getShortHint(label);
 }
@@ -190,7 +234,6 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
   _WheelSlice? _result;
   int _resultIndex = -1;
   int _currentPlayerIndex = 0;
-  int _round = 0;
 
   // Filigrane "AU TOUR DE X"
   bool _showTurnWatermark = false;
@@ -203,14 +246,14 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
   Timer? _toastTimer;
 
   final List<_WheelSlice> _defaultSlices = const [
-    _WheelSlice('DONNE 3', 'Distribue 3 gorgées à qui tu veux !', Color(0xFFE11D48)),
-    _WheelSlice('BOIS 2', 'Santé ! Tu bois 2 gorgées.', Color(0xFF7C3AED)),
-    _WheelSlice('TOUS SAUF TOI', 'Tout le groupe boit 1 gorgée sauf toi !', Color(0xFF0EA5E9)),
-    _WheelSlice('DUEL PFC', 'Duel Pierre-Feuille-Ciseaux : le perdant boit 4 gorgées.', Color(0xFFF59E0B)),
-    _WheelSlice('NOUVELLE RÈGLE', 'Invente une règle valable jusqu’à la fin de la partie.', Color(0xFF10B981)),
-    _WheelSlice('VOISINS', 'Tes voisins de gauche et de droite boivent 2 gorgées.', Color(0xFFEC4899)),
-    _WheelSlice('CUL SEC !', 'Courage… cul sec ou 5 grosses gorgées.', Color(0xFFDC2626)),
-    _WheelSlice('IMMUNITÉ', 'Tu es immunisé pour le prochain tour !', Color(0xFF14B8A6)),
+    _WheelSlice('DONNE 3', 'Distribue 3 gorgées à qui tu veux !', Color(0xFFE11D48), sips: 3),
+    _WheelSlice('BOIS 2', 'Santé ! Tu bois 2 gorgées.', Color(0xFF7C3AED), sips: 2),
+    _WheelSlice('TOUS SAUF TOI', 'Tout le groupe boit 1 gorgée sauf toi !', Color(0xFF0EA5E9), sips: 1),
+    _WheelSlice('DUEL PFC', 'Duel Pierre-Feuille-Ciseaux : le perdant boit 4 gorgées.', Color(0xFFF59E0B), sips: 4),
+    _WheelSlice('NOUVELLE RÈGLE', 'Invente une règle valable jusqu’à la fin de la partie.', Color(0xFF10B981), sips: 2),
+    _WheelSlice('VOISINS', 'Tes voisins de gauche et de droite boivent 2 gorgées.', Color(0xFFEC4899), sips: 2),
+    _WheelSlice('CUL SEC !', 'Courage… cul sec ou 5 grosses gorgées.', Color(0xFFDC2626), sips: 5),
+    _WheelSlice('IMMUNITÉ', 'Tu es immunisé pour le prochain tour !', Color(0xFF14B8A6), sips: 0),
   ];
 
   late List<_WheelSlice> _slices;
@@ -228,6 +271,13 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
       _players[(_currentPlayerIndex - 1 + _players.length) % _players.length];
   String get _nextPlayer =>
       _players[(_currentPlayerIndex + 1) % _players.length];
+
+  /// Tire aléatoirement un adversaire différent du joueur actif.
+  String _pickRandomOpponent(String current) {
+    final others = _players.where((p) => p != current).toList();
+    if (others.isEmpty) return current;
+    return others[_rand.nextInt(others.length)];
+  }
 
   @override
   void initState() {
@@ -308,11 +358,20 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
       if (rawSlices != null && rawSlices.isNotEmpty) {
         final loaded = rawSlices.whereType().map((item) {
           final map = Map<String, dynamic>.from(item);
+          final label = _cleanHtmlEntities((map['label'] ?? 'DÉFI').toString());
+          final detail = _cleanHtmlEntities((map['detail'] ?? '').toString());
+          final rawSips = map['sips'];
+          final parsedSips = rawSips is int
+              ? rawSips
+              : int.tryParse(rawSips?.toString() ?? '') ??
+                  _extractSipsFromText(label, detail, fallback: 2);
+
           return _WheelSlice(
-            (map['label'] ?? 'DÉFI').toString(),
-            (map['detail'] ?? '').toString(),
+            label,
+            detail,
             _parseHexColor((map['color'] ?? '#7C3AED').toString()),
             emoji: (map['emoji'] ?? '').toString(),
+            sips: parsedSips,
           );
         }).toList();
         if (mounted && loaded.isNotEmpty) {
@@ -395,7 +454,6 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
       _isSpinning = true;
       _result = null;
       _resultIndex = -1;
-      _round++;
     });
 
     final extraTurns = (5 + _rand.nextInt(4)) * 2 * math.pi;
@@ -413,7 +471,6 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
   void _computeResult() {
     if (_slices.isEmpty) return;
     final sliceAngle = (2 * math.pi) / _slices.length;
-    // Le pointeur est fixe à droite (0 rad = 3h)
     final normalized =
         (2 * math.pi - (_currentAngle % (2 * math.pi))) % (2 * math.pi);
     final index = (normalized / sliceAngle).floor() % _slices.length;
@@ -428,8 +485,26 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
     _showResultOverlay(slice);
   }
 
+  bool _isAutoEffectSlice(_WheelSlice slice) {
+    final upper = slice.label.toUpperCase();
+    return upper.contains('DONNE') ||
+        upper.startsWith('BOIS ') ||
+        upper.contains('TOUS SAUF TOI') ||
+        upper.contains('VOISINS') ||
+        upper.contains('CUL SEC') ||
+        upper.contains('DUEL') ||
+        upper.contains('IMMUNITÉ') ||
+        upper.contains('IMMUNITE');
+  }
+
   void _showResultOverlay(_WheelSlice slice) {
     final p = _currentPlayer;
+    final upper = slice.label.toUpperCase();
+    final isAuto = _isAutoEffectSlice(slice);
+    final isDuel = upper.contains('DUEL');
+    final int sips = slice.effectiveSips;
+    final String? opponent = isDuel ? _pickRandomOpponent(p) : null;
+
     _isResultDialogOpen = true;
     showGeneralDialog(
       context: context,
@@ -470,11 +545,36 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      PlayerAvatar(
-                        name: p,
-                        size: 56,
-                        borderColor: slice.color,
-                      ),
+                      if (isDuel && opponent != null) ...[
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            PlayerAvatar(
+                                name: p, size: 52, borderColor: slice.color),
+                            const Padding(
+                              padding: EdgeInsets.symmetric(horizontal: 12),
+                              child: Text(
+                                'VS',
+                                style: TextStyle(
+                                  color: Color(0xFFFACC15),
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w900,
+                                ),
+                              ),
+                            ),
+                            PlayerAvatar(
+                                name: opponent,
+                                size: 52,
+                                borderColor: slice.color),
+                          ],
+                        ),
+                      ] else ...[
+                        PlayerAvatar(
+                          name: p,
+                          size: 56,
+                          borderColor: slice.color,
+                        ),
+                      ],
                       const SizedBox(height: 10),
                       Text(
                         slice.displayEmoji,
@@ -486,14 +586,16 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: slice.color,
-                          fontSize: 26,
+                          fontSize: 25,
                           fontWeight: FontWeight.w900,
-                          letterSpacing: 1.1,
+                          letterSpacing: 1.0,
                         ),
                       ),
                       const SizedBox(height: 10),
                       Text(
-                        slice.detail,
+                        isDuel && opponent != null
+                            ? '$p affronte $opponent !\n${slice.detail}'
+                            : slice.detail,
                         textAlign: TextAlign.center,
                         style: const TextStyle(
                           color: Colors.white,
@@ -502,32 +604,120 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
                           height: 1.35,
                         ),
                       ),
-                      const SizedBox(height: 22),
-                      SizedBox(
-                        width: double.infinity,
-                        height: 50,
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: slice.color,
-                            foregroundColor: Colors.white,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(16),
-                            ),
+                      if (!isAuto) ...[
+                        const SizedBox(height: 12),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 12, vertical: 6),
+                          decoration: BoxDecoration(
+                            color: slice.color.withValues(alpha: 0.18),
+                            borderRadius: BorderRadius.circular(12),
                           ),
-                          onPressed: () {
-                            _isResultDialogOpen = false;
-                            Navigator.pop(ctx);
-                            _applySliceEffect(slice);
-                          },
-                          child: const Text(
-                            'APPLIQUER & SUIVANT ➜',
+                          child: Text(
+                            'Si tu refuses : $sips gorgée(s) 🍺',
                             style: TextStyle(
-                              fontWeight: FontWeight.w900,
-                              fontSize: 15,
+                              color: slice.color,
+                              fontWeight: FontWeight.w800,
+                              fontSize: 13,
                             ),
                           ),
                         ),
-                      ),
+                      ],
+                      const SizedBox(height: 20),
+                      if (isAuto)
+                        SizedBox(
+                          width: double.infinity,
+                          height: 50,
+                          child: ElevatedButton(
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: slice.color,
+                              foregroundColor: Colors.white,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                            ),
+                            onPressed: () {
+                              _isResultDialogOpen = false;
+                              Navigator.pop(ctx);
+                              _applySliceEffect(slice, duelOpponent: opponent);
+                            },
+                            child: Text(
+                              isDuel
+                                  ? 'DÉSIGNER LE PERDANT ⚔️'
+                                  : 'APPLIQUER & SUIVANT ➜',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w900,
+                                fontSize: 15,
+                              ),
+                            ),
+                          ),
+                        )
+                      else ...[
+                        // Bouton RÉUSSI / FAIT
+                        SizedBox(
+                          width: double.infinity,
+                          height: 48,
+                          child: ElevatedButton(
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: const Color(0xFF10B981),
+                              foregroundColor: Colors.black,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                            ),
+                            onPressed: () {
+                              _isResultDialogOpen = false;
+                              Navigator.pop(ctx);
+                              _showToastAndAdvance(
+                                '✅ $p a relevé le défi !',
+                                color: const Color(0xFF10B981),
+                              );
+                            },
+                            child: const Text(
+                              'FAIT / RÉUSSI ✅',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w900,
+                                fontSize: 15,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        // Bouton REFUSÉ -> AJOUTE LES GORGÉES AU COMPTEUR
+                        SizedBox(
+                          width: double.infinity,
+                          height: 48,
+                          child: ElevatedButton(
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: const Color(0xFFE11D48),
+                              foregroundColor: Colors.white,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                            ),
+                            onPressed: () {
+                              _isResultDialogOpen = false;
+                              Navigator.pop(ctx);
+                              setState(() {
+                                _sipsTracker[p] =
+                                    (_sipsTracker[p] ?? 0) + sips;
+                              });
+                              _syncMixSips();
+                              _showToastAndAdvance(
+                                '🍺 $p boit $sips gorgée(s) !',
+                                color: const Color(0xFFE11D48),
+                              );
+                            },
+                            child: Text(
+                              'REFUSÉ : JE BOIS $sips 🍺',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w900,
+                                fontSize: 15,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
                     ],
                   ),
                 ),
@@ -541,11 +731,10 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
     });
   }
 
-  void _applySliceEffect(_WheelSlice slice) {
+  void _applySliceEffect(_WheelSlice slice, {String? duelOpponent}) {
     final p = _currentPlayer;
     final upper = slice.label.toUpperCase();
-    final matchNum = RegExp(r'\d+').firstMatch(upper);
-    final int numVal = matchNum != null ? int.parse(matchNum.group(0)!) : 2;
+    final int numVal = slice.effectiveSips;
 
     if (upper.contains('DONNE')) {
       _showDistributionDialog(p, numVal);
@@ -575,16 +764,19 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
       _syncMixSips();
       _showToastAndAdvance('💥 $p : CUL SEC ! 🍺');
     } else if (upper.contains('DUEL')) {
-      _showDuelLoserDialog();
-    } else if (upper.contains('IMMUNITÉ')) {
-      _showToastAndAdvance('🛡️ $p est immunisé !', color: const Color(0xFF14B8A6));
+      final opponent = duelOpponent ?? _pickRandomOpponent(p);
+      _showDuelLoserDialog(p, opponent, numVal);
+    } else if (upper.contains('IMMUNITÉ') || upper.contains('IMMUNITE')) {
+      _showToastAndAdvance('🛡️ $p est immunisé !',
+          color: const Color(0xFF14B8A6));
     } else {
       _removeCurrentSliceAndAdvance();
     }
   }
 
-  void _showDuelLoserDialog() {
-    const int penalty = 4;
+  /// Affiche les 2 adversaires tirés au sort pour le duel.
+  void _showDuelLoserDialog(String player1, String player2, int penalty) {
+    final duelists = [player1, if (player2 != player1) player2];
     _isDistributionOpen = true;
     showDialog(
       context: context,
@@ -600,60 +792,51 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
             fontWeight: FontWeight.w900,
           ),
         ),
-        content: SizedBox(
-          width: double.maxFinite,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              maxHeight: MediaQuery.of(context).size.height * 0.42,
-            ),
-            child: ListView.builder(
-              shrinkWrap: true,
-              itemCount: _players.length,
-              itemBuilder: (context, index) {
-                final player = _players[index];
-                return Container(
-                  margin: const EdgeInsets.symmetric(vertical: 4),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.06),
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(
-                        color: Colors.white.withValues(alpha: 0.12)),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: duelists.map((player) {
+            return Container(
+              margin: const EdgeInsets.symmetric(vertical: 6),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.06),
+                borderRadius: BorderRadius.circular(14),
+                border:
+                    Border.all(color: Colors.white.withValues(alpha: 0.14)),
+              ),
+              child: ListTile(
+                leading: PlayerAvatar(
+                  name: player,
+                  size: 38,
+                  borderColor: const Color(0xFFF59E0B),
+                ),
+                title: Text(
+                  player,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w800,
                   ),
-                  child: ListTile(
-                    leading: PlayerAvatar(
-                      name: player,
-                      size: 36,
-                      borderColor: const Color(0xFFF59E0B),
-                    ),
-                    title: Text(
-                      player,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    trailing: const Text(
-                      '+$penalty 🍺',
-                      style: TextStyle(
-                        color: Color(0xFFFACC15),
-                        fontWeight: FontWeight.w900,
-                      ),
-                    ),
-                    onTap: () {
-                      setState(() {
-                        _sipsTracker[player] =
-                            (_sipsTracker[player] ?? 0) + penalty;
-                      });
-                      _syncMixSips();
-                      _isDistributionOpen = false;
-                      Navigator.pop(ctx);
-                      _showToastAndAdvance('⚔️ $player boit $penalty gorgées !');
-                    },
+                ),
+                trailing: Text(
+                  '+$penalty 🍺',
+                  style: const TextStyle(
+                    color: Color(0xFFFACC15),
+                    fontWeight: FontWeight.w900,
                   ),
-                );
-              },
-            ),
-          ),
+                ),
+                onTap: () {
+                  setState(() {
+                    _sipsTracker[player] =
+                        (_sipsTracker[player] ?? 0) + penalty;
+                  });
+                  _syncMixSips();
+                  _isDistributionOpen = false;
+                  Navigator.pop(ctx);
+                  _showToastAndAdvance(
+                      '⚔️ $player perd le duel et boit $penalty gorgées !');
+                },
+              ),
+            );
+          }).toList(),
         ),
       ),
     ).then((_) {
@@ -965,6 +1148,8 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
           mainAxisSize: MainAxisSize.min,
           children: [
             Text('• À ton tour, appuie sur la roue pour la faire tourner.',
+                style: TextStyle(color: Colors.white70, height: 1.4)),
+            Text('• Sur un Défi ou une Vérité : réussis-le ou bois les gorgées indiquées.',
                 style: TextStyle(color: Colors.white70, height: 1.4)),
             Text('• Chaque case jouée est retirée de la roue.',
                 style: TextStyle(color: Colors.white70, height: 1.4)),

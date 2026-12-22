@@ -3,7 +3,7 @@ import 'dart:io';
 import 'dart:math';
 
 /// Nombre exact de NOUVEAUX défis à ajouter à chaque exécution.
-const int targetNewChallenges = 100;
+const int targetNewChallenges = 200;
 
 /// Part maximum de défis "voix" dans le nouveau lot (0.10 = 10%).
 const double maxVoiceRatio = 0.10;
@@ -24,6 +24,21 @@ const List<String> _palette = [
 
 final _rand = Random();
 
+/// Nettoie les entités HTML issues de Google Translate (ex: &#160;).
+String _cleanHtmlEntities(String text) {
+  return text
+      .replaceAll('&#160;', ' ')
+      .replaceAll('&nbsp;', ' ')
+      .replaceAll('&amp;', '&')
+      .replaceAll('&quot;', '"')
+      .replaceAll('&#39;', "'")
+      .replaceAll('&apos;', "'")
+      .replaceAll('&lt;', '<')
+      .replaceAll('&gt;', '>')
+      .replaceAll(RegExp(r'\s+'), ' ')
+      .trim();
+}
+
 bool _isVoice(Map<String, dynamic> s) {
   final text = '${s['label'] ?? ''} ${s['detail'] ?? ''}'.toUpperCase();
   final emoji = (s['emoji'] ?? '').toString().trim();
@@ -41,32 +56,51 @@ String _keyOf(Map<String, dynamic> s) {
 
 String _randomColor() => _palette[_rand.nextInt(_palette.length)];
 
-/// Traduit un texte anglais -> français via l'API publique gratuite MyMemory.
-Future<String> _translateToFrench(HttpClient client, String text) async {
+/// Traduit un texte anglais -> français via Google Translate (évite le HTTP 429 de MyMemory).
+Future<String?> _translateToFrench(HttpClient client, String text) async {
   try {
-    final uri = Uri.https('api.mymemory.translated.net', '/get', {
+    await Future.delayed(const Duration(milliseconds: 0));
+    final uri = Uri.https('translate.googleapis.com', '/translate_a/single', {
+      'client': 'gtx',
+      'sl': 'en',
+      'tl': 'fr',
+      'dt': 't',
       'q': text,
-      'langpair': 'en|fr',
     });
     final req = await client.getUrl(uri);
     final res = await req.close();
-    if (res.statusCode != 200) return text;
+    if (res.statusCode != 200) {
+      print('⚠️ Google Translate HTTP ${res.statusCode}');
+      return null;
+    }
 
     final body = await res.transform(utf8.decoder).join();
-    final json = jsonDecode(body) as Map<String, dynamic>;
-    final translated =
-        (json['responseData']?['translatedText'] ?? '').toString().trim();
-    if (translated.isEmpty) return text;
+    final json = jsonDecode(body);
+    if (json is! List || json.isEmpty || json[0] is! List) return null;
+
+    final buffer = StringBuffer();
+    for (final chunk in json[0] as List) {
+      if (chunk is List && chunk.isNotEmpty) {
+        buffer.write(chunk[0].toString());
+      }
+    }
+    final translated = _cleanHtmlEntities(buffer.toString());
+    if (translated.isEmpty || translated.toLowerCase() == text.toLowerCase()) {
+      return null;
+    }
     return translated;
-  } catch (_) {
-    return text;
+  } catch (e) {
+    print('⚠️ Erreur traduction : $e');
+    return null;
   }
 }
 
 /// Récupère des idées de défis / questions sur Internet ET les traduit en français.
-Future<List> _fetchFromInternet(int needed) async {
+Future<List<Map<String, dynamic>>> _fetchFromInternet(int needed) async {
   final results = <Map<String, dynamic>>[];
   final client = HttpClient()..connectionTimeout = const Duration(seconds: 6);
+  int failedApi = 0;
+  int failedTranslations = 0;
 
   const endpoints = [
     ('dare', 'DÉFI', '🎲'),
@@ -75,13 +109,26 @@ Future<List> _fetchFromInternet(int needed) async {
 
   try {
     for (int attempt = 0;
-        attempt < needed * 2 && results.length < needed;
+        attempt < needed * 3 && results.length < needed;
         attempt++) {
+      await Future.delayed(const Duration(milliseconds: 0));
       final ep = endpoints[attempt % endpoints.length];
       final uri = Uri.parse('https://api.truthordarebot.xyz/v1/${ep.$1}');
       final req = await client.getUrl(uri);
       final res = await req.close();
-      if (res.statusCode != 200) continue;
+
+      if (res.statusCode != 200) {
+        print('⚠️ TruthOrDare HTTP ${res.statusCode}');
+        failedApi++;
+        if (failedApi >= 5) {
+          print(
+            '🛑 TruthOrDare limité (HTTP 429) — sauvegarde de ce qui a été récupéré.',
+          );
+          break;
+        }
+        continue;
+      }
+      failedApi = 0;
 
       final body = await res.transform(utf8.decoder).join();
       final json = jsonDecode(body) as Map<String, dynamic>;
@@ -89,70 +136,36 @@ Future<List> _fetchFromInternet(int needed) async {
       if (questionEn.isEmpty) continue;
 
       final questionFr = await _translateToFrench(client, questionEn);
+      if (questionFr == null) {
+        failedTranslations++;
+        if (failedTranslations >= 5) {
+          print(
+            '🛑 Google Translate limité (HTTP 429) — sauvegarde de ce qui a été récupéré.',
+          );
+          break;
+        }
+        continue;
+      }
+      failedTranslations = 0;
+
+      // 2 à 4 gorgées si le joueur refuse le défi ou la vérité
+      final sips = 2 + _rand.nextInt(3);
 
       results.add({
         'label': ep.$2,
         'detail': questionFr,
         'color': _randomColor(),
         'emoji': ep.$3,
+        'sips': sips,
       });
     }
-  } catch (_) {
-    // Pas de réseau ou limite API : le générateur dynamique français prend le relais
+  } catch (e) {
+    print('⚠️ Erreur réseau : $e');
   } finally {
     client.close(force: true);
   }
 
   return results;
-}
-
-/// Génère des cases variées dynamiquement en français pour garantir
-/// d'atteindre la target de 100 nouveaux défis.
-List<Map<String, dynamic>> _generateDynamicBatch(int count) {
-  const sips = [1, 2, 3, 4, 5];
-  const targets = [
-    'le joueur à ta gauche',
-    'le joueur à ta droite',
-    'la personne la plus jeune',
-    'la personne qui a le plus grand téléphone',
-    'le joueur en face de toi',
-    'tout le monde sauf toi',
-    'le dernier à lever la main',
-    'la personne habillée le plus sombre',
-    'celui ou celle qui a bu en dernier',
-  ];
-  const actions = [
-    ('BOIS', '🍺', 'Bois {N} gorgée(s) sans poser le verre.'),
-    ('DONNE', '👉', 'Distribue {N} gorgée(s) à {T}.'),
-    ('DUEL', '⚔️', 'Duel Pierre-Feuille-Ciseaux contre {T} : le perdant boit {N} gorgées.'),
-    ('CIBLE', '🎯', '{T} boit {N} gorgée(s) tout de suite.'),
-    ('EXPRESS', '⚡', 'Termine cette gorgée en 3 secondes ou prends {N} gorgées avec {T}.'),
-    ('RÈGLE', '📜', 'Invente une règle avec {T} : celui qui la brise boit {N} gorgées.'),
-    ('TOUS', '🍻', 'Santé générale : {T} boit {N} gorgée(s) !'),
-    ('VOISINS', '↔️', 'Tes voisins et {T} trinquent et boivent {N} gorgée(s).'),
-  ];
-
-  final out = <Map<String, dynamic>>[];
-  for (int i = 0; i < count * 3 && out.length < count; i++) {
-    final action = actions[_rand.nextInt(actions.length)];
-    final n = sips[_rand.nextInt(sips.length)];
-    final target = targets[_rand.nextInt(targets.length)];
-
-    final label = action.$1 == 'BOIS' || action.$1 == 'DONNE'
-        ? '${action.$1} $n'
-        : action.$1;
-    final detail = action.$3
-        .replaceAll('{N}', '$n')
-        .replaceAll('{T}', target);
-
-    out.add({
-      'label': label,
-      'detail': detail,
-      'color': _randomColor(),
-      'emoji': action.$2,
-    });
-  }
-  return out;
 }
 
 Future<void> main(List<String> args) async {
@@ -166,26 +179,25 @@ Future<void> main(List<String> args) async {
 
   final raw = file.readAsStringSync();
   final data = jsonDecode(raw) as Map<String, dynamic>;
-  final existingSlices = ((data['slices'] as List?) ?? [])
-      .whereType()
-      .map((e) => Map<String, dynamic>.from(e))
-      .toList();
+  final rawSlices = data['slices'];
+  final List<Map<String, dynamic>> existingSlices = rawSlices is List
+      ? rawSlices
+          .whereType()
+          .map((e) => Map<String, dynamic>.from(e))
+          .toList()
+      : [];
 
   final existingKeys = existingSlices.map(_keyOf).toSet();
   final maxVoiceAllowed = max(1, (targetNewChallenges * maxVoiceRatio).round());
   int voiceAdded = 0;
 
   print('📦 Existant dans $targetPath : ${existingSlices.length} cases');
-  print('🌐 Recherche et traduction de $targetNewChallenges nouveaux défis...');
+  print('🌐 Récupération 100% en ligne de $targetNewChallenges nouveaux défis...');
 
   final fetched = await _fetchFromInternet(targetNewChallenges);
-  final candidates = <Map<String, dynamic>>[
-    ...fetched,
-    ..._generateDynamicBatch(targetNewChallenges * 2),
-  ];
 
   final added = <Map<String, dynamic>>[];
-  for (final c in candidates) {
+  for (final c in fetched) {
     if (added.length >= targetNewChallenges) break;
     final key = _keyOf(c);
     if (existingKeys.contains(key)) continue;
@@ -199,11 +211,14 @@ Future<void> main(List<String> args) async {
     added.add(c);
   }
 
-  // Sauvegarde de sécurité avant ajout
+  if (added.isEmpty) {
+    print('ℹ️ Aucun nouveau défi ajouté. Fichier inchangé.');
+    return;
+  }
+
   final backupPath = targetPath.replaceFirst('.json', '.backup.json');
   File(backupPath).writeAsStringSync(raw);
 
-  // Ajout SANS écraser les anciennes cases
   final merged = [...existingSlices, ...added];
   final updatedData = {
     ...data,
@@ -214,7 +229,8 @@ Future<void> main(List<String> args) async {
   file.writeAsStringSync('${encoder.convert(updatedData)}\n');
 
   print('💾 Sauvegarde créée : $backupPath');
-  print('🌐 Récupérés depuis Internet : ${fetched.length}');
-  print('➕ Nouveaux défis ajoutés : ${added.length} (dont $voiceAdded défi(s) voix)');
+  print(
+    '➕ Nouveaux défis ajoutés : ${added.length} (dont $voiceAdded défi(s) voix)',
+  );
   print('✅ Total final dans $targetPath : ${merged.length} cases');
 }

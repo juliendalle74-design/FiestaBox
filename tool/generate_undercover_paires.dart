@@ -3,7 +3,7 @@ import 'dart:io';
 import 'dart:math';
 
 /// Nombre exact de NOUVELLES paires à ajouter à chaque exécution.
-const int targetNewPairs = 300;
+const int targetNewPairs = 100;
 
 final _rand = Random();
 
@@ -16,14 +16,19 @@ String _capitalize(String text) {
   return t[0].toUpperCase() + t.substring(1);
 }
 
-/// Traduit anglais -> français via Google Translate.
-Future<String?> _translateToFrench(HttpClient client, String text) async {
+/// Traduit via Google Translate (ex: fr -> en ou en -> fr).
+Future<String?> _translate(
+  HttpClient client,
+  String text, {
+  required String from,
+  required String to,
+}) async {
   try {
     await Future.delayed(const Duration(milliseconds: 250));
     final uri = Uri.https('translate.googleapis.com', '/translate_a/single', {
       'client': 'gtx',
-      'sl': 'en',
-      'tl': 'fr',
+      'sl': from,
+      'tl': to,
       'dt': 't',
       'q': text,
     });
@@ -55,51 +60,84 @@ Future<String?> _translateToFrench(HttpClient client, String text) async {
   }
 }
 
-/// Récupère des mots aléatoires en ligne (zéro mot écrit en dur).
-Future<List<String>> _fetchRandomSeeds(HttpClient client, int count) async {
-  try {
-    final uri = Uri.parse(
-      'https://random-word-api.herokuapp.com/word?number=$count',
-    );
-    final req = await client.getUrl(uri);
-    final res = await req.close();
-    if (res.statusCode != 200) return [];
-    final body = await res.transform(utf8.decoder).join();
-    final decoded = jsonDecode(body);
-    if (decoded is List) {
-      return decoded
-          .map((e) => e.toString().trim())
-          .where((e) => e.isNotEmpty)
-          .toList();
+/// Extrait le score de fréquence d'un mot retourné par Datamuse (ex: "f:12.34").
+double _extractFrequency(Map item) {
+  final tags = item['tags'];
+  if (tags is! List) return 0.0;
+  for (final t in tags) {
+    final s = t.toString();
+    if (s.startsWith('f:')) {
+      return double.tryParse(s.substring(2)) ?? 0.0;
     }
-  } catch (e) {
-    print('⚠️ Erreur RandomWord API : $e');
   }
-  return [];
+  return 0.0;
 }
 
-/// Récupère des paires de mots proches via RandomWord API + Datamuse, puis traduit.
-Future<List<Map<String, dynamic>>> _fetchPairsFromInternet(
+/// Vérifie que le mot est un nom commun selon Datamuse.
+bool _isNoun(Map item) {
+  final tags = item['tags'];
+  if (tags is! List) return false;
+  return tags.contains('n');
+}
+
+/// Évite les paires de mots de la même racine (ex: Trachées / Trachéale).
+bool _tooSimilarSpelling(String a, String b) {
+  final na = _normalize(a);
+  final nb = _normalize(b);
+  if (na == nb) return true;
+  if (na.length >= 4 && nb.length >= 4) {
+    if (na.startsWith(nb.substring(0, 4)) || nb.startsWith(na.substring(0, 4))) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/// Récupère de nouvelles paires à partir des mots existants du JSON (100% du quotidien).
+Future<List<Map<String, dynamic>>> _fetchPairsFromExisting(
   HttpClient client,
+  List<Map<String, dynamic>> existing,
   int needed,
 ) async {
   final List<Map<String, dynamic>> results = [];
   int failedTranslations = 0;
 
-  try {
-    final seedsEn = await _fetchRandomSeeds(client, needed * 2);
-    if (seedsEn.isEmpty) {
-      print('⚠️ Impossible de récupérer des mots de départ en ligne.');
-      return results;
-    }
+  // On mélange les paires existantes pour varier les thèmes à chaque lancement
+  final shuffledExisting = List<Map<String, dynamic>>.from(existing)
+    ..shuffle(_rand);
 
-    for (final seedEn in seedsEn) {
+  try {
+    for (final item in shuffledExisting) {
       if (results.length >= needed) break;
 
+      final seedFr = (item['civil'] ?? '').toString().trim();
+      if (seedFr.isEmpty || seedFr.contains(' ')) continue;
+
+      final rawTags = item['tags'];
+      final List<String> tags = rawTags is List
+          ? rawTags.map((e) => e.toString()).toList()
+          : <String>[];
+
+      // 1. Traduit le mot français existant -> anglais
+      final seedEn = await _translate(client, seedFr, from: 'fr', to: 'en');
+      if (seedEn == null || seedEn.contains(' ')) {
+        failedTranslations++;
+        if (failedTranslations >= 5) {
+          print(
+            '🛑 Google Translate limité (HTTP 429) — sauvegarde de ce qui a été récupéré.',
+          );
+          return results;
+        }
+        continue;
+      }
+      failedTranslations = 0;
+
+      // 2. Cherche via Datamuse des noms communs courants du même champ lexical
       await Future.delayed(const Duration(milliseconds: 350));
       final uri = Uri.https('api.datamuse.com', '/words', {
         'ml': seedEn,
-        'max': '10',
+        'md': 'pf', // p = type grammatical (nom/adj/verbe), f = fréquence d'usage
+        'max': '20',
       });
       final req = await client.getUrl(uri);
       final res = await req.close();
@@ -109,22 +147,25 @@ Future<List<Map<String, dynamic>>> _fetchPairsFromInternet(
       final list = jsonDecode(body);
       if (list is! List || list.isEmpty) continue;
 
-      final candidatesEn = list
+      // Filtre : noms communs uniquement, simples, courants (fréquence >= 3.0)
+      final candidates = list
           .whereType<Map<String, dynamic>>()
-          .map((e) => (e['word'] ?? '').toString().trim())
-          .where(
-            (w) =>
-                w.isNotEmpty &&
-                !w.contains(' ') &&
-                w.toLowerCase() != seedEn.toLowerCase(),
-          )
+          .where((e) {
+            final w = (e['word'] ?? '').toString().trim();
+            if (w.isEmpty || w.contains(' ') || w.contains('-')) return false;
+            if (w.toLowerCase() == seedEn.toLowerCase()) return false;
+            if (!_isNoun(e)) return false;
+            return _extractFrequency(e) >= 3.0;
+          })
           .toList()
         ..shuffle(_rand);
 
-      if (candidatesEn.isEmpty) continue;
+      if (candidates.isEmpty) continue;
 
-      final civilFr = await _translateToFrench(client, seedEn);
-      if (civilFr == null) {
+      // 3. Traduit le meilleur candidat -> français
+      final candEn = (candidates.first['word'] ?? '').toString().trim();
+      final candFr = await _translate(client, candEn, from: 'en', to: 'fr');
+      if (candFr == null) {
         failedTranslations++;
         if (failedTranslations >= 5) {
           print(
@@ -136,25 +177,13 @@ Future<List<Map<String, dynamic>>> _fetchPairsFromInternet(
       }
       failedTranslations = 0;
 
-      final undercoverFr = await _translateToFrench(client, candidatesEn.first);
-      if (undercoverFr == null) {
-        failedTranslations++;
-        if (failedTranslations >= 5) {
-          print(
-            '🛑 Google Translate limité (HTTP 429) — sauvegarde de ce qui a été récupéré.',
-          );
-          return results;
-        }
-        continue;
-      }
-      failedTranslations = 0;
-
-      if (_normalize(civilFr) == _normalize(undercoverFr)) continue;
+      // Évite les mots composés ou trop similaires
+      if (candFr.contains(' ') || _tooSimilarSpelling(seedFr, candFr)) continue;
 
       results.add(<String, dynamic>{
-        'civil': _capitalize(civilFr),
-        'undercover': _capitalize(undercoverFr),
-        'tags': <String>['aleatoire'],
+        'civil': _capitalize(seedFr),
+        'undercover': _capitalize(candFr),
+        'tags': tags.isNotEmpty ? tags : <String>['general'],
       });
     }
   } catch (e) {
@@ -183,6 +212,11 @@ Future<void> main(List<String> args) async {
           .toList()
       : [];
 
+  if (existing.isEmpty) {
+    print('❌ Aucune paire de base dans $targetPath pour générer la suite.');
+    return;
+  }
+
   final seenPairs = existing.map((e) {
     final c = _normalize((e['civil'] ?? '').toString());
     final u = _normalize((e['undercover'] ?? '').toString());
@@ -192,12 +226,12 @@ Future<void> main(List<String> args) async {
   final usedIds = existing.map((e) => (e['id'] ?? '').toString()).toSet();
 
   print('📦 Existant dans $targetPath : ${existing.length} paires');
-  print('🌐 Récupération 100% en ligne de $targetNewPairs nouvelles paires...');
+  print('🌐 Génération de $targetNewPairs nouvelles paires (noms courants)...');
 
   final client = HttpClient()..connectionTimeout = const Duration(seconds: 6);
   List<Map<String, dynamic>> fetched = [];
   try {
-    fetched = await _fetchPairsFromInternet(client, targetNewPairs);
+    fetched = await _fetchPairsFromExisting(client, existing, targetNewPairs);
   } finally {
     client.close(force: true);
   }
@@ -228,7 +262,7 @@ Future<void> main(List<String> args) async {
       'id': id,
       'civil': civilVal,
       'undercover': undercoverVal,
-      'tags': pair['tags'] ?? <String>['aleatoire'],
+      'tags': pair['tags'] ?? <String>['general'],
     });
   }
 

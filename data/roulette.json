@@ -3,1627 +3,3592 @@
     {
       "label": "DUEL BATAILLE",
       "detail": "Duel bataille de pouces contre qui tu veux : le perdant boit 2 gorgées !",
-      "color": "#059669"
+      "color": "#059669",
+      "sips": 2
     },
     {
       "label": "VOISINS",
       "detail": "Tes voisins de gauche et de droite boivent 2 gorgées.",
-      "color": "#EC4899"
+      "color": "#EC4899",
+      "sips": 2
     },
     {
       "label": "DUEL PIERRE-FEUILLE-CISEAUX",
       "detail": "Duel Pierre-Feuille-Ciseaux contre qui tu veux : le perdant boit 3 gorgées !",
-      "color": "#10B981"
+      "color": "#10B981",
+      "sips": 3
     },
     {
       "label": "CIBLE : PLEIN",
       "detail": "celui qui a le verre le plus plein boit 1 gorgée(s) !",
-      "color": "#8B5CF6"
+      "color": "#8B5CF6",
+      "sips": 1
     },
     {
       "label": "DÉFI EXPRESS",
       "detail": "Fais 10 squats (ou bois 3 gorgées).",
-      "color": "#E11D48"
+      "color": "#E11D48",
+      "sips": 3
     },
     {
       "label": "DONNE 3 (TOI)",
       "detail": "Distribue 3 gorgée(s) à la personne en face de toi !",
-      "color": "#DC2626"
+      "color": "#DC2626",
+      "sips": 3
     },
     {
       "label": "BOIS 3",
       "detail": "Santé ! Tu bois 3 gorgée(s) sans poser le verre.",
-      "color": "#059669"
+      "color": "#059669",
+      "sips": 3
     },
     {
       "label": "DÉFI EXPRESS",
       "detail": "Fais 10 squats (ou bois 2 gorgées).",
-      "color": "#059669"
+      "color": "#059669",
+      "sips": 2
     },
     {
       "label": "BOIS 1",
       "detail": "Santé ! Tu bois 1 gorgée(s) avec ton voisin.",
-      "color": "#9333EA"
+      "color": "#9333EA",
+      "sips": 1
     },
     {
       "label": "TOUS SAUF TOI",
       "detail": "Tout le groupe boit 1 gorgée sauf toi !",
-      "color": "#0EA5E9"
+      "color": "#0EA5E9",
+      "sips": 1
     },
     {
       "label": "CIBLE : TOI",
       "detail": "tout le monde sauf toi boit 1 gorgée(s) !",
-      "color": "#2563EB"
+      "color": "#2563EB",
+      "sips": 1
     },
     {
       "label": "DUEL PFC",
       "detail": "Duel Pierre-Feuille-Ciseaux : le perdant boit 4 gorgées.",
-      "color": "#F59E0B"
+      "color": "#F59E0B",
+      "sips": 4
     },
     {
       "label": "DÉFI EXPRESS",
       "detail": "Fais un compliment à tout le monde (ou bois 4 gorgées).",
-      "color": "#7C3AED"
+      "color": "#7C3AED",
+      "sips": 4
     },
     {
       "label": "DÉFI EXPRESS",
       "detail": "Reste immobile (ou bois 3 gorgées).",
-      "color": "#059669"
+      "color": "#059669",
+      "sips": 3
     },
     {
       "label": "CIBLE : TOI",
       "detail": "tout le monde sauf toi boit 3 gorgée(s) !",
-      "color": "#DB2777"
+      "color": "#DB2777",
+      "sips": 3
     },
     {
       "label": "NOUVELLE RÈGLE",
       "detail": "Invente une règle valable jusqu’à la fin de la partie.",
-      "color": "#10B981"
+      "color": "#10B981",
+      "sips": 3
     },
     {
       "label": "BOIS 1",
       "detail": "Santé ! Tu bois 1 gorgée(s) les yeux fermés.",
-      "color": "#7C3AED"
+      "color": "#7C3AED",
+      "sips": 1
     },
     {
       "label": "CIBLE : VOISINS",
       "detail": "tes deux voisins boit 2 gorgée(s) !",
-      "color": "#DC2626"
+      "color": "#DC2626",
+      "sips": 2
     },
     {
       "label": "DONNE 2 (TOI)",
       "detail": "Distribue 2 gorgée(s) à la personne en face de toi !",
-      "color": "#DB2777"
+      "color": "#DB2777",
+      "sips": 2
     },
     {
       "label": "BOIS 1",
       "detail": "Santé ! Tu bois 1 gorgée(s) sans poser le verre.",
-      "color": "#F43F5E"
+      "color": "#F43F5E",
+      "sips": 1
     },
     {
       "label": "DÉFI EXPRESS",
       "detail": "Reste immobile (ou bois 2 gorgées).",
-      "color": "#EC4899"
+      "color": "#EC4899",
+      "sips": 2
     },
     {
       "label": "DONNE 1 (DROITE)",
       "detail": "Distribue 1 gorgée(s) à ton voisin de droite !",
-      "color": "#8B5CF6"
+      "color": "#8B5CF6",
+      "sips": 1
     },
     {
       "label": "CIBLE : ÂGÉ",
       "detail": "le plus âgé boit 2 gorgée(s) !",
-      "color": "#F43F5E"
+      "color": "#F43F5E",
+      "sips": 2
     },
     {
       "label": "BOIS 2",
       "detail": "Santé ! Tu bois 2 gorgées.",
-      "color": "#7C3AED"
+      "color": "#7C3AED",
+      "sips": 2
     },
     {
       "label": "DUEL PILE",
       "detail": "Duel pile ou face contre qui tu veux : le perdant boit 3 gorgées !",
-      "color": "#F59E0B"
+      "color": "#F59E0B",
+      "sips": 3
     },
     {
       "label": "DONNE 5 (DROITE)",
       "detail": "Distribue 5 gorgée(s) à ton voisin de droite !",
-      "color": "#10B981"
+      "color": "#10B981",
+      "sips": 5
     },
     {
       "label": "DÉFI EXPRESS",
       "detail": "Fais un compliment à tout le monde (ou bois 2 gorgées).",
-      "color": "#EC4899"
+      "color": "#EC4899",
+      "sips": 2
     },
     {
       "label": "DONNE 3 (GAUCHE)",
       "detail": "Distribue 3 gorgée(s) à ton voisin de gauche !",
-      "color": "#0284C7"
+      "color": "#0284C7",
+      "sips": 3
     },
     {
       "label": "DONNE 1 (TOI)",
       "detail": "Distribue 1 gorgée(s) à la personne en face de toi !",
-      "color": "#9333EA"
+      "color": "#9333EA",
+      "sips": 1
     },
     {
       "label": "DUEL BATAILLE",
       "detail": "Duel bataille de pouces contre qui tu veux : le perdant boit 3 gorgées !",
-      "color": "#DC2626"
+      "color": "#DC2626",
+      "sips": 3
     },
     {
       "label": "BOIS 2",
       "detail": "Santé ! Tu bois 2 gorgée(s) sans poser le verre.",
-      "color": "#F43F5E"
+      "color": "#F43F5E",
+      "sips": 2
     },
     {
       "label": "DONNE 4 (VEUX)",
       "detail": "Distribue 4 gorgée(s) à qui tu veux !",
-      "color": "#8B5CF6"
+      "color": "#8B5CF6",
+      "sips": 4
     },
     {
       "label": "DONNE 4 (TOI)",
       "detail": "Distribue 4 gorgée(s) à la personne en face de toi !",
-      "color": "#F43F5E"
+      "color": "#F43F5E",
+      "sips": 4
     },
     {
       "label": "DONNE 2 (VEUX)",
       "detail": "Distribue 2 gorgée(s) à qui tu veux !",
-      "color": "#9333EA"
+      "color": "#9333EA",
+      "sips": 2
     },
     {
       "label": "DÉFI VOIX",
       "detail": "Parle avec un accent italien pendant 2 tours (ou bois 4 gorgées).",
-      "color": "#059669"
+      "color": "#059669",
+      "sips": 4
     },
     {
       "label": "DÉFI VOIX",
       "detail": "Parle avec un accent belge pendant 30 secondes (ou bois 3 gorgées).",
-      "color": "#8B5CF6"
+      "color": "#8B5CF6",
+      "sips": 3
     },
     {
       "label": "CIBLE : JEUNE",
       "detail": "le plus jeune boit 1 gorgée(s) !",
-      "color": "#DC2626"
+      "color": "#DC2626",
+      "sips": 1
     },
     {
       "label": "CIBLE : JEUNE",
       "detail": "le plus jeune boit 3 gorgée(s) !",
-      "color": "#9333EA"
+      "color": "#9333EA",
+      "sips": 3
     },
     {
       "label": "CUL SEC !",
       "detail": "Courage… cul sec ou 5 grosses gorgées.",
-      "color": "#DC2626"
+      "color": "#DC2626",
+      "sips": 5
     },
     {
       "label": "BOIS 2",
       "detail": "Santé ! Tu bois 2 gorgée(s) les yeux fermés.",
-      "color": "#9333EA"
+      "color": "#9333EA",
+      "sips": 2
     },
     {
       "label": "DUEL PIERRE-FEUILLE-CISEAUX",
       "detail": "Duel Pierre-Feuille-Ciseaux contre qui tu veux : le perdant boit 4 gorgées !",
-      "color": "#D97706"
+      "color": "#D97706",
+      "sips": 4
     },
     {
       "label": "DONNE 4 (GAUCHE)",
       "detail": "Distribue 4 gorgée(s) à ton voisin de gauche !",
-      "color": "#DC2626"
+      "color": "#DC2626",
+      "sips": 4
     },
     {
       "label": "BOIS 3",
       "detail": "Santé ! Tu bois 3 gorgée(s) tout seul.",
-      "color": "#DB2777"
+      "color": "#DB2777",
+      "sips": 3
     },
     {
       "label": "CIBLE : JEUNE",
       "detail": "le plus jeune boit 2 gorgée(s) !",
-      "color": "#10B981"
+      "color": "#10B981",
+      "sips": 2
     },
     {
       "label": "BOIS 4",
       "detail": "Santé ! Tu bois 4 gorgée(s) sans poser le verre.",
-      "color": "#EC4899"
+      "color": "#EC4899",
+      "sips": 4
     },
     {
       "label": "DONNE 5 (TOI)",
       "detail": "Distribue 5 gorgée(s) à la personne en face de toi !",
-      "color": "#0284C7"
+      "color": "#0284C7",
+      "sips": 5
     },
     {
       "label": "DÉFI EXPRESS",
       "detail": "Reste immobile (ou bois 4 gorgées).",
-      "color": "#0284C7"
+      "color": "#0284C7",
+      "sips": 4
     },
     {
       "label": "DÉFI EXPRESS",
       "detail": "Fais 10 squats (ou bois 4 gorgées).",
-      "color": "#D97706"
+      "color": "#D97706",
+      "sips": 4
     },
     {
       "label": "DONNE 2 (DROITE)",
       "detail": "Distribue 2 gorgée(s) à ton voisin de droite !",
-      "color": "#DC2626"
+      "color": "#DC2626",
+      "sips": 2
     },
     {
       "label": "CIBLE : VOISINS",
       "detail": "tes deux voisins boit 3 gorgée(s) !",
-      "color": "#0284C7"
+      "color": "#0284C7",
+      "sips": 3
     },
     {
       "label": "DONNE 5 (VEUX)",
       "detail": "Distribue 5 gorgée(s) à qui tu veux !",
-      "color": "#EC4899"
+      "color": "#EC4899",
+      "sips": 5
     },
     {
       "label": "CIBLE : ÂGÉ",
       "detail": "le plus âgé boit 1 gorgée(s) !",
-      "color": "#E11D48"
+      "color": "#E11D48",
+      "sips": 1
     },
     {
       "label": "DUEL DUEL",
       "detail": "Duel duel de regard contre qui tu veux : le perdant boit 3 gorgées !",
-      "color": "#059669"
+      "color": "#059669",
+      "sips": 3
     },
     {
       "label": "DONNE 1 (GAUCHE)",
       "detail": "Distribue 1 gorgée(s) à ton voisin de gauche !",
-      "color": "#0284C7"
+      "color": "#0284C7",
+      "sips": 1
     },
     {
       "label": "DUEL DUEL",
       "detail": "Duel duel de regard contre qui tu veux : le perdant boit 4 gorgées !",
-      "color": "#9333EA"
+      "color": "#9333EA",
+      "sips": 4
     },
     {
       "label": "DÉFI EXPRESS",
       "detail": "Fais un compliment à tout le monde (ou bois 3 gorgées).",
-      "color": "#8B5CF6"
+      "color": "#8B5CF6",
+      "sips": 3
     },
     {
       "label": "DUEL PILE",
       "detail": "Duel pile ou face contre qui tu veux : le perdant boit 4 gorgées !",
-      "color": "#DC2626"
+      "color": "#DC2626",
+      "sips": 4
     },
     {
       "label": "BOIS 2",
       "detail": "Santé ! Tu bois 2 gorgée(s) avec ton voisin.",
-      "color": "#14B8A6"
+      "color": "#14B8A6",
+      "sips": 2
     },
     {
       "label": "DUEL PILE",
       "detail": "Duel pile ou face contre qui tu veux : le perdant boit 2 gorgées !",
-      "color": "#10B981"
+      "color": "#10B981",
+      "sips": 2
     },
     {
       "label": "CIBLE : ÂGÉ",
       "detail": "le plus âgé boit 3 gorgée(s) !",
-      "color": "#9333EA"
+      "color": "#9333EA",
+      "sips": 3
     },
     {
       "label": "DONNE 1 (VEUX)",
       "detail": "Distribue 1 gorgée(s) à qui tu veux !",
-      "color": "#0EA5E9"
+      "color": "#0EA5E9",
+      "sips": 1
     },
     {
       "label": "DONNE 3",
       "detail": "Distribue 3 gorgées à qui tu veux !",
-      "color": "#E11D48"
+      "color": "#E11D48",
+      "sips": 3
     },
     {
       "label": "DÉFI VOIX",
       "detail": "Parle avec un accent québécois pendant 2 tours (ou bois 3 gorgées).",
-      "color": "#8B5CF6"
+      "color": "#8B5CF6",
+      "sips": 3
     },
     {
       "label": "BOIS 3",
       "detail": "Santé ! Tu bois 3 gorgée(s) les yeux fermés.",
-      "color": "#8B5CF6"
+      "color": "#8B5CF6",
+      "sips": 3
     },
     {
       "label": "BOIS 1",
       "detail": "Santé ! Tu bois 1 gorgée(s) tout seul.",
-      "color": "#F59E0B"
+      "color": "#F59E0B",
+      "sips": 1
     },
     {
       "label": "DÉFI VOIX",
       "detail": "Parle avec une voix de pirate pendant 2 tours (ou bois 2 gorgées).",
-      "color": "#10B981"
+      "color": "#10B981",
+      "sips": 2
     },
     {
       "label": "DÉFI VOIX",
       "detail": "Parle avec une voix de pirate pendant 2 tours (ou bois 4 gorgées).",
-      "color": "#EC4899"
+      "color": "#EC4899",
+      "sips": 4
     },
     {
       "label": "DONNE 3 (VEUX)",
       "detail": "Distribue 3 gorgée(s) à qui tu veux !",
-      "color": "#10B981"
+      "color": "#10B981",
+      "sips": 3
     },
     {
       "label": "DUEL DUEL",
       "detail": "Duel duel de regard contre qui tu veux : le perdant boit 2 gorgées !",
-      "color": "#2563EB"
+      "color": "#2563EB",
+      "sips": 2
     },
     {
       "label": "CIBLE : TOI",
       "detail": "tout le monde sauf toi boit 2 gorgée(s) !",
-      "color": "#7C3AED"
+      "color": "#7C3AED",
+      "sips": 2
     },
     {
       "label": "CIBLE : PLEIN",
       "detail": "celui qui a le verre le plus plein boit 2 gorgée(s) !",
-      "color": "#DB2777"
+      "color": "#DB2777",
+      "sips": 2
     },
     {
       "label": "DONNE 4 (DROITE)",
       "detail": "Distribue 4 gorgée(s) à ton voisin de droite !",
-      "color": "#E11D48"
+      "color": "#E11D48",
+      "sips": 4
     },
     {
       "label": "CIBLE : PLEIN",
       "detail": "celui qui a le verre le plus plein boit 3 gorgée(s) !",
-      "color": "#10B981"
+      "color": "#10B981",
+      "sips": 3
     },
     {
       "label": "BOIS 3",
       "detail": "Santé ! Tu bois 3 gorgée(s) avec ton voisin.",
-      "color": "#8B5CF6"
+      "color": "#8B5CF6",
+      "sips": 3
     },
     {
       "label": "BOIS 4",
       "detail": "Santé ! Tu bois 4 gorgée(s) avec ton voisin.",
-      "color": "#14B8A6"
+      "color": "#14B8A6",
+      "sips": 4
     },
     {
       "label": "DONNE 5 (GAUCHE)",
       "detail": "Distribue 5 gorgée(s) à ton voisin de gauche !",
-      "color": "#F43F5E"
+      "color": "#F43F5E",
+      "sips": 5
     },
     {
       "label": "DONNE 2 (GAUCHE)",
       "detail": "Distribue 2 gorgée(s) à ton voisin de gauche !",
-      "color": "#E11D48"
+      "color": "#E11D48",
+      "sips": 2
     },
     {
       "label": "DUEL BATAILLE",
       "detail": "Duel bataille de pouces contre qui tu veux : le perdant boit 4 gorgées !",
-      "color": "#EC4899"
+      "color": "#EC4899",
+      "sips": 4
     },
     {
       "label": "BOIS 4",
       "detail": "Santé ! Tu bois 4 gorgée(s) les yeux fermés.",
-      "color": "#DC2626"
+      "color": "#DC2626",
+      "sips": 4
     },
     {
       "label": "IMMUNITÉ",
       "detail": "Tu es immunisé pour le prochain tour !",
-      "color": "#14B8A6"
+      "color": "#14B8A6",
+      "sips": 3
     },
     {
       "label": "CIBLE : VOISINS",
       "detail": "tes deux voisins boit 1 gorgée(s) !",
-      "color": "#F59E0B"
+      "color": "#F59E0B",
+      "sips": 1
     },
     {
       "label": "BOIS 2",
       "detail": "Santé ! Tu bois 2 gorgée(s) tout seul.",
-      "color": "#2563EB"
+      "color": "#2563EB",
+      "sips": 2
     },
     {
       "label": "DONNE 3 (DROITE)",
       "detail": "Distribue 3 gorgée(s) à ton voisin de droite !",
-      "color": "#E11D48"
+      "color": "#E11D48",
+      "sips": 3
     },
     {
       "label": "BOIS 4",
       "detail": "Santé ! Tu bois 4 gorgée(s) tout seul.",
-      "color": "#14B8A6"
+      "color": "#14B8A6",
+      "sips": 4
     },
     {
       "label": "DUEL PIERRE-FEUILLE-CISEAUX",
       "detail": "Duel Pierre-Feuille-Ciseaux contre qui tu veux : le perdant boit 2 gorgées !",
-      "color": "#F43F5E"
+      "color": "#F43F5E",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Tapez sans voyelles pendant la minute suivante",
       "color": "#DC2626",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Combien de fois es-tu sorti(e) de la maison en douce ?",
+      "detail": "Combien de fois es-tu sorti(e) de la maison en douce ?",
       "color": "#EC4899",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 4
     },
     {
       "label": "DÉFI",
-      "detail": "Envoyez à la cinquième personne de votre historique de messages 20 secondes de spam au clavier.",
+      "detail": "Envoyez à la cinquième personne de votre historique de messages 20 secondes de spam au clavier.",
       "color": "#EC4899",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 2
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Vous souvenez-vous de votre premier crush ?",
+      "detail": "Vous souvenez-vous de votre premier crush ?",
       "color": "#0EA5E9",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 3
     },
     {
       "label": "DÉFI",
       "detail": "Citez autant de types d'aliments que possible",
       "color": "#7C3AED",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 2
     },
     {
       "label": "VÉRITÉ",
       "detail": "Avez-vous une relation amoureuse?",
       "color": "#14B8A6",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 3
     },
     {
       "label": "DÉFI",
       "detail": "Utiliser le thème clair de Discord pendant une heure",
       "color": "#7C3AED",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Quelle personne célèbre détestez-vous ?",
+      "detail": "Quelle personne célèbre détestez-vous ?",
       "color": "#DC2626",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 4
     },
     {
       "label": "DÉFI",
       "detail": "Chantez une chanson pour le groupe.",
       "color": "#DC2626",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 3
     },
     {
       "label": "VÉRITÉ",
-      "detail": "S'il était possible de transplanter votre cerveau pour rester en vie pendant encore 100 ans, le feriez-vous ?",
+      "detail": "S'il était possible de transplanter votre cerveau pour rester en vie pendant encore 100 ans, le feriez-vous ?",
       "color": "#10B981",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Envoyez un SMS à la personne qui vous plaît en lui expliquant l'intrigue de votre film préféré dans les moindres détails.",
       "color": "#EC4899",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 3
     },
     {
       "label": "VÉRITÉ",
       "detail": "quel est ton sport préféré?",
       "color": "#10B981",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Lèchez le dessous de votre chaussure/de votre pied.",
       "color": "#10B981",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Quand vous voulez vous éloigner de tout le monde, où allez-vous ?",
+      "detail": "Quand vous voulez vous éloigner de tout le monde, où allez-vous ?",
       "color": "#DC2626",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 3
     },
     {
       "label": "DÉFI",
       "detail": "Montrez à tout le monde une photo embarrassante de vous quand vous étiez enfant.",
       "color": "#EC4899",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Citez une chose que vous changeriez chez chaque personne présente.",
       "color": "#14B8A6",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 2
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Quelle est la meilleure chose qui puisse arriver dans les 5 premières minutes après le réveil ?",
+      "detail": "Quelle est la meilleure chose qui puisse arriver dans les 5 premières minutes après le réveil ?",
       "color": "#0EA5E9",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 4
     },
     {
       "label": "DÉFI",
       "detail": "Tout le monde ici fait une pause goûter - Équipe ToD Bot.",
       "color": "#F97316",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 3
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Avez-vous déjà vomi dans des montagnes russes ?",
+      "detail": "Avez-vous déjà vomi dans des montagnes russes ?",
       "color": "#F97316",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 4
     },
     {
       "label": "DÉFI",
       "detail": "Lèchez le cou de la personne à côté de vous.",
       "color": "#EC4899",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 2
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Quelle est votre pire habitude ?",
+      "detail": "Quelle est votre pire habitude ?",
       "color": "#6366F1",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
-      "detail": "Faites tourner un hula hoop imaginaire autour de votre taille pendant 1 minute.",
+      "detail": "Faites tourner un hula hoop imaginaire autour de votre taille pendant 1 minute.",
       "color": "#0EA5E9",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 3
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Quel est votre plus grand regret du mois dernier ?",
+      "detail": "Quel est votre plus grand regret du mois dernier ?",
       "color": "#10B981",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Envoyez votre pire playlist",
       "color": "#0EA5E9",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 3
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Quelle est votre malbouffe préférée ?",
+      "detail": "Quelle est votre malbouffe préférée ?",
       "color": "#F59E0B",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Quelle est la forme de divertissement la plus insolite que vous appréciez ?",
+      "detail": "Quelle est la forme de divertissement la plus insolite que vous appréciez ?",
       "color": "#7C3AED",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Mettez tout le monde en relation avec la dernière chanson que vous avez écoutée.",
       "color": "#EC4899",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Quelle est votre histoire de situation périlleuse ?",
+      "detail": "Quelle est votre histoire de situation périlleuse ?",
       "color": "#6366F1",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 4
     },
     {
       "label": "DÉFI",
-      "detail": "Montrez à tout le monde ici les 5 derniers messages échangés avec la dernière personne à qui vous avez envoyé un message/qui vous a envoyé un message.",
+      "detail": "Montrez à tout le monde ici les 5 derniers messages échangés avec la dernière personne à qui vous avez envoyé un message/qui vous a envoyé un message.",
       "color": "#DC2626",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 3
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Quels jeux avez-vous sur votre téléphone ?",
+      "detail": "Quels jeux avez-vous sur votre téléphone ?",
       "color": "#6366F1",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 3
     },
     {
       "label": "DÉFI",
       "detail": "Échangez un vêtement avec le joueur à votre droite.",
       "color": "#EC4899",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Quand êtes-vous le plus productif ?",
+      "detail": "Quand êtes-vous le plus productif ?",
       "color": "#0EA5E9",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 4
     },
     {
       "label": "DÉFI",
       "detail": "Invitez toute personne choisie par le groupe à se joindre à l'appel.",
       "color": "#F59E0B",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "DÉFI",
       "detail": "Faites autant de pompes ou d'abdos que possible en une minute.",
       "color": "#0EA5E9",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 2
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Quelle est votre meilleure idée sous la douche ?",
+      "detail": "Quelle est votre meilleure idée sous la douche ?",
       "color": "#14B8A6",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 4
     },
     {
       "label": "DÉFI",
-      "detail": "Composez un rap et chantez-le pendant 30 secondes",
+      "detail": "Composez un rap et chantez-le pendant 30 secondes",
       "color": "#DC2626",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Envoyez une chanson que vous avez honte d'écouter",
       "color": "#7C3AED",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Partagez la photo la plus récente de votre téléphone avec le groupe.",
       "color": "#6366F1",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 2
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Avez-vous déjà envisagé de tricher ?",
+      "detail": "Avez-vous déjà envisagé de tricher ?",
       "color": "#EC4899",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Envoyez le dernier mème que vous avez enregistré sur votre téléphone",
       "color": "#E11D48",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 2
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Qu’est-ce que vous voulez absolument entendre ?",
+      "detail": "Qu’est-ce que vous voulez absolument entendre ?",
       "color": "#EC4899",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Racontez votre blague la plus drôle au groupe.",
       "color": "#E11D48",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 3
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Qu'est-ce qui vous rend jaloux ?",
+      "detail": "Qu'est-ce qui vous rend jaloux ?",
       "color": "#7C3AED",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 3
     },
     {
       "label": "DÉFI",
       "detail": "Envoyez un message uniquement avec vos orteils",
       "color": "#F97316",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Y a-t-il quelque chose de caché sous votre lit ?",
+      "detail": "Y a-t-il quelque chose de caché sous votre lit ?",
       "color": "#14B8A6",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 3
     },
     {
       "label": "DÉFI",
       "detail": "Lécher la main de quelqu'un.",
       "color": "#F59E0B",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Avez-vous peur des monstres ?",
+      "detail": "Avez-vous peur des monstres ?",
       "color": "#EC4899",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 3
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Avez-vous déjà reproché à une autre personne quelque chose que vous aviez fait ?",
+      "detail": "Avez-vous déjà reproché à une autre personne quelque chose que vous aviez fait ?",
       "color": "#F59E0B",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 3
     },
     {
       "label": "DÉFI",
       "detail": "Dessinez un visage autour de votre nombril.",
       "color": "#E11D48",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "T’arrive-t-il de chanter sous la douche ?",
+      "detail": "T’arrive-t-il de chanter sous la douche ?",
       "color": "#10B981",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 3
     },
     {
       "label": "DÉFI",
       "detail": "Tapez avec vos poings pendant la minute qui suit",
       "color": "#F97316",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 2
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Avez-vous déjà été dans une voiture de police, et si oui, pourquoi ?",
+      "detail": "Avez-vous déjà été dans une voiture de police, et si oui, pourquoi ?",
       "color": "#EC4899",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Modifiez votre photo de profil Discord en fonction de ce que le groupe décide.",
       "color": "#14B8A6",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Y a-t-il quelque chose que vous êtes content(e) que votre famille ignore à votre sujet ?",
+      "detail": "Y a-t-il quelque chose que vous êtes content(e) que votre famille ignore à votre sujet ?",
       "color": "#E11D48",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Partagez l'une de vos playlists",
       "color": "#EC4899",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 3
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Si vous pouviez avoir une chose au monde, quelle serait-elle ?",
+      "detail": "Si vous pouviez avoir une chose au monde, quelle serait-elle ?",
       "color": "#EC4899",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Selon vous, quelle est la partie la plus ennuyeuse de votre vie en ce moment ?",
+      "detail": "Selon vous, quelle est la partie la plus ennuyeuse de votre vie en ce moment ?",
       "color": "#F59E0B",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 4
     },
     {
       "label": "DÉFI",
       "detail": "Partagez votre historique de recherche d'aujourd'hui sur votre écran.",
       "color": "#F59E0B",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Si vous ne pouviez parler couramment qu'une seule langue (à l'exclusion de votre langue maternelle), laquelle choisiriez-vous ?",
+      "detail": "Si vous ne pouviez parler couramment qu'une seule langue (à l'exclusion de votre langue maternelle), laquelle choisiriez-vous ?",
       "color": "#F97316",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 3
     },
     {
       "label": "DÉFI",
       "detail": "Envoyez un Snapchat à votre ex.",
       "color": "#F97316",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 3
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Combien de selfies prenez-vous par jour ?",
+      "detail": "Combien de selfies prenez-vous par jour ?",
       "color": "#7C3AED",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 4
     },
     {
       "label": "DÉFI",
       "detail": "Envoyez un SMS à la personne qui vous plaît pour lui dire à quel point vous l'aimez, mais ne lui répondez pas après.",
       "color": "#10B981",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 3
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Avez-vous déjà triché à l'école ?",
+      "detail": "Avez-vous déjà triché à l'école ?",
       "color": "#7C3AED",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Publiez un selfie.",
       "color": "#10B981",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Si vous pouviez essayer n'importe quel métier pendant une journée, lequel choisiriez-vous ?",
+      "detail": "Si vous pouviez essayer n'importe quel métier pendant une journée, lequel choisiriez-vous ?",
       "color": "#10B981",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 4
     },
     {
       "label": "DÉFI",
-      "detail": "Dites à votre meilleur(e) ami(e) que vous serez toujours à ses côtés, quoi qu'il arrive :)",
+      "detail": "Dites à votre meilleur(e) ami(e) que vous serez toujours à ses côtés, quoi qu'il arrive :)",
       "color": "#F97316",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Quel est votre plan pour survivre à une invasion de zombies ?",
+      "detail": "Quel est votre plan pour survivre à une invasion de zombies ?",
       "color": "#6366F1",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Décrivez votre crush, mais ne le dévoilez pas.",
       "color": "#10B981",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 3
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Si vous pouviez un jour posséder votre propre entreprise, quelle serait-elle ?",
+      "detail": "Si vous pouviez un jour posséder votre propre entreprise, quelle serait-elle ?",
       "color": "#6366F1",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
-      "detail": "Tweeter « Les fans de *insérer ici le nom d'un groupe populaire* sont les pires » et ne répondre à aucun des commentaires furieux.",
+      "detail": "Tweeter « Les fans de *insérer ici le nom d'un groupe populaire* sont les pires » et ne répondre à aucun des commentaires furieux.",
       "color": "#14B8A6",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Quelle est la phrase de drague la plus folle que vous ayez jamais entendue ?",
+      "detail": "Quelle est la phrase de drague la plus folle que vous ayez jamais entendue ?",
       "color": "#7C3AED",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Hurler comme un loup",
       "color": "#F97316",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Votre meilleur(e) ami(e) vous considère-t-il/elle comme son/sa meilleur(e) ami(e) ?",
+      "detail": "Votre meilleur(e) ami(e) vous considère-t-il/elle comme son/sa meilleur(e) ami(e) ?",
       "color": "#7C3AED",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
-      "detail": "Ne parlez qu'en emojis pendant les 5 prochaines minutes",
+      "detail": "Ne parlez qu'en emojis pendant les 5 prochaines minutes",
       "color": "#F59E0B",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
       "detail": "Ne vous êtes-vous jamais cassé un os ?",
       "color": "#DC2626",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Y a-t-il une chose que vous n'aimez pas chez le genre opposé/différent ?",
+      "detail": "Y a-t-il une chose que vous n'aimez pas chez le genre opposé/différent ?",
       "color": "#EC4899",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Allez tous boire un verre d’eau - L’équipe du bot ToD",
       "color": "#10B981",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Vous vous mordez les ongles ?",
+      "detail": "Vous vous mordez les ongles ?",
       "color": "#6366F1",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 3
     },
     {
       "label": "DÉFI",
       "detail": "Envoyez un mème que vous avez créé",
       "color": "#EC4899",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Avez-vous déjà embrassé quelqu'un dans un ascenseur ?",
+      "detail": "Avez-vous déjà embrassé quelqu'un dans un ascenseur ?",
       "color": "#DC2626",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 3
     },
     {
       "label": "DÉFI",
-      "detail": "Envoyez 5 emojis suppliants à la dernière personne à qui vous avez envoyé un message privé",
+      "detail": "Envoyez 5 emojis suppliants à la dernière personne à qui vous avez envoyé un message privé",
       "color": "#F59E0B",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "À quand remonte la dernière fois que vous avez fait pleurer quelqu'un ?",
+      "detail": "À quand remonte la dernière fois que vous avez fait pleurer quelqu'un ?",
       "color": "#10B981",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 3
     },
     {
       "label": "DÉFI",
       "detail": "Appelez votre premier décideur sans raison particulière",
       "color": "#10B981",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 2
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Avez-vous déjà cassé quelque chose et rejeté la faute sur quelqu'un d'autre ?",
+      "detail": "Avez-vous déjà cassé quelque chose et rejeté la faute sur quelqu'un d'autre ?",
       "color": "#0EA5E9",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Asseyez-vous sur les genoux d'une personne pendant deux minutes.",
       "color": "#10B981",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 3
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Tenez-vous un carnet ou un journal ?",
+      "detail": "Tenez-vous un carnet ou un journal ?",
       "color": "#EC4899",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
-      "detail": "Ayez une photo de profil assortie avec la personne que vous aimez pendant 3 jours.",
+      "detail": "Ayez une photo de profil assortie avec la personne que vous aimez pendant 3 jours.",
       "color": "#7C3AED",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Quelle serait la première chose que vous feriez si vous appreniez que vous pouviez devenir invisible ?",
+      "detail": "Quelle serait la première chose que vous feriez si vous appreniez que vous pouviez devenir invisible ?",
       "color": "#F59E0B",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 3
     },
     {
       "label": "DÉFI",
       "detail": "Demandez à votre père de vous raconter une blague de papa et envoyez-la",
       "color": "#7C3AED",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "DÉFI",
       "detail": "Montrez au groupe une photo d'une personne que vous trouvez très attirante.",
       "color": "#F59E0B",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 3
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Comment était ton premier baiser ?",
+      "detail": "Comment était ton premier baiser ?",
       "color": "#EC4899",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Qui mourrait en premier dans un film d'horreur sur ce serveur ?",
+      "detail": "Qui mourrait en premier dans un film d'horreur sur ce serveur ?",
       "color": "#0EA5E9",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 3
     },
     {
       "label": "DÉFI",
       "detail": "Envoyez un ping fantôme à la personne que vous aimez.",
       "color": "#F97316",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "DÉFI",
       "detail": "Laissez le groupe choisir votre photo de profil pour le lendemain",
       "color": "#E11D48",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Qui est/était la personne pour qui vous avez eu le plus long crush ?",
+      "detail": "Qui est/était la personne pour qui vous avez eu le plus long crush ?",
       "color": "#E11D48",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 3
     },
     {
       "label": "DONNE 5",
       "detail": "Distribue 5 gorgée(s) à tout le monde sauf toi.",
       "color": "#0EA5E9",
-      "emoji": "👉"
+      "emoji": "👉",
+      "sips": 5
     },
     {
       "label": "CIBLE",
       "detail": "le dernier à lever la main boit 1 gorgée(s) tout de suite.",
       "color": "#F59E0B",
-      "emoji": "🎯"
+      "emoji": "🎯",
+      "sips": 1
     },
     {
       "label": "BOIS 1",
       "detail": "Bois 1 gorgée(s) sans poser le verre.",
       "color": "#6366F1",
-      "emoji": "🍺"
+      "emoji": "🍺",
+      "sips": 1
     },
     {
       "label": "TOUS",
       "detail": "Santé générale : la personne habillée le plus sombre boit 4 gorgée(s) !",
       "color": "#10B981",
-      "emoji": "🍻"
+      "emoji": "🍻",
+      "sips": 4
     },
     {
       "label": "VOISINS",
       "detail": "Tes voisins et la personne habillée le plus sombre trinquent et boivent 1 gorgée(s).",
       "color": "#6366F1",
-      "emoji": "↔️"
+      "emoji": "↔️",
+      "sips": 1
     },
     {
       "label": "DÉFI",
-      "detail": "Invitez un ami à se joindre !",
+      "detail": "Invitez un ami à se joindre !",
       "color": "#10B981",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 3
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Quel est votre sport préféré aux Jeux olympiques ?",
+      "detail": "Quel est votre sport préféré aux Jeux olympiques ?",
       "color": "#DC2626",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Invitez à sortir une personne d'un genre qui ne vous attire pas.",
       "color": "#14B8A6",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "En quoi aimeriez-vous vous réincarner ?",
+      "detail": "En quoi aimeriez-vous vous réincarner ?",
       "color": "#F97316",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 3
     },
     {
       "label": "DÉFI",
       "detail": "Maquillez-vous si vous ne portez pas de maquillage et qu'il y en a à disposition, ou démaquillez-vous complètement si vous êtes maquillée.",
       "color": "#E11D48",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Combien de tort votre meilleur(e) ami(e) pourrait-il/elle vous faire si vous vous disputiez ?",
+      "detail": "Combien de tort votre meilleur(e) ami(e) pourrait-il/elle vous faire si vous vous disputiez ?",
       "color": "#EC4899",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 3
     },
     {
       "label": "VÉRITÉ",
-      "detail": "À propos de quoi pouvez-vous parfois avoir des préjugés ?",
+      "detail": "À propos de quoi pouvez-vous parfois avoir des préjugés ?",
       "color": "#10B981",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Allez voir la première personne que vous connaissez sur votre fil d'actualité Instagram et aimez toutes les photos de son profil.",
       "color": "#F97316",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Quelle est la chose inconfortable que, selon vous, tout le monde devrait vivre au moins une fois dans sa vie ?",
+      "detail": "Quelle est la chose inconfortable que, selon vous, tout le monde devrait vivre au moins une fois dans sa vie ?",
       "color": "#DC2626",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Faites ce que quelqu'un d'autre veut pour le reste de la journée.",
       "color": "#E11D48",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Sur quel site Web perdez-vous le plus de temps ?",
+      "detail": "Sur quel site Web perdez-vous le plus de temps ?",
       "color": "#0EA5E9",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
-      "detail": "Asseyez-vous sur les genoux de la personne que vous aimez pendant 5 minutes.",
+      "detail": "Asseyez-vous sur les genoux de la personne que vous aimez pendant 5 minutes.",
       "color": "#DC2626",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 2
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Quelle a été votre pire expérience sur le lieu de travail ?",
+      "detail": "Quelle a été votre pire expérience sur le lieu de travail ?",
       "color": "#DC2626",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 3
     },
     {
       "label": "DÉFI",
       "detail": "Attachez vos lacets ensemble et essayez de marcher jusqu'à la porte et de revenir",
       "color": "#F59E0B",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Avez-vous déjà volé à l'école ou au travail ?",
+      "detail": "Avez-vous déjà volé à l'école ou au travail ?",
       "color": "#14B8A6",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 4
     },
     {
       "label": "DÉFI",
       "detail": "Envoyez une photo de l'article le plus proche de votre téléphone.",
       "color": "#DC2626",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 3
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Pour quoi avez-vous récemment ressenti de la gratitude ?",
+      "detail": "Pour quoi avez-vous récemment ressenti de la gratitude ?",
       "color": "#10B981",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 4
     },
     {
       "label": "DÉFI",
       "detail": "Citez autant de pays que possible",
       "color": "#14B8A6",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Qui était votre premier crush ?",
+      "detail": "Qui était votre premier crush ?",
       "color": "#6366F1",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Criez à pleins poumons ce que le chat veut.",
       "color": "#6366F1",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Est-il vrai que vous avez plus de 4 ex ?",
+      "detail": "Est-il vrai que vous avez plus de 4 ex ?",
       "color": "#DC2626",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Canular téléphonique à McDonald's",
       "color": "#DC2626",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 2
     },
     {
       "label": "VÉRITÉ",
       "detail": "Qu'est-ce qui te rend heureuse ?",
       "color": "#14B8A6",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 3
     },
     {
       "label": "DÉFI",
       "detail": "Faites une roulade.",
       "color": "#0EA5E9",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 3
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Si vous deviez embrasser une personne ici, laquelle choisiriez-vous ?",
+      "detail": "Si vous deviez embrasser une personne ici, laquelle choisiriez-vous ?",
       "color": "#7C3AED",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 3
     },
     {
       "label": "DÉFI",
       "detail": "Affichez le dernier SMS que vous avez reçu sans contexte.",
       "color": "#E11D48",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Que feriez-vous avec 1 500&#160;$&#160;?",
+      "detail": "Que feriez-vous avec 1 500 $ ?",
       "color": "#10B981",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Quelle serait une journée parfaite pour vous ?",
+      "detail": "Quelle serait une journée parfaite pour vous ?",
       "color": "#7C3AED",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
-      "detail": "Appelez une personne au hasard et chantez-lui « Joyeux anniversaire »",
+      "detail": "Appelez une personne au hasard et chantez-lui « Joyeux anniversaire »",
       "color": "#0EA5E9",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 2
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Quelle est la seule chose que vous n'avez jamais eu l'occasion de faire ?",
+      "detail": "Quelle est la seule chose que vous n'avez jamais eu l'occasion de faire ?",
       "color": "#F97316",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 4
     },
     {
       "label": "DÉFI",
-      "detail": "Envoyez un message privé à quelqu'un en lui disant « Bonjour » et répondez « Banane » à tout ce qu'il dit",
+      "detail": "Envoyez un message privé à quelqu'un en lui disant « Bonjour » et répondez « Banane » à tout ce qu'il dit",
       "color": "#F97316",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Quel est votre meilleur souvenir avec un ami ?",
+      "detail": "Quel est votre meilleur souvenir avec un ami ?",
       "color": "#E11D48",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Envoyez une photo de votre peluche préférée.",
       "color": "#E11D48",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 2
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Quel a été votre plus beau déguisement d'Halloween ?",
+      "detail": "Quel a été votre plus beau déguisement d'Halloween ?",
       "color": "#14B8A6",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 3
     },
     {
       "label": "DÉFI",
       "detail": "Imitez votre célébrité la moins appréciée",
       "color": "#F59E0B",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Avez-vous des membres de votre famille qui sont agriculteurs ?",
+      "detail": "Avez-vous des membres de votre famille qui sont agriculteurs ?",
       "color": "#6366F1",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Mathématiques ou sciences ?",
+      "detail": "Mathématiques ou sciences ?",
       "color": "#F59E0B",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Écrivez un poème d'amour à la première personne de la liste hors ligne",
       "color": "#0EA5E9",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 3
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Quelle est la chose la plus spontanée que vous ayez jamais faite ?",
+      "detail": "Quelle est la chose la plus spontanée que vous ayez jamais faite ?",
       "color": "#14B8A6",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 3
     },
     {
       "label": "DÉFI",
       "detail": "Publiez la photo la plus originale que vous ayez jamais prise",
       "color": "#6366F1",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
       "detail": "Quel est votre Heros de litterature de jeunesse preferé?",
       "color": "#14B8A6",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 3
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Qui, dans votre famille, raconte les blagues les plus nulles ?",
+      "detail": "Qui, dans votre famille, raconte les blagues les plus nulles ?",
       "color": "#F97316",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 4
     },
     {
       "label": "DÉFI",
-      "detail": "Laissez le groupe regarder votre téléphone pendant 30 secondes.",
+      "detail": "Laissez le groupe regarder votre téléphone pendant 30 secondes.",
       "color": "#F59E0B",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 2
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Quel mode de transport n'avez-vous jamais essayé ?",
+      "detail": "Quel mode de transport n'avez-vous jamais essayé ?",
       "color": "#E11D48",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Envoyez un SMS à la personne qui vous plaît et dites-lui à quel point elle est géniale",
       "color": "#F97316",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 3
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Copieriez-vous jamais la copie d'un ami ?",
+      "detail": "Copieriez-vous jamais la copie d'un ami ?",
       "color": "#10B981",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 3
     },
     {
       "label": "DÉFI",
       "detail": "Publiez la photo de votre animal de compagnie préféré",
       "color": "#10B981",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Quelles sont les pires fautes de frappe que vous faites ?",
+      "detail": "Quelles sont les pires fautes de frappe que vous faites ?",
       "color": "#0EA5E9",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Montrez votre liste de messages privés à tout le monde",
       "color": "#0EA5E9",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Quelle est votre vitesse de frappe ?",
+      "detail": "Quelle est votre vitesse de frappe ?",
       "color": "#0EA5E9",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 3
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Vous êtes-vous inscrit(e) sur les listes électorales ?",
+      "detail": "Vous êtes-vous inscrit(e) sur les listes électorales ?",
       "color": "#E11D48",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 3
     },
     {
       "label": "DÉFI",
-      "detail": "Envoyez un SMS à votre meilleur(e) ami(e) en lui disant « Il vient de se passer quelque chose de dingue » et ne répondez pas",
+      "detail": "Envoyez un SMS à votre meilleur(e) ami(e) en lui disant « Il vient de se passer quelque chose de dingue » et ne répondez pas",
       "color": "#10B981",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Avez-vous peur du noir ?",
+      "detail": "Avez-vous peur du noir ?",
       "color": "#E11D48",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Quelle est la chose la plus gênante que vous ayez envoyée par SMS à la mauvaise personne par accident ?",
+      "detail": "Quelle est la chose la plus gênante que vous ayez envoyée par SMS à la mauvaise personne par accident ?",
       "color": "#E11D48",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Maquillez-vous si vous ne vous maquillez pas et que vous en avez à disposition, ou démaquillez-vous complètement si vous êtes maquillée.",
       "color": "#F59E0B",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 2
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Quelle était la situation où vous avez le plus ri de votre vie ?",
+      "detail": "Quelle était la situation où vous avez le plus ri de votre vie ?",
       "color": "#10B981",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Y a-t-il quelque chose que la plupart des gens trouvent mignon qui vous fait peur ?",
+      "detail": "Y a-t-il quelque chose que la plupart des gens trouvent mignon qui vous fait peur ?",
       "color": "#F97316",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 3
     },
     {
       "label": "DÉFI",
       "detail": "Publiez votre photo préférée sur votre téléphone",
       "color": "#EC4899",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Avez-vous encore des sentiments pour un(e) ex ?",
+      "detail": "Avez-vous encore des sentiments pour un(e) ex ?",
       "color": "#EC4899",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Ne rechargez pas votre téléphone avant qu'il ne s'éteigne.",
       "color": "#E11D48",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 2
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Quel est l’endroit le plus insolite où vous vous êtes déjà rasé(e) ?",
+      "detail": "Quel est l’endroit le plus insolite où vous vous êtes déjà rasé(e) ?",
       "color": "#7C3AED",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Demander à un ami le numéro de téléphone de sa mère",
       "color": "#14B8A6",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Envoyez une photo de votre animal de compagnie en train de faire quelque chose de ridicule/mignon",
       "color": "#DC2626",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 3
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Avez-vous déjà fait pipi dans une piscine ?",
+      "detail": "Avez-vous déjà fait pipi dans une piscine ?",
       "color": "#E11D48",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Dites aux autres joueurs quelque chose qu'ils ne savent pas sur vous",
       "color": "#10B981",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Avez-vous déjà jeté un coup d'œil aux cadeaux de Noël avant l'heure ?",
+      "detail": "Avez-vous déjà jeté un coup d'œil aux cadeaux de Noël avant l'heure ?",
       "color": "#E11D48",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Tapez d'une seule main pendant la minute qui suit",
       "color": "#10B981",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 2
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Qui ici aimeriez-vous embrasser le plus ?",
+      "detail": "Qui ici aimeriez-vous embrasser le plus ?",
       "color": "#10B981",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 3
     },
     {
       "label": "VÉRITÉ",
       "detail": "Quelle est votre saveur préférée de crème glacée?",
       "color": "#F97316",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 3
     },
     {
       "label": "DÉFI",
-      "detail": "Embrassez quelqu'un pendant 1 minute.",
+      "detail": "Embrassez quelqu'un pendant 1 minute.",
       "color": "#6366F1",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Si vous saviez que vous pouviez vivre éternellement, comment passeriez-vous vos journées différemment ?",
+      "detail": "Si vous saviez que vous pouviez vivre éternellement, comment passeriez-vous vos journées différemment ?",
       "color": "#7C3AED",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Citez tous les océans",
       "color": "#E11D48",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 2
     },
     {
       "label": "VÉRITÉ",
       "detail": "Qui est venu en premier, la poule ou l’œuf?",
       "color": "#DC2626",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 4
     },
     {
       "label": "DÉFI",
       "detail": "Imitez le comportement de la personne que vous aimez.",
       "color": "#EC4899",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 2
     },
     {
       "label": "VÉRITÉ",
       "detail": "Quel est le meilleur compliment que vous ayez jamais reçu ?",
       "color": "#F59E0B",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Si vous pouviez supprimer une personne de ce serveur, qui serait-ce ?",
+      "detail": "Si vous pouviez supprimer une personne de ce serveur, qui serait-ce ?",
       "color": "#EC4899",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 3
     },
     {
       "label": "DÉFI",
       "detail": "Crier un gros mot très fort",
       "color": "#6366F1",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 3
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Avez-vous déjà eu besoin d'aller aux toilettes et n'y êtes-vous pas arrivé(e) à temps ?",
+      "detail": "Avez-vous déjà eu besoin d'aller aux toilettes et n'y êtes-vous pas arrivé(e) à temps ?",
       "color": "#0EA5E9",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Qui est votre ex ?",
+      "detail": "Qui est votre ex ?",
       "color": "#F97316",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Montrez au groupe vos dernières recherches sur YouTube",
       "color": "#7C3AED",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 2
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Sur une échelle de 1 à 10, à quel point êtes-vous maladroit(e) ?",
+      "detail": "Sur une échelle de 1 à 10, à quel point êtes-vous maladroit(e) ?",
       "color": "#6366F1",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 4
     },
     {
       "label": "DÉFI",
-      "detail": "Envoyez un message disant « Je t'aime » aux 6 dernières personnes avec qui vous avez échangé des messages privés.",
+      "detail": "Envoyez un message disant « Je t'aime » aux 6 dernières personnes avec qui vous avez échangé des messages privés.",
       "color": "#10B981",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Quel est votre langage de l'amour ?",
+      "detail": "Quel est votre langage de l'amour ?",
       "color": "#0EA5E9",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 4
     },
     {
       "label": "DÉFI",
       "detail": "Envoyez votre historique de visionnage YouTube",
       "color": "#14B8A6",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 2
     },
     {
       "label": "VÉRITÉ",
-      "detail": "À quoi ressemble votre école idéale ?",
+      "detail": "À quoi ressemble votre école idéale ?",
       "color": "#F97316",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Prenez un shot de moutarde ou de ketchup.",
       "color": "#10B981",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Qu'auriez-vous aimé faire davantage lorsque vous étiez plus jeune ?",
+      "detail": "Qu'auriez-vous aimé faire davantage lorsque vous étiez plus jeune ?",
       "color": "#F97316",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 4
     },
     {
       "label": "DÉFI",
       "detail": "Envoyez un message à la personne située en bas de votre liste de messages directs",
       "color": "#10B981",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 4
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Si vous pouviez être un super-héros, quel serait votre super-pouvoir ?",
+      "detail": "Si vous pouviez être un super-héros, quel serait votre super-pouvoir ?",
       "color": "#10B981",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 3
     },
     {
       "label": "DÉFI",
       "detail": "Dites à la dernière personne à qui vous avez envoyé un SMS que vous êtes enceinte/avez mis quelqu'un enceinte.",
       "color": "#0EA5E9",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 2
     },
     {
       "label": "VÉRITÉ",
-      "detail": "Avez-vous déjà eu une relation sérieuse ?",
+      "detail": "Avez-vous déjà eu une relation sérieuse ?",
       "color": "#0EA5E9",
-      "emoji": "🔥"
+      "emoji": "🔥",
+      "sips": 2
     },
     {
       "label": "DÉFI",
       "detail": "Envoyer votre historique de visionnage YouTube",
       "color": "#DC2626",
-      "emoji": "🎲"
+      "emoji": "🎲",
+      "sips": 3
     },
     {
       "label": "EXPRESS",
       "detail": "Termine cette gorgée en 3 secondes ou prends 3 gorgées avec la personne qui a le plus grand téléphone.",
       "color": "#6366F1",
-      "emoji": "⚡"
+      "emoji": "⚡",
+      "sips": 3
     },
     {
       "label": "DUEL",
       "detail": "Duel Pierre-Feuille-Ciseaux contre la personne qui a le plus grand téléphone : le perdant boit 2 gorgées.",
       "color": "#14B8A6",
-      "emoji": "⚔️"
+      "emoji": "⚔️",
+      "sips": 2
     },
     {
       "label": "DUEL",
       "detail": "Duel Pierre-Feuille-Ciseaux contre la personne habillée le plus sombre : le perdant boit 3 gorgées.",
       "color": "#F97316",
-      "emoji": "⚔️"
+      "emoji": "⚔️",
+      "sips": 3
     },
     {
       "label": "CIBLE",
       "detail": "le dernier à lever la main boit 2 gorgée(s) tout de suite.",
       "color": "#6366F1",
-      "emoji": "🎯"
+      "emoji": "🎯",
+      "sips": 2
     },
     {
       "label": "DONNE 4",
       "detail": "Distribue 4 gorgée(s) à le joueur à ta gauche.",
       "color": "#EC4899",
-      "emoji": "👉"
+      "emoji": "👉",
+      "sips": 4
     },
     {
       "label": "EXPRESS",
       "detail": "Termine cette gorgée en 3 secondes ou prends 1 gorgées avec la personne qui a le plus grand téléphone.",
       "color": "#10B981",
-      "emoji": "⚡"
+      "emoji": "⚡",
+      "sips": 1
     },
     {
       "label": "RÈGLE",
       "detail": "Invente une règle avec la personne la plus jeune : celui qui la brise boit 1 gorgées.",
       "color": "#DC2626",
-      "emoji": "📜"
+      "emoji": "📜",
+      "sips": 1
     },
     {
       "label": "DUEL",
       "detail": "Duel Pierre-Feuille-Ciseaux contre celui ou celle qui a bu en dernier : le perdant boit 5 gorgées.",
       "color": "#6366F1",
-      "emoji": "⚔️"
+      "emoji": "⚔️",
+      "sips": 5
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Demandez à quelqu'un du groupe de poser une question à laquelle vous devez répondre",
+      "color": "#0EA5E9",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous déjà fait du somnambulisme ?",
+      "color": "#10B981",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Tout le monde ici fait une pause collation - L'équipe ToD Bot.",
+      "color": "#7C3AED",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Si vous saviez que vous pouvez vivre éternellement, comment passeriez-vous vos journées différemment ?",
+      "color": "#14B8A6",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez une capture d'écran du bas de votre liste de DM",
+      "color": "#7C3AED",
+      "emoji": "🎲",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Etes-vous en couple ?",
+      "color": "#EC4899",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Faites une impression de votre professeur le plus ennuyeux",
+      "color": "#DC2626",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Qui sur ce serveur auriez-vous peur de rencontrer, irl ?",
+      "color": "#7C3AED",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Énumérez tout le monde selon le type d’animal sous lequel vous les voyez.",
+      "color": "#F59E0B",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous été dans un train ?",
+      "color": "#EC4899",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Changez votre pseudo/nom d’utilisateur comme le souhaite le groupe.",
+      "color": "#DC2626",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelles qualités appréciez-vous le plus chez un ami ?",
+      "color": "#10B981",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez l'une de vos playlists préférées !",
+      "color": "#0EA5E9",
+      "emoji": "🎲",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle a été la farce la plus méchante que vous ayez jamais faite à quelqu'un ?",
+      "color": "#0EA5E9",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Listez les choses sur votre bureau",
+      "color": "#0EA5E9",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Êtes-vous là où vous pensiez être il y a 10 ans ?",
+      "color": "#0EA5E9",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Soyez vraiment ennuyeux pour la minute suivante",
+      "color": "#F59E0B",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Qu’auriez-vous aimé apprendre cinq ans avant ?",
+      "color": "#10B981",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Demandez à une personne aléatoire sur ce serveur si vous l'avez déjà rencontrée",
+      "color": "#DC2626",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quel est votre talent particulier ?",
+      "color": "#DC2626",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Prenez une photo de vous en train de faire des ducklips trop cuits.",
+      "color": "#6366F1",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle est quelque chose que vous n’avez jamais dit à personne ?",
+      "color": "#DC2626",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Dites à la dernière personne à qui vous avez envoyé un texto que vous êtes enceinte/que vous avez mis quelqu'un enceinte.",
+      "color": "#EC4899",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Si vous pouviez être une seule personne sur ce serveur pendant une heure, qui seriez-vous ?",
+      "color": "#EC4899",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avec qui choisiriez-vous pour échanger votre partenaire si vous deviez choisir ?",
+      "color": "#6366F1",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Si vous pouviez essayer n’importe quel métier pendant une journée, lequel serait-il ?",
+      "color": "#F59E0B",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Qu’avez-vous récemment trouvé ironique ?",
+      "color": "#EC4899",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Affichez votre écran de verrouillage et votre fond d'écran.",
+      "color": "#EC4899",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle est votre vitesse de frappe ?",
+      "color": "#0EA5E9",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Montrez au groupe vos dernières recherches YouTube",
+      "color": "#DC2626",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous déjà eu des relations intimes dans un lieu public ?",
+      "color": "#DC2626",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez une photo de l'endroit où vous vous trouvez",
+      "color": "#F97316",
+      "emoji": "🎲",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous déjà déclenché un incendie involontaire ?",
+      "color": "#EC4899",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Écoutez une chanson country",
+      "color": "#10B981",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Lequel de vos parents préférez-vous ?",
+      "color": "#F59E0B",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Décrivez l'objet le plus proche de vous jusqu'à ce que le groupe devine l'objet.",
+      "color": "#7C3AED",
+      "emoji": "🎲",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Pensez-vous que vous êtes drôle ?",
+      "color": "#E11D48",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez un SMS à la troisième personne de votre historique des messages « La nuit dernière, c'était super » avec un cœur.",
+      "color": "#14B8A6",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle rumeur avez-vous lancée et dont vous êtes désolé ?",
+      "color": "#7C3AED",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Tapez avec vos poings pendant la minute suivante",
+      "color": "#DC2626",
+      "emoji": "🎲",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quel est l’endroit le plus étrange où vous êtes allé aux toilettes ?",
+      "color": "#10B981",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Laissez vos amis publier quelque chose sur vos réseaux sociaux",
+      "color": "#0EA5E9",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous déjà été surpris en train de copier le travail de quelqu'un d'autre ?",
+      "color": "#E11D48",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Faites un poème en utilisant les mots orange et élan",
+      "color": "#6366F1",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous déjà regardé un film ou une émission de télévision dont vous savez que vous n'êtes pas autorisé ?",
+      "color": "#F59E0B",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez une chanson que vous êtes gêné d'écouter",
+      "color": "#F59E0B",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous un métier de rêve en tête ? Qu'est-ce que ce serait ?",
+      "color": "#7C3AED",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Asseyez-vous sur les genoux de la personne que vous aimez pendant 5 minutes.",
+      "color": "#10B981",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Décrivez-vous à 30 ans.",
+      "color": "#7C3AED",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Laissez quelqu'un ici vous maquiller.",
+      "color": "#F97316",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Si vous pouviez faire vos achats gratuitement dans un seul magasin, lequel choisiriez-vous ?",
+      "color": "#F97316",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Nommez autant de types de voitures que possible",
+      "color": "#DC2626",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle serait la pizza parfaite pour vous ?",
+      "color": "#F59E0B",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Laissez quelqu'un parcourir votre historique YouTube et lisez-le au groupe.",
+      "color": "#EC4899",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quel a été le plus beau jour de votre vie ?",
+      "color": "#14B8A6",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Jouez la dernière chanson que vous avez écoutée. Pas de mensonge !",
+      "color": "#E11D48",
+      "emoji": "🎲",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Que feriez-vous si vous étiez invisible pendant une journée ?",
+      "color": "#10B981",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "À qui vas-tu quand tu es stressé ?",
+      "color": "#7C3AED",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez à votre partenaire un faux message de rupture.",
+      "color": "#E11D48",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Si vous deviez tuer une personne ici, qui serait-ce ?",
+      "color": "#10B981",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez une photo de votre bureau",
+      "color": "#E11D48",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Pensez-vous que la pluie sent bon ?",
+      "color": "#E11D48",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Mangez un morceau de papier.",
+      "color": "#DC2626",
+      "emoji": "🎲",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous déjà embrassé quelqu'un auparavant ?",
+      "color": "#F97316",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Si vous n’étiez pas ici dans cette pièce en ce moment, que feriez-vous probablement ?",
+      "color": "#F97316",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Montrez à tout le monde votre liste d'emojis fréquemment utilisés.",
+      "color": "#DC2626",
+      "emoji": "🎲",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "S’il était possible de transplanter votre cerveau pour rester en vie encore 100 ans, le feriez-vous ?",
+      "color": "#E11D48",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Prank appelle ton ennemi",
+      "color": "#DC2626",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous déjà menacé quelqu'un d'autre que votre famille ou vos amis ?",
+      "color": "#14B8A6",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Demandez à quelqu'un d'un sexe qui ne vous attire pas.",
+      "color": "#6366F1",
+      "emoji": "🎲",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous déjà fait éclater un bouton en public ?",
+      "color": "#14B8A6",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Montrez à tout le monde votre temps d'écran",
+      "color": "#0EA5E9",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "As-tu peur de mourir ? Pourquoi?",
+      "color": "#0EA5E9",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez une photo de votre animal.",
+      "color": "#14B8A6",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quel est votre défi préféré ?",
+      "color": "#0EA5E9",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Savez-vous danser ?",
+      "color": "#F59E0B",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous déjà porté plainte contre quelqu'un ?",
+      "color": "#EC4899",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Montrez à tout le monde ici votre temps d'écran.",
+      "color": "#7C3AED",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Qu'est-ce que vous aimez chez votre ex ?",
+      "color": "#F59E0B",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Faites autant de pompes ou de redressements assis que possible en une minute.",
+      "color": "#F59E0B",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelles langues étrangères aimeriez-vous apprendre ?",
+      "color": "#F97316",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Si vous aviez une machine à voyager dans le temps, à quelle époque iriez-vous ?",
+      "color": "#10B981",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Demandez à tout le monde ici d'énumérer quelque chose qu'il aime chez vous",
+      "color": "#F59E0B",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle est votre routine quotidienne préférée ?",
+      "color": "#F59E0B",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Faites une impression de quelqu'un jusqu'à ce qu'un autre joueur puisse deviner qui vous êtes",
+      "color": "#7C3AED",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous des problèmes d'engagement?",
+      "color": "#E11D48",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Montrez à tout le monde la dernière photo de votre pellicule.",
+      "color": "#10B981",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle est la pire chose qu’on vous ait jamais dite ?",
+      "color": "#F97316",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Nommez ici une chose que vous changeriez chez chaque personne.",
+      "color": "#F97316",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "À quelle fréquence vous douchez-vous ?",
+      "color": "#F97316",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Levez-vous et tournez en cercle trois fois.",
+      "color": "#10B981",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Qui ici est le pire en matière de flirt ?",
+      "color": "#0EA5E9",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez un SMS à votre numéro de voisin (numéro de téléphone un de moins ou un de plus que vous)",
+      "color": "#EC4899",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quel est votre plus gros problème au niveau mondial ?",
+      "color": "#F97316",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Publiez une photo embarrassante sur votre story Instagram.",
+      "color": "#0EA5E9",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle est la raison pour laquelle tu perds le sommeil ?",
+      "color": "#F59E0B",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Inventez une chanson country spontanée",
+      "color": "#0EA5E9",
+      "emoji": "🎲",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Supprimez définitivement les 10 dernières photos de votre pellicule (supprimez-les également des photos récemment supprimées).",
+      "color": "#EC4899",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle est votre forme de divertissement préférée ?",
+      "color": "#F97316",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoie un message à ta meilleure amie : \"J'ai un peu le béguin pour toi, tu veux sortir ?\" Et ne répondez à aucun de leurs messages.",
+      "color": "#6366F1",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle est votre journée parfaite ?",
+      "color": "#E11D48",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Montrez à tout le monde le mème le plus drôle de votre pellicule.",
+      "color": "#DC2626",
+      "emoji": "🎲",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avec quel aliment entretenez-vous une relation amour-haine ?",
+      "color": "#10B981",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Afficher le dernier message texte que vous avez reçu sans contexte .",
+      "color": "#F59E0B",
+      "emoji": "🎲",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Qu'est-ce qui vous rend heureux ?",
+      "color": "#6366F1",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Est-ce que vous admirez quelqu'un ici ?",
+      "color": "#7C3AED",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Dévoilez le dernier secret que quelqu'un vous a dit.",
+      "color": "#E11D48",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Rickroll quelqu'un",
+      "color": "#F59E0B",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle est la prochaine compétence que vous aimeriez vraiment bien apprendre ?",
+      "color": "#14B8A6",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Cinglez un ami pour qu'il rejoigne !",
+      "color": "#E11D48",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Qui aimez-vous le plus sur ce serveur ?",
+      "color": "#6366F1",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez un SMS à vos parents \"quelque chose de fou vient de se produire\" et partagez ce qu'ils disent",
+      "color": "#0EA5E9",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Savez-vous cuisiner ?",
+      "color": "#6366F1",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Qu'est-ce que tu regrettes ?",
+      "color": "#14B8A6",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Prenez un verre de jus de citron et prenez-en un de plus chaque fois que quelqu'un choisit un défi.",
+      "color": "#10B981",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Décrivez votre premier partenaire.",
+      "color": "#F59E0B",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Faites une pose de yoga pendant 3 minutes.",
+      "color": "#6366F1",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Si votre maison brûlait, quelles 4 choses prendriez-vous ?",
+      "color": "#F59E0B",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Qui est votre petit ami/petite amie/partenaire ?",
+      "color": "#0EA5E9",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Agissez comme un poilu envers la 5ème personne dans les DM de votre liste de DM",
+      "color": "#7C3AED",
+      "emoji": "🎲",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle est la chose courante aujourd’hui que les humains auront honte de faire dans 50 ans ?",
+      "color": "#6366F1",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Crie un gros mot très fort",
+      "color": "#14B8A6",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quel est votre GPA ?",
+      "color": "#7C3AED",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "À quelle fréquence buvez-vous de l’alcool ?",
+      "color": "#10B981",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quel est le premier souvenir de votre vie ?",
+      "color": "#7C3AED",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez votre blague préférée",
+      "color": "#E11D48",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quel est l'avantage d'avoir ou de ne pas avoir de frères et sœurs ?",
+      "color": "#F59E0B",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "À qui faites-vous le moins confiance ici ?",
+      "color": "#0EA5E9",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle est votre opinion sur les tatouages ​​?",
+      "color": "#E11D48",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Laissez le groupe décider de votre statut pendant 7 jours.",
+      "color": "#F59E0B",
+      "emoji": "🎲",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous des membres de votre famille qui sont mécaniciens ?",
+      "color": "#10B981",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quel est votre souvenir d'enfance préféré ?",
+      "color": "#EC4899",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Où es-tu chatouilleux ?",
+      "color": "#DC2626",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous déjà porté les mêmes vêtements pendant plus de trois jours ?",
+      "color": "#DC2626",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Seriez-vous prêt à rompre avec votre partenaire pour 1 million de dollars ? 1 milliard ?",
+      "color": "#14B8A6",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez le message le plus effrayant de tous les temps",
+      "color": "#10B981",
+      "emoji": "🎲",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous déjà triché à un examen ?",
+      "color": "#7C3AED",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Passer en mode lumière Discord pour le reste de la journée",
+      "color": "#10B981",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle est la chose la plus folle que vous ayez faite sans que vos parents le sachent ?",
+      "color": "#F97316",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez votre mème préféré",
+      "color": "#F59E0B",
+      "emoji": "🎲",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle est votre relation avec votre famille ?",
+      "color": "#DC2626",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez un message à quelqu'un à qui vous n'avez pas parlé depuis un an",
+      "color": "#F59E0B",
+      "emoji": "🎲",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle est la chose la plus embarrassante que vous ayez faite lors d’un rendez-vous ?",
+      "color": "#10B981",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous déjà jeté un coup d'œil aux cadeaux de Noël plus tôt ?",
+      "color": "#E11D48",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "À quoi avez-vous pensé ces derniers temps qui vous a empêché de dormir la nuit ?",
+      "color": "#0EA5E9",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Faites une impression de votre célébrité préférée",
+      "color": "#DC2626",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Montrez à tout le monde quelque chose que vous avez écrit/dessiné quand vous étiez plus jeune.",
+      "color": "#7C3AED",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quel genre de pyjama portez-vous ?",
+      "color": "#10B981",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Manger un glaçon",
+      "color": "#DC2626",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "As-tu volé de l'argent à tes parents ?",
+      "color": "#0EA5E9",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Nommez chaque océan",
+      "color": "#F59E0B",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Montrez à tout le monde une photo d’enfance embarrassante de vous.",
+      "color": "#7C3AED",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Combien de temps vous a-t-il fallu pour parvenir à votre signature actuelle ?",
+      "color": "#F59E0B",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Listez tout ce qui se trouve dans votre portefeuille",
+      "color": "#10B981",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Êtes-vous un planificateur ou plutôt un adepte de tout ce qui se passe en matière de voyage ?",
+      "color": "#E11D48",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez un SMS à votre béguin et dites-lui à quel point il est cool",
+      "color": "#6366F1",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Accédez à la première personne que vous connaissez sur votre flux Instagram et aimez chaque photo de son profil.",
+      "color": "#10B981",
+      "emoji": "🎲",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quel animal vous ressemble le plus ?",
+      "color": "#10B981",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Embrassez l’objet/la personne la plus proche de vous.",
+      "color": "#6366F1",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "À quand remonte la dernière fois que tu as fait pipi dans ton pantalon ?",
+      "color": "#DC2626",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Fermez les yeux et envoyez un message aveugle à une personne au hasard",
+      "color": "#10B981",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Laisseriez-vous un parent consulter votre historique de navigation ?",
+      "color": "#0EA5E9",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Faites semblant de sortir avec quelqu'un pendant une journée.",
+      "color": "#F97316",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Détestez-vous/détestez-vous fortement quelqu'un ici ?",
+      "color": "#14B8A6",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyer un message passif-agressif à un ami",
+      "color": "#14B8A6",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez l'emoji suppliant à la 2ème personne dans vos DM",
+      "color": "#0EA5E9",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous déjà été arrêté ou presque arrêté ?",
+      "color": "#7C3AED",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Léchez le bas de votre chaussure/pied.",
+      "color": "#0EA5E9",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous un rêve récurrent ?",
+      "color": "#DC2626",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Google images du premier mot qui vous vient à l'esprit et envoyez la première image",
+      "color": "#6366F1",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous déjà eu un rendez-vous à l'aveugle ?",
+      "color": "#14B8A6",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Ne touchez pas votre téléphone pendant une heure après la fin du jeu.",
+      "color": "#6366F1",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Qui est votre « béguin pour les célébrités » ?",
+      "color": "#6366F1",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Criez à pleins poumons tout ce que veut le chat.",
+      "color": "#EC4899",
+      "emoji": "🎲",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle a été votre expérience la plus traumatisante ?",
+      "color": "#F59E0B",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Embrassez la personne qui, selon vous, est votre meilleure amie.",
+      "color": "#DC2626",
+      "emoji": "🎲",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Léchez le cou de la personne à côté de vous.",
+      "color": "#E11D48",
+      "emoji": "🎲",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Comment décririez-vous quelqu’un qui est riche ?",
+      "color": "#DC2626",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle est la chose la plus folle que vous ayez jamais faite dans votre vie jusqu’à présent ?",
+      "color": "#DC2626",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez tous les gros mots auxquels vous pouvez penser dans le chat.",
+      "color": "#6366F1",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Si vous pouviez ajouter un robot à ce serveur, quel robot ajouteriez-vous ?",
+      "color": "#F59E0B",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Laissez quelqu'un parcourir votre historique d'achats Amazon et lisez-le au groupe.",
+      "color": "#14B8A6",
+      "emoji": "🎲",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "À quand remonte la dernière fois que vous avez fait de l’exercice ?",
+      "color": "#F97316",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous déjà pris une photo longue qui a fonctionné ?",
+      "color": "#DC2626",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Si vous êtes honnête, quel est votre plus gros défaut ?",
+      "color": "#F97316",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Notez tout le monde ici de 1 à 10 en termes de personnalité.",
+      "color": "#6366F1",
+      "emoji": "🎲",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Gifle la dernière personne qui a parlé en dehors de toi.",
+      "color": "#DC2626",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Prenez une photo de vous et montrez-la au groupe.",
+      "color": "#10B981",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quel fait intéressant avez-vous récemment appris ?",
+      "color": "#F97316",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Si vous deviez créer votre propre entreprise, quelle serait-elle ?",
+      "color": "#EC4899",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous déjà vomi sur des montagnes russes ?",
+      "color": "#EC4899",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Si vous deviez supprimer une application de votre téléphone, laquelle serait-ce ?",
+      "color": "#14B8A6",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Retenez votre souffle pendant 10 secondes",
+      "color": "#F59E0B",
+      "emoji": "🎲",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quel est le rêve le plus bizarre que vous ayez jamais fait ?",
+      "color": "#F97316",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Demande à ton père une blague de papa et envoie-la",
+      "color": "#F59E0B",
+      "emoji": "🎲",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle est la chose que personne ne sait encore sur vous ?",
+      "color": "#DC2626",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Si l’argent n’existait pas, à quoi ressemblerait votre vie ?",
+      "color": "#F59E0B",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Est-ce que vous prenez des collations quand personne ne vous regarde ?",
+      "color": "#E11D48",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyer/dire l'alphabet à l'envers",
+      "color": "#F97316",
+      "emoji": "🎲",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Changez le fond d'écran de votre téléphone au choix du groupe pendant 7 jours.",
+      "color": "#E11D48",
+      "emoji": "🎲",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quels sont votre top 5 des jeux vidéo ?",
+      "color": "#E11D48",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Nommez autant de villes que possible",
+      "color": "#10B981",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Montrez la personne qui mangera probablement d’autres personnes pour survivre à l’apocalypse.",
+      "color": "#7C3AED",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Appelez un parent. Le groupe peut poser une question.",
+      "color": "#DC2626",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quel est quelque chose d'impopulaire que vous souhaiteriez que davantage de gens utilisent ?",
+      "color": "#F97316",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Fredonnez une chanson de votre choix, ne vous arrêtez pas jusqu'à ce que quelqu'un devine correctement la chanson",
+      "color": "#E11D48",
+      "emoji": "🎲",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle est la chose que vous n’aimez pas chez le sexe opposé/différent ?",
+      "color": "#EC4899",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Partagez la photo la plus récente sur votre téléphone avec le groupe.",
+      "color": "#6366F1",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle relation préférez-vous : une relation sauvage, passionnée ou une relation calme et tranquille ?",
+      "color": "#14B8A6",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous déjà mangé de la nourriture tombée par terre ?",
+      "color": "#DC2626",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez un SMS à votre ex et demandez-lui « Comment ça va ? ».",
+      "color": "#10B981",
+      "emoji": "🎲",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous déjà goûté votre cérumen ?",
+      "color": "#EC4899",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Décrivez toutes les personnes présentes dans la pièce en trois mots.",
+      "color": "#0EA5E9",
+      "emoji": "🎲",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelles sont les trois principales caractéristiques qui, selon vous, sont importantes pour une personne ?",
+      "color": "#0EA5E9",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Montrez la personne la moins habillée de la pièce.",
+      "color": "#F97316",
+      "emoji": "🎲",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous déjà fait une farce à un enseignant ?",
+      "color": "#E11D48",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous déjà été amoureux d’un de vos amis proches ?",
+      "color": "#0EA5E9",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quel est votre jeu préféré ?",
+      "color": "#F59E0B",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Qui est le pire professeur que vous ayez jamais eu, pourquoi ?",
+      "color": "#0EA5E9",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle chose bizarre fais-tu quand il n’y a personne d’autre ?",
+      "color": "#14B8A6",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Lèche le mur.",
+      "color": "#DC2626",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle est la chose dont vous avez le plus honte ?",
+      "color": "#6366F1",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez un paragraphe à votre béguin sur 3 choses que vous aimez chez lui.",
+      "color": "#10B981",
+      "emoji": "🎲",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Portez-vous des sous-vêtements ?",
+      "color": "#6366F1",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quel est votre surnom le plus embarrassant ?",
+      "color": "#6366F1",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Dites à votre béguin que vous ne l'aimez pas.",
+      "color": "#0EA5E9",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Nommez autant de pays que possible",
+      "color": "#6366F1",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "À quel souvenir avez-vous beaucoup pensé ces derniers temps ?",
+      "color": "#6366F1",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Dors-tu nu ?",
+      "color": "#EC4899",
+      "emoji": "🔥",
+      "sips": 3
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Faites de votre mieux pour imiter la personne qui pose la question ou quelqu'un du groupe.",
+      "color": "#10B981",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Selon vous, quelle est la compétence la plus utile à connaître ?",
+      "color": "#DC2626",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle est la chose la plus stupide pour laquelle vous avez pleuré ?",
+      "color": "#7C3AED",
+      "emoji": "🔥",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Laissez le groupe décider de votre tenue pour demain.",
+      "color": "#E11D48",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous déjà cassé quelque chose sans en parler à personne ?",
+      "color": "#7C3AED",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Peignez vos ongles avec un crayon",
+      "color": "#14B8A6",
+      "emoji": "🎲",
+      "sips": 4
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Tapez avec une seule main pendant la minute suivante",
+      "color": "#E11D48",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle est votre plus grande bête noire ?",
+      "color": "#F59E0B",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle est quelque chose que vous pensiez avoir déjà fait, mais que vous ne l'avez pas fait ?",
+      "color": "#E11D48",
+      "emoji": "🔥",
+      "sips": 2
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Dites à votre béguin que vous l'aimez",
+      "color": "#E11D48",
+      "emoji": "🎲",
+      "sips": 3
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Pensez-vous que votre apparence est pire ou meilleure que la plupart des gens que vous connaissez ?",
+      "color": "#E11D48",
+      "emoji": "🔥",
+      "sips": 2
     }
   ]
 }
