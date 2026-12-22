@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -103,7 +104,7 @@ class _BombeGameBoardState extends State<BombeGameBoard> {
   Color _toastColor = const Color(0xFFFF2A75);
   Timer? _toastTimer;
 
-  final List<String> _themes = const [
+  List<String> _themes = [
     'Marques de voitures',
     'Trucs dans une salle de bain',
     'Prénoms qui commencent par M',
@@ -161,8 +162,29 @@ class _BombeGameBoardState extends State<BombeGameBoard> {
       final season = await _loadBombeSeason();
       if (mounted) setState(() => _season = season);
     }
+    await _loadThemesFromJson();
     await PlayerAvatarService.loadAll();
     if (mounted) setState(() {});
+  }
+
+  Future<void> _loadThemesFromJson() async {
+    try {
+      final raw = await rootBundle.loadString('data/bombe.json');
+      final data = jsonDecode(raw) as Map<String, dynamic>;
+      final rawThemes = (data['themes'] as List?) ?? [];
+      final loaded = rawThemes
+          .map((e) => e.toString().trim())
+          .where((e) => e.isNotEmpty)
+          .toList();
+      if (loaded.isNotEmpty && mounted) {
+        setState(() {
+          _themes = loaded;
+        });
+      }
+      debugPrint('✅ bombe.json chargé : ${loaded.length} thèmes');
+    } catch (e) {
+      debugPrint('❌ ERREUR chargement data/bombe.json : $e');
+    }
   }
 
   void _syncMixSips() {

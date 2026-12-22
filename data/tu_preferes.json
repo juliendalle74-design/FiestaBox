@@ -4499,6 +4499,1273 @@
       "tags": [
         "classique"
       ]
+    },
+    {
+      "id": "tp_1797955313920_0",
+      "a": "Préféreriez-vous être un rappeur célèbre",
+      "b": "Un gangster notoire",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_1",
+      "a": "Préféreriez-vous sauver la Bibliothèque d’Alexandrie de l’incendie",
+      "b": "Savoir ce qui est arrivé à l’Atlantide",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_2",
+      "a": "Préféreriez-vous voir ce qu'il y a derrière chaque porte fermée",
+      "b": "Être capable de deviner la combinaison de chaque coffre-fort du premier coup",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_3",
+      "a": "Préféreriez-vous pouvoir jouer de n’importe quel instrument de musique dans le monde",
+      "b": "Parler avec des animaux",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_4",
+      "a": "Préféreriez-vous renifler une menthe Altoid écrasée (menthe verte)",
+      "b": "Prendre un shot (1,5 oz) de sauce Tabasco",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_5",
+      "a": "Préféreriez-vous mourir de froid dans l’Arctique",
+      "b": "Brûler vif dans le désert",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_6",
+      "a": "Préféreriez-vous ne plus jamais pouvoir manger de pâtes",
+      "b": "Ne plus jamais manger de dessert",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_7",
+      "a": "Préféreriez-vous qu'un collège/une université porte votre nom",
+      "b": "Qu'un stade sportif porte votre nom",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_8",
+      "a": "Ne pas savoir lire",
+      "b": "Ne pas savoir écrire",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_9",
+      "a": "Préféreriez-vous sauver 2 membres de votre famille",
+      "b": "10 000 inconnus",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_10",
+      "a": "Préféreriez-vous perdre vos amis",
+      "b": "N’en avoir aucun dès le début",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_11",
+      "a": "Préféreriez-vous être dans l’armée",
+      "b": "Dans le Corps des Marines",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_12",
+      "a": "Vivre dans une cabane dans les arbres",
+      "b": "Vivre dans un hangar à bateaux flottant",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_13",
+      "a": "Préféreriez-vous sortir avec quelqu’un avec un joli visage",
+      "b": "Un beau corps",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_14",
+      "a": "Préféreriez-vous utiliser uniquement Reddit",
+      "b": "YouTube",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_15",
+      "a": "Préféreriez-vous pouvoir voir 10 minutes dans votre propre avenir",
+      "b": "10 minutes dans le futur de quelqu'un d'autre que vous-même",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_16",
+      "a": "Préféreriez-vous avoir des fonctions motrices élevées avec des sens faibles",
+      "b": "Avoir des sens superbes, mais des capacités motrices faibles",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_17",
+      "a": "Préféreriez-vous que tout ce que vous écrivez devienne vérité",
+      "b": "Que vous connaissiez toutes les vérités qui existent actuellement",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_18",
+      "a": "Dans un monde fantastique, préféreriez-vous être une fée qui ne peut pas voler",
+      "b": "Être un nain de 3 mètres de haut",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_19",
+      "a": "Préféreriez-vous prendre une retraite anticipée avec un travail horrible",
+      "b": "Devoir travailler le travail de vos rêves toute votre vie",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_20",
+      "a": "Préféreriez-vous être juré",
+      "b": "Aller travailler",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_21",
+      "a": "Si vous ne pouviez utiliser qu’un seul type de facture pour le reste de votre vie, préféreriez-vous payer à l’unité",
+      "b": "Par centaines",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_22",
+      "a": "Être musclé avec un visage éclaté",
+      "b": "Gros seins avec un visage magnifique",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_23",
+      "a": "Préféreriez-vous cligner des yeux manuellement",
+      "b": "Respirer manuellement",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_24",
+      "a": "Préféreriez-vous parler uniquement avec des mots commençant par H",
+      "b": "Ne pas pouvoir prononcer des mots contenant la lettre E",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_25",
+      "a": "Quel super pouvoir préféreriez-vous avoir, une vision nocturne",
+      "b": "Un odorat et une audition accrus",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_26",
+      "a": "Préféreriez-vous enseigner l’espagnol",
+      "b": "Enseigner les mathématiques",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_27",
+      "a": "Préféreriez-vous échanger votre frère contre un million de dollars",
+      "b": "Ne rien faire",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_28",
+      "a": "Préféreriez-vous gagner à la loterie",
+      "b": "Vivre deux fois plus longtemps",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_29",
+      "a": "Faire pousser une queue",
+      "b": "Une corne",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_30",
+      "a": "Avoir un bébé dragon",
+      "b": "Un bébé phénix",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_31",
+      "a": "Préféreriez-vous vous couper la main en papier une fois par semaine",
+      "b": "Vous endormir un pied toutes les trois heures pendant 30 minutes",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_32",
+      "a": "Préféreriez-vous être un joueur de tennis olympique",
+      "b": "Un joueur de tennis de table olympique",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_33",
+      "a": "Utiliser une interface à écran tactile",
+      "b": "Une souris et un clavier",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_34",
+      "a": "Préféreriez-vous mettre votre main coupée dans un bol de vinaigre",
+      "b": "Manger 3 vers vivants",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_35",
+      "a": "Préféreriez-vous être un nageur plus rapide que Michael Phelps",
+      "b": "Un sprinter plus rapide qu'Usain Bolt",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_36",
+      "a": "Préféreriez-vous être un testeur professionnel du Taser",
+      "b": "Un testeur professionnel du pistolet à billes",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_37",
+      "a": "Préféreriez-vous avoir un mariage arrangé",
+      "b": "Être célibataire pour toujours",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_38",
+      "a": "S’il n’y a aucun risque de blessure, préférez-vous serrer dans vos bras un panda",
+      "b": "Un ours polaire",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_39",
+      "a": "Préféreriez-vous émettre des bruits de robot chaque fois que vous bougez",
+      "b": "Émettre des sons d'obturateur de caméra chaque fois que vous clignez des yeux",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_40",
+      "a": "Préféreriez-vous tuer 100 personnes",
+      "b": "Être pourchassé par 100 personnes",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_41",
+      "a": "Préféreriez-vous pouvoir faire éclater tous vos boutons en même temps",
+      "b": "Pouvoir casser toutes vos articulations en même temps",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_42",
+      "a": "Ne pas avoir de sourcils",
+      "b": "Avoir un uni-sourcil",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_43",
+      "a": "Avoir les pieds puants",
+      "b": "Avoir les ongles longs",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_44",
+      "a": "Pour acquérir une montre Rolex, préférez-vous exhumer et piller un cadavre",
+      "b": "Tricher à un concours",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_45",
+      "a": "En travaillant toute la journée à côté d'un collègue, préféreriez-vous qu'il écoute du BO",
+      "b": "Qu'il joue une musique horrible en boucle",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_46",
+      "a": "Préféreriez-vous regarder un film romantique lors d’un rendez-vous au cinéma",
+      "b": "À la maison",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_47",
+      "a": "Préféreriez-vous recevoir 5 $ par jour pour le reste de votre vie",
+      "b": "50 000 $ ici, maintenant",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_48",
+      "a": "Préféreriez-vous être célèbre pour avoir inventé le coussin Whoopie",
+      "b": "Être célèbre pour avoir inventé les bracelets à pression",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_49",
+      "a": "Préféreriez-vous toujours être trop habillé",
+      "b": "Toujours être mal habillé",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_50",
+      "a": "Préféreriez-vous être surpris en train de tricher",
+      "b": "Être trompé",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_51",
+      "a": "Préféreriez-vous vivre sans votre téléphone",
+      "b": "Vivre sans votre ordinateur, votre iPod, vos vêtements propres... etc.",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_52",
+      "a": "Préféreriez-vous travailler 10 heures par jour quatre jours par semaine",
+      "b": "Travailler 8 heures par jour cinq jours par semaine",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_53",
+      "a": "Préféreriez-vous avoir un salaire élevé dans un travail que vous détestez",
+      "b": "Un salaire bas dans un travail que vous aimez",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_54",
+      "a": "Préféreriez-vous être le premier à gravir le mont Everest",
+      "b": "Être le premier sur la Lune",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_55",
+      "a": "Être un cheval",
+      "b": "Une vache",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_56",
+      "a": "Si vous pouviez réécrire l’histoire, préféreriez-vous que la musique",
+      "b": "L’art n’existent pas",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_57",
+      "a": "Communiquer avec les animaux",
+      "b": "Parler couramment toutes les langues",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_58",
+      "a": "Préféreriez-vous être considéré comme un menteur",
+      "b": "Un tricheur",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_59",
+      "a": "Préféreriez-vous avoir beaucoup de temps mais pas de liberté",
+      "b": "Avoir de la liberté mais pas de temps",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_60",
+      "a": "Préféreriez-vous vous embrasser sur un canapé",
+      "b": "Contre un mur",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_61",
+      "a": "Vous préférez le chocolat",
+      "b": "La vanille",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_62",
+      "a": "Préféreriez-vous manger un ver directement du sol",
+      "b": "Arracher une mouche dans les airs et la manger vivante",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_63",
+      "a": "Préféreriez-vous être surpris en train de tricher",
+      "b": "Surprendre votre partenaire en train de tricher",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_64",
+      "a": "Préféreriez-vous toujours être pris dans les embouteillages",
+      "b": "Avoir toujours une connexion Internet de très mauvaise qualité",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_65",
+      "a": "Manger tous vos repas là où les aliments sont glacials",
+      "b": "Avec 5 cuillères à soupe de sel versées dessus",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_66",
+      "a": "Pour le reste de votre vie, préférez-vous boire la même chose",
+      "b": "Manger le même repas",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_67",
+      "a": "Préféreriez-vous que vos doigts deviennent des hot-dogs pour toujours",
+      "b": "Que vos larmes soient relativement acides",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_68",
+      "a": "Préféreriez-vous pouvoir changer le passé",
+      "b": "Voir l’avenir",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_69",
+      "a": "Préféreriez-vous vivre dans l’univers Star Trek",
+      "b": "Vivre dans l’univers Star Wars",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_70",
+      "a": "Préféreriez-vous promulguer la neutralité du Net sous forme de loi",
+      "b": "La loi « Stop Online Piracy Act »",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_71",
+      "a": "Préféreriez-vous sortir avec quelqu’un aux cheveux longs",
+      "b": "Sortir avec quelqu’un aux cheveux courts",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_72",
+      "a": "Préféreriez-vous vivre sans Internet",
+      "b": "Vivre sans chauffage/climatisation",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_73",
+      "a": "Préféreriez-vous voir l’avenir",
+      "b": "Changer le passé",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_74",
+      "a": "Préféreriez-vous utiliser uniquement une fourchette",
+      "b": "Uniquement pouvoir utiliser une cuillère",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_75",
+      "a": "Préféreriez-vous ne plus jamais dire MERCI",
+      "b": "Ne plus jamais dire S'IL VOUS PLAÎT",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_76",
+      "a": "Être un dinosaure",
+      "b": "Être un narval",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_77",
+      "a": "Préféreriez-vous conduire un cyclomoteur rose pendant les 2 prochaines années",
+      "b": "Lutter une fois contre un alligator",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_78",
+      "a": "Si vous pouviez tuer l'un",
+      "b": "L'autre personnage, préféreriez-vous tuer Harry Potter ou Voldemort",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_79",
+      "a": "Préféreriez-vous être bloqué au milieu d’un océan sur un radeau",
+      "b": "Vous perdre dans les bois sans ravitaillement",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_80",
+      "a": "Préféreriez-vous être en prison pendant un an",
+      "b": "Perdre un an de votre vie",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_81",
+      "a": "Préféreriez-vous être aveugle",
+      "b": "Être sourd",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_82",
+      "a": "Préféreriez-vous pouvoir utiliser uniquement un téléphone pour le reste de votre vie",
+      "b": "Uniquement pouvoir utiliser un ordinateur",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_83",
+      "a": "Préféreriez-vous être un sorcier",
+      "b": "Être un vampire",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_84",
+      "a": "Préféreriez-vous vivre une vie moyenne et être oublié dans le temps",
+      "b": "Entrer dans l’histoire pour quelque chose de terrible",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_85",
+      "a": "Préféreriez-vous ressusciter votre émission annulée préférée de tous les temps pour une saison",
+      "b": "Annuler votre émission la plus détestée",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_86",
+      "a": "Préféreriez-vous être flic dans un centre commercial",
+      "b": "Gardien de prison",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_87",
+      "a": "Préféreriez-vous ne plus jamais pouvoir manger au McDonald's",
+      "b": "Ne plus jamais manger de dessert",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_88",
+      "a": "Préféreriez-vous être connu pour toujours pour quelque chose de terrible",
+      "b": "Ne jamais être reconnu pour quelque chose de merveilleux",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_89",
+      "a": "Préféreriez-vous crier un juron entre chaque mot",
+      "b": "Recevoir un coup de poing au visage après chaque juron",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_90",
+      "a": "Préféreriez-vous avoir un amant qui ne parle que le lundi",
+      "b": "Avoir un amant qui ne parle qu'en Pig Latin",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_91",
+      "a": "Avoir 2 mains gauches",
+      "b": "2 pieds gauches",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_92",
+      "a": "Préféreriez-vous larguer quelqu'un",
+      "b": "Vous faire larguer",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797955313920_93",
+      "a": "Parler aux animaux",
+      "b": "Parler 10 langues étrangères",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_0",
+      "a": "Préféreriez-vous être malheureusement célibataire",
+      "b": "Malheureusement marié",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_1",
+      "a": "Préféreriez-vous être un vampire",
+      "b": "Un loup-garou",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_2",
+      "a": "Préféreriez-vous ne pas avoir de pouces",
+      "b": "N'avoir que des pouces",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_3",
+      "a": "Préféreriez-vous être président pendant 3 semaines puis être destitué,",
+      "b": "Avoir le pouvoir sur le monde mais être tué après 3 semaines",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_4",
+      "a": "Vous casser un bras, avec une infection légèrement douloureuse",
+      "b": "Vous casser une jambe",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_5",
+      "a": "Porter une combinaison de ski tout le temps",
+      "b": "Aller partout pieds nus",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_6",
+      "a": "Monter en montgolfière",
+      "b": "Monter en aéroglisseur",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_7",
+      "a": "Si vous étiez au bout du monde, préféreriez-vous vous jeter dans la lave",
+      "b": "Vous noyer dans le tsunami",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_8",
+      "a": "Pour le reste de votre vie, préféreriez-vous manger ce que vous trouvez dans une décharge",
+      "b": "Manger des animaux marins du fond de la mer",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_9",
+      "a": "Préféreriez-vous gagner une virée shopping de 5 000 $ dans n’importe quel magasin",
+      "b": "Gagner 10 jours de vacances gratuites vers n’importe quelle destination",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_10",
+      "a": "Préféreriez-vous produire un film à petit budget avec vos meilleurs amis et passer des moments inoubliables",
+      "b": "Produire un blockbuster hollywoodien avec des gens que vous détestez et gagner beaucoup d’argent",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_11",
+      "a": "Préféreriez-vous rester à l’école pendant les 30 prochaines années",
+      "b": "Quitter l’école après la 2e année",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_12",
+      "a": "Préféreriez-vous péter devant votre béguin",
+      "b": "Vous faire surprendre en train de vous curer le nez par votre béguin",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_13",
+      "a": "Être invincible",
+      "b": "Être invisible",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_14",
+      "a": "Préféreriez-vous mourir sur le Hindenburg",
+      "b": "Mourir sur le Titanic",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_15",
+      "a": "Préféreriez-vous savoir exactement ce qui s’est passé dans la zone 51",
+      "b": "Accepter 1 million de dollars",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_16",
+      "a": "Préféreriez-vous vivre dans une pièce complètement vide",
+      "b": "Dans une pièce si pleine de choses que l’espace semble restreint",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_17",
+      "a": "Vous faire mordre une partie de l’oreille",
+      "b": "Perdre vos deux dents de devant",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_18",
+      "a": "Préféreriez-vous boire uniquement du café Starbucks",
+      "b": "Uniquement du café Dunkin Donuts",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_19",
+      "a": "Préféreriez-vous porter uniquement des vêtements rose vif révélateurs",
+      "b": "Devoir toujours porter des chaussettes et des sandales",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_20",
+      "a": "Préféreriez-vous être complètement invisible pendant une journée",
+      "b": "Pouvoir voler pendant une journée",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_21",
+      "a": "Si vous pouviez remonter le temps et signer la Déclaration d’Indépendance, préféreriez-vous signer de votre vrai nom",
+      "b": "Sous un pseudonyme ridicule (I.C. Wiener, Mike Rotch, etc.)",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_22",
+      "a": "Préféreriez-vous parler uniquement à la troisième personne",
+      "b": "Ne jamais pouvoir appeler quelqu'un par son nom",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_23",
+      "a": "Préféreriez-vous vivre à Tokyo",
+      "b": "À Hong Kong",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_24",
+      "a": "Préféreriez-vous être attaqué par 50 chevaux de la taille d'un canard",
+      "b": "Être attaqué par 1 canard de la taille d'un cheval",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_25",
+      "a": "Manger un contenant de beurre",
+      "b": "Boire une bouteille de sirop d’érable",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_26",
+      "a": "Préféreriez-vous écrire un livre",
+      "b": "Peindre un tableau",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_27",
+      "a": "Si vous deviez échouer à un examen, préféreriez-vous déchirer la copie de l'examen",
+      "b": "Sortir en riant",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_28",
+      "a": "Être vraiment gros",
+      "b": "Vraiment poilu",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_29",
+      "a": "Préféreriez-vous être marié à quelqu'un qui ne vous aime pas",
+      "b": "Être marié à quelqu'un que vous n'aimez pas",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_30",
+      "a": "Boire du thé",
+      "b": "Du café",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_31",
+      "a": "Vous préférez ne jamais vous fatiguer",
+      "b": "Ne jamais avoir à aller aux toilettes",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_32",
+      "a": "Préféreriez-vous voir comment",
+      "b": "Ce qui a créé la civilisation ou voir comment ou ce qui met fin à la civilisation",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_33",
+      "a": "Préféreriez-vous que 50 % de votre corps soit brûlé",
+      "b": "100 % de votre corps tatoué",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_34",
+      "a": "Préféreriez-vous ne jamais regarder une autre vidéo",
+      "b": "Ne jamais entendre une autre chanson",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_35",
+      "a": "Avoir une panse de bière",
+      "b": "Avoir trois mentons",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_36",
+      "a": "Préféreriez-vous être intelligent et toujours être ignoré.",
+      "b": "Bête mais toujours écouté",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_37",
+      "a": "Être tout le temps seins nus",
+      "b": "Tout le temps sans pantalon",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_38",
+      "a": "Préféreriez-vous sortir avec quelqu’un de 5 ans de plus",
+      "b": "De 5 ans de moins",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_39",
+      "a": "Avoir de la neige pour le reste de votre vie",
+      "b": "De la pluie pour le reste de votre vie",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_40",
+      "a": "Si vous pouviez être dans une émission à Broadway, préféreriez-vous être dans Wicked",
+      "b": "Lion King",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_41",
+      "a": "Préféreriez-vous être chef de cuisine sur un paquebot de croisière de luxe",
+      "b": "Chef de cuisine à la Maison Blanche",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_42",
+      "a": "Être allergique au sucre",
+      "b": "Être obligé de porter des ponchos 24h/24 et 7j/7",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_43",
+      "a": "Préféreriez-vous être payé pour lire chaque livre",
+      "b": "Être payé pour regarder chaque émission de télévision",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_44",
+      "a": "Être allergique au beurre de cacahuète",
+      "b": "Être allergique au chocolat",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_45",
+      "a": "Préféreriez-vous prendre une douche chaude",
+      "b": "Une douche glacée et glaciale",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_46",
+      "a": "Préféreriez-vous être étudiant pour le reste de votre vie",
+      "b": "Être enseignant pour le reste de votre vie",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_47",
+      "a": "Préféreriez-vous gagner 10 points de QI",
+      "b": "15 livres de muscle",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_48",
+      "a": "Avoir une agilité surnaturelle",
+      "b": "Une force/intelligence surnaturelle",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_49",
+      "a": "Préféreriez-vous remporter le prix Nobel de la paix",
+      "b": "Trouver un remède à une maladie en phase terminale",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_50",
+      "a": "Préféreriez-vous toujours être 10 minutes en retard",
+      "b": "Toujours 20 minutes en avance",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_51",
+      "a": "Préféreriez-vous être élu représentant fédéral",
+      "b": "PDG d’une grande entreprise",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_52",
+      "a": "Préféreriez-vous ne pas avoir de langue",
+      "b": "Ne pas avoir de dents",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_53",
+      "a": "Si vous aviez une mutation de votre choix, préféreriez-vous avoir un membre supplémentaire",
+      "b": "Un œil supplémentaire",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_54",
+      "a": "Préféreriez-vous être Godzilla",
+      "b": "King Kong",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_55",
+      "a": "Préféreriez-vous vivre dans un endroit où l'été",
+      "b": "L'hiver est constant",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_56",
+      "a": "Préféreriez-vous sauver le monde mais personne ne le sait",
+      "b": "Sauver le monde mais mourir en héros",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_57",
+      "a": "Préféreriez-vous tout savoir et mourir demain",
+      "b": "Vivre éternellement et être ignorant",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_58",
+      "a": "Préféreriez-vous sentir le pet tout le temps",
+      "b": "Vous faire asperger par une mouffette une fois par mois pour le reste de votre vie",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_59",
+      "a": "Préféreriez-vous être un centaure",
+      "b": "Une sirène",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_60",
+      "a": "Préféreriez-vous avoir un « bouton de rembobinage »",
+      "b": "Un « bouton de pause » pour votre vie",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_61",
+      "a": "Manger un Big Mac toutes les six heures",
+      "b": "Un repas exquis une fois tous les quatre jours",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_62",
+      "a": "Préféreriez-vous avoir un bel amant que vous n'aimez pas",
+      "b": "Un amant laid que vous aimez",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_63",
+      "a": "Être extrêmement paranoïaque",
+      "b": "Extrêmement naïf",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_64",
+      "a": "Préféreriez-vous sortir avec quelqu’un avec une estime de soi trop élevée",
+      "b": "Trop faible",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_65",
+      "a": "Préféreriez-vous devoir faire pipi toute la journée",
+      "b": "Y aller toutes les 5 minutes",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_66",
+      "a": "Préféreriez-vous rencontrer votre futur moi",
+      "b": "Rencontrer vos futurs enfants",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_67",
+      "a": "Préféreriez-vous être célèbre sur TikTok",
+      "b": "Sur YouTube",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_68",
+      "a": "Manger uniquement des fruits",
+      "b": "Uniquement des légumes",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_69",
+      "a": "Préféreriez-vous passer le reste de votre vie avec un voilier comme maison",
+      "b": "Un camping-car comme maison",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_70",
+      "a": "Préféreriez-vous découvrir quelque chose de grand et le propager",
+      "b": "Découvrir quelque chose de mal et l'empêcher",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_71",
+      "a": "Préféreriez-vous lancer une bombe atomique",
+      "b": "Être bombardé par une bombe atomique",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_72",
+      "a": "Préféreriez-vous manger des ordures",
+      "b": "Manger des excréments",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_73",
+      "a": "Préféreriez-vous mourir le premier",
+      "b": "Le dernier",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_74",
+      "a": "Être avec une blonde",
+      "b": "Avec une brune",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_75",
+      "a": "Préféreriez-vous pouvoir flirter uniquement avec des mèmes",
+      "b": "Des emojis",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_76",
+      "a": "Préféreriez-vous avoir le travail de vos rêves et être fauché",
+      "b": "Avoir un travail que vous détestez mais être riche",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_77",
+      "a": "Nager avec les requins",
+      "b": "Nager avec les alligators",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_78",
+      "a": "Préféreriez-vous sortir avec quelqu'un qui publie des photos Instagram après chaque bouchée",
+      "b": "Quelqu'un qui diffuse en direct votre rendez-vous",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_79",
+      "a": "Si vous n'aviez pas le choix, préféreriez-vous participer vous-même",
+      "b": "Inscrire votre jeune frère ou sœur aux Hunger Games",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_80",
+      "a": "Préféreriez-vous manger uniquement des ailes de bison",
+      "b": "Boire uniquement de la sauce de bison pour le reste de votre vie",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_81",
+      "a": "Préféreriez-vous perdre la capacité de lire",
+      "b": "De parler",
+      "sips": 3,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_82",
+      "a": "Préféreriez-vous passer un an sans dents",
+      "b": "Un an sans Internet",
+      "sips": 2,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_83",
+      "a": "Avoir un MacBook Pro",
+      "b": "Un iPhone",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_84",
+      "a": "Courir vite",
+      "b": "Sauter haut",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_85",
+      "a": "Préféreriez-vous sortir avec quelqu'un qui vit loin et que vous aimez absolument",
+      "b": "Sortir avec quelqu'un dont vous vivez très près mais que vous n'aimez pas autant",
+      "sips": 4,
+      "tags": []
+    },
+    {
+      "id": "tp_1797956857643_86",
+      "a": "Préféreriez-vous gagner un Oscar",
+      "b": "Remporter le prix Nobel",
+      "sips": 3,
+      "tags": []
     }
   ]
 }

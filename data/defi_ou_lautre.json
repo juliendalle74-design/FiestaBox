@@ -28969,6 +28969,706 @@
       "tags": [
         "classique"
       ]
+    },
+    {
+      "id": "dol_1797953522802_0",
+      "defiA": "Fais un compliment sincère à le joueur à ta droite en le regardant dans les yeux.",
+      "sipsA": 3,
+      "defiB": "Fais une déclaration d'amitié dramatique à le joueur à ta droite comme dans un film d'amour.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_1",
+      "defiA": "Fais ta meilleure grimace face à la personne en face de toi : le premier qui rit boit !",
+      "sipsA": 2,
+      "defiB": "Avoue un secret ou un mensonge que tu as caché à le groupe entier.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_2",
+      "defiA": "Imite une poule ou un chat pendant 15 secondes sans rire.",
+      "sipsA": 3,
+      "defiB": "Raconte ta plus grande honte devant un crush ou un ex.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_3",
+      "defiA": "Text the first six people in your message history 'a' and don't reply if they bring it up.",
+      "sipsA": 3,
+      "defiB": "Montre la dernière photo de ta galerie à le joueur à ta droite.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_4",
+      "defiA": "Fais ta meilleure grimace face à le joueur à ta droite : le premier qui rit boit !",
+      "sipsA": 2,
+      "defiB": "Laisse le joueur à ta droite choisir une chanson que tu dois chanter en playback avec passion.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_5",
+      "defiA": "Yell a swear word really loudly",
+      "sipsA": 2,
+      "defiB": "Laisse le joueur à ta gauche te dessiner un mini tatouage au stylo sur la main.",
+      "sipsB": 3
+    },
+    {
+      "id": "dol_1797953522802_6",
+      "defiA": "Dites « UWU » aussi longtemps que possible",
+      "sipsA": 3,
+      "defiB": "Laisse le joueur à ta gauche choisir une chanson que tu dois chanter en playback avec passion.",
+      "sipsB": 5
+    },
+    {
+      "id": "dol_1797953522802_7",
+      "defiA": "Demandez à tout le monde ici de citer quelque chose qu'ils aiment chez vous",
+      "sipsA": 2,
+      "defiB": "Lis à voix haute ton dernier message envoyé sur ton téléphone.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_8",
+      "defiA": "Imite une poule ou un chat pendant 15 secondes sans rire.",
+      "sipsA": 3,
+      "defiB": "Envoie un message drôle et mystérieux au 3e contact de ton téléphone.",
+      "sipsB": 5
+    },
+    {
+      "id": "dol_1797953522802_9",
+      "defiA": "Fais un compliment sincère à la personne en face de toi en le regardant dans les yeux.",
+      "sipsA": 2,
+      "defiB": "Laisse le joueur à ta gauche te dessiner un mini tatouage au stylo sur la main.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_10",
+      "defiA": "Parlez d'une voix très grave pour le prochain tour",
+      "sipsA": 3,
+      "defiB": "Lis à voix haute ton dernier message envoyé sur ton téléphone.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_11",
+      "defiA": "Parle avec un accent étranger au choix jusqu'au prochain tour.",
+      "sipsA": 2,
+      "defiB": "Lis à voix haute ton dernier message envoyé sur ton téléphone.",
+      "sipsB": 3
+    },
+    {
+      "id": "dol_1797953522802_12",
+      "defiA": "Mime un métier choisi par le joueur à ta gauche jusqu'à ce que quelqu'un devine.",
+      "sipsA": 3,
+      "defiB": "Envoie un message drôle et mystérieux au 3e contact de ton téléphone.",
+      "sipsB": 5
+    },
+    {
+      "id": "dol_1797953522802_13",
+      "defiA": "Imite une poule ou un chat pendant 15 secondes sans rire.",
+      "sipsA": 3,
+      "defiB": "Laisse le joueur à ta droite te dessiner un mini tatouage au stylo sur la main.",
+      "sipsB": 5
+    },
+    {
+      "id": "dol_1797953522802_14",
+      "defiA": "Fais ta meilleure grimace face à le joueur le plus jeune : le premier qui rit boit !",
+      "sipsA": 3,
+      "defiB": "Lis à voix haute ton dernier message envoyé sur ton téléphone.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_15",
+      "defiA": "Parle avec un accent étranger au choix jusqu'au prochain tour.",
+      "sipsA": 2,
+      "defiB": "Montre la dernière photo de ta galerie à le joueur à ta droite.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_16",
+      "defiA": "Fais 10 pompes ou 15 squats en comptant très fort.",
+      "sipsA": 2,
+      "defiB": "Échange ta place et adopte la façon de parler de la personne en face de toi pendant 2 tours.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_17",
+      "defiA": "Fais un compliment sincère à le joueur à ta gauche en le regardant dans les yeux.",
+      "sipsA": 3,
+      "defiB": "Montre la dernière photo de ta galerie à le joueur à ta gauche.",
+      "sipsB": 5
+    },
+    {
+      "id": "dol_1797953522802_18",
+      "defiA": "Prends un selfie drôle avec le joueur de ton choix et montre-le à tout le monde.",
+      "sipsA": 2,
+      "defiB": "Laisse le groupe entier te dessiner un mini tatouage au stylo sur la main.",
+      "sipsB": 3
+    },
+    {
+      "id": "dol_1797953522802_19",
+      "defiA": "Imite une poule ou un chat pendant 15 secondes sans rire.",
+      "sipsA": 3,
+      "defiB": "Raconte la chose la plus embarrassante que tu aies faite sous l'effet de l'alcool.",
+      "sipsB": 5
+    },
+    {
+      "id": "dol_1797953522802_20",
+      "defiA": "Fais ta meilleure grimace face à le joueur à ta gauche : le premier qui rit boit !",
+      "sipsA": 2,
+      "defiB": "Avoue un secret ou un mensonge que tu as caché à le joueur à ta droite.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_21",
+      "defiA": "Cite 3 qualités de le joueur à ta droite.",
+      "sipsA": 3,
+      "defiB": "Laisse le joueur à ta droite te dessiner un mini tatouage au stylo sur la main.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_22",
+      "defiA": "Fais un câlin de 5 secondes à le joueur de ton choix.",
+      "sipsA": 3,
+      "defiB": "Avoue un secret ou un mensonge que tu as caché à la personne en face de toi.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_23",
+      "defiA": "Cite 3 qualités de le joueur de ton choix.",
+      "sipsA": 2,
+      "defiB": "Échange ta place et adopte la façon de parler de le joueur à ta gauche pendant 2 tours.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_24",
+      "defiA": "Parle avec un accent étranger au choix jusqu'au prochain tour.",
+      "sipsA": 2,
+      "defiB": "Avoue un secret ou un mensonge que tu as caché à le joueur à ta gauche.",
+      "sipsB": 3
+    },
+    {
+      "id": "dol_1797953522802_25",
+      "defiA": "Fais un câlin de 5 secondes à la personne en face de toi.",
+      "sipsA": 3,
+      "defiB": "Laisse la personne en face de toi choisir une chanson que tu dois chanter en playback avec passion.",
+      "sipsB": 5
+    },
+    {
+      "id": "dol_1797953522802_26",
+      "defiA": "Prends un selfie drôle avec le joueur à ta droite et montre-le à tout le monde.",
+      "sipsA": 2,
+      "defiB": "Fais une déclaration d'amitié dramatique à le groupe entier comme dans un film d'amour.",
+      "sipsB": 3
+    },
+    {
+      "id": "dol_1797953522802_27",
+      "defiA": "Danse sans musique pendant 15 secondes sur la chanson choisie par le joueur le plus jeune.",
+      "sipsA": 2,
+      "defiB": "Avoue un secret ou un mensonge que tu as caché à le joueur à ta droite.",
+      "sipsB": 3
+    },
+    {
+      "id": "dol_1797953522802_28",
+      "defiA": "Fais un câlin de 5 secondes à le joueur de ton choix.",
+      "sipsA": 2,
+      "defiB": "Laisse le groupe entier choisir une chanson que tu dois chanter en playback avec passion.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_29",
+      "defiA": "Imite une poule ou un chat pendant 15 secondes sans rire.",
+      "sipsA": 3,
+      "defiB": "Laisse le joueur à ta gauche choisir une chanson que tu dois chanter en playback avec passion.",
+      "sipsB": 5
+    },
+    {
+      "id": "dol_1797953522802_30",
+      "defiA": "Cite 3 qualités de le joueur le plus jeune.",
+      "sipsA": 2,
+      "defiB": "Montre la dernière photo de ta galerie à le joueur à ta gauche.",
+      "sipsB": 3
+    },
+    {
+      "id": "dol_1797953522802_31",
+      "defiA": "Appelez vos parents et parlez-leur de la météo avec un accent britannique",
+      "sipsA": 2,
+      "defiB": "Avoue un secret ou un mensonge que tu as caché à le groupe entier.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_32",
+      "defiA": "Mime un métier choisi par le joueur de ton choix jusqu'à ce que quelqu'un devine.",
+      "sipsA": 3,
+      "defiB": "Laisse la personne en face de toi te dessiner un mini tatouage au stylo sur la main.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_33",
+      "defiA": "Prends un selfie drôle avec la personne en face de toi et montre-le à tout le monde.",
+      "sipsA": 3,
+      "defiB": "Lis à voix haute ton dernier message envoyé sur ton téléphone.",
+      "sipsB": 5
+    },
+    {
+      "id": "dol_1797953522802_34",
+      "defiA": "Mime un métier choisi par le joueur à ta droite jusqu'à ce que quelqu'un devine.",
+      "sipsA": 2,
+      "defiB": "Lis à voix haute ton dernier message envoyé sur ton téléphone.",
+      "sipsB": 3
+    },
+    {
+      "id": "dol_1797953522802_35",
+      "defiA": "Mime un métier choisi par le joueur à ta droite jusqu'à ce que quelqu'un devine.",
+      "sipsA": 3,
+      "defiB": "Échange ta place et adopte la façon de parler de le groupe entier pendant 2 tours.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_36",
+      "defiA": "Fais 10 pompes ou 15 squats en comptant très fort.",
+      "sipsA": 3,
+      "defiB": "Laisse le groupe entier te dessiner un mini tatouage au stylo sur la main.",
+      "sipsB": 5
+    },
+    {
+      "id": "dol_1797953522802_37",
+      "defiA": "Parle avec un accent étranger au choix jusqu'au prochain tour.",
+      "sipsA": 3,
+      "defiB": "Échange ta place et adopte la façon de parler de le joueur à ta gauche pendant 2 tours.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_38",
+      "defiA": "Fais un compliment sincère à le joueur à ta gauche en le regardant dans les yeux.",
+      "sipsA": 3,
+      "defiB": "Raconte ta plus grande honte devant un crush ou un ex.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_39",
+      "defiA": "Fais un compliment sincère à le joueur à ta gauche en le regardant dans les yeux.",
+      "sipsA": 2,
+      "defiB": "Raconte la chose la plus embarrassante que tu aies faite sous l'effet de l'alcool.",
+      "sipsB": 3
+    },
+    {
+      "id": "dol_1797953522802_40",
+      "defiA": "Écrivez un poème d'amour à la première personne de la liste hors ligne",
+      "sipsA": 2,
+      "defiB": "Laisse le joueur à ta droite choisir une chanson que tu dois chanter en playback avec passion.",
+      "sipsB": 3
+    },
+    {
+      "id": "dol_1797953522802_41",
+      "defiA": "Parle avec un accent étranger au choix jusqu'au prochain tour.",
+      "sipsA": 2,
+      "defiB": "Envoie un message drôle et mystérieux au 3e contact de ton téléphone.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_42",
+      "defiA": "Fais 10 pompes ou 15 squats en comptant très fort.",
+      "sipsA": 2,
+      "defiB": "Lis à voix haute ton dernier message envoyé sur ton téléphone.",
+      "sipsB": 3
+    },
+    {
+      "id": "dol_1797953522802_43",
+      "defiA": "Prends un selfie drôle avec la personne en face de toi et montre-le à tout le monde.",
+      "sipsA": 2,
+      "defiB": "Échange ta place et adopte la façon de parler de le joueur à ta droite pendant 2 tours.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_44",
+      "defiA": "Parle avec un accent étranger au choix jusqu'au prochain tour.",
+      "sipsA": 2,
+      "defiB": "Laisse la personne en face de toi choisir une chanson que tu dois chanter en playback avec passion.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_45",
+      "defiA": "Envoyez votre mème préféré",
+      "sipsA": 3,
+      "defiB": "Raconte la chose la plus embarrassante que tu aies faite sous l'effet de l'alcool.",
+      "sipsB": 5
+    },
+    {
+      "id": "dol_1797953522802_46",
+      "defiA": "Parle avec un accent étranger au choix jusqu'au prochain tour.",
+      "sipsA": 3,
+      "defiB": "Laisse le joueur à ta gauche te dessiner un mini tatouage au stylo sur la main.",
+      "sipsB": 5
+    },
+    {
+      "id": "dol_1797953522802_47",
+      "defiA": "Type a sentence about food with your eyes closed.",
+      "sipsA": 3,
+      "defiB": "Laisse la personne en face de toi te dessiner un mini tatouage au stylo sur la main.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_48",
+      "defiA": "Prends un selfie drôle avec le joueur le plus jeune et montre-le à tout le monde.",
+      "sipsA": 3,
+      "defiB": "Échange ta place et adopte la façon de parler de la personne en face de toi pendant 2 tours.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_49",
+      "defiA": "Show the last DM you sent without context",
+      "sipsA": 2,
+      "defiB": "Fais une déclaration d'amitié dramatique à le joueur à ta droite comme dans un film d'amour.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_50",
+      "defiA": "Fais 10 pompes ou 15 squats en comptant très fort.",
+      "sipsA": 2,
+      "defiB": "Raconte la chose la plus embarrassante que tu aies faite sous l'effet de l'alcool.",
+      "sipsB": 3
+    },
+    {
+      "id": "dol_1797953522802_51",
+      "defiA": "Send knee pics to the group.",
+      "sipsA": 2,
+      "defiB": "Laisse le groupe entier choisir une chanson que tu dois chanter en playback avec passion.",
+      "sipsB": 3
+    },
+    {
+      "id": "dol_1797953522802_52",
+      "defiA": "Fais un compliment sincère à le joueur à ta gauche en le regardant dans les yeux.",
+      "sipsA": 2,
+      "defiB": "Laisse le joueur à ta gauche te dessiner un mini tatouage au stylo sur la main.",
+      "sipsB": 3
+    },
+    {
+      "id": "dol_1797953522802_53",
+      "defiA": "Mime un métier choisi par la personne en face de toi jusqu'à ce que quelqu'un devine.",
+      "sipsA": 3,
+      "defiB": "Lis à voix haute ton dernier message envoyé sur ton téléphone.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_54",
+      "defiA": "Mime un métier choisi par la personne en face de toi jusqu'à ce que quelqu'un devine.",
+      "sipsA": 3,
+      "defiB": "Raconte ta plus grande honte devant un crush ou un ex.",
+      "sipsB": 5
+    },
+    {
+      "id": "dol_1797953522802_55",
+      "defiA": "Prends un selfie drôle avec la personne en face de toi et montre-le à tout le monde.",
+      "sipsA": 3,
+      "defiB": "Échange ta place et adopte la façon de parler de la personne en face de toi pendant 2 tours.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_56",
+      "defiA": "Mime un métier choisi par le joueur à ta droite jusqu'à ce que quelqu'un devine.",
+      "sipsA": 2,
+      "defiB": "Échange ta place et adopte la façon de parler de la personne en face de toi pendant 2 tours.",
+      "sipsB": 3
+    },
+    {
+      "id": "dol_1797953522802_57",
+      "defiA": "Danse sans musique pendant 15 secondes sur la chanson choisie par le joueur de ton choix.",
+      "sipsA": 3,
+      "defiB": "Montre la dernière photo de ta galerie à le groupe entier.",
+      "sipsB": 5
+    },
+    {
+      "id": "dol_1797953522802_58",
+      "defiA": "Mime un métier choisi par le joueur à ta gauche jusqu'à ce que quelqu'un devine.",
+      "sipsA": 2,
+      "defiB": "Raconte ta plus grande honte devant un crush ou un ex.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_59",
+      "defiA": "Fais 10 pompes ou 15 squats en comptant très fort.",
+      "sipsA": 3,
+      "defiB": "Raconte ta plus grande honte devant un crush ou un ex.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_60",
+      "defiA": "Prends un selfie drôle avec le joueur à ta droite et montre-le à tout le monde.",
+      "sipsA": 3,
+      "defiB": "Montre la dernière photo de ta galerie à le joueur à ta droite.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_61",
+      "defiA": "Fais un compliment sincère à la personne en face de toi en le regardant dans les yeux.",
+      "sipsA": 3,
+      "defiB": "Montre la dernière photo de ta galerie à le joueur à ta droite.",
+      "sipsB": 5
+    },
+    {
+      "id": "dol_1797953522802_62",
+      "defiA": "Fais un compliment sincère à le joueur de ton choix en le regardant dans les yeux.",
+      "sipsA": 2,
+      "defiB": "Échange ta place et adopte la façon de parler de le groupe entier pendant 2 tours.",
+      "sipsB": 3
+    },
+    {
+      "id": "dol_1797953522802_63",
+      "defiA": "Let someone go through your YouTube history and read it out to the group.",
+      "sipsA": 3,
+      "defiB": "Laisse le joueur à ta droite te dessiner un mini tatouage au stylo sur la main.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_64",
+      "defiA": "Mime un métier choisi par le joueur de ton choix jusqu'à ce que quelqu'un devine.",
+      "sipsA": 2,
+      "defiB": "Lis à voix haute ton dernier message envoyé sur ton téléphone.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_65",
+      "defiA": "List the things on your desk",
+      "sipsA": 3,
+      "defiB": "Raconte la chose la plus embarrassante que tu aies faite sous l'effet de l'alcool.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_66",
+      "defiA": "Envoyez une phrase sans les mots : mais, un, le, ou",
+      "sipsA": 3,
+      "defiB": "Envoie un message drôle et mystérieux au 3e contact de ton téléphone.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_67",
+      "defiA": "Fais un câlin de 5 secondes à le joueur de ton choix.",
+      "sipsA": 3,
+      "defiB": "Fais une déclaration d'amitié dramatique à le groupe entier comme dans un film d'amour.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_68",
+      "defiA": "Parle avec un accent étranger au choix jusqu'au prochain tour.",
+      "sipsA": 2,
+      "defiB": "Raconte la chose la plus embarrassante que tu aies faite sous l'effet de l'alcool.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_69",
+      "defiA": "Sing a song for the group.",
+      "sipsA": 3,
+      "defiB": "Raconte la chose la plus embarrassante que tu aies faite sous l'effet de l'alcool.",
+      "sipsB": 5
+    },
+    {
+      "id": "dol_1797953522802_70",
+      "defiA": "Parle avec un accent étranger au choix jusqu'au prochain tour.",
+      "sipsA": 3,
+      "defiB": "Échange ta place et adopte la façon de parler de le joueur à ta droite pendant 2 tours.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_71",
+      "defiA": "Fais ta meilleure grimace face à le joueur à ta droite : le premier qui rit boit !",
+      "sipsA": 2,
+      "defiB": "Raconte ta plus grande honte devant un crush ou un ex.",
+      "sipsB": 3
+    },
+    {
+      "id": "dol_1797953522802_72",
+      "defiA": "Name every ocean",
+      "sipsA": 3,
+      "defiB": "Laisse le groupe entier choisir une chanson que tu dois chanter en playback avec passion.",
+      "sipsB": 5
+    },
+    {
+      "id": "dol_1797953522802_73",
+      "defiA": "Danse sans musique pendant 15 secondes sur la chanson choisie par le joueur de ton choix.",
+      "sipsA": 2,
+      "defiB": "Laisse le joueur à ta gauche choisir une chanson que tu dois chanter en playback avec passion.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_74",
+      "defiA": "Fais un câlin de 5 secondes à le joueur à ta droite.",
+      "sipsA": 3,
+      "defiB": "Avoue un secret ou un mensonge que tu as caché à la personne en face de toi.",
+      "sipsB": 5
+    },
+    {
+      "id": "dol_1797953522802_75",
+      "defiA": "Imite une poule ou un chat pendant 15 secondes sans rire.",
+      "sipsA": 2,
+      "defiB": "Laisse le joueur à ta droite choisir une chanson que tu dois chanter en playback avec passion.",
+      "sipsB": 3
+    },
+    {
+      "id": "dol_1797953522802_76",
+      "defiA": "Cite 3 qualités de le joueur à ta droite.",
+      "sipsA": 2,
+      "defiB": "Montre la dernière photo de ta galerie à le groupe entier.",
+      "sipsB": 3
+    },
+    {
+      "id": "dol_1797953522802_77",
+      "defiA": "Imite une poule ou un chat pendant 15 secondes sans rire.",
+      "sipsA": 3,
+      "defiB": "Lis à voix haute ton dernier message envoyé sur ton téléphone.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_78",
+      "defiA": "Mime un métier choisi par le joueur à ta droite jusqu'à ce que quelqu'un devine.",
+      "sipsA": 3,
+      "defiB": "Raconte la chose la plus embarrassante que tu aies faite sous l'effet de l'alcool.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_79",
+      "defiA": "Imite une poule ou un chat pendant 15 secondes sans rire.",
+      "sipsA": 2,
+      "defiB": "Montre la dernière photo de ta galerie à le joueur à ta gauche.",
+      "sipsB": 3
+    },
+    {
+      "id": "dol_1797953522802_80",
+      "defiA": "Change your status to \"I'm a furry, deal with it uwu\"",
+      "sipsA": 2,
+      "defiB": "Raconte la chose la plus embarrassante que tu aies faite sous l'effet de l'alcool.",
+      "sipsB": 3
+    },
+    {
+      "id": "dol_1797953522802_81",
+      "defiA": "Cite 3 qualités de le joueur le plus jeune.",
+      "sipsA": 2,
+      "defiB": "Avoue un secret ou un mensonge que tu as caché à le joueur à ta droite.",
+      "sipsB": 3
+    },
+    {
+      "id": "dol_1797953522802_82",
+      "defiA": "Fais un compliment sincère à la personne en face de toi en le regardant dans les yeux.",
+      "sipsA": 2,
+      "defiB": "Montre la dernière photo de ta galerie à la personne en face de toi.",
+      "sipsB": 3
+    },
+    {
+      "id": "dol_1797953522802_83",
+      "defiA": "Fais un câlin de 5 secondes à la personne en face de toi.",
+      "sipsA": 3,
+      "defiB": "Envoie un message drôle et mystérieux au 3e contact de ton téléphone.",
+      "sipsB": 5
+    },
+    {
+      "id": "dol_1797953522802_84",
+      "defiA": "Fais un câlin de 5 secondes à le joueur à ta droite.",
+      "sipsA": 3,
+      "defiB": "Raconte la chose la plus embarrassante que tu aies faite sous l'effet de l'alcool.",
+      "sipsB": 5
+    },
+    {
+      "id": "dol_1797953522802_85",
+      "defiA": "Fais un câlin de 5 secondes à le joueur le plus jeune.",
+      "sipsA": 2,
+      "defiB": "Échange ta place et adopte la façon de parler de le groupe entier pendant 2 tours.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_86",
+      "defiA": "Fais 10 pompes ou 15 squats en comptant très fort.",
+      "sipsA": 3,
+      "defiB": "Avoue un secret ou un mensonge que tu as caché à la personne en face de toi.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_87",
+      "defiA": "Cite 3 qualités de le joueur à ta droite.",
+      "sipsA": 2,
+      "defiB": "Laisse le joueur à ta droite choisir une chanson que tu dois chanter en playback avec passion.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_88",
+      "defiA": "Fais ta meilleure grimace face à le joueur de ton choix : le premier qui rit boit !",
+      "sipsA": 3,
+      "defiB": "Envoie un message drôle et mystérieux au 3e contact de ton téléphone.",
+      "sipsB": 5
+    },
+    {
+      "id": "dol_1797953522802_89",
+      "defiA": "Show everyone here the worst picture of you that you can find.",
+      "sipsA": 3,
+      "defiB": "Laisse la personne en face de toi choisir une chanson que tu dois chanter en playback avec passion.",
+      "sipsB": 5
+    },
+    {
+      "id": "dol_1797953522802_90",
+      "defiA": "Partagez la photo la plus récente de votre téléphone avec le groupe.",
+      "sipsA": 3,
+      "defiB": "Montre la dernière photo de ta galerie à le groupe entier.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_91",
+      "defiA": "Cite 3 qualités de le joueur à ta droite.",
+      "sipsA": 2,
+      "defiB": "Raconte ta plus grande honte devant un crush ou un ex.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_92",
+      "defiA": "Fais 10 pompes ou 15 squats en comptant très fort.",
+      "sipsA": 2,
+      "defiB": "Fais une déclaration d'amitié dramatique à le joueur à ta droite comme dans un film d'amour.",
+      "sipsB": 3
+    },
+    {
+      "id": "dol_1797953522802_93",
+      "defiA": "Danse sans musique pendant 15 secondes sur la chanson choisie par le joueur le plus jeune.",
+      "sipsA": 3,
+      "defiB": "Échange ta place et adopte la façon de parler de le joueur à ta gauche pendant 2 tours.",
+      "sipsB": 5
+    },
+    {
+      "id": "dol_1797953522802_94",
+      "defiA": "Mime un métier choisi par le joueur de ton choix jusqu'à ce que quelqu'un devine.",
+      "sipsA": 2,
+      "defiB": "Envoie un message drôle et mystérieux au 3e contact de ton téléphone.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_95",
+      "defiA": "Danse sans musique pendant 15 secondes sur la chanson choisie par le joueur à ta gauche.",
+      "sipsA": 2,
+      "defiB": "Échange ta place et adopte la façon de parler de le groupe entier pendant 2 tours.",
+      "sipsB": 3
+    },
+    {
+      "id": "dol_1797953522802_96",
+      "defiA": "Imite une poule ou un chat pendant 15 secondes sans rire.",
+      "sipsA": 3,
+      "defiB": "Fais une déclaration d'amitié dramatique à le joueur à ta gauche comme dans un film d'amour.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_97",
+      "defiA": "Danse sans musique pendant 15 secondes sur la chanson choisie par le joueur le plus jeune.",
+      "sipsA": 3,
+      "defiB": "Fais une déclaration d'amitié dramatique à le joueur à ta droite comme dans un film d'amour.",
+      "sipsB": 5
+    },
+    {
+      "id": "dol_1797953522802_98",
+      "defiA": "Send a Snapchat to your ex.",
+      "sipsA": 3,
+      "defiB": "Raconte la chose la plus embarrassante que tu aies faite sous l'effet de l'alcool.",
+      "sipsB": 4
+    },
+    {
+      "id": "dol_1797953522802_99",
+      "defiA": "Danse sans musique pendant 15 secondes sur la chanson choisie par le joueur à ta droite.",
+      "sipsA": 3,
+      "defiB": "Avoue un secret ou un mensonge que tu as caché à le joueur à ta gauche.",
+      "sipsB": 4
     }
   ]
 }

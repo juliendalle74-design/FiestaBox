@@ -1,0 +1,3517 @@
+{
+  "actions": [
+    {
+      "id": "act_1",
+      "text": "Fais un compliment très exagéré à le joueur à ta gauche",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_2",
+      "text": "Danse sans musique pendant 30 secondes devant tout le monde",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_3",
+      "text": "Envoie un message vocal disant « J’ai rêvé de toi cette nuit » à le 3e contact de ton téléphone",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_4",
+      "text": "Échange ton verre ou ta place avec la personne la plus grande pour dans 3 tours",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_5",
+      "text": "Laisse ton voisin le plus bruyant choisir une chanson que tu dois chanter pendant 45 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_6",
+      "text": "Tiens en équilibre sur un pied pendant 20 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_7",
+      "text": "Laisse le groupe inventer ton nouveau surnom jusqu’à la fin de la partie",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_8",
+      "text": "Regarde ton voisin le plus bruyant dans les yeux sans cligner des yeux pendant 20 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_9",
+      "text": "Reste sans dire le mot « oui » ni « non » jusqu’à ton prochain tour",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_10",
+      "text": "Envoie un message vocal disant « Je pense que je vais adopter un lama » à un membre du groupe",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_11",
+      "text": "Raconte une blague nulle sans rire ; si tu ris, tu bois 1 gorgée",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_12",
+      "text": "Envoie un message vocal disant « J’ai besoin de ton avis urgent sur un truc bizarre » à la dernière personne à qui tu as écrit",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_13",
+      "text": "Fais 12 pompes en 45 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_14",
+      "text": "Parle avec un accent pirate jusqu’à dans 3 tours",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_15",
+      "text": "Reste sans dire le mot « oui » ni « non » jusqu’à dans 2 tours",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_16",
+      "text": "Reste sans dire le mot « oui » ni « non » jusqu’à la fin de la manche",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_17",
+      "text": "Envoie un message vocal disant « Tu te souviens du truc d’hier ? » à la dernière personne à qui tu as écrit",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_18",
+      "text": "Regarde le joueur à ta droite dans les yeux sans cligner des yeux pendant 20 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_19",
+      "text": "Parle avec un accent italien jusqu’à ton prochain tour",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_20",
+      "text": "Fais 10 pompes en 45 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_21",
+      "text": "Fais 10 squats en 45 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_22",
+      "text": "Raconte une blague nulle sans rire ; si tu ris, tu bois 2 gorgées",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_23",
+      "text": "Décris le joueur en face de toi en utilisant uniquement 3 adjectifs bizarres",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_24",
+      "text": "Fais 5 squats en 45 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_25",
+      "text": "Fais un discours de remerciement comme aux Oscars pour avoir survécu à la semaine",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_26",
+      "text": "Décris le joueur à ta droite en utilisant uniquement 3 adjectifs bizarres",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_27",
+      "text": "Envoie un message vocal disant « J’ai besoin de ton avis urgent sur un truc bizarre » à un membre du groupe",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_28",
+      "text": "Fais un discours de remerciement comme aux Oscars pour ton talent caché inexistant",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_29",
+      "text": "Fais un discours de remerciement comme aux Oscars pour ta passion pour les pâtes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_30",
+      "text": "Parle avec un accent robot jusqu’à ton prochain tour",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_31",
+      "text": "Fais un compliment très exagéré à le joueur à ta droite",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_32",
+      "text": "Échange ton verre ou ta place avec le joueur à ta gauche pour dans 3 tours",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_33",
+      "text": "Parle avec un accent robot jusqu’à dans 3 tours",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_34",
+      "text": "Parle avec un accent italien jusqu’à dans 2 tours",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_35",
+      "text": "Tiens en équilibre sur un pied pendant 45 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_36",
+      "text": "Fais 10 tours sur toi-même en 15 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_37",
+      "text": "Décris le joueur à ta gauche en utilisant uniquement 3 adjectifs bizarres",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_38",
+      "text": "Imite le joueur en face de toi pendant 2 tours",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_39",
+      "text": "Raconte une blague nulle sans rire ; si tu ris, tu bois 3 gorgées",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_40",
+      "text": "Fais un compliment très exagéré à la personne la plus jeune",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_41",
+      "text": "Regarde le joueur à ta droite dans les yeux sans cligner des yeux pendant 45 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_42",
+      "text": "Échange ton verre ou ta place avec le joueur à ta droite pour ton prochain tour",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_43",
+      "text": "Imite la personne la plus jeune pendant 1 minute",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_44",
+      "text": "Fais un discours de remerciement comme aux Oscars pour être toujours célibataire",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_45",
+      "text": "Envoie un message vocal disant « Je pense que je vais adopter un lama » à le 3e contact de ton téléphone",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_46",
+      "text": "Fais un compliment très exagéré à le joueur en face de toi",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_47",
+      "text": "Échange ton verre ou ta place avec la personne la plus jeune pour ton prochain tour",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_48",
+      "text": "Tiens en équilibre sur un pied pendant 30 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_49",
+      "text": "Décris la personne la plus jeune en utilisant uniquement 3 adjectifs bizarres",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_50",
+      "text": "Fais 5 tours sur toi-même en 15 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_51",
+      "text": "Échange ton verre ou ta place avec la personne la plus grande pour la fin de la manche",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_52",
+      "text": "Tiens en équilibre sur un pied pendant 15 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_53",
+      "text": "Échange ton verre ou ta place avec le joueur à ta gauche pour ton prochain tour",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_54",
+      "text": "Reste sans dire le mot « oui » ni « non » jusqu’à dans 3 tours",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_55",
+      "text": "Fais 12 pompes en 15 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_56",
+      "text": "Laisse ton voisin le plus bruyant choisir une chanson que tu dois chanter pendant 15 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_57",
+      "text": "Parle avec un accent anglais jusqu’à la fin de la manche",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_58",
+      "text": "Imite la personne la plus grande pendant 1 minute",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_59",
+      "text": "Laisse la personne la plus grande choisir une chanson que tu dois chanter pendant 20 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_60",
+      "text": "Envoie un message vocal disant « J’ai rêvé de toi cette nuit » à un membre du groupe",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_61",
+      "text": "Échange ton verre ou ta place avec la personne la plus jeune pour dans 3 tours",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_62",
+      "text": "Regarde ton voisin le plus bruyant dans les yeux sans cligner des yeux pendant 30 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_63",
+      "text": "Laisse la personne la plus grande choisir une chanson que tu dois chanter pendant 15 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_64",
+      "text": "Parle avec un accent anglais jusqu’à dans 2 tours",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_65",
+      "text": "Laisse le joueur à ta gauche choisir une chanson que tu dois chanter pendant 30 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_66",
+      "text": "Laisse la personne la plus jeune choisir une chanson que tu dois chanter pendant 15 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_67",
+      "text": "Danse sans musique pendant 45 secondes devant tout le monde",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_68",
+      "text": "Danse sans musique pendant 20 secondes devant tout le monde",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_69",
+      "text": "Regarde ton voisin le plus bruyant dans les yeux sans cligner des yeux pendant 15 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_70",
+      "text": "Parle avec un accent italien jusqu’à dans 3 tours",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_71",
+      "text": "Fais 5 squats en 20 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_72",
+      "text": "Laisse ton voisin le plus bruyant choisir une chanson que tu dois chanter pendant 30 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_73",
+      "text": "Échange ton verre ou ta place avec le joueur à ta gauche pour la fin de la manche",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_74",
+      "text": "Fais un compliment très exagéré à la personne la plus grande",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_75",
+      "text": "Échange ton verre ou ta place avec le joueur en face de toi pour dans 2 tours",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_76",
+      "text": "Laisse la personne la plus grande choisir une chanson que tu dois chanter pendant 45 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_77",
+      "text": "Envoie un message vocal disant « Tu te souviens du truc d’hier ? » à le 3e contact de ton téléphone",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_78",
+      "text": "Regarde le joueur à ta gauche dans les yeux sans cligner des yeux pendant 15 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_79",
+      "text": "Envoie un message vocal disant « Tu te souviens du truc d’hier ? » à un membre du groupe",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_80",
+      "text": "Imite la personne la plus jeune pendant 2 tours",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_81",
+      "text": "Regarde le joueur en face de toi dans les yeux sans cligner des yeux pendant 30 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_82",
+      "text": "Parle avec un accent italien jusqu’à la fin de la manche",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_83",
+      "text": "Envoie un message vocal disant « Je pense que je vais adopter un lama » à la dernière personne à qui tu as écrit",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_84",
+      "text": "Fais un compliment très exagéré à ton voisin le plus bruyant",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_85",
+      "text": "Imite la personne la plus grande pendant la prochaine manche",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_86",
+      "text": "Regarde le joueur à ta droite dans les yeux sans cligner des yeux pendant 30 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_87",
+      "text": "Laisse le joueur à ta gauche choisir une chanson que tu dois chanter pendant 15 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_88",
+      "text": "Regarde ton voisin le plus bruyant dans les yeux sans cligner des yeux pendant 45 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_89",
+      "text": "Fais 5 sauts sur place en 15 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_90",
+      "text": "Imite le joueur à ta gauche pendant 1 minute",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_91",
+      "text": "Parle avec un accent anglais jusqu’à ton prochain tour",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_92",
+      "text": "Regarde le joueur à ta gauche dans les yeux sans cligner des yeux pendant 30 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_93",
+      "text": "Échange ton verre ou ta place avec le joueur à ta droite pour dans 2 tours",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_94",
+      "text": "Fais 12 squats en 20 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_95",
+      "text": "Fais 10 sauts sur place en 20 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_96",
+      "text": "Imite ton voisin le plus bruyant pendant la prochaine manche",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_97",
+      "text": "Décris la personne la plus grande en utilisant uniquement 3 adjectifs bizarres",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_98",
+      "text": "Laisse le joueur à ta droite choisir une chanson que tu dois chanter pendant 15 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_99",
+      "text": "Regarde la personne la plus jeune dans les yeux sans cligner des yeux pendant 15 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_100",
+      "text": "Parle avec un accent québécois jusqu’à dans 3 tours",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_101",
+      "text": "Échange ton verre ou ta place avec le joueur en face de toi pour la fin de la manche",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_102",
+      "text": "Échange ton verre ou ta place avec la personne la plus jeune pour la fin de la manche",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_103",
+      "text": "Regarde le joueur en face de toi dans les yeux sans cligner des yeux pendant 45 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_104",
+      "text": "Imite le joueur en face de toi pendant la prochaine manche",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_105",
+      "text": "Fais 5 sauts sur place en 45 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_106",
+      "text": "Fais 15 squats en 20 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_107",
+      "text": "Parle avec un accent robot jusqu’à dans 2 tours",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_108",
+      "text": "Envoie un message vocal disant « J’ai rêvé de toi cette nuit » à la dernière personne à qui tu as écrit",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_109",
+      "text": "Imite le joueur en face de toi pendant 30 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_110",
+      "text": "Fais 12 sauts sur place en 30 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_111",
+      "text": "Fais 5 squats en 30 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_112",
+      "text": "Regarde la personne la plus grande dans les yeux sans cligner des yeux pendant 20 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_113",
+      "text": "Imite le joueur à ta gauche pendant la prochaine manche",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_114",
+      "text": "Laisse le joueur en face de toi choisir une chanson que tu dois chanter pendant 20 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_115",
+      "text": "Fais 12 tours sur toi-même en 20 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_116",
+      "text": "Échange ton verre ou ta place avec le joueur en face de toi pour ton prochain tour",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_117",
+      "text": "Imite le joueur à ta gauche pendant 3 tours",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_118",
+      "text": "Échange ton verre ou ta place avec le joueur à ta droite pour dans 3 tours",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_119",
+      "text": "Laisse le joueur à ta droite choisir une chanson que tu dois chanter pendant 20 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_120",
+      "text": "Danse sans musique pendant 15 secondes devant tout le monde",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_121",
+      "text": "Fais 12 sauts sur place en 15 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_122",
+      "text": "Regarde la personne la plus grande dans les yeux sans cligner des yeux pendant 45 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_123",
+      "text": "Laisse le joueur à ta droite choisir une chanson que tu dois chanter pendant 45 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_124",
+      "text": "Laisse le joueur à ta gauche choisir une chanson que tu dois chanter pendant 45 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_125",
+      "text": "Fais 12 pompes en 30 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_126",
+      "text": "Imite le joueur à ta gauche pendant 2 tours",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_127",
+      "text": "Laisse le joueur en face de toi choisir une chanson que tu dois chanter pendant 15 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_128",
+      "text": "Laisse le joueur en face de toi choisir une chanson que tu dois chanter pendant 45 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_129",
+      "text": "Échange ton verre ou ta place avec ton voisin le plus bruyant pour ton prochain tour",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_130",
+      "text": "Parle avec un accent belge jusqu’à dans 2 tours",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_131",
+      "text": "Fais 10 sauts sur place en 30 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_132",
+      "text": "Fais 5 tours sur toi-même en 45 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_133",
+      "text": "Regarde le joueur en face de toi dans les yeux sans cligner des yeux pendant 15 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_134",
+      "text": "Laisse la personne la plus jeune choisir une chanson que tu dois chanter pendant 30 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_135",
+      "text": "Parle avec un accent québécois jusqu’à ton prochain tour",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_136",
+      "text": "Imite ton voisin le plus bruyant pendant 3 tours",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_137",
+      "text": "Envoie un message vocal disant « J’ai besoin de ton avis urgent sur un truc bizarre » à le 3e contact de ton téléphone",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_138",
+      "text": "Fais 5 pompes en 45 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_139",
+      "text": "Décris ton voisin le plus bruyant en utilisant uniquement 3 adjectifs bizarres",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_140",
+      "text": "Regarde la personne la plus grande dans les yeux sans cligner des yeux pendant 30 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_141",
+      "text": "Échange ton verre ou ta place avec la personne la plus grande pour ton prochain tour",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_142",
+      "text": "Fais 12 squats en 45 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_143",
+      "text": "Échange ton verre ou ta place avec ton voisin le plus bruyant pour dans 3 tours",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_144",
+      "text": "Fais 12 sauts sur place en 45 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_145",
+      "text": "Parle avec un accent anglais jusqu’à dans 3 tours",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_146",
+      "text": "Imite la personne la plus jeune pendant la prochaine manche",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_147",
+      "text": "Fais 5 sauts sur place en 20 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_148",
+      "text": "Parle avec un accent commentateur sportif jusqu’à dans 2 tours",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_149",
+      "text": "Laisse le joueur en face de toi choisir une chanson que tu dois chanter pendant 30 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_150",
+      "text": "Laisse le joueur à ta gauche choisir une chanson que tu dois chanter pendant 20 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_151",
+      "text": "Laisse la personne la plus jeune choisir une chanson que tu dois chanter pendant 45 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_152",
+      "text": "Imite le joueur en face de toi pendant 1 minute",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_153",
+      "text": "Fais 12 tours sur toi-même en 45 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_154",
+      "text": "Regarde le joueur à ta droite dans les yeux sans cligner des yeux pendant 15 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_155",
+      "text": "Regarde le joueur en face de toi dans les yeux sans cligner des yeux pendant 20 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_156",
+      "text": "Parle avec un accent belge jusqu’à la fin de la manche",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_157",
+      "text": "Regarde le joueur à ta gauche dans les yeux sans cligner des yeux pendant 20 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_158",
+      "text": "Parle avec un accent robot jusqu’à la fin de la manche",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_159",
+      "text": "Fais 5 tours sur toi-même en 20 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_160",
+      "text": "Fais 10 squats en 15 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_161",
+      "text": "Échange ton verre ou ta place avec la personne la plus jeune pour dans 2 tours",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_162",
+      "text": "Parle avec un accent québécois jusqu’à dans 2 tours",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_163",
+      "text": "Laisse le joueur à ta droite choisir une chanson que tu dois chanter pendant 30 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_164",
+      "text": "Laisse la personne la plus grande choisir une chanson que tu dois chanter pendant 30 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_165",
+      "text": "Fais 12 tours sur toi-même en 30 secondes",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_noel_1",
+      "text": "Chante « Petit Papa Noël » avec un air dramatique.",
+      "tags": [
+        "noel",
+        "hiver"
+      ]
+    },
+    {
+      "id": "act_noel_2",
+      "text": "Offre un cadeau imaginaire totalement inutile à ton voisin de gauche.",
+      "tags": [
+        "noel",
+        "hiver"
+      ]
+    },
+    {
+      "id": "act_hal_1",
+      "text": "Fais ton meilleur rire de sorcière ou de méchant de film d’horreur.",
+      "tags": [
+        "halloween",
+        "frisson"
+      ]
+    },
+    {
+      "id": "act_ete_1",
+      "text": "Décris tes vacances de rêve en mimant un touriste perdu.",
+      "tags": [
+        "ete",
+        "plage"
+      ]
+    },
+    {
+      "id": "act_170",
+      "text": "Chante le refrain d’une chanson choisie par le joueur à ta gauche pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_171",
+      "text": "Imite le joueur à ta droite pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_172",
+      "text": "Fais un compliment ultra exagéré à la personne en face de toi.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_173",
+      "text": "Fais un compliment ultra exagéré à la personne la plus jeune.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_174",
+      "text": "Échange ta place avec ton voisin pendant 3 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_175",
+      "text": "Imite le joueur à ta gauche pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_176",
+      "text": "Imite le joueur à ta droite pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_177",
+      "text": "Chante le refrain d’une chanson choisie par la personne en face de toi pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_178",
+      "text": "Danse sans musique devant tout le monde pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_179",
+      "text": "Imite le joueur à ta droite pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_180",
+      "text": "Fais un compliment ultra exagéré à ton voisin.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_181",
+      "text": "Danse sans musique devant tout le monde pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_182",
+      "text": "Fais un compliment ultra exagéré à le joueur à ta droite.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_183",
+      "text": "Imite le joueur à ta droite pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_184",
+      "text": "Imite le joueur à ta gauche pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_185",
+      "text": "Parle avec un accent italien pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_186",
+      "text": "Chante le refrain d’une chanson choisie par la personne la plus grande pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_187",
+      "text": "Danse sans musique devant tout le monde pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_188",
+      "text": "Mime un robot en panne pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_189",
+      "text": "Chante le refrain d’une chanson choisie par la personne la plus jeune pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_190",
+      "text": "Fais un compliment ultra exagéré à le joueur à ta gauche.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_191",
+      "text": "Échange ta place avec ton voisin pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_192",
+      "text": "Échange ta place avec la personne en face de toi pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_193",
+      "text": "Danse sans musique devant tout le monde pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_194",
+      "text": "Imite la personne la plus grande pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_195",
+      "text": "Fais 18 pompes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_196",
+      "text": "Échange ta place avec la personne la plus grande pendant la manche.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_197",
+      "text": "Imite ton voisin pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_198",
+      "text": "Chante le refrain d’une chanson choisie par la personne la plus grande pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_199",
+      "text": "Fais 19 squats.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_200",
+      "text": "Parle avec un accent belge pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_201",
+      "text": "Mime un zombie pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_202",
+      "text": "Chante le refrain d’une chanson choisie par le joueur à ta droite pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_203",
+      "text": "Fais 16 tours sur toi-même.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_204",
+      "text": "Imite la personne la plus jeune pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_205",
+      "text": "Chante le refrain d’une chanson choisie par la personne la plus jeune pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_206",
+      "text": "Regarde la personne la plus jeune dans les yeux sans rire pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_207",
+      "text": "Imite la personne la plus grande pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_208",
+      "text": "Fais 9 squats.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_209",
+      "text": "Fais un compliment ultra exagéré à la personne la plus grande.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_210",
+      "text": "Fais 7 pompes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_211",
+      "text": "Fais 14 pompes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_212",
+      "text": "Mime un serveur en panique pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_213",
+      "text": "Échange ta place avec la personne la plus jeune pendant la manche.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_214",
+      "text": "Mime un serveur en panique pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_215",
+      "text": "Mime un robot en panne pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_216",
+      "text": "Fais 14 squats.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_217",
+      "text": "Chante le refrain d’une chanson choisie par le joueur à ta droite pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_218",
+      "text": "Imite la personne la plus jeune pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_219",
+      "text": "Mime un robot en panne pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_220",
+      "text": "Parle avec un accent italien pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_221",
+      "text": "Parle avec un accent belge pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_222",
+      "text": "Parle avec un accent italien pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_223",
+      "text": "Regarde la personne en face de toi dans les yeux sans rire pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_224",
+      "text": "Regarde le joueur à ta gauche dans les yeux sans rire pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_225",
+      "text": "Fais 5 pompes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_226",
+      "text": "Parle avec un accent robot pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_227",
+      "text": "Regarde la personne en face de toi dans les yeux sans rire pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_228",
+      "text": "Regarde le joueur à ta gauche dans les yeux sans rire pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_229",
+      "text": "Fais 12 tours sur toi-même.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_230",
+      "text": "Chante le refrain d’une chanson choisie par la personne la plus jeune pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_231",
+      "text": "Regarde ton voisin dans les yeux sans rire pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_232",
+      "text": "Danse sans musique devant tout le monde pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_233",
+      "text": "Échange ta place avec la personne la plus jeune pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_234",
+      "text": "Imite ton voisin pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_235",
+      "text": "Fais 10 tours sur toi-même.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_236",
+      "text": "Parle avec un accent commentateur sportif pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_237",
+      "text": "Danse sans musique devant tout le monde pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_238",
+      "text": "Imite ton voisin pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_239",
+      "text": "Parle avec un accent belge pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_240",
+      "text": "Parle avec un accent anglais pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_241",
+      "text": "Fais 5 sauts sur place.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_242",
+      "text": "Regarde la personne la plus grande dans les yeux sans rire pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_243",
+      "text": "Regarde la personne la plus jeune dans les yeux sans rire pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_244",
+      "text": "Parle avec un accent anglais pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_245",
+      "text": "Regarde le joueur à ta droite dans les yeux sans rire pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_246",
+      "text": "Chante le refrain d’une chanson choisie par la personne la plus grande pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_247",
+      "text": "Parle avec un accent robot pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_248",
+      "text": "Parle avec un accent anglais pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_249",
+      "text": "Parle avec un accent pirate pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_250",
+      "text": "Regarde ton voisin dans les yeux sans rire pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_251",
+      "text": "Regarde le joueur à ta droite dans les yeux sans rire pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_252",
+      "text": "Mime un pingouin pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_253",
+      "text": "Regarde ton voisin dans les yeux sans rire pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_254",
+      "text": "Chante le refrain d’une chanson choisie par la personne la plus grande pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_255",
+      "text": "Parle avec un accent québécois pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_256",
+      "text": "Échange ta place avec la personne la plus grande pendant 3 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_257",
+      "text": "Imite la personne en face de toi pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_258",
+      "text": "Imite le joueur à ta droite pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_259",
+      "text": "Mime un pingouin pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_260",
+      "text": "Fais 16 sauts sur place.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_261",
+      "text": "Échange ta place avec le joueur à ta gauche pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_262",
+      "text": "Fais 15 sauts sur place.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_263",
+      "text": "Mime un serveur en panique pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_264",
+      "text": "Fais 17 squats.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_265",
+      "text": "Échange ta place avec la personne en face de toi pendant 3 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_266",
+      "text": "Chante le refrain d’une chanson choisie par ton voisin pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_267",
+      "text": "Mime un serveur en panique pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_268",
+      "text": "Échange ta place avec le joueur à ta gauche pendant la manche.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_269",
+      "text": "Chante le refrain d’une chanson choisie par le joueur à ta droite pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_270",
+      "text": "Échange ta place avec le joueur à ta gauche pendant 3 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_271",
+      "text": "Fais 9 pompes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_272",
+      "text": "Imite la personne en face de toi pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_273",
+      "text": "Chante le refrain d’une chanson choisie par le joueur à ta droite pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_274",
+      "text": "Chante le refrain d’une chanson choisie par la personne en face de toi pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_275",
+      "text": "Échange ta place avec le joueur à ta droite pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_276",
+      "text": "Fais 9 sauts sur place.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_277",
+      "text": "Imite le joueur à ta droite pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_278",
+      "text": "Chante le refrain d’une chanson choisie par la personne en face de toi pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_279",
+      "text": "Mime un zombie pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_280",
+      "text": "Parle avec un accent pirate pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_281",
+      "text": "Imite la personne en face de toi pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_282",
+      "text": "Regarde la personne la plus grande dans les yeux sans rire pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_283",
+      "text": "Regarde la personne la plus jeune dans les yeux sans rire pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_284",
+      "text": "Fais 18 sauts sur place.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_285",
+      "text": "Chante le refrain d’une chanson choisie par la personne la plus jeune pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_286",
+      "text": "Imite ton voisin pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_287",
+      "text": "Parle avec un accent pirate pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_288",
+      "text": "Regarde le joueur à ta droite dans les yeux sans rire pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_289",
+      "text": "Fais 17 tours sur toi-même.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_290",
+      "text": "Échange ta place avec la personne en face de toi pendant la manche.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_291",
+      "text": "Mime un pingouin pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_292",
+      "text": "Parle avec un accent commentateur sportif pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_293",
+      "text": "Fais 6 squats.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_294",
+      "text": "Mime un robot en panne pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_295",
+      "text": "Parle avec un accent pirate pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_296",
+      "text": "Mime un zombie pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_297",
+      "text": "Chante le refrain d’une chanson choisie par ton voisin pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_298",
+      "text": "Fais 11 sauts sur place.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_299",
+      "text": "Fais 12 squats.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_300",
+      "text": "Regarde le joueur à ta gauche dans les yeux sans rire pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_301",
+      "text": "Regarde la personne en face de toi dans les yeux sans rire pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_302",
+      "text": "Mime un zombie pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_303",
+      "text": "Mime un astronaute pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_304",
+      "text": "Fais 13 pompes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_305",
+      "text": "Fais 8 tours sur toi-même.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_306",
+      "text": "Fais 10 pompes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_307",
+      "text": "Fais 19 tours sur toi-même.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_308",
+      "text": "Chante le refrain d’une chanson choisie par ton voisin pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_309",
+      "text": "Fais 11 squats.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_310",
+      "text": "Chante le refrain d’une chanson choisie par le joueur à ta gauche pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_311",
+      "text": "Fais 10 squats.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_312",
+      "text": "Fais 18 tours sur toi-même.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_313",
+      "text": "Chante le refrain d’une chanson choisie par la personne en face de toi pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_314",
+      "text": "Chante le refrain d’une chanson choisie par ton voisin pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_315",
+      "text": "Parle avec un accent belge pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_316",
+      "text": "Fais 9 tours sur toi-même.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_317",
+      "text": "Regarde la personne la plus jeune dans les yeux sans rire pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_318",
+      "text": "Regarde le joueur à ta droite dans les yeux sans rire pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_319",
+      "text": "Chante le refrain d’une chanson choisie par le joueur à ta gauche pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_320",
+      "text": "Échange ta place avec la personne la plus grande pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_321",
+      "text": "Parle avec un accent commentateur sportif pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_322",
+      "text": "Fais 7 sauts sur place.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_323",
+      "text": "Imite la personne la plus jeune pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_324",
+      "text": "Chante le refrain d’une chanson choisie par la personne en face de toi pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_325",
+      "text": "Fais 5 tours sur toi-même.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_326",
+      "text": "Fais 6 sauts sur place.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_327",
+      "text": "Imite ton voisin pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_328",
+      "text": "Échange ta place avec ton voisin pendant la manche.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_329",
+      "text": "Parle avec un accent robot pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_330",
+      "text": "Mime un serveur en panique pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_331",
+      "text": "Parle avec un accent belge pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_332",
+      "text": "Chante le refrain d’une chanson choisie par le joueur à ta droite pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_333",
+      "text": "Parle avec un accent québécois pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_334",
+      "text": "Échange ta place avec le joueur à ta droite pendant 3 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_335",
+      "text": "Échange ta place avec le joueur à ta droite pendant la manche.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_336",
+      "text": "Mime un astronaute pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_337",
+      "text": "Regarde la personne en face de toi dans les yeux sans rire pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_338",
+      "text": "Fais 11 tours sur toi-même.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_339",
+      "text": "Regarde le joueur à ta gauche dans les yeux sans rire pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_340",
+      "text": "Chante le refrain d’une chanson choisie par ton voisin pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_341",
+      "text": "Mime un astronaute pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_342",
+      "text": "Imite le joueur à ta gauche pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_343",
+      "text": "Mime un pingouin pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_344",
+      "text": "Imite la personne la plus jeune pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_345",
+      "text": "Fais 12 sauts sur place.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_346",
+      "text": "Mime un zombie pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_347",
+      "text": "Imite le joueur à ta gauche pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_348",
+      "text": "Chante le refrain d’une chanson choisie par la personne en face de toi pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_349",
+      "text": "Parle avec un accent québécois pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_350",
+      "text": "Parle avec un accent italien pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_351",
+      "text": "Imite la personne la plus grande pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_352",
+      "text": "Parle avec un accent commentateur sportif pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_353",
+      "text": "Parle avec un accent anglais pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_354",
+      "text": "Parle avec un accent commentateur sportif pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_355",
+      "text": "Regarde le joueur à ta gauche dans les yeux sans rire pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_356",
+      "text": "Mime un astronaute pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_357",
+      "text": "Mime un pingouin pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_358",
+      "text": "Mime un astronaute pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_359",
+      "text": "Imite la personne en face de toi pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_360",
+      "text": "Regarde la personne la plus grande dans les yeux sans rire pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_361",
+      "text": "Imite le joueur à ta gauche pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_362",
+      "text": "Regarde la personne en face de toi dans les yeux sans rire pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_363",
+      "text": "Chante le refrain d’une chanson choisie par le joueur à ta droite pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_364",
+      "text": "Fais 13 tours sur toi-même.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_365",
+      "text": "Imite ton voisin pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_366",
+      "text": "Échange ta place avec la personne la plus jeune pendant 3 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_367",
+      "text": "Regarde le joueur à ta gauche dans les yeux sans rire pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_368",
+      "text": "Mime un pingouin pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_369",
+      "text": "Parle avec un accent robot pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_370",
+      "text": "Fais 16 pompes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_371",
+      "text": "Regarde la personne la plus jeune dans les yeux sans rire pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_372",
+      "text": "Parle avec un accent pirate pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_373",
+      "text": "Parle avec un accent robot pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_374",
+      "text": "Regarde le joueur à ta droite dans les yeux sans rire pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_375",
+      "text": "Imite le joueur à ta gauche pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_376",
+      "text": "Fais 8 pompes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_377",
+      "text": "Fais 17 pompes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_378",
+      "text": "Fais 14 sauts sur place.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_379",
+      "text": "Fais 8 sauts sur place.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_380",
+      "text": "Parle avec un accent italien pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_381",
+      "text": "Fais 18 squats.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_382",
+      "text": "Regarde la personne la plus jeune dans les yeux sans rire pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_383",
+      "text": "Fais 12 pompes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_384",
+      "text": "Chante le refrain d’une chanson choisie par le joueur à ta gauche pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_385",
+      "text": "Parle avec un accent commentateur sportif pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_386",
+      "text": "Parle avec un accent italien pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_387",
+      "text": "Parle avec un accent québécois pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_388",
+      "text": "Fais 13 squats.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_389",
+      "text": "Regarde la personne en face de toi dans les yeux sans rire pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_390",
+      "text": "Fais 15 pompes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_391",
+      "text": "Fais 15 tours sur toi-même.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_392",
+      "text": "Regarde la personne la plus grande dans les yeux sans rire pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_393",
+      "text": "Mime un astronaute pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_394",
+      "text": "Fais 14 tours sur toi-même.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_395",
+      "text": "Imite la personne la plus jeune pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_396",
+      "text": "Imite la personne la plus jeune pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_397",
+      "text": "Chante le refrain d’une chanson choisie par le joueur à ta gauche pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_398",
+      "text": "Fais 19 sauts sur place.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_399",
+      "text": "Parle avec un accent pirate pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_400",
+      "text": "Parle avec un accent québécois pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_401",
+      "text": "Chante le refrain d’une chanson choisie par ton voisin pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_402",
+      "text": "Chante le refrain d’une chanson choisie par la personne la plus jeune pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_403",
+      "text": "Mime un robot en panne pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_404",
+      "text": "Parle avec un accent robot pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_405",
+      "text": "Imite la personne la plus grande pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_406",
+      "text": "Chante le refrain d’une chanson choisie par le joueur à ta gauche pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_407",
+      "text": "Fais 15 squats.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_408",
+      "text": "Regarde ton voisin dans les yeux sans rire pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_409",
+      "text": "Fais 11 pompes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_410",
+      "text": "Parle avec un accent anglais pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_411",
+      "text": "Parle avec un accent anglais pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_412",
+      "text": "Regarde la personne la plus grande dans les yeux sans rire pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_413",
+      "text": "Fais 6 pompes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_414",
+      "text": "Parle avec un accent québécois pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_415",
+      "text": "Regarde le joueur à ta droite dans les yeux sans rire pendant 15 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_416",
+      "text": "Imite la personne en face de toi pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_417",
+      "text": "Fais 5 squats.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_418",
+      "text": "Imite la personne en face de toi pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_419",
+      "text": "Regarde la personne la plus grande dans les yeux sans rire pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_420",
+      "text": "Chante le refrain d’une chanson choisie par la personne la plus grande pendant 30 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_421",
+      "text": "Parle avec un accent belge pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_422",
+      "text": "Fais 17 sauts sur place.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_423",
+      "text": "Mime un robot en panne pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_424",
+      "text": "Mime un serveur en panique pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_425",
+      "text": "Fais 6 tours sur toi-même.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_426",
+      "text": "Regarde ton voisin dans les yeux sans rire pendant 1 minute.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_427",
+      "text": "Mime un zombie pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_428",
+      "text": "Chante le refrain d’une chanson choisie par la personne la plus jeune pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_429",
+      "text": "Imite la personne la plus grande pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_430",
+      "text": "Chante le refrain d’une chanson choisie par la personne la plus grande pendant 20 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_431",
+      "text": "Regarde ton voisin dans les yeux sans rire pendant 2 tours.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_432",
+      "text": "Fais 16 squats.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_433",
+      "text": "Fais 10 sauts sur place.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_434",
+      "text": "Fais 13 sauts sur place.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_435",
+      "text": "Fais 8 squats.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_436",
+      "text": "Imite la personne la plus grande pendant 45 secondes.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_437",
+      "text": "Fais 7 squats.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_438",
+      "text": "Fais 7 tours sur toi-même.",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "act_439",
+      "text": "Fais 19 pompes.",
+      "tags": [
+        "classique"
+      ]
+    }
+  ],
+  "verites": [
+    {
+      "id": "ver_1",
+      "text": "Quelle est la chose la plus embarrassante que tu aies faite au lycée ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_2",
+      "text": "Quel est le plus gros mensonge que tu aies dit à un ex ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_3",
+      "text": "Quel est ton pire rendez-vous ou souvenir l’année dernière ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_4",
+      "text": "Si tu devais échanger ta vie avec quelqu’un ici, qui choisirais-tu et pourquoi ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_5",
+      "text": "Quelle est la pire excuse que tu aies inventée pour éviter quelqu’un ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_6",
+      "text": "Quel est le plus gros mensonge que tu aies dit à ton boss / prof ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_7",
+      "text": "As-tu déjà fait semblant de écouter quelqu’un alors que tu pensais à manger ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_8",
+      "text": "As-tu déjà regretté d’avoir oublié un anniversaire ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_9",
+      "text": "Quelle est la chose la plus bizarre que tu aies cherchée sur internet en vacances ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_10",
+      "text": "Quel est ton pire rendez-vous ou souvenir cette semaine ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_11",
+      "text": "Quel est le secret que personne dans cette pièce ne connaît sur toi ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_12",
+      "text": "Quelle est la chose la plus bizarre que tu aies cherchée sur internet ce mois-ci ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_13",
+      "text": "Qui ici aurait le plus de chances de finir en garde à vue par erreur ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_14",
+      "text": "Quel est ton pire rendez-vous ou souvenir en soirée ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_15",
+      "text": "Quelle est la chose la plus embarrassante que tu aies faite ce mois-ci ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_16",
+      "text": "As-tu déjà regretté une soirée un peu trop arrosée ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_17",
+      "text": "Quelle est la pire excuse que tu aies inventée pour arriver en retard ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_18",
+      "text": "Qui ici aurait le plus de chances de survivre sur une île déserte ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_19",
+      "text": "As-tu déjà regretté un message envoyé trop tard ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_20",
+      "text": "Quel est ton pire rendez-vous ou souvenir ce mois-ci ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_21",
+      "text": "Quelle est la chose la plus embarrassante que tu aies faite l’année dernière ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_22",
+      "text": "As-tu déjà fait semblant de être malade pour rester chez toi ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_23",
+      "text": "Qui ici aurait le plus de chances de oublier son prénom sous la pression ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_24",
+      "text": "Qui ici aurait le plus de chances de se perdre dans sa propre ville ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_25",
+      "text": "As-tu déjà fait semblant de avoir compris une blague ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_26",
+      "text": "Quel est ton pire rendez-vous ou souvenir au lycée ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_27",
+      "text": "Qui ici aurait le plus de chances de devenir célèbre malgré lui ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_28",
+      "text": "Quel est le plus gros mensonge que tu aies dit à un inconnu ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_29",
+      "text": "Quelle est la chose la plus bizarre que tu aies cherchée sur internet l’année dernière ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_30",
+      "text": "Quel est le plus gros mensonge que tu aies dit à un ami proche ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_31",
+      "text": "As-tu déjà fait semblant de connaître une chanson ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_32",
+      "text": "As-tu déjà regretté un achat totalement inutile ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_33",
+      "text": "Quel est ton pire rendez-vous ou souvenir en vacances ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_34",
+      "text": "Quelle est la pire excuse que tu aies inventée pour ne pas répondre à un message ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_35",
+      "text": "Quelle est la chose la plus bizarre que tu aies cherchée sur internet cette semaine ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_36",
+      "text": "Quelle est la pire excuse que tu aies inventée pour annuler une sortie ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_37",
+      "text": "Quelle est la chose la plus embarrassante que tu aies faite en soirée ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_38",
+      "text": "Quelle est la chose la plus bizarre que tu aies cherchée sur internet en soirée ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_39",
+      "text": "Quel est le plus gros mensonge que tu aies dit à tes parents ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_40",
+      "text": "Quelle est la chose la plus embarrassante que tu aies faite en vacances ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_41",
+      "text": "Quelle est la chose la plus embarrassante que tu aies faite cette semaine ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_42",
+      "text": "Quelle est la chose la plus bizarre que tu aies cherchée sur internet au lycée ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_43",
+      "text": "Quel est le plus gros mensonge que tu aies dit à un ami ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_44",
+      "text": "Quelle est la chose la plus gênante que tu aies faite au lycée ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_45",
+      "text": "Qui autour de la table aurait le plus de chances de se perdre en ville ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_46",
+      "text": "Quelle est la chose la plus gênante que tu aies faite cette semaine ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_47",
+      "text": "As-tu déjà fait semblant de écouter quelqu’un ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_48",
+      "text": "As-tu déjà fait semblant de être malade ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_49",
+      "text": "Quelle est la chose la plus gênante que tu aies faite ce mois-ci ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_50",
+      "text": "Quel est ton plus grand regret amical ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_51",
+      "text": "Qui autour de la table aurait le plus de chances de perdre ses clés ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_52",
+      "text": "Quel est ton plus grand regret financier ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_53",
+      "text": "Quel est ton plus grand regret amoureux ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_54",
+      "text": "Qui autour de la table aurait le plus de chances de survivre sur une île déserte ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_55",
+      "text": "Quelle est la pire excuse que tu aies inventée pour annuler une soirée ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_56",
+      "text": "Quelle est la chose la plus gênante que tu aies faite en soirée ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_57",
+      "text": "Quel est ton plus grand regret de cette année ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_58",
+      "text": "Quelle est la chose la plus gênante que tu aies faite en vacances ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_59",
+      "text": "Quel est le plus gros mensonge que tu aies dit à ton boss ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_60",
+      "text": "Qui autour de la table aurait le plus de chances de devenir célèbre ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_61",
+      "text": "Quel est le plus gros mensonge que tu aies dit à quelqu’un ici ?",
+      "tags": [
+        "classique"
+      ]
+    },
+    {
+      "id": "ver_62",
+      "text": "Quel est le plus gros mensonge que tu aies dit à ton ex ?",
+      "tags": [
+        "classique"
+      ]
+    }
+  ]
+}

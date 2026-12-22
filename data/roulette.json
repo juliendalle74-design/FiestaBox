@@ -1,29 +1,9 @@
 {
   "slices": [
     {
-      "label": "DONNE 3",
-      "detail": "Distribue 3 gorgées à qui tu veux !",
-      "color": "#E11D48"
-    },
-    {
-      "label": "BOIS 2",
-      "detail": "Santé ! Tu bois 2 gorgées.",
-      "color": "#7C3AED"
-    },
-    {
-      "label": "TOUS SAUF TOI",
-      "detail": "Tout le groupe boit 1 gorgée sauf toi !",
-      "color": "#0EA5E9"
-    },
-    {
-      "label": "DUEL PFC",
-      "detail": "Duel Pierre-Feuille-Ciseaux : le perdant boit 4 gorgées.",
-      "color": "#F59E0B"
-    },
-    {
-      "label": "NOUVELLE RÈGLE",
-      "detail": "Invente une règle valable jusqu’à la fin de la partie.",
-      "color": "#10B981"
+      "label": "DUEL BATAILLE",
+      "detail": "Duel bataille de pouces contre qui tu veux : le perdant boit 2 gorgées !",
+      "color": "#059669"
     },
     {
       "label": "VOISINS",
@@ -31,138 +11,18 @@
       "color": "#EC4899"
     },
     {
-      "label": "CUL SEC !",
-      "detail": "Courage… cul sec ou 5 grosses gorgées.",
-      "color": "#DC2626"
+      "label": "DUEL PIERRE-FEUILLE-CISEAUX",
+      "detail": "Duel Pierre-Feuille-Ciseaux contre qui tu veux : le perdant boit 3 gorgées !",
+      "color": "#10B981"
     },
     {
-      "label": "IMMUNITÉ",
-      "detail": "Tu es immunisé pour le prochain tour !",
-      "color": "#14B8A6"
-    },
-    {
-      "label": "BOIS 3",
-      "detail": "Santé ! Tu bois 3 gorgée(s) les yeux fermés.",
+      "label": "CIBLE : PLEIN",
+      "detail": "celui qui a le verre le plus plein boit 1 gorgée(s) !",
       "color": "#8B5CF6"
     },
     {
       "label": "DÉFI EXPRESS",
-      "detail": "Chante un refrain (ou bois 3 gorgées).",
-      "color": "#8B5CF6"
-    },
-    {
-      "label": "DUEL PIERRE-FEUILLE-CISEAUX",
-      "detail": "Duel Pierre-Feuille-Ciseaux contre qui tu veux : le perdant boit 2 gorgées !",
-      "color": "#F43F5E"
-    },
-    {
-      "label": "CIBLE : JEUNE",
-      "detail": "le plus jeune boit 2 gorgée(s) !",
-      "color": "#10B981"
-    },
-    {
-      "label": "DONNE 4 (TOI)",
-      "detail": "Distribue 4 gorgée(s) à la personne en face de toi !",
-      "color": "#F43F5E"
-    },
-    {
-      "label": "CIBLE : VOISINS",
-      "detail": "tes deux voisins boit 2 gorgée(s) !",
-      "color": "#DC2626"
-    },
-    {
-      "label": "DUEL BATAILLE",
-      "detail": "Duel bataille de pouces contre qui tu veux : le perdant boit 2 gorgées !",
-      "color": "#059669"
-    },
-    {
-      "label": "DONNE 5 (DROITE)",
-      "detail": "Distribue 5 gorgée(s) à ton voisin de droite !",
-      "color": "#10B981"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent belge pendant 1 minute (ou bois 4 gorgées).",
-      "color": "#D97706"
-    },
-    {
-      "label": "CIBLE : PLEIN",
-      "detail": "celui qui a le verre le plus plein boit 2 gorgée(s) !",
-      "color": "#DB2777"
-    },
-    {
-      "label": "DONNE 2 (VEUX)",
-      "detail": "Distribue 2 gorgée(s) à qui tu veux !",
-      "color": "#9333EA"
-    },
-    {
-      "label": "DONNE 1 (DROITE)",
-      "detail": "Distribue 1 gorgée(s) à ton voisin de droite !",
-      "color": "#8B5CF6"
-    },
-    {
-      "label": "BOIS 1",
-      "detail": "Santé ! Tu bois 1 gorgée(s) tout seul.",
-      "color": "#F59E0B"
-    },
-    {
-      "label": "DONNE 1 (VEUX)",
-      "detail": "Distribue 1 gorgée(s) à qui tu veux !",
-      "color": "#0EA5E9"
-    },
-    {
-      "label": "CIBLE : TOI",
-      "detail": "tout le monde sauf toi boit 3 gorgée(s) !",
-      "color": "#DB2777"
-    },
-    {
-      "label": "DUEL DUEL",
-      "detail": "Duel duel de regard contre qui tu veux : le perdant boit 3 gorgées !",
-      "color": "#059669"
-    },
-    {
-      "label": "BOIS 4",
-      "detail": "Santé ! Tu bois 4 gorgée(s) tout seul.",
-      "color": "#14B8A6"
-    },
-    {
-      "label": "DONNE 1 (TOI)",
-      "detail": "Distribue 1 gorgée(s) à la personne en face de toi !",
-      "color": "#9333EA"
-    },
-    {
-      "label": "DUEL PILE",
-      "detail": "Duel pile ou face contre qui tu veux : le perdant boit 2 gorgées !",
-      "color": "#10B981"
-    },
-    {
-      "label": "DONNE 2 (TOI)",
-      "detail": "Distribue 2 gorgée(s) à la personne en face de toi !",
-      "color": "#DB2777"
-    },
-    {
-      "label": "DONNE 2 (GAUCHE)",
-      "detail": "Distribue 2 gorgée(s) à ton voisin de gauche !",
-      "color": "#E11D48"
-    },
-    {
-      "label": "DONNE 1 (GAUCHE)",
-      "detail": "Distribue 1 gorgée(s) à ton voisin de gauche !",
-      "color": "#0284C7"
-    },
-    {
-      "label": "DONNE 5 (TOI)",
-      "detail": "Distribue 5 gorgée(s) à la personne en face de toi !",
-      "color": "#0284C7"
-    },
-    {
-      "label": "DONNE 2 (DROITE)",
-      "detail": "Distribue 2 gorgée(s) à ton voisin de droite !",
-      "color": "#DC2626"
-    },
-    {
-      "label": "CIBLE : ÂGÉ",
-      "detail": "le plus âgé boit 1 gorgée(s) !",
+      "detail": "Fais 10 squats (ou bois 3 gorgées).",
       "color": "#E11D48"
     },
     {
@@ -171,99 +31,9 @@
       "color": "#DC2626"
     },
     {
-      "label": "DONNE 5 (VEUX)",
-      "detail": "Distribue 5 gorgée(s) à qui tu veux !",
-      "color": "#EC4899"
-    },
-    {
-      "label": "DONNE 3 (GAUCHE)",
-      "detail": "Distribue 3 gorgée(s) à ton voisin de gauche !",
-      "color": "#0284C7"
-    },
-    {
-      "label": "DONNE 4 (VEUX)",
-      "detail": "Distribue 4 gorgée(s) à qui tu veux !",
-      "color": "#8B5CF6"
-    },
-    {
-      "label": "DONNE 4 (DROITE)",
-      "detail": "Distribue 4 gorgée(s) à ton voisin de droite !",
-      "color": "#E11D48"
-    },
-    {
-      "label": "DONNE 3 (DROITE)",
-      "detail": "Distribue 3 gorgée(s) à ton voisin de droite !",
-      "color": "#E11D48"
-    },
-    {
-      "label": "DONNE 4 (GAUCHE)",
-      "detail": "Distribue 4 gorgée(s) à ton voisin de gauche !",
-      "color": "#DC2626"
-    },
-    {
-      "label": "DONNE 3 (VEUX)",
-      "detail": "Distribue 3 gorgée(s) à qui tu veux !",
-      "color": "#10B981"
-    },
-    {
-      "label": "DONNE 5 (GAUCHE)",
-      "detail": "Distribue 5 gorgée(s) à ton voisin de gauche !",
-      "color": "#F43F5E"
-    },
-    {
-      "label": "DUEL PIERRE-FEUILLE-CISEAUX",
-      "detail": "Duel Pierre-Feuille-Ciseaux contre qui tu veux : le perdant boit 3 gorgées !",
-      "color": "#10B981"
-    },
-    {
       "label": "BOIS 3",
-      "detail": "Santé ! Tu bois 3 gorgée(s) avec ton voisin.",
-      "color": "#8B5CF6"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent italien pendant 30 secondes (ou bois 3 gorgées).",
-      "color": "#14B8A6"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent belge pendant 1 tour (ou bois 2 gorgées).",
-      "color": "#2563EB"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent belge pendant 1 minute (ou bois 3 gorgées).",
-      "color": "#0EA5E9"
-    },
-    {
-      "label": "CIBLE : VOISINS",
-      "detail": "tes deux voisins boit 1 gorgée(s) !",
-      "color": "#F59E0B"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent italien pendant 2 tours (ou bois 2 gorgées).",
-      "color": "#7C3AED"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent italien pendant 2 tours (ou bois 3 gorgées).",
+      "detail": "Santé ! Tu bois 3 gorgée(s) sans poser le verre.",
       "color": "#059669"
-    },
-    {
-      "label": "DUEL PILE",
-      "detail": "Duel pile ou face contre qui tu veux : le perdant boit 4 gorgées !",
-      "color": "#DC2626"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent belge pendant 2 tours (ou bois 2 gorgées).",
-      "color": "#14B8A6"
-    },
-    {
-      "label": "DÉFI EXPRESS",
-      "detail": "Fais 10 squats (ou bois 3 gorgées).",
-      "color": "#E11D48"
     },
     {
       "label": "DÉFI EXPRESS",
@@ -271,14 +41,29 @@
       "color": "#059669"
     },
     {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec une voix de pirate pendant 1 minute (ou bois 4 gorgées).",
+      "label": "BOIS 1",
+      "detail": "Santé ! Tu bois 1 gorgée(s) avec ton voisin.",
+      "color": "#9333EA"
+    },
+    {
+      "label": "TOUS SAUF TOI",
+      "detail": "Tout le groupe boit 1 gorgée sauf toi !",
       "color": "#0EA5E9"
     },
     {
-      "label": "CIBLE : ÂGÉ",
-      "detail": "le plus âgé boit 3 gorgée(s) !",
-      "color": "#9333EA"
+      "label": "CIBLE : TOI",
+      "detail": "tout le monde sauf toi boit 1 gorgée(s) !",
+      "color": "#2563EB"
+    },
+    {
+      "label": "DUEL PFC",
+      "detail": "Duel Pierre-Feuille-Ciseaux : le perdant boit 4 gorgées.",
+      "color": "#F59E0B"
+    },
+    {
+      "label": "DÉFI EXPRESS",
+      "detail": "Fais un compliment à tout le monde (ou bois 4 gorgées).",
+      "color": "#7C3AED"
     },
     {
       "label": "DÉFI EXPRESS",
@@ -287,163 +72,13 @@
     },
     {
       "label": "CIBLE : TOI",
-      "detail": "tout le monde sauf toi boit 2 gorgée(s) !",
-      "color": "#7C3AED"
-    },
-    {
-      "label": "DUEL DUEL",
-      "detail": "Duel duel de regard contre qui tu veux : le perdant boit 2 gorgées !",
-      "color": "#2563EB"
-    },
-    {
-      "label": "CIBLE : JEUNE",
-      "detail": "le plus jeune boit 3 gorgée(s) !",
-      "color": "#9333EA"
-    },
-    {
-      "label": "CIBLE : VOISINS",
-      "detail": "tes deux voisins boit 3 gorgée(s) !",
-      "color": "#0284C7"
-    },
-    {
-      "label": "BOIS 1",
-      "detail": "Santé ! Tu bois 1 gorgée(s) sans poser le verre.",
-      "color": "#F43F5E"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec une voix de pirate pendant 1 tour (ou bois 3 gorgées).",
+      "detail": "tout le monde sauf toi boit 3 gorgée(s) !",
       "color": "#DB2777"
     },
     {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec une voix de pirate pendant 2 tours (ou bois 2 gorgées).",
+      "label": "NOUVELLE RÈGLE",
+      "detail": "Invente une règle valable jusqu’à la fin de la partie.",
       "color": "#10B981"
-    },
-    {
-      "label": "DÉFI EXPRESS",
-      "detail": "Imite un animal (ou bois 2 gorgées).",
-      "color": "#2563EB"
-    },
-    {
-      "label": "DÉFI EXPRESS",
-      "detail": "Chante un refrain (ou bois 4 gorgées).",
-      "color": "#2563EB"
-    },
-    {
-      "label": "CIBLE : JEUNE",
-      "detail": "le plus jeune boit 1 gorgée(s) !",
-      "color": "#DC2626"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec une voix de pirate pendant 1 tour (ou bois 4 gorgées).",
-      "color": "#0EA5E9"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent italien pendant 1 minute (ou bois 3 gorgées).",
-      "color": "#0284C7"
-    },
-    {
-      "label": "DUEL PIERRE-FEUILLE-CISEAUX",
-      "detail": "Duel Pierre-Feuille-Ciseaux contre qui tu veux : le perdant boit 4 gorgées !",
-      "color": "#D97706"
-    },
-    {
-      "label": "DUEL PILE",
-      "detail": "Duel pile ou face contre qui tu veux : le perdant boit 3 gorgées !",
-      "color": "#F59E0B"
-    },
-    {
-      "label": "DUEL DUEL",
-      "detail": "Duel duel de regard contre qui tu veux : le perdant boit 4 gorgées !",
-      "color": "#9333EA"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec une voix de pirate pendant 30 secondes (ou bois 2 gorgées).",
-      "color": "#DC2626"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent québécois pendant 30 secondes (ou bois 3 gorgées).",
-      "color": "#DC2626"
-    },
-    {
-      "label": "DÉFI EXPRESS",
-      "detail": "Imite un animal (ou bois 4 gorgées).",
-      "color": "#2563EB"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent québécois pendant 2 tours (ou bois 2 gorgées).",
-      "color": "#DB2777"
-    },
-    {
-      "label": "BOIS 4",
-      "detail": "Santé ! Tu bois 4 gorgée(s) sans poser le verre.",
-      "color": "#EC4899"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent québécois pendant 1 tour (ou bois 4 gorgées).",
-      "color": "#8B5CF6"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent québécois pendant 1 minute (ou bois 4 gorgées).",
-      "color": "#0EA5E9"
-    },
-    {
-      "label": "DUEL BATAILLE",
-      "detail": "Duel bataille de pouces contre qui tu veux : le perdant boit 4 gorgées !",
-      "color": "#EC4899"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec une voix de robot pendant 1 minute (ou bois 4 gorgées).",
-      "color": "#DB2777"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec une voix de robot pendant 1 minute (ou bois 2 gorgées).",
-      "color": "#F59E0B"
-    },
-    {
-      "label": "DÉFI EXPRESS",
-      "detail": "Fais un compliment à tout le monde (ou bois 2 gorgées).",
-      "color": "#EC4899"
-    },
-    {
-      "label": "BOIS 2",
-      "detail": "Santé ! Tu bois 2 gorgée(s) les yeux fermés.",
-      "color": "#9333EA"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent belge pendant 2 tours (ou bois 4 gorgées).",
-      "color": "#E11D48"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent québécois pendant 1 minute (ou bois 3 gorgées).",
-      "color": "#7C3AED"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent italien pendant 1 tour (ou bois 2 gorgées).",
-      "color": "#059669"
-    },
-    {
-      "label": "DÉFI EXPRESS",
-      "detail": "Reste immobile (ou bois 4 gorgées).",
-      "color": "#0284C7"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec une voix de pirate pendant 2 tours (ou bois 3 gorgées).",
-      "color": "#8B5CF6"
     },
     {
       "label": "BOIS 1",
@@ -451,19 +86,19 @@
       "color": "#7C3AED"
     },
     {
-      "label": "BOIS 2",
-      "detail": "Santé ! Tu bois 2 gorgée(s) sans poser le verre.",
+      "label": "CIBLE : VOISINS",
+      "detail": "tes deux voisins boit 2 gorgée(s) !",
+      "color": "#DC2626"
+    },
+    {
+      "label": "DONNE 2 (TOI)",
+      "detail": "Distribue 2 gorgée(s) à la personne en face de toi !",
+      "color": "#DB2777"
+    },
+    {
+      "label": "BOIS 1",
+      "detail": "Santé ! Tu bois 1 gorgée(s) sans poser le verre.",
       "color": "#F43F5E"
-    },
-    {
-      "label": "DÉFI EXPRESS",
-      "detail": "Fais un compliment à tout le monde (ou bois 3 gorgées).",
-      "color": "#8B5CF6"
-    },
-    {
-      "label": "BOIS 2",
-      "detail": "Santé ! Tu bois 2 gorgée(s) tout seul.",
-      "color": "#2563EB"
     },
     {
       "label": "DÉFI EXPRESS",
@@ -471,34 +106,9 @@
       "color": "#EC4899"
     },
     {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec une voix de robot pendant 30 secondes (ou bois 3 gorgées).",
-      "color": "#9333EA"
-    },
-    {
-      "label": "BOIS 2",
-      "detail": "Santé ! Tu bois 2 gorgée(s) avec ton voisin.",
-      "color": "#14B8A6"
-    },
-    {
-      "label": "DÉFI EXPRESS",
-      "detail": "Fais un compliment à tout le monde (ou bois 4 gorgées).",
-      "color": "#7C3AED"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec une voix de pirate pendant 30 secondes (ou bois 3 gorgées).",
-      "color": "#DC2626"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent italien pendant 30 secondes (ou bois 2 gorgées).",
-      "color": "#E11D48"
-    },
-    {
-      "label": "CIBLE : TOI",
-      "detail": "tout le monde sauf toi boit 1 gorgée(s) !",
-      "color": "#2563EB"
+      "label": "DONNE 1 (DROITE)",
+      "detail": "Distribue 1 gorgée(s) à ton voisin de droite !",
+      "color": "#8B5CF6"
     },
     {
       "label": "CIBLE : ÂGÉ",
@@ -506,59 +116,34 @@
       "color": "#F43F5E"
     },
     {
-      "label": "BOIS 3",
-      "detail": "Santé ! Tu bois 3 gorgée(s) sans poser le verre.",
-      "color": "#059669"
-    },
-    {
-      "label": "BOIS 4",
-      "detail": "Santé ! Tu bois 4 gorgée(s) avec ton voisin.",
-      "color": "#14B8A6"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec une voix de pirate pendant 1 minute (ou bois 2 gorgées).",
-      "color": "#10B981"
-    },
-    {
-      "label": "DÉFI EXPRESS",
-      "detail": "Imite un animal (ou bois 3 gorgées).",
-      "color": "#F59E0B"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec une voix de robot pendant 30 secondes (ou bois 2 gorgées).",
-      "color": "#EC4899"
-    },
-    {
-      "label": "BOIS 1",
-      "detail": "Santé ! Tu bois 1 gorgée(s) avec ton voisin.",
-      "color": "#9333EA"
-    },
-    {
-      "label": "CIBLE : PLEIN",
-      "detail": "celui qui a le verre le plus plein boit 1 gorgée(s) !",
-      "color": "#8B5CF6"
-    },
-    {
-      "label": "CIBLE : PLEIN",
-      "detail": "celui qui a le verre le plus plein boit 3 gorgée(s) !",
-      "color": "#10B981"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec une voix de robot pendant 30 secondes (ou bois 4 gorgées).",
+      "label": "BOIS 2",
+      "detail": "Santé ! Tu bois 2 gorgées.",
       "color": "#7C3AED"
     },
     {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec une voix de pirate pendant 2 tours (ou bois 4 gorgées).",
-      "color": "#EC4899"
+      "label": "DUEL PILE",
+      "detail": "Duel pile ou face contre qui tu veux : le perdant boit 3 gorgées !",
+      "color": "#F59E0B"
+    },
+    {
+      "label": "DONNE 5 (DROITE)",
+      "detail": "Distribue 5 gorgée(s) à ton voisin de droite !",
+      "color": "#10B981"
     },
     {
       "label": "DÉFI EXPRESS",
-      "detail": "Fais 10 squats (ou bois 4 gorgées).",
-      "color": "#D97706"
+      "detail": "Fais un compliment à tout le monde (ou bois 2 gorgées).",
+      "color": "#EC4899"
+    },
+    {
+      "label": "DONNE 3 (GAUCHE)",
+      "detail": "Distribue 3 gorgée(s) à ton voisin de gauche !",
+      "color": "#0284C7"
+    },
+    {
+      "label": "DONNE 1 (TOI)",
+      "detail": "Distribue 1 gorgée(s) à la personne en face de toi !",
+      "color": "#9333EA"
     },
     {
       "label": "DUEL BATAILLE",
@@ -566,54 +151,24 @@
       "color": "#DC2626"
     },
     {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec une voix de pirate pendant 1 minute (ou bois 3 gorgées).",
+      "label": "BOIS 2",
+      "detail": "Santé ! Tu bois 2 gorgée(s) sans poser le verre.",
       "color": "#F43F5E"
     },
     {
-      "label": "BOIS 4",
-      "detail": "Santé ! Tu bois 4 gorgée(s) les yeux fermés.",
-      "color": "#DC2626"
+      "label": "DONNE 4 (VEUX)",
+      "detail": "Distribue 4 gorgée(s) à qui tu veux !",
+      "color": "#8B5CF6"
     },
     {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent belge pendant 1 minute (ou bois 2 gorgées).",
-      "color": "#7C3AED"
+      "label": "DONNE 4 (TOI)",
+      "detail": "Distribue 4 gorgée(s) à la personne en face de toi !",
+      "color": "#F43F5E"
     },
     {
-      "label": "DÉFI EXPRESS",
-      "detail": "Chante un refrain (ou bois 2 gorgées).",
+      "label": "DONNE 2 (VEUX)",
+      "detail": "Distribue 2 gorgée(s) à qui tu veux !",
       "color": "#9333EA"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent belge pendant 1 tour (ou bois 3 gorgées).",
-      "color": "#E11D48"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec une voix de robot pendant 1 minute (ou bois 3 gorgées).",
-      "color": "#F43F5E"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec une voix de robot pendant 2 tours (ou bois 4 gorgées).",
-      "color": "#E11D48"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec une voix de robot pendant 1 tour (ou bois 2 gorgées).",
-      "color": "#0284C7"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec une voix de robot pendant 2 tours (ou bois 2 gorgées).",
-      "color": "#2563EB"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent belge pendant 2 tours (ou bois 3 gorgées).",
-      "color": "#D97706"
     },
     {
       "label": "DÉFI VOIX",
@@ -622,8 +177,138 @@
     },
     {
       "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent québécois pendant 1 tour (ou bois 2 gorgées).",
+      "detail": "Parle avec un accent belge pendant 30 secondes (ou bois 3 gorgées).",
+      "color": "#8B5CF6"
+    },
+    {
+      "label": "CIBLE : JEUNE",
+      "detail": "le plus jeune boit 1 gorgée(s) !",
+      "color": "#DC2626"
+    },
+    {
+      "label": "CIBLE : JEUNE",
+      "detail": "le plus jeune boit 3 gorgée(s) !",
+      "color": "#9333EA"
+    },
+    {
+      "label": "CUL SEC !",
+      "detail": "Courage… cul sec ou 5 grosses gorgées.",
+      "color": "#DC2626"
+    },
+    {
+      "label": "BOIS 2",
+      "detail": "Santé ! Tu bois 2 gorgée(s) les yeux fermés.",
+      "color": "#9333EA"
+    },
+    {
+      "label": "DUEL PIERRE-FEUILLE-CISEAUX",
+      "detail": "Duel Pierre-Feuille-Ciseaux contre qui tu veux : le perdant boit 4 gorgées !",
+      "color": "#D97706"
+    },
+    {
+      "label": "DONNE 4 (GAUCHE)",
+      "detail": "Distribue 4 gorgée(s) à ton voisin de gauche !",
+      "color": "#DC2626"
+    },
+    {
+      "label": "BOIS 3",
+      "detail": "Santé ! Tu bois 3 gorgée(s) tout seul.",
+      "color": "#DB2777"
+    },
+    {
+      "label": "CIBLE : JEUNE",
+      "detail": "le plus jeune boit 2 gorgée(s) !",
+      "color": "#10B981"
+    },
+    {
+      "label": "BOIS 4",
+      "detail": "Santé ! Tu bois 4 gorgée(s) sans poser le verre.",
+      "color": "#EC4899"
+    },
+    {
+      "label": "DONNE 5 (TOI)",
+      "detail": "Distribue 5 gorgée(s) à la personne en face de toi !",
+      "color": "#0284C7"
+    },
+    {
+      "label": "DÉFI EXPRESS",
+      "detail": "Reste immobile (ou bois 4 gorgées).",
+      "color": "#0284C7"
+    },
+    {
+      "label": "DÉFI EXPRESS",
+      "detail": "Fais 10 squats (ou bois 4 gorgées).",
+      "color": "#D97706"
+    },
+    {
+      "label": "DONNE 2 (DROITE)",
+      "detail": "Distribue 2 gorgée(s) à ton voisin de droite !",
+      "color": "#DC2626"
+    },
+    {
+      "label": "CIBLE : VOISINS",
+      "detail": "tes deux voisins boit 3 gorgée(s) !",
+      "color": "#0284C7"
+    },
+    {
+      "label": "DONNE 5 (VEUX)",
+      "detail": "Distribue 5 gorgée(s) à qui tu veux !",
+      "color": "#EC4899"
+    },
+    {
+      "label": "CIBLE : ÂGÉ",
+      "detail": "le plus âgé boit 1 gorgée(s) !",
+      "color": "#E11D48"
+    },
+    {
+      "label": "DUEL DUEL",
+      "detail": "Duel duel de regard contre qui tu veux : le perdant boit 3 gorgées !",
+      "color": "#059669"
+    },
+    {
+      "label": "DONNE 1 (GAUCHE)",
+      "detail": "Distribue 1 gorgée(s) à ton voisin de gauche !",
+      "color": "#0284C7"
+    },
+    {
+      "label": "DUEL DUEL",
+      "detail": "Duel duel de regard contre qui tu veux : le perdant boit 4 gorgées !",
+      "color": "#9333EA"
+    },
+    {
+      "label": "DÉFI EXPRESS",
+      "detail": "Fais un compliment à tout le monde (ou bois 3 gorgées).",
+      "color": "#8B5CF6"
+    },
+    {
+      "label": "DUEL PILE",
+      "detail": "Duel pile ou face contre qui tu veux : le perdant boit 4 gorgées !",
+      "color": "#DC2626"
+    },
+    {
+      "label": "BOIS 2",
+      "detail": "Santé ! Tu bois 2 gorgée(s) avec ton voisin.",
+      "color": "#14B8A6"
+    },
+    {
+      "label": "DUEL PILE",
+      "detail": "Duel pile ou face contre qui tu veux : le perdant boit 2 gorgées !",
+      "color": "#10B981"
+    },
+    {
+      "label": "CIBLE : ÂGÉ",
+      "detail": "le plus âgé boit 3 gorgée(s) !",
+      "color": "#9333EA"
+    },
+    {
+      "label": "DONNE 1 (VEUX)",
+      "detail": "Distribue 1 gorgée(s) à qui tu veux !",
       "color": "#0EA5E9"
+    },
+    {
+      "label": "DONNE 3",
+      "detail": "Distribue 3 gorgées à qui tu veux !",
+      "color": "#E11D48"
     },
     {
       "label": "DÉFI VOIX",
@@ -632,103 +317,1313 @@
     },
     {
       "label": "BOIS 3",
-      "detail": "Santé ! Tu bois 3 gorgée(s) tout seul.",
-      "color": "#DB2777"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec une voix de robot pendant 2 tours (ou bois 3 gorgées).",
-      "color": "#DC2626"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent belge pendant 30 secondes (ou bois 2 gorgées).",
-      "color": "#9333EA"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent belge pendant 30 secondes (ou bois 3 gorgées).",
+      "detail": "Santé ! Tu bois 3 gorgée(s) les yeux fermés.",
       "color": "#8B5CF6"
     },
     {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent québécois pendant 1 tour (ou bois 3 gorgées).",
-      "color": "#D97706"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent italien pendant 1 tour (ou bois 3 gorgées).",
-      "color": "#0EA5E9"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent québécois pendant 1 minute (ou bois 2 gorgées).",
-      "color": "#2563EB"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent québécois pendant 30 secondes (ou bois 4 gorgées).",
-      "color": "#DB2777"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent québécois pendant 30 secondes (ou bois 2 gorgées).",
-      "color": "#0284C7"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent québécois pendant 2 tours (ou bois 4 gorgées).",
-      "color": "#EC4899"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec une voix de pirate pendant 1 tour (ou bois 2 gorgées).",
-      "color": "#0EA5E9"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent italien pendant 1 tour (ou bois 4 gorgées).",
-      "color": "#0284C7"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent italien pendant 30 secondes (ou bois 4 gorgées).",
+      "label": "BOIS 1",
+      "detail": "Santé ! Tu bois 1 gorgée(s) tout seul.",
       "color": "#F59E0B"
     },
     {
       "label": "DÉFI VOIX",
-      "detail": "Parle avec une voix de pirate pendant 30 secondes (ou bois 4 gorgées).",
+      "detail": "Parle avec une voix de pirate pendant 2 tours (ou bois 2 gorgées).",
+      "color": "#10B981"
+    },
+    {
+      "label": "DÉFI VOIX",
+      "detail": "Parle avec une voix de pirate pendant 2 tours (ou bois 4 gorgées).",
+      "color": "#EC4899"
+    },
+    {
+      "label": "DONNE 3 (VEUX)",
+      "detail": "Distribue 3 gorgée(s) à qui tu veux !",
+      "color": "#10B981"
+    },
+    {
+      "label": "DUEL DUEL",
+      "detail": "Duel duel de regard contre qui tu veux : le perdant boit 2 gorgées !",
+      "color": "#2563EB"
+    },
+    {
+      "label": "CIBLE : TOI",
+      "detail": "tout le monde sauf toi boit 2 gorgée(s) !",
       "color": "#7C3AED"
     },
     {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent belge pendant 1 tour (ou bois 4 gorgées).",
-      "color": "#D97706"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent belge pendant 30 secondes (ou bois 4 gorgées).",
-      "color": "#8B5CF6"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec une voix de robot pendant 1 tour (ou bois 4 gorgées).",
-      "color": "#0EA5E9"
-    },
-    {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent italien pendant 1 minute (ou bois 2 gorgées).",
+      "label": "CIBLE : PLEIN",
+      "detail": "celui qui a le verre le plus plein boit 2 gorgée(s) !",
       "color": "#DB2777"
     },
     {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec un accent italien pendant 1 minute (ou bois 4 gorgées).",
-      "color": "#0EA5E9"
+      "label": "DONNE 4 (DROITE)",
+      "detail": "Distribue 4 gorgée(s) à ton voisin de droite !",
+      "color": "#E11D48"
     },
     {
-      "label": "DÉFI VOIX",
-      "detail": "Parle avec une voix de robot pendant 1 tour (ou bois 3 gorgées).",
+      "label": "CIBLE : PLEIN",
+      "detail": "celui qui a le verre le plus plein boit 3 gorgée(s) !",
+      "color": "#10B981"
+    },
+    {
+      "label": "BOIS 3",
+      "detail": "Santé ! Tu bois 3 gorgée(s) avec ton voisin.",
+      "color": "#8B5CF6"
+    },
+    {
+      "label": "BOIS 4",
+      "detail": "Santé ! Tu bois 4 gorgée(s) avec ton voisin.",
+      "color": "#14B8A6"
+    },
+    {
+      "label": "DONNE 5 (GAUCHE)",
+      "detail": "Distribue 5 gorgée(s) à ton voisin de gauche !",
+      "color": "#F43F5E"
+    },
+    {
+      "label": "DONNE 2 (GAUCHE)",
+      "detail": "Distribue 2 gorgée(s) à ton voisin de gauche !",
+      "color": "#E11D48"
+    },
+    {
+      "label": "DUEL BATAILLE",
+      "detail": "Duel bataille de pouces contre qui tu veux : le perdant boit 4 gorgées !",
+      "color": "#EC4899"
+    },
+    {
+      "label": "BOIS 4",
+      "detail": "Santé ! Tu bois 4 gorgée(s) les yeux fermés.",
+      "color": "#DC2626"
+    },
+    {
+      "label": "IMMUNITÉ",
+      "detail": "Tu es immunisé pour le prochain tour !",
+      "color": "#14B8A6"
+    },
+    {
+      "label": "CIBLE : VOISINS",
+      "detail": "tes deux voisins boit 1 gorgée(s) !",
+      "color": "#F59E0B"
+    },
+    {
+      "label": "BOIS 2",
+      "detail": "Santé ! Tu bois 2 gorgée(s) tout seul.",
       "color": "#2563EB"
+    },
+    {
+      "label": "DONNE 3 (DROITE)",
+      "detail": "Distribue 3 gorgée(s) à ton voisin de droite !",
+      "color": "#E11D48"
+    },
+    {
+      "label": "BOIS 4",
+      "detail": "Santé ! Tu bois 4 gorgée(s) tout seul.",
+      "color": "#14B8A6"
+    },
+    {
+      "label": "DUEL PIERRE-FEUILLE-CISEAUX",
+      "detail": "Duel Pierre-Feuille-Ciseaux contre qui tu veux : le perdant boit 2 gorgées !",
+      "color": "#F43F5E"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Tapez sans voyelles pendant la minute suivante",
+      "color": "#DC2626",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Combien de fois es-tu sorti(e) de la maison en douce ?",
+      "color": "#EC4899",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez à la cinquième personne de votre historique de messages 20 secondes de spam au clavier.",
+      "color": "#EC4899",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Vous souvenez-vous de votre premier crush ?",
+      "color": "#0EA5E9",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Citez autant de types d'aliments que possible",
+      "color": "#7C3AED",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous une relation amoureuse?",
+      "color": "#14B8A6",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Utiliser le thème clair de Discord pendant une heure",
+      "color": "#7C3AED",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle personne célèbre détestez-vous ?",
+      "color": "#DC2626",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Chantez une chanson pour le groupe.",
+      "color": "#DC2626",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "S'il était possible de transplanter votre cerveau pour rester en vie pendant encore 100 ans, le feriez-vous ?",
+      "color": "#10B981",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez un SMS à la personne qui vous plaît en lui expliquant l'intrigue de votre film préféré dans les moindres détails.",
+      "color": "#EC4899",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "quel est ton sport préféré?",
+      "color": "#10B981",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Lèchez le dessous de votre chaussure/de votre pied.",
+      "color": "#10B981",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quand vous voulez vous éloigner de tout le monde, où allez-vous ?",
+      "color": "#DC2626",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Montrez à tout le monde une photo embarrassante de vous quand vous étiez enfant.",
+      "color": "#EC4899",
+      "emoji": "🎲"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Citez une chose que vous changeriez chez chaque personne présente.",
+      "color": "#14B8A6",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle est la meilleure chose qui puisse arriver dans les 5 premières minutes après le réveil ?",
+      "color": "#0EA5E9",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Tout le monde ici fait une pause goûter - Équipe ToD Bot.",
+      "color": "#F97316",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous déjà vomi dans des montagnes russes ?",
+      "color": "#F97316",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Lèchez le cou de la personne à côté de vous.",
+      "color": "#EC4899",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle est votre pire habitude ?",
+      "color": "#6366F1",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Faites tourner un hula hoop imaginaire autour de votre taille pendant 1 minute.",
+      "color": "#0EA5E9",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quel est votre plus grand regret du mois dernier ?",
+      "color": "#10B981",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez votre pire playlist",
+      "color": "#0EA5E9",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle est votre malbouffe préférée ?",
+      "color": "#F59E0B",
+      "emoji": "🔥"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle est la forme de divertissement la plus insolite que vous appréciez ?",
+      "color": "#7C3AED",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Mettez tout le monde en relation avec la dernière chanson que vous avez écoutée.",
+      "color": "#EC4899",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle est votre histoire de situation périlleuse ?",
+      "color": "#6366F1",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Montrez à tout le monde ici les 5 derniers messages échangés avec la dernière personne à qui vous avez envoyé un message/qui vous a envoyé un message.",
+      "color": "#DC2626",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quels jeux avez-vous sur votre téléphone ?",
+      "color": "#6366F1",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Échangez un vêtement avec le joueur à votre droite.",
+      "color": "#EC4899",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quand êtes-vous le plus productif ?",
+      "color": "#0EA5E9",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Invitez toute personne choisie par le groupe à se joindre à l'appel.",
+      "color": "#F59E0B",
+      "emoji": "🎲"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Faites autant de pompes ou d'abdos que possible en une minute.",
+      "color": "#0EA5E9",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle est votre meilleure idée sous la douche ?",
+      "color": "#14B8A6",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Composez un rap et chantez-le pendant 30 secondes",
+      "color": "#DC2626",
+      "emoji": "🎲"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez une chanson que vous avez honte d'écouter",
+      "color": "#7C3AED",
+      "emoji": "🎲"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Partagez la photo la plus récente de votre téléphone avec le groupe.",
+      "color": "#6366F1",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous déjà envisagé de tricher ?",
+      "color": "#EC4899",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez le dernier mème que vous avez enregistré sur votre téléphone",
+      "color": "#E11D48",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Qu’est-ce que vous voulez absolument entendre ?",
+      "color": "#EC4899",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Racontez votre blague la plus drôle au groupe.",
+      "color": "#E11D48",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Qu'est-ce qui vous rend jaloux ?",
+      "color": "#7C3AED",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez un message uniquement avec vos orteils",
+      "color": "#F97316",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Y a-t-il quelque chose de caché sous votre lit ?",
+      "color": "#14B8A6",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Lécher la main de quelqu'un.",
+      "color": "#F59E0B",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous peur des monstres ?",
+      "color": "#EC4899",
+      "emoji": "🔥"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous déjà reproché à une autre personne quelque chose que vous aviez fait ?",
+      "color": "#F59E0B",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Dessinez un visage autour de votre nombril.",
+      "color": "#E11D48",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "T’arrive-t-il de chanter sous la douche ?",
+      "color": "#10B981",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Tapez avec vos poings pendant la minute qui suit",
+      "color": "#F97316",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous déjà été dans une voiture de police, et si oui, pourquoi ?",
+      "color": "#EC4899",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Modifiez votre photo de profil Discord en fonction de ce que le groupe décide.",
+      "color": "#14B8A6",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Y a-t-il quelque chose que vous êtes content(e) que votre famille ignore à votre sujet ?",
+      "color": "#E11D48",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Partagez l'une de vos playlists",
+      "color": "#EC4899",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Si vous pouviez avoir une chose au monde, quelle serait-elle ?",
+      "color": "#EC4899",
+      "emoji": "🔥"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Selon vous, quelle est la partie la plus ennuyeuse de votre vie en ce moment ?",
+      "color": "#F59E0B",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Partagez votre historique de recherche d'aujourd'hui sur votre écran.",
+      "color": "#F59E0B",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Si vous ne pouviez parler couramment qu'une seule langue (à l'exclusion de votre langue maternelle), laquelle choisiriez-vous ?",
+      "color": "#F97316",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez un Snapchat à votre ex.",
+      "color": "#F97316",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Combien de selfies prenez-vous par jour ?",
+      "color": "#7C3AED",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez un SMS à la personne qui vous plaît pour lui dire à quel point vous l'aimez, mais ne lui répondez pas après.",
+      "color": "#10B981",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous déjà triché à l'école ?",
+      "color": "#7C3AED",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Publiez un selfie.",
+      "color": "#10B981",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Si vous pouviez essayer n'importe quel métier pendant une journée, lequel choisiriez-vous ?",
+      "color": "#10B981",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Dites à votre meilleur(e) ami(e) que vous serez toujours à ses côtés, quoi qu'il arrive :)",
+      "color": "#F97316",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quel est votre plan pour survivre à une invasion de zombies ?",
+      "color": "#6366F1",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Décrivez votre crush, mais ne le dévoilez pas.",
+      "color": "#10B981",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Si vous pouviez un jour posséder votre propre entreprise, quelle serait-elle ?",
+      "color": "#6366F1",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Tweeter « Les fans de *insérer ici le nom d'un groupe populaire* sont les pires » et ne répondre à aucun des commentaires furieux.",
+      "color": "#14B8A6",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle est la phrase de drague la plus folle que vous ayez jamais entendue ?",
+      "color": "#7C3AED",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Hurler comme un loup",
+      "color": "#F97316",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Votre meilleur(e) ami(e) vous considère-t-il/elle comme son/sa meilleur(e) ami(e) ?",
+      "color": "#7C3AED",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Ne parlez qu'en emojis pendant les 5 prochaines minutes",
+      "color": "#F59E0B",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Ne vous êtes-vous jamais cassé un os ?",
+      "color": "#DC2626",
+      "emoji": "🔥"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Y a-t-il une chose que vous n'aimez pas chez le genre opposé/différent ?",
+      "color": "#EC4899",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Allez tous boire un verre d’eau - L’équipe du bot ToD",
+      "color": "#10B981",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Vous vous mordez les ongles ?",
+      "color": "#6366F1",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez un mème que vous avez créé",
+      "color": "#EC4899",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous déjà embrassé quelqu'un dans un ascenseur ?",
+      "color": "#DC2626",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez 5 emojis suppliants à la dernière personne à qui vous avez envoyé un message privé",
+      "color": "#F59E0B",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "À quand remonte la dernière fois que vous avez fait pleurer quelqu'un ?",
+      "color": "#10B981",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Appelez votre premier décideur sans raison particulière",
+      "color": "#10B981",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous déjà cassé quelque chose et rejeté la faute sur quelqu'un d'autre ?",
+      "color": "#0EA5E9",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Asseyez-vous sur les genoux d'une personne pendant deux minutes.",
+      "color": "#10B981",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Tenez-vous un carnet ou un journal ?",
+      "color": "#EC4899",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Ayez une photo de profil assortie avec la personne que vous aimez pendant 3 jours.",
+      "color": "#7C3AED",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle serait la première chose que vous feriez si vous appreniez que vous pouviez devenir invisible ?",
+      "color": "#F59E0B",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Demandez à votre père de vous raconter une blague de papa et envoyez-la",
+      "color": "#7C3AED",
+      "emoji": "🎲"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Montrez au groupe une photo d'une personne que vous trouvez très attirante.",
+      "color": "#F59E0B",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Comment était ton premier baiser ?",
+      "color": "#EC4899",
+      "emoji": "🔥"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Qui mourrait en premier dans un film d'horreur sur ce serveur ?",
+      "color": "#0EA5E9",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez un ping fantôme à la personne que vous aimez.",
+      "color": "#F97316",
+      "emoji": "🎲"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Laissez le groupe choisir votre photo de profil pour le lendemain",
+      "color": "#E11D48",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Qui est/était la personne pour qui vous avez eu le plus long crush ?",
+      "color": "#E11D48",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DONNE 5",
+      "detail": "Distribue 5 gorgée(s) à tout le monde sauf toi.",
+      "color": "#0EA5E9",
+      "emoji": "👉"
+    },
+    {
+      "label": "CIBLE",
+      "detail": "le dernier à lever la main boit 1 gorgée(s) tout de suite.",
+      "color": "#F59E0B",
+      "emoji": "🎯"
+    },
+    {
+      "label": "BOIS 1",
+      "detail": "Bois 1 gorgée(s) sans poser le verre.",
+      "color": "#6366F1",
+      "emoji": "🍺"
+    },
+    {
+      "label": "TOUS",
+      "detail": "Santé générale : la personne habillée le plus sombre boit 4 gorgée(s) !",
+      "color": "#10B981",
+      "emoji": "🍻"
+    },
+    {
+      "label": "VOISINS",
+      "detail": "Tes voisins et la personne habillée le plus sombre trinquent et boivent 1 gorgée(s).",
+      "color": "#6366F1",
+      "emoji": "↔️"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Invitez un ami à se joindre !",
+      "color": "#10B981",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quel est votre sport préféré aux Jeux olympiques ?",
+      "color": "#DC2626",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Invitez à sortir une personne d'un genre qui ne vous attire pas.",
+      "color": "#14B8A6",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "En quoi aimeriez-vous vous réincarner ?",
+      "color": "#F97316",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Maquillez-vous si vous ne portez pas de maquillage et qu'il y en a à disposition, ou démaquillez-vous complètement si vous êtes maquillée.",
+      "color": "#E11D48",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Combien de tort votre meilleur(e) ami(e) pourrait-il/elle vous faire si vous vous disputiez ?",
+      "color": "#EC4899",
+      "emoji": "🔥"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "À propos de quoi pouvez-vous parfois avoir des préjugés ?",
+      "color": "#10B981",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Allez voir la première personne que vous connaissez sur votre fil d'actualité Instagram et aimez toutes les photos de son profil.",
+      "color": "#F97316",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle est la chose inconfortable que, selon vous, tout le monde devrait vivre au moins une fois dans sa vie ?",
+      "color": "#DC2626",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Faites ce que quelqu'un d'autre veut pour le reste de la journée.",
+      "color": "#E11D48",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Sur quel site Web perdez-vous le plus de temps ?",
+      "color": "#0EA5E9",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Asseyez-vous sur les genoux de la personne que vous aimez pendant 5 minutes.",
+      "color": "#DC2626",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle a été votre pire expérience sur le lieu de travail ?",
+      "color": "#DC2626",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Attachez vos lacets ensemble et essayez de marcher jusqu'à la porte et de revenir",
+      "color": "#F59E0B",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous déjà volé à l'école ou au travail ?",
+      "color": "#14B8A6",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez une photo de l'article le plus proche de votre téléphone.",
+      "color": "#DC2626",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Pour quoi avez-vous récemment ressenti de la gratitude ?",
+      "color": "#10B981",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Citez autant de pays que possible",
+      "color": "#14B8A6",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Qui était votre premier crush ?",
+      "color": "#6366F1",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Criez à pleins poumons ce que le chat veut.",
+      "color": "#6366F1",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Est-il vrai que vous avez plus de 4 ex ?",
+      "color": "#DC2626",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Canular téléphonique à McDonald's",
+      "color": "#DC2626",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Qu'est-ce qui te rend heureuse ?",
+      "color": "#14B8A6",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Faites une roulade.",
+      "color": "#0EA5E9",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Si vous deviez embrasser une personne ici, laquelle choisiriez-vous ?",
+      "color": "#7C3AED",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Affichez le dernier SMS que vous avez reçu sans contexte.",
+      "color": "#E11D48",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Que feriez-vous avec 1 500&#160;$&#160;?",
+      "color": "#10B981",
+      "emoji": "🔥"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle serait une journée parfaite pour vous ?",
+      "color": "#7C3AED",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Appelez une personne au hasard et chantez-lui « Joyeux anniversaire »",
+      "color": "#0EA5E9",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle est la seule chose que vous n'avez jamais eu l'occasion de faire ?",
+      "color": "#F97316",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez un message privé à quelqu'un en lui disant « Bonjour » et répondez « Banane » à tout ce qu'il dit",
+      "color": "#F97316",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quel est votre meilleur souvenir avec un ami ?",
+      "color": "#E11D48",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez une photo de votre peluche préférée.",
+      "color": "#E11D48",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quel a été votre plus beau déguisement d'Halloween ?",
+      "color": "#14B8A6",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Imitez votre célébrité la moins appréciée",
+      "color": "#F59E0B",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous des membres de votre famille qui sont agriculteurs ?",
+      "color": "#6366F1",
+      "emoji": "🔥"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Mathématiques ou sciences ?",
+      "color": "#F59E0B",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Écrivez un poème d'amour à la première personne de la liste hors ligne",
+      "color": "#0EA5E9",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle est la chose la plus spontanée que vous ayez jamais faite ?",
+      "color": "#14B8A6",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Publiez la photo la plus originale que vous ayez jamais prise",
+      "color": "#6366F1",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quel est votre Heros de litterature de jeunesse preferé?",
+      "color": "#14B8A6",
+      "emoji": "🔥"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Qui, dans votre famille, raconte les blagues les plus nulles ?",
+      "color": "#F97316",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Laissez le groupe regarder votre téléphone pendant 30 secondes.",
+      "color": "#F59E0B",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quel mode de transport n'avez-vous jamais essayé ?",
+      "color": "#E11D48",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez un SMS à la personne qui vous plaît et dites-lui à quel point elle est géniale",
+      "color": "#F97316",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Copieriez-vous jamais la copie d'un ami ?",
+      "color": "#10B981",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Publiez la photo de votre animal de compagnie préféré",
+      "color": "#10B981",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelles sont les pires fautes de frappe que vous faites ?",
+      "color": "#0EA5E9",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Montrez votre liste de messages privés à tout le monde",
+      "color": "#0EA5E9",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle est votre vitesse de frappe ?",
+      "color": "#0EA5E9",
+      "emoji": "🔥"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Vous êtes-vous inscrit(e) sur les listes électorales ?",
+      "color": "#E11D48",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez un SMS à votre meilleur(e) ami(e) en lui disant « Il vient de se passer quelque chose de dingue » et ne répondez pas",
+      "color": "#10B981",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous peur du noir ?",
+      "color": "#E11D48",
+      "emoji": "🔥"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle est la chose la plus gênante que vous ayez envoyée par SMS à la mauvaise personne par accident ?",
+      "color": "#E11D48",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Maquillez-vous si vous ne vous maquillez pas et que vous en avez à disposition, ou démaquillez-vous complètement si vous êtes maquillée.",
+      "color": "#F59E0B",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle était la situation où vous avez le plus ri de votre vie ?",
+      "color": "#10B981",
+      "emoji": "🔥"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Y a-t-il quelque chose que la plupart des gens trouvent mignon qui vous fait peur ?",
+      "color": "#F97316",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Publiez votre photo préférée sur votre téléphone",
+      "color": "#EC4899",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous encore des sentiments pour un(e) ex ?",
+      "color": "#EC4899",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Ne rechargez pas votre téléphone avant qu'il ne s'éteigne.",
+      "color": "#E11D48",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quel est l’endroit le plus insolite où vous vous êtes déjà rasé(e) ?",
+      "color": "#7C3AED",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Demander à un ami le numéro de téléphone de sa mère",
+      "color": "#14B8A6",
+      "emoji": "🎲"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez une photo de votre animal de compagnie en train de faire quelque chose de ridicule/mignon",
+      "color": "#DC2626",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous déjà fait pipi dans une piscine ?",
+      "color": "#E11D48",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Dites aux autres joueurs quelque chose qu'ils ne savent pas sur vous",
+      "color": "#10B981",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous déjà jeté un coup d'œil aux cadeaux de Noël avant l'heure ?",
+      "color": "#E11D48",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Tapez d'une seule main pendant la minute qui suit",
+      "color": "#10B981",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Qui ici aimeriez-vous embrasser le plus ?",
+      "color": "#10B981",
+      "emoji": "🔥"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quelle est votre saveur préférée de crème glacée?",
+      "color": "#F97316",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Embrassez quelqu'un pendant 1 minute.",
+      "color": "#6366F1",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Si vous saviez que vous pouviez vivre éternellement, comment passeriez-vous vos journées différemment ?",
+      "color": "#7C3AED",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Citez tous les océans",
+      "color": "#E11D48",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Qui est venu en premier, la poule ou l’œuf?",
+      "color": "#DC2626",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Imitez le comportement de la personne que vous aimez.",
+      "color": "#EC4899",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quel est le meilleur compliment que vous ayez jamais reçu ?",
+      "color": "#F59E0B",
+      "emoji": "🔥"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Si vous pouviez supprimer une personne de ce serveur, qui serait-ce ?",
+      "color": "#EC4899",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Crier un gros mot très fort",
+      "color": "#6366F1",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous déjà eu besoin d'aller aux toilettes et n'y êtes-vous pas arrivé(e) à temps ?",
+      "color": "#0EA5E9",
+      "emoji": "🔥"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Qui est votre ex ?",
+      "color": "#F97316",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Montrez au groupe vos dernières recherches sur YouTube",
+      "color": "#7C3AED",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Sur une échelle de 1 à 10, à quel point êtes-vous maladroit(e) ?",
+      "color": "#6366F1",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez un message disant « Je t'aime » aux 6 dernières personnes avec qui vous avez échangé des messages privés.",
+      "color": "#10B981",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Quel est votre langage de l'amour ?",
+      "color": "#0EA5E9",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez votre historique de visionnage YouTube",
+      "color": "#14B8A6",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "À quoi ressemble votre école idéale ?",
+      "color": "#F97316",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Prenez un shot de moutarde ou de ketchup.",
+      "color": "#10B981",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Qu'auriez-vous aimé faire davantage lorsque vous étiez plus jeune ?",
+      "color": "#F97316",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyez un message à la personne située en bas de votre liste de messages directs",
+      "color": "#10B981",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Si vous pouviez être un super-héros, quel serait votre super-pouvoir ?",
+      "color": "#10B981",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Dites à la dernière personne à qui vous avez envoyé un SMS que vous êtes enceinte/avez mis quelqu'un enceinte.",
+      "color": "#0EA5E9",
+      "emoji": "🎲"
+    },
+    {
+      "label": "VÉRITÉ",
+      "detail": "Avez-vous déjà eu une relation sérieuse ?",
+      "color": "#0EA5E9",
+      "emoji": "🔥"
+    },
+    {
+      "label": "DÉFI",
+      "detail": "Envoyer votre historique de visionnage YouTube",
+      "color": "#DC2626",
+      "emoji": "🎲"
+    },
+    {
+      "label": "EXPRESS",
+      "detail": "Termine cette gorgée en 3 secondes ou prends 3 gorgées avec la personne qui a le plus grand téléphone.",
+      "color": "#6366F1",
+      "emoji": "⚡"
+    },
+    {
+      "label": "DUEL",
+      "detail": "Duel Pierre-Feuille-Ciseaux contre la personne qui a le plus grand téléphone : le perdant boit 2 gorgées.",
+      "color": "#14B8A6",
+      "emoji": "⚔️"
+    },
+    {
+      "label": "DUEL",
+      "detail": "Duel Pierre-Feuille-Ciseaux contre la personne habillée le plus sombre : le perdant boit 3 gorgées.",
+      "color": "#F97316",
+      "emoji": "⚔️"
+    },
+    {
+      "label": "CIBLE",
+      "detail": "le dernier à lever la main boit 2 gorgée(s) tout de suite.",
+      "color": "#6366F1",
+      "emoji": "🎯"
+    },
+    {
+      "label": "DONNE 4",
+      "detail": "Distribue 4 gorgée(s) à le joueur à ta gauche.",
+      "color": "#EC4899",
+      "emoji": "👉"
+    },
+    {
+      "label": "EXPRESS",
+      "detail": "Termine cette gorgée en 3 secondes ou prends 1 gorgées avec la personne qui a le plus grand téléphone.",
+      "color": "#10B981",
+      "emoji": "⚡"
+    },
+    {
+      "label": "RÈGLE",
+      "detail": "Invente une règle avec la personne la plus jeune : celui qui la brise boit 1 gorgées.",
+      "color": "#DC2626",
+      "emoji": "📜"
+    },
+    {
+      "label": "DUEL",
+      "detail": "Duel Pierre-Feuille-Ciseaux contre celui ou celle qui a bu en dernier : le perdant boit 5 gorgées.",
+      "color": "#6366F1",
+      "emoji": "⚔️"
     }
   ]
 }
