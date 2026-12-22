@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import '../fiesta_mix/fiesta_mix_manager.dart';
 import '../season_theme.dart';
 import '../game_end_screen.dart';
 import '../player_avatar.dart';
@@ -123,14 +124,19 @@ class SeasonEventGameBoard extends StatefulWidget {
 class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
   static const String _defaultJsonUrl =
       'https://raw.githubusercontent.com/juliendalle74-design/FiestaBox/refs/heads/main/data/saisons.json';
+  static const int _maxChallengesPerDay = 20;
 
   String get _activeJsonUrl => widget.jsonUrl ?? _defaultJsonUrl;
 
+  final Random _rng = Random();
   late List<String> _players;
   final Map<String, int> _sipsTracker = {};
 
   List<SeasonCard> _cards = [];
+  int _daysRemaining = 0;
   bool _isLoading = true;
+  bool _isDistributionOpen = false;
+  bool _navigatedToEnd = false;
 
   int _currentPlayerIndex = 0;
   int _roundsPlayed = 0;
@@ -141,11 +147,26 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
   bool _isCheckingQcm = false;
   Timer? _qcmTimer;
 
+  // Filigrane "AU TOUR DE X"
+  bool _showTurnWatermark = false;
+  String _turnWatermarkName = '';
+  Timer? _watermarkTimer;
+
   String? _toastMessage;
+  Color _toastColor = const Color(0xFFFF2A75);
   Timer? _toastTimer;
 
   double _rotateX = 0.0;
   double _rotateY = 0.0;
+
+  bool get _isUiLocked =>
+      _isCheckingQcm ||
+      _isDistributionOpen ||
+      _toastMessage != null ||
+      _showTurnWatermark;
+
+  String get _currentPlayer =>
+      _players.isEmpty ? 'Joueur 1' : _players[_currentPlayerIndex % _players.length];
 
   @override
   void initState() {
@@ -154,14 +175,54 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
     for (final p in _players) {
       _sipsTracker[p] = 0;
     }
+    _daysRemaining = SeasonManager.daysRemaining(widget.season.season);
     _loadData();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _players.isNotEmpty) {
+        _triggerTurnWatermark(_currentPlayer);
+      }
+    });
   }
 
   @override
   void dispose() {
     _toastTimer?.cancel();
     _qcmTimer?.cancel();
+    _watermarkTimer?.cancel();
     super.dispose();
+  }
+
+  void _syncMixSips() {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      mix.recordCurrentGameSips(Map<String, int>.from(_sipsTracker));
+    }
+  }
+
+  void _triggerTurnWatermark(String playerName) {
+    _watermarkTimer?.cancel();
+    if (!mounted) return;
+    setState(() {
+      _turnWatermarkName = playerName;
+      _showTurnWatermark = true;
+    });
+    _watermarkTimer = Timer(const Duration(milliseconds: 1300), () {
+      if (!mounted) return;
+      setState(() => _showTurnWatermark = false);
+    });
+  }
+
+  void _showToast(String msg, {Color color = const Color(0xFFFF2A75)}) {
+    _toastTimer?.cancel();
+    if (!mounted) return;
+    setState(() {
+      _toastMessage = msg;
+      _toastColor = color;
+    });
+    _toastTimer = Timer(const Duration(seconds: 2), () {
+      if (!mounted) return;
+      setState(() => _toastMessage = null);
+    });
   }
 
   String _seasonKey(String name) {
@@ -175,6 +236,51 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
         .replaceAll('ç', 'c')
         .replaceAll(RegExp(r'[^a-z0-9]+'), '_')
         .replaceAll(RegExp(r'^_|_$'), '');
+  }
+
+  List<SeasonCard> _parseCardList(dynamic raw) {
+    if (raw is! List) return const [];
+    return raw
+        .whereType()
+        .map((e) => SeasonCard.fromJson(Map<String, dynamic>.from(e)))
+        .where((c) => c.text.trim().isNotEmpty)
+        .toList();
+  }
+
+  List<SeasonCard> _extractCardsForSeason(Map<String, dynamic> decoded, String key) {
+    final entry = decoded[key] ?? decoded['default'];
+
+    // Format historique : liste directe
+    if (entry is List) {
+      return _parseCardList(entry);
+    }
+
+    // Nouveau format : { "pool": [...], "by_day": { "3": [...20 max...] } }
+    if (entry is Map) {
+      final map = Map<String, dynamic>.from(entry);
+      final pool = _parseCardList(map['pool']);
+      final byDayRaw = map['by_day'];
+      final byDay = byDayRaw is Map ? Map<String, dynamic>.from(byDayRaw) : const <String, dynamic>{};
+
+      final dayCards = _parseCardList(byDay['$_daysRemaining']).take(_maxChallengesPerDay).toList();
+      if (dayCards.length >= _maxChallengesPerDay) {
+        return dayCards;
+      }
+
+      // Complète avec le pool de la saison jusqu'à 20 cartes maximum si le jour n'est pas complet
+      final merged = <SeasonCard>[...dayCards];
+      final seenIds = merged.map((c) => c.id).where((id) => id.isNotEmpty).toSet();
+      for (final card in pool) {
+        if (merged.length >= _maxChallengesPerDay) break;
+        if (card.id.isNotEmpty && seenIds.contains(card.id)) continue;
+        merged.add(card);
+        if (card.id.isNotEmpty) seenIds.add(card.id);
+      }
+
+      if (merged.isNotEmpty) return merged;
+    }
+
+    return const [];
   }
 
   Future<void> _loadData() async {
@@ -195,13 +301,15 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
 
     if (rawJson != null) {
       try {
-        final decoded = jsonDecode(rawJson) as Map<String, dynamic>;
-        final key = _seasonKey(widget.season.name);
-        final list = (decoded[key] ?? decoded['default'] ?? []) as List;
-        _cards = list
-            .whereType()
-            .map((e) => SeasonCard.fromJson(Map<String, dynamic>.from(e)))
-            .toList();
+        final decoded = jsonDecode(rawJson);
+        if (decoded is Map) {
+          final map = Map<String, dynamic>.from(decoded);
+          final key = SeasonManager.jsonKeyForSeason(widget.season.season);
+          _cards = _extractCardsForSeason(map, key);
+          if (_cards.isEmpty) {
+            _cards = _extractCardsForSeason(map, _seasonKey(widget.season.name));
+          }
+        }
       } catch (_) {}
     }
 
@@ -210,7 +318,7 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
         SeasonCard(
           id: 'fb_1',
           type: 'DÉFI',
-          text: 'Fais un toast spécial ${widget.season.name} et distribue 2 gorgées !',
+          text: 'J-$_daysRemaining : Fais un toast spécial ${widget.season.name} et distribue 2 gorgées !',
           sips: 2,
         ),
         SeasonCard(
@@ -236,7 +344,8 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
 
   Future<void> _pickNextCard() async {
     final prefs = await SharedPreferences.getInstance();
-    final seenKey = 'seen_season_${_seasonKey(widget.season.name)}';
+    final key = SeasonManager.jsonKeyForSeason(widget.season.season);
+    final seenKey = 'seen_season_${key}_d$_daysRemaining';
     final seen = prefs.getStringList(seenKey) ?? [];
 
     var available = _cards.where((c) => !seen.contains(c.id)).toList();
@@ -246,9 +355,11 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
       available = List.from(_cards);
     }
 
-    final picked = available[Random().nextInt(available.length)];
-    seen.add(picked.id);
-    await prefs.setStringList(seenKey, seen);
+    final picked = available[_rng.nextInt(available.length)];
+    if (picked.id.isNotEmpty) {
+      seen.add(picked.id);
+      await prefs.setStringList(seenKey, seen);
+    }
 
     if (mounted) {
       setState(() {
@@ -260,7 +371,7 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
   }
 
   void _onQcmOptionSelected(int index) {
-    if (_isCheckingQcm || _currentCard == null) return;
+    if (_isUiLocked || _currentCard == null) return;
     final card = _currentCard!;
     final isCorrect = index == card.answer;
 
@@ -272,6 +383,7 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
     _qcmTimer?.cancel();
     _qcmTimer = Timer(const Duration(milliseconds: 900), () {
       if (!mounted) return;
+      setState(() => _isCheckingQcm = false);
       if (isCorrect) {
         _onCardSuccess();
       } else {
@@ -281,13 +393,25 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
   }
 
   void _finishGame() {
+    if (_navigatedToEnd || !mounted) return;
+    _navigatedToEnd = true;
     _toastTimer?.cancel();
     _qcmTimer?.cancel();
+    _watermarkTimer?.cancel();
+    _syncMixSips();
+
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      mix.finishCurrentGame(context);
+      return;
+    }
+
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
         builder: (context) => GameEndScreen(
           gameTitle: '${widget.season.icon} Mode ${widget.season.name}',
+          gameKey: 'season_${SeasonManager.jsonKeyForSeason(widget.season.season)}',
           sipsTracker: Map.from(_sipsTracker),
           season: widget.season,
           onReplay: () {
@@ -309,7 +433,22 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
   }
 
   void _nextPlayer() {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive &&
+        mix.mode == FiestaMixMode.fiveMinutes &&
+        mix.gameEndTime != null &&
+        DateTime.now().isAfter(mix.gameEndTime!)) {
+      _finishGame();
+      return;
+    }
+
     _roundsPlayed++;
+    if (mix.isActive && mix.mode == FiestaMixMode.oneRoundPerPlayer) {
+      _syncMixSips();
+      mix.registerTurn(context);
+      if (!mounted || mix.currentTurn >= mix.players.length) return;
+    }
+
     if (widget.maxRounds != null && _roundsPlayed >= widget.maxRounds!) {
       _finishGame();
       return;
@@ -317,19 +456,20 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
     setState(() {
       _currentPlayerIndex = (_currentPlayerIndex + 1) % _players.length;
     });
+    _triggerTurnWatermark(_currentPlayer);
     _pickNextCard();
   }
 
   void _onCardRefused() {
-    final player = _players[_currentPlayerIndex];
+    if (_isUiLocked) return;
+    final player = _currentPlayer;
     final penalty = _currentCard?.sips ?? 2;
     _sipsTracker[player] = (_sipsTracker[player] ?? 0) + penalty;
+    _syncMixSips();
+
+    _showToast("💥 $player prend $penalty gorgée(s) ! 🍺");
 
     _toastTimer?.cancel();
-    setState(() {
-      _toastMessage = "💥 $player prend $penalty gorgée(s) ! 🍺";
-    });
-
     _toastTimer = Timer(const Duration(seconds: 2), () {
       if (!mounted) return;
       setState(() => _toastMessage = null);
@@ -338,11 +478,14 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
   }
 
   void _onCardSuccess() {
-    final winner = _players[_currentPlayerIndex];
+    if (_isUiLocked) return;
+    final winner = _currentPlayer;
     final int sipsToGive = _currentCard?.sips ?? 2;
     final Map<String, int> distribution = {for (var p in _players) p: 0};
     int remainingSips = sipsToGive;
     const Color accent = Color(0xFF10B981);
+
+    _isDistributionOpen = true;
 
     showGeneralDialog(
       context: context,
@@ -572,6 +715,8 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
                                           _sipsTracker[p] = (_sipsTracker[p] ?? 0) + sips;
                                         });
                                       });
+                                      _syncMixSips();
+                                      _isDistributionOpen = false;
                                       Navigator.pop(context);
                                       _nextPlayer();
                                     },
@@ -590,7 +735,9 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
           ),
         );
       },
-    );
+    ).then((_) {
+      _isDistributionOpen = false;
+    });
   }
 
   void _showRulesDialog() {
@@ -710,15 +857,23 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
             onPressed: () async {
-              String name = newPlayerCtrl.text.trim();
-              if (name.isNotEmpty && !_players.contains(name)) {
-                setState(() {
-                  _players.add(name);
-                  _sipsTracker[name] = 0;
-                });
-                await _SeasonSavedPlayers.save(_players);
-                if (context.mounted) Navigator.pop(context);
+              final String name = newPlayerCtrl.text.trim();
+              if (name.isEmpty) return;
+              if (_players.any((p) => p.toLowerCase() == name.toLowerCase())) return;
+
+              setState(() {
+                _players.add(name);
+                _sipsTracker[name] = 0;
+              });
+              await _SeasonSavedPlayers.save(_players);
+
+              final mix = FiestaMixManager.instance;
+              if (mix.isActive && !mix.isCompleted) {
+                if (!mix.players.contains(name)) mix.players.add(name);
+                mix.totalSips.putIfAbsent(name, () => 0);
               }
+
+              if (context.mounted) Navigator.pop(context);
             },
             child: const Text('Ajouter', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
           ),
@@ -768,10 +923,10 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
 
     final card = _currentCard!;
     final color = _typeColor(card.type);
-    final player = _players[_currentPlayerIndex];
+    final player = _currentPlayer;
     final String roundText = widget.maxRounds == null
-        ? 'MANCHE ${_roundsPlayed + 1} • ∞'
-        : 'MANCHE ${_roundsPlayed + 1} / ${widget.maxRounds}';
+        ? 'J-$_daysRemaining • MANCHE ${_roundsPlayed + 1} • ∞'
+        : 'J-$_daysRemaining • MANCHE ${_roundsPlayed + 1} / ${widget.maxRounds}';
 
     return Scaffold(
       backgroundColor: s.background,
@@ -799,150 +954,154 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
             ),
           ),
           SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(18, 8, 18, 18),
-              child: Column(
-                children: [
-                  Row(
-                    children: [
-                      IconButton(
-                        onPressed: () => Navigator.pop(context),
-                        icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
-                        style: IconButton.styleFrom(
-                          backgroundColor: Colors.black.withValues(alpha: 0.4),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              '${s.icon} Mode ${s.name}',
-                              style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            Text(
-                              roundText,
-                              style: TextStyle(
-                                color: s.primary,
-                                fontSize: 10.5,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: 1.0,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      IconButton(icon: Icon(Icons.help_outline_rounded, color: s.primary), onPressed: _showRulesDialog),
-                      IconButton(icon: const Icon(Icons.person_add_alt_1_rounded, color: Color(0xFF10B981)), onPressed: _showAddPlayerDialog),
-                      IconButton(icon: const Icon(Icons.emoji_events_outlined, color: Color(0xFFFFB800)), onPressed: _showLeaderboardDialog),
-                      IconButton(
-                        icon: const Icon(Icons.stop_circle_outlined, color: Color(0xFFFF2A75)),
-                        tooltip: 'Arrêter la partie',
-                        onPressed: _finishGame,
-                      ),
-                    ],
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(top: 6, bottom: 10),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        PlayerAvatar(
-                          name: player,
-                          size: 46,
-                          borderColor: color,
-                        ),
-                        const SizedBox(width: 12),
-                        Flexible(
-                          child: Text(
-                            player.toUpperCase(),
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 28,
-                              fontWeight: FontWeight.w900,
-                              letterSpacing: 1.5,
-                              shadows: [
-                                Shadow(color: color.withValues(alpha: 0.9), blurRadius: 18),
-                                const Shadow(color: Colors.black, blurRadius: 8),
-                              ],
-                            ),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Expanded(
-                    child: LayoutBuilder(
-                      builder: (context, constraints) {
-                        final size = Size(constraints.maxWidth, constraints.maxHeight);
-                        final tiltMatrix = Matrix4.identity()
-                          ..setEntry(3, 2, 0.0014)
-                          ..rotateX(_rotateX)
-                          ..rotateY(_rotateY);
-
-                        return MouseRegion(
-                          onHover: (e) => _updateTilt(e.localPosition, size),
-                          onExit: (_) => _resetTilt(),
-                          child: GestureDetector(
-                            onPanUpdate: (d) => _updateTilt(d.localPosition, size),
-                            onPanEnd: (_) => _resetTilt(),
-                            onTapCancel: _resetTilt,
-                            child: TweenAnimationBuilder<Matrix4>(
-                              duration: const Duration(milliseconds: 160),
-                              curve: Curves.easeOutCubic,
-                              tween: Matrix4Tween(begin: tiltMatrix, end: tiltMatrix),
-                              builder: (context, matrix, child) => Transform(
-                                alignment: Alignment.center,
-                                transform: matrix,
-                                child: child,
-                              ),
-                              child: _buildCard3D(card, color, s),
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  if (card.isQcm)
-                    _buildQcmOptions(card)
-                  else
+            child: AbsorbPointer(
+              absorbing: _isUiLocked,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(18, 8, 18, 18),
+                child: Column(
+                  children: [
                     Row(
                       children: [
-                        Expanded(
-                          child: _SeasonButton3D(
-                            label: 'REFUSÉ 💥',
-                            color: const Color(0xFFFF2A75),
-                            textColor: Colors.white,
-                            onTap: _onCardRefused,
+                        IconButton(
+                          onPressed: _isUiLocked ? null : () => Navigator.pop(context),
+                          icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+                          style: IconButton.styleFrom(
+                            backgroundColor: Colors.black.withValues(alpha: 0.4),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                              side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
+                            ),
                           ),
                         ),
-                        const SizedBox(width: 12),
+                        const SizedBox(width: 10),
                         Expanded(
-                          child: _SeasonButton3D(
-                            label: 'RÉUSSI 🎉',
-                            color: const Color(0xFF10B981),
-                            textColor: Colors.black,
-                            onTap: _onCardSuccess,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                '${s.icon} Mode ${s.name}',
+                                style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              Text(
+                                roundText,
+                                style: TextStyle(
+                                  color: s.primary,
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: 1.0,
+                                ),
+                              ),
+                            ],
                           ),
+                        ),
+                        IconButton(icon: Icon(Icons.help_outline_rounded, color: s.primary), onPressed: _isUiLocked ? null : _showRulesDialog),
+                        IconButton(icon: const Icon(Icons.person_add_alt_1_rounded, color: Color(0xFF10B981)), onPressed: _isUiLocked ? null : _showAddPlayerDialog),
+                        IconButton(icon: const Icon(Icons.emoji_events_outlined, color: Color(0xFFFFB800)), onPressed: _isUiLocked ? null : _showLeaderboardDialog),
+                        IconButton(
+                          icon: const Icon(Icons.stop_circle_outlined, color: Color(0xFFFF2A75)),
+                          tooltip: 'Arrêter la partie',
+                          onPressed: _isUiLocked ? null : _finishGame,
                         ),
                       ],
                     ),
-                ],
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6, bottom: 10),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          PlayerAvatar(
+                            name: player,
+                            size: 46,
+                            borderColor: color,
+                          ),
+                          const SizedBox(width: 12),
+                          Flexible(
+                            child: Text(
+                              player.toUpperCase(),
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 28,
+                                fontWeight: FontWeight.w900,
+                                letterSpacing: 1.5,
+                                shadows: [
+                                  Shadow(color: color.withValues(alpha: 0.9), blurRadius: 18),
+                                  const Shadow(color: Colors.black, blurRadius: 8),
+                                ],
+                              ),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Expanded(
+                      child: LayoutBuilder(
+                        builder: (context, constraints) {
+                          final size = Size(constraints.maxWidth, constraints.maxHeight);
+                          final tiltMatrix = Matrix4.identity()
+                            ..setEntry(3, 2, 0.0014)
+                            ..rotateX(_rotateX)
+                            ..rotateY(_rotateY);
+
+                          return MouseRegion(
+                            onHover: (e) => _updateTilt(e.localPosition, size),
+                            onExit: (_) => _resetTilt(),
+                            child: GestureDetector(
+                              onPanUpdate: (d) => _updateTilt(d.localPosition, size),
+                              onPanEnd: (_) => _resetTilt(),
+                              onTapCancel: _resetTilt,
+                              child: TweenAnimationBuilder<Matrix4>(
+                                duration: const Duration(milliseconds: 160),
+                                curve: Curves.easeOutCubic,
+                                tween: Matrix4Tween(begin: tiltMatrix, end: tiltMatrix),
+                                builder: (context, matrix, child) => Transform(
+                                  alignment: Alignment.center,
+                                  transform: matrix,
+                                  child: child,
+                                ),
+                                child: _buildCard3D(card, color, s),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    if (card.isQcm)
+                      _buildQcmOptions(card)
+                    else
+                      Row(
+                        children: [
+                          Expanded(
+                            child: _SeasonButton3D(
+                              label: 'REFUSÉ 💥',
+                              color: const Color(0xFFFF2A75),
+                              textColor: Colors.white,
+                              onTap: _onCardRefused,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: _SeasonButton3D(
+                              label: 'RÉUSSI 🎉',
+                              color: const Color(0xFF10B981),
+                              textColor: Colors.black,
+                              onTap: _onCardSuccess,
+                            ),
+                          ),
+                        ],
+                      ),
+                  ],
+                ),
               ),
             ),
           ),
           if (_toastMessage != null)
             Positioned.fill(
-              child: IgnorePointer(
+              child: AbsorbPointer(
+                absorbing: true,
                 child: Container(
                   color: Colors.black.withValues(alpha: 0.45),
                   alignment: Alignment.center,
@@ -950,11 +1109,11 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
                     margin: const EdgeInsets.symmetric(horizontal: 28),
                     padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFF2A75),
+                      color: _toastColor,
                       borderRadius: BorderRadius.circular(24),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFFFF2A75).withValues(alpha: 0.6),
+                          color: _toastColor.withValues(alpha: 0.6),
                           blurRadius: 30,
                           spreadRadius: 2,
                         ),
@@ -964,6 +1123,57 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
                       _toastMessage!,
                       textAlign: TextAlign.center,
                       style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          if (_showTurnWatermark && _players.isNotEmpty)
+            Positioned.fill(
+              child: AbsorbPointer(
+                absorbing: true,
+                child: AnimatedOpacity(
+                  opacity: _showTurnWatermark ? 1.0 : 0.0,
+                  duration: const Duration(milliseconds: 280),
+                  curve: Curves.easeOutCubic,
+                  child: Container(
+                    color: Colors.black.withValues(alpha: 0.42),
+                    alignment: Alignment.center,
+                    child: AnimatedScale(
+                      scale: _showTurnWatermark ? 1.0 : 0.82,
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeOutBack,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          PlayerAvatar(
+                            name: _turnWatermarkName.isEmpty ? player : _turnWatermarkName,
+                            size: 86,
+                            borderColor: s.primary,
+                          ),
+                          const SizedBox(height: 14),
+                          Text(
+                            'AU TOUR DE',
+                            style: TextStyle(
+                              color: s.primary.withValues(alpha: 0.9),
+                              fontSize: 16,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 3.0,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            (_turnWatermarkName.isEmpty ? player : _turnWatermarkName).toUpperCase(),
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 38,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 1.5,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),

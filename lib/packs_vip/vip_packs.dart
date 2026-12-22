@@ -123,7 +123,7 @@ const List<VipPackConfig> kVipPacks = [
 // =======================================================
 // PAGE DÉDIÉE : PACKS D'AMBIANCE (VIP)
 // =======================================================
-class VipPacksPage extends StatelessWidget {
+class VipPacksPage extends StatefulWidget {
   static const String _packsJsonUrl =
       'https://raw.githubusercontent.com/juliendalle74-design/FiestaBox/refs/heads/main/data/packs_vip.json';
   static const String _backgroundAsset = 'assets/images/packs/vip_bg.png';
@@ -142,7 +142,43 @@ class VipPacksPage extends StatelessWidget {
   });
 
   @override
+  State<VipPacksPage> createState() => _VipPacksPageState();
+}
+
+class _VipPacksPageState extends State<VipPacksPage> {
+  bool _isLaunchingPack = false;
+
+  Future<void> _openPack(VipPackConfig pack) async {
+    if (_isLaunchingPack) return;
+    if (!widget.isPremium) {
+      widget.onRequirePremium();
+      return;
+    }
+
+    setState(() => _isLaunchingPack = true);
+    widget.onBeforeStartGame?.call();
+
+    try {
+      await Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => SeasonEventSetupScreen(
+            season: pack.toSeasonConfig(),
+            jsonUrl: VipPacksPage._packsJsonUrl,
+          ),
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _isLaunchingPack = false);
+      }
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final season = widget.season;
+
     return Scaffold(
       backgroundColor: season.background,
       extendBodyBehindAppBar: true,
@@ -158,7 +194,7 @@ class VipPacksPage extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           Image.asset(
-            _backgroundAsset,
+            VipPacksPage._backgroundAsset,
             fit: BoxFit.cover,
             errorBuilder: (_, _, _) => const SizedBox.shrink(),
           ),
@@ -176,143 +212,131 @@ class VipPacksPage extends StatelessWidget {
             ),
           ),
           SafeArea(
-            child: ListView(
-              padding: const EdgeInsets.all(20),
-              children: [
-                Text(
-                  'THÈMES SPÉCIAUX (VIP)',
-                  style: TextStyle(
-                    color: const Color(0xFFFACC15).withValues(alpha: 0.92),
-                    fontSize: 11,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 1.5,
+            child: AbsorbPointer(
+              absorbing: _isLaunchingPack,
+              child: ListView(
+                padding: const EdgeInsets.all(20),
+                children: [
+                  Text(
+                    'THÈMES SPÉCIAUX (VIP)',
+                    style: TextStyle(
+                      color: const Color(0xFFFACC15).withValues(alpha: 0.92),
+                      fontSize: 11,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 1.5,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 12),
-                ...kVipPacks.map((pack) {
-                  final isLocked = !isPremium;
+                  const SizedBox(height: 12),
+                  ...kVipPacks.map((pack) {
+                    final isLocked = !widget.isPremium;
 
-                  return GestureDetector(
-                    onTap: () {
-                      if (isLocked) {
-                        onRequirePremium();
-                        return;
-                      }
-                      onBeforeStartGame?.call();
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => SeasonEventSetupScreen(
-                            season: pack.toSeasonConfig(),
-                            jsonUrl: _packsJsonUrl,
+                    return GestureDetector(
+                      onTap: () => _openPack(pack),
+                      child: Container(
+                        height: 116,
+                        margin: const EdgeInsets.only(bottom: 14),
+                        decoration: BoxDecoration(
+                          color: pack.background,
+                          borderRadius: BorderRadius.circular(22),
+                          border: Border.all(
+                            color: pack.primary.withValues(alpha: 0.6),
+                            width: 1.5,
                           ),
                         ),
-                      );
-                    },
-                    child: Container(
-                      height: 116,
-                      margin: const EdgeInsets.only(bottom: 14),
-                      decoration: BoxDecoration(
-                        color: pack.background,
-                        borderRadius: BorderRadius.circular(22),
-                        border: Border.all(
-                          color: pack.primary.withValues(alpha: 0.6),
-                          width: 1.5,
-                        ),
-                      ),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(21),
-                        child: Stack(
-                          fit: StackFit.expand,
-                          children: [
-                            Image.asset(
-                              pack.bannerAsset,
-                              fit: BoxFit.cover,
-                              errorBuilder: (_, _, _) => const SizedBox.shrink(),
-                            ),
-                            Container(
-                              decoration: BoxDecoration(
-                                gradient: LinearGradient(
-                                  colors: [
-                                    pack.background.withValues(alpha: 0.92),
-                                    pack.background.withValues(alpha: 0.4),
-                                  ],
-                                  begin: Alignment.centerLeft,
-                                  end: Alignment.centerRight,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(21),
+                          child: Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              Image.asset(
+                                pack.bannerAsset,
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                              ),
+                              Container(
+                                decoration: BoxDecoration(
+                                  gradient: LinearGradient(
+                                    colors: [
+                                      pack.background.withValues(alpha: 0.92),
+                                      pack.background.withValues(alpha: 0.4),
+                                    ],
+                                    begin: Alignment.centerLeft,
+                                    end: Alignment.centerRight,
+                                  ),
                                 ),
                               ),
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.all(18),
-                              child: Row(
-                                children: [
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      children: [
-                                        Text(
-                                          '${pack.icon}  ${pack.name}',
-                                          style: const TextStyle(
-                                            color: Colors.white,
-                                            fontSize: 22,
-                                            fontWeight: FontWeight.w900,
+                              Padding(
+                                padding: const EdgeInsets.all(18),
+                                child: Row(
+                                  children: [
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        mainAxisAlignment: MainAxisAlignment.center,
+                                        children: [
+                                          Text(
+                                            '${pack.icon}  ${pack.name}',
+                                            style: const TextStyle(
+                                              color: Colors.white,
+                                              fontSize: 22,
+                                              fontWeight: FontWeight.w900,
+                                            ),
                                           ),
-                                        ),
-                                        const SizedBox(height: 4),
-                                        Text(
-                                          pack.subtitle,
-                                          style: TextStyle(
-                                            color: Colors.white.withValues(alpha: 0.8),
-                                            fontSize: 12.5,
+                                          const SizedBox(height: 4),
+                                          Text(
+                                            pack.subtitle,
+                                            style: TextStyle(
+                                              color: Colors.white.withValues(alpha: 0.8),
+                                              fontSize: 12.5,
+                                            ),
                                           ),
-                                        ),
-                                      ],
+                                        ],
+                                      ),
                                     ),
-                                  ),
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 12,
-                                      vertical: 8,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: isLocked
-                                          ? const Color(0xFFFACC15)
-                                          : pack.primary,
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Icon(
-                                          isLocked
-                                              ? Icons.lock_rounded
-                                              : Icons.play_arrow_rounded,
-                                          color: Colors.black,
-                                          size: 16,
-                                        ),
-                                        const SizedBox(width: 4),
-                                        Text(
-                                          isLocked ? 'VIP' : 'JOUER',
-                                          style: const TextStyle(
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 12,
+                                        vertical: 8,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: isLocked
+                                            ? const Color(0xFFFACC15)
+                                            : pack.primary,
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Icon(
+                                            isLocked
+                                                ? Icons.lock_rounded
+                                                : Icons.play_arrow_rounded,
                                             color: Colors.black,
-                                            fontSize: 11,
-                                            fontWeight: FontWeight.w900,
+                                            size: 16,
                                           ),
-                                        ),
-                                      ],
+                                          const SizedBox(width: 4),
+                                          Text(
+                                            isLocked ? 'VIP' : 'JOUER',
+                                            style: const TextStyle(
+                                              color: Colors.black,
+                                              fontSize: 11,
+                                              fontWeight: FontWeight.w900,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
                                     ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                  );
-                }),
-              ],
+                    );
+                  }),
+                ],
+              ),
             ),
           ),
         ],

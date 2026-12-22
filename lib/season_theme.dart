@@ -61,7 +61,7 @@ class SeasonConfig {
 }
 
 class SeasonManager {
-/// Saisons & fêtes liées au calendrier (gratuit en mode Auto)
+  /// Saisons & fêtes liées au calendrier (gratuit en mode Auto)
   static const List<AppSeason> calendarSeasons = [
     AppSeason.auto,
     AppSeason.noel,
@@ -97,6 +97,124 @@ class SeasonManager {
     return _configFor(selected);
   }
 
+  static String jsonKeyForSeason(AppSeason season) {
+    switch (season) {
+      case AppSeason.auto:
+        return jsonKeyForSeason(getCurrentSeason().season);
+      case AppSeason.noel:
+        return 'noel';
+      case AppSeason.nouvelAn:
+        return 'nouvel_an';
+      case AppSeason.auroreHivernale:
+        return 'aurore_hivernale';
+      case AppSeason.sportsHiver:
+        return 'sports_hiver';
+      case AppSeason.nouvelAnChinois:
+        return 'nouvel_an_chinois';
+      case AppSeason.saintValentin:
+        return 'saint_valentin';
+      case AppSeason.carnavalMardiGras:
+        return 'carnaval_mardi_gras';
+      case AppSeason.saintPatrick:
+        return 'saint_patrick';
+      case AppSeason.printempsCerisier:
+        return 'printemps_cerisier';
+      case AppSeason.paques:
+        return 'paques';
+      case AppSeason.feteTravail:
+        return 'fete_travail';
+      case AppSeason.feteMeres:
+        return 'fete_meres';
+      case AppSeason.fetePeres:
+        return 'fete_peres';
+      case AppSeason.feteMusique:
+        return 'fete_musique';
+      case AppSeason.etePlage:
+        return 'ete_plage';
+      case AppSeason.automneCitrouilles:
+        return 'automne_citrouilles';
+      case AppSeason.halloweenNuit:
+        return 'halloween_nuit';
+      case AppSeason.thanksgiving:
+        return 'thanksgiving';
+      case AppSeason.aventurePirate:
+        return 'pirate';
+      case AppSeason.football:
+        return 'football';
+    }
+  }
+
+  /// Nombre de jours restants jusqu'à la fin de la fenêtre de la saison.
+  static int daysRemaining(AppSeason season, {DateTime? date}) {
+    final now = date ?? DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final resolved = season == AppSeason.auto ? getCurrentSeason(overrideDate: now).season : season;
+
+    DateTime end;
+    switch (resolved) {
+      case AppSeason.noel:
+        end = DateTime(now.year, 12, 28);
+        break;
+      case AppSeason.nouvelAn:
+        end = now.month == 12 ? DateTime(now.year + 1, 1, 5) : DateTime(now.year, 1, 5);
+        break;
+      case AppSeason.nouvelAnChinois:
+        end = now.month == 1 ? DateTime(now.year, 2, 5) : DateTime(now.year, 2, 5);
+        break;
+      case AppSeason.saintValentin:
+        end = DateTime(now.year, 2, 16);
+        break;
+      case AppSeason.carnavalMardiGras:
+        end = DateTime(now.year, 2, 28);
+        break;
+      case AppSeason.sportsHiver:
+        end = DateTime(now.year, 1, 31);
+        break;
+      case AppSeason.saintPatrick:
+        end = DateTime(now.year, 3, 20);
+        break;
+      case AppSeason.paques:
+        end = DateTime(now.year, 4, 20);
+        break;
+      case AppSeason.printempsCerisier:
+        end = DateTime(now.year, 4, 30);
+        break;
+      case AppSeason.feteTravail:
+        end = DateTime(now.year, 5, 5);
+        break;
+      case AppSeason.feteMeres:
+        end = DateTime(now.year, 5, 31);
+        break;
+      case AppSeason.fetePeres:
+        end = DateTime(now.year, 6, 18);
+        break;
+      case AppSeason.feteMusique:
+        end = DateTime(now.year, 6, 23);
+        break;
+      case AppSeason.etePlage:
+        end = DateTime(now.year, 8, 31);
+        break;
+      case AppSeason.halloweenNuit:
+        end = DateTime(now.year, 11, 2);
+        break;
+      case AppSeason.thanksgiving:
+        end = DateTime(now.year, 11, 28);
+        break;
+      case AppSeason.automneCitrouilles:
+        end = DateTime(now.year, 11, 30);
+        break;
+      case AppSeason.auroreHivernale:
+      case AppSeason.aventurePirate:
+      case AppSeason.football:
+      case AppSeason.auto:
+        end = DateTime(now.year, now.month + 1, 0);
+        break;
+    }
+
+    if (end.isBefore(today)) return 0;
+    return end.difference(today).inDays;
+  }
+
   static SeasonConfig getCurrentSeason({DateTime? overrideDate}) {
     final now = overrideDate ?? DateTime.now();
     final m = now.month;
@@ -104,7 +222,7 @@ class SeasonManager {
 
     if (m == 12 && d >= 1 && d <= 28) return _configFor(AppSeason.noel);
     if ((m == 12 && d >= 29) || (m == 1 && d <= 5)) return _configFor(AppSeason.nouvelAn);
-    if (m == 1 && d >= 20 || (m == 2 && d <= 5)) return _configFor(AppSeason.nouvelAnChinois);
+    if ((m == 1 && d >= 20) || (m == 2 && d <= 5)) return _configFor(AppSeason.nouvelAnChinois);
     if (m == 2 && d >= 6 && d <= 16) return _configFor(AppSeason.saintValentin);
     if (m == 2 && d >= 17) return _configFor(AppSeason.carnavalMardiGras);
     if (m == 1) return _configFor(AppSeason.sportsHiver);
@@ -116,7 +234,7 @@ class SeasonManager {
     if (m == 6 && d >= 14 && d <= 18) return _configFor(AppSeason.fetePeres);
     if (m == 6 && d >= 19 && d <= 23) return _configFor(AppSeason.feteMusique);
     if (m == 6 || m == 7 || m == 8) return _configFor(AppSeason.etePlage);
-    if (m == 10 && d >= 20 || (m == 11 && d <= 2)) return _configFor(AppSeason.halloweenNuit);
+    if ((m == 10 && d >= 20) || (m == 11 && d <= 2)) return _configFor(AppSeason.halloweenNuit);
     if (m == 11 && d >= 20 && d <= 28) return _configFor(AppSeason.thanksgiving);
     if (m == 9 || m == 10 || m == 11) return _configFor(AppSeason.automneCitrouilles);
     return _configFor(AppSeason.auroreHivernale);
