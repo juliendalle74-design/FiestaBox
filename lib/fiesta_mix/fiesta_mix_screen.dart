@@ -59,7 +59,7 @@ Future<bool> confirmDoubleQuit(
       ),
       content: const Text(
         'Dernière vérification : la session sera fermée et le cumul en cours sera perdu si tu quittes maintenant.',
-        style: TextStyle(color: Colors.white70, height: 1.4),
+        style: const TextStyle(color: Colors.white70, height: 1.4),
       ),
       actions: [
         TextButton(
@@ -127,6 +127,7 @@ class _FiestaMixScreenState extends State<FiestaMixScreen> {
   FiestaMixMode _selectedMode = FiestaMixMode.fiveMinutes;
   bool _sessionStarted = false;
   bool _isGameRunning = false;
+  bool _isTransitioningToNext = false;
   bool _isCheckingMixQuota = false;
   Duration _remainingFreeCooldown = Duration.zero;
   Map<String, int>? _frozenFinalSips;
@@ -154,7 +155,7 @@ class _FiestaMixScreenState extends State<FiestaMixScreen> {
     super.dispose();
   }
 
-  Future<bool> _checkAndConsumeFreeQuota() async {
+  Future<bool> _canStartMix() async {
     if (_isCheckingMixQuota) return false;
     setState(() => _isCheckingMixQuota = true);
 
@@ -180,11 +181,6 @@ class _FiestaMixScreenState extends State<FiestaMixScreen> {
         widget.onRequirePremium?.call();
         return false;
       }
-
-      if (!widget.isPremium) {
-        await FiestaMixManager.markFreeMixUsed();
-        await _refreshCooldown();
-      }
       return true;
     } finally {
       if (mounted) setState(() => _isCheckingMixQuota = false);
@@ -192,16 +188,16 @@ class _FiestaMixScreenState extends State<FiestaMixScreen> {
   }
 
   Future<void> _handleReplayMix() async {
-    final allowed = await _checkAndConsumeFreeQuota();
+    final allowed = await _canStartMix();
     if (!allowed || !mounted) return;
     setState(() {
       _sessionStarted = false;
       _frozenFinalSips = null;
     });
-    _openPlayerSetup(consumeQuotaOnStart: false);
+    _openPlayerSetup();
   }
 
-  void _openPlayerSetup({bool consumeQuotaOnStart = true}) {
+  void _openPlayerSetup() {
     Navigator.push(
       context,
       MaterialPageRoute(
@@ -209,22 +205,35 @@ class _FiestaMixScreenState extends State<FiestaMixScreen> {
           title: '🎲 Joueurs Fiesta Mix',
           startButtonLabel: 'LANCER LE MIX 🎲',
           onStart: (players, _) async {
-            if (consumeQuotaOnStart) {
-              final allowed = await _checkAndConsumeFreeQuota();
-              if (!allowed || !context.mounted) return;
-            }
-            if (!context.mounted) return;
-            Navigator.pop(context); // Ferme SelectPlayersScreen
+            final allowed = await _canStartMix();
+            if (!allowed || !context.mounted) return;
+
             _frozenFinalSips = null;
             _mix.startSession(
               players: players,
               games: widget.allGames
-                  .map((g) => Map<String, dynamic>.from(g as Map))
+                  .whereType()
+                  .map((g) => Map<String, dynamic>.from(g))
                   .toList(),
               mode: _selectedMode,
             );
+            if (_mix.queue.isEmpty) {
+              if (!context.mounted) return;
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Aucun jeu disponible pour le Mix.')),
+              );
+              return;
+            }
+
+            if (!widget.isPremium) {
+              await FiestaMixManager.markFreeMixUsed();
+              await _refreshCooldown();
+            }
+
+            if (!context.mounted) return;
+            Navigator.pop(context); // Ferme SelectPlayersScreen
             setState(() => _sessionStarted = true);
-            _launchCurrentGame();
+            await _launchCurrentGame();
           },
         ),
       ),
@@ -233,7 +242,7 @@ class _FiestaMixScreenState extends State<FiestaMixScreen> {
 
   Future<void> _launchCurrentGame() async {
     final game = _mix.currentGame;
-    if (game == null || _mix.isCompleted) return;
+    if (game == null || _mix.isCompleted || _isGameRunning) return;
 
     setState(() => _isGameRunning = true);
     FiestaFeedback.vibrateMedium();
@@ -263,11 +272,18 @@ class _FiestaMixScreenState extends State<FiestaMixScreen> {
     });
   }
 
-  void _nextGame() {
+  Future<void> _nextGame() async {
+    if (_isGameRunning || _isTransitioningToNext) return;
+    setState(() => _isTransitioningToNext = true);
+
+    await Future.delayed(const Duration(milliseconds: 0));
+    if (!mounted) return;
+
     final hasNext = _mix.advanceToNext();
-    setState(() {});
+    setState(() => _isTransitioningToNext = false);
+
     if (hasNext) {
-      _launchCurrentGame();
+      await _launchCurrentGame();
     }
   }
 
@@ -347,7 +363,7 @@ class _FiestaMixScreenState extends State<FiestaMixScreen> {
           if (_sessionStarted)
             IconButton(
               tooltip: 'Quitter le Mode Aléatoire',
-              onPressed: _confirmAndQuitMix,
+              onPressed: _isTransitioningToNext ? null : _confirmAndQuitMix,
               icon: const Icon(Icons.close_rounded),
             ),
         ],
@@ -376,8 +392,7 @@ class _FiestaMixScreenState extends State<FiestaMixScreen> {
             ),
           ),
           SafeArea(
-            child:
-                _sessionStarted ? _buildTransitionView(s) : _buildSetupView(s),
+            child: _sessionStarted ? _buildTransitionView(s) : _buildSetupView(s),
           ),
         ],
       ),
@@ -507,22 +522,18 @@ class _FiestaMixScreenState extends State<FiestaMixScreen> {
             season: s,
             icon: '⏱️',
             title: '5 min par jeu',
-            desc:
-                'Le jeu s’arrête automatiquement après 5 minutes et passe au suivant.',
+            desc: 'Le jeu s’arrête automatiquement après 5 minutes et passe au suivant.',
             selected: _selectedMode == FiestaMixMode.fiveMinutes,
-            onTap: () =>
-                setState(() => _selectedMode = FiestaMixMode.fiveMinutes),
+            onTap: () => setState(() => _selectedMode = FiestaMixMode.fiveMinutes),
           ),
           const SizedBox(height: 12),
           _ModeCard(
             season: s,
             icon: '🔄',
             title: '1 tour par joueur',
-            desc:
-                'Chaque joueur joue une manche puis on enchaîne avec le jeu suivant.',
+            desc: 'Chaque joueur joue une manche puis on enchaîne avec le jeu suivant.',
             selected: _selectedMode == FiestaMixMode.oneRoundPerPlayer,
-            onTap: () =>
-                setState(() => _selectedMode = FiestaMixMode.oneRoundPerPlayer),
+            onTap: () => setState(() => _selectedMode = FiestaMixMode.oneRoundPerPlayer),
           ),
           const Spacer(),
           SizedBox(
@@ -536,9 +547,9 @@ class _FiestaMixScreenState extends State<FiestaMixScreen> {
                   borderRadius: BorderRadius.circular(18),
                 ),
               ),
-              onPressed: hasCooldown
-                  ? () => widget.onRequirePremium?.call()
-                  : _openPlayerSetup,
+              onPressed: _isCheckingMixQuota
+                  ? null
+                  : (hasCooldown ? () => widget.onRequirePremium?.call() : _openPlayerSetup),
               child: Text(
                 hasCooldown ? 'PASSER VIP POUR REJOUER 👑' : 'CHOISIR LES JOUEURS',
                 style: const TextStyle(
@@ -559,7 +570,7 @@ class _FiestaMixScreenState extends State<FiestaMixScreen> {
     final totalGames = _mix.queue.length;
     final completedGames = _mix.gamesCompleted.clamp(0, totalGames);
     final nextIndex = (_mix.currentIndex + 1).clamp(0, totalGames - 1);
-    final next = _mix.queue[nextIndex] as Map<dynamic, dynamic>;
+    final next = _mix.queue[nextIndex];
     final isProGame = current?['isPro'] == true;
     final nextAsset = _resolveGameAsset(next);
     final nextIcon = (next['icon'] as String?) ?? '🎲';
@@ -698,10 +709,12 @@ class _FiestaMixScreenState extends State<FiestaMixScreen> {
                   borderRadius: BorderRadius.circular(18),
                 ),
               ),
-              onPressed: _nextGame,
-              child: const Text(
-                'LANCER LE JEU SUIVANT 🚀',
-                style: TextStyle(
+              onPressed: (_isGameRunning || _isTransitioningToNext) ? null : _nextGame,
+              child: Text(
+                _isTransitioningToNext
+                    ? 'PRÉPARATION DU JEU...'
+                    : 'LANCER LE JEU SUIVANT 🚀',
+                style: const TextStyle(
                   fontSize: 15.5,
                   fontWeight: FontWeight.w900,
                   letterSpacing: 0.8,
@@ -711,7 +724,7 @@ class _FiestaMixScreenState extends State<FiestaMixScreen> {
           ),
           const SizedBox(height: 10),
           TextButton(
-            onPressed: _confirmAndQuitMix,
+            onPressed: _isTransitioningToNext ? null : _confirmAndQuitMix,
             child: const Text(
               'Arrêter le Mode Aléatoire',
               style: TextStyle(color: Colors.white60),

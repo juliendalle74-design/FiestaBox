@@ -18,7 +18,7 @@ class FiestaMixManager {
   bool isCompleted = false;
   FiestaMixMode mode = FiestaMixMode.fiveMinutes;
   List<String> players = [];
-  List<dynamic> queue = [];
+  List<Map<String, dynamic>> queue = [];
   int currentIndex = 0;
   int currentTurn = 0;
   int gamesCompleted = 0;
@@ -37,8 +37,9 @@ class FiestaMixManager {
   VoidCallback? _onTimerExpired;
 
   /// Retourne la map à afficher dans le tableau final (session active ou dernier snapshot)
-  Map<String, int> get summarySips =>
-      totalSips.isNotEmpty ? Map<String, int>.from(totalSips) : Map<String, int>.from(lastSessionSips);
+  Map<String, int> get summarySips => totalSips.isNotEmpty
+      ? Map<String, int>.from(totalSips)
+      : Map<String, int>.from(lastSessionSips);
 
   static Future<bool> canStartFreeMix({required bool isPremium}) async {
     if (isPremium) return true;
@@ -85,18 +86,21 @@ class FiestaMixManager {
 
   void startSession({
     required List<String> players,
-    required List<dynamic> games,
+    required List<Map<String, dynamic>> games,
     required FiestaMixMode mode,
   }) {
     this.players = List<String>.from(players);
     this.mode = mode;
-    queue = games.map((g) => Map<String, dynamic>.from(g as Map)).toList()
+    queue = games
+        .whereType<Map<String, dynamic>>()
+        .map((g) => Map<String, dynamic>.from(g))
+        .toList()
       ..shuffle();
     currentIndex = 0;
     currentTurn = 0;
     gamesCompleted = 0;
-    isCompleted = false;
-    isActive = true;
+    isCompleted = queue.isEmpty;
+    isActive = queue.isNotEmpty;
     _gameSipsByIndex.clear();
     lastSessionSips.clear();
 
@@ -139,9 +143,7 @@ class FiestaMixManager {
   }
 
   Map<String, dynamic>? get currentGame =>
-      (isActive && currentIndex < queue.length)
-          ? queue[currentIndex] as Map<String, dynamic>
-          : null;
+      (isActive && currentIndex < queue.length) ? queue[currentIndex] : null;
 
   bool get hasNextGame =>
       isActive && !isCompleted && currentIndex + 1 < queue.length;

@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'ad_helper.dart';
 import 'fiesta_feedback.dart';
 import 'fiesta_mix/fiesta_mix_manager.dart';
@@ -12,6 +11,7 @@ import 'fiesta_mix/fiesta_mix_screen.dart';
 import 'game_config_service.dart';
 import 'game_rules.dart';
 import 'game_stats_service.dart';
+import 'paywall_page.dart';
 import 'season_theme.dart';
 import 'settings_page.dart';
 import 'saisons/season_event_game.dart';
@@ -215,12 +215,14 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
           isPremium: _isPremium,
           onRequirePremium: () {
             Navigator.pop(context); // Ferme les paramètres
-            _openPaywall();         // Ouvre le Paywall
+            _openPaywall(); // Ouvre le Paywall
           },
           onRestoreSuccess: () => _setPremiumStatus(true),
         ),
       ),
-    );
+    ).then((_) {
+      if (mounted) setState(() {});
+    });
   }
 
   void _openPaywall() {
@@ -691,6 +693,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                             emoji: _season.icon,
                             title: _season.name,
                             badge: 'Saison',
+                            topBadge: SeasonCountdownPill(season: _season),
                             bannerAsset: _season.bannerAsset,
                             accentColor: _season.primary,
                             surfaceColor: _season.surface,
@@ -802,6 +805,7 @@ class _QuickSquareCard extends StatelessWidget {
   final String emoji;
   final String title;
   final String badge;
+  final Widget? topBadge;
   final Color accentColor;
   final Color surfaceColor;
   final String? bannerAsset;
@@ -812,6 +816,7 @@ class _QuickSquareCard extends StatelessWidget {
     required this.emoji,
     required this.title,
     required this.badge,
+    this.topBadge,
     required this.accentColor,
     required this.surfaceColor,
     this.bannerAsset,
@@ -857,6 +862,12 @@ class _QuickSquareCard extends StatelessWidget {
                     ),
                   ),
                 ),
+                if (topBadge != null)
+                  Positioned(
+                    top: 6,
+                    right: 6,
+                    child: topBadge!,
+                  ),
                 Padding(
                   padding: const EdgeInsets.all(10),
                   child: Column(
@@ -1529,144 +1540,4 @@ class _SnowPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _SnowPainter oldDelegate) => oldDelegate.progress != progress;
-}
-
-// =======================================================
-// VRAIE PAGE PAYWALL
-// =======================================================
-class PaywallPage extends StatefulWidget {
-  final SeasonConfig season;
-  final VoidCallback onSuccessUnlock;
-
-  const PaywallPage({super.key, required this.season, required this.onSuccessUnlock});
-
-  @override
-  State<PaywallPage> createState() => _PaywallPageState();
-}
-
-class _PaywallPageState extends State<PaywallPage> {
-  int _selectedPlanIndex = 2;
-
-  @override
-  Widget build(BuildContext context) {
-    final s = widget.season;
-    final plans = [
-      {'title': 'Hebdomadaire', 'price': '2,99 €', 'badge': null, 'savings': null},
-      {'title': 'Mensuel', 'price': '5,99 €', 'badge': '-50%', 'savings': '1,49 € / semaine'},
-      {'title': 'Annuel', 'price': '19,99 €', 'badge': 'MEILLEURE OFFRE', 'savings': '1,66 € / mois'},
-    ];
-
-    return Scaffold(
-      backgroundColor: s.background,
-      appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0),
-      body: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          children: [
-            const Spacer(),
-            Text(
-              'FIESTABOX VIP',
-              style: TextStyle(color: s.primary, fontSize: 12, fontWeight: FontWeight.w800, letterSpacing: 1.8),
-            ),
-            const SizedBox(height: 8),
-            const Text(
-              '3 jours gratuits',
-              style: TextStyle(color: Colors.white, fontSize: 30, fontWeight: FontWeight.w800),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'Tous les jeux, toutes les éditions saisonnières, sans publicité.',
-              textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.white.withValues(alpha: 0.6), fontSize: 14),
-            ),
-            const SizedBox(height: 32),
-            ...List.generate(plans.length, (index) {
-              final plan = plans[index];
-              final isSelected = _selectedPlanIndex == index;
-              return GestureDetector(
-                onTap: () => setState(() => _selectedPlanIndex = index),
-                child: Container(
-                  margin: const EdgeInsets.only(bottom: 12),
-                  padding: const EdgeInsets.all(18),
-                  decoration: BoxDecoration(
-                    color: isSelected ? s.primary.withValues(alpha: 0.14) : s.surface,
-                    borderRadius: BorderRadius.circular(18),
-                    border: Border.all(
-                      color: isSelected ? s.primary : Colors.white.withValues(alpha: 0.08),
-                      width: isSelected ? 1.5 : 1,
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        isSelected ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
-                        color: isSelected ? s.primary : Colors.white30,
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              plan['title']!,
-                              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 15),
-                            ),
-                            if (plan['savings'] != null)
-                              Text(
-                                plan['savings']!,
-                                style: TextStyle(color: Colors.white.withValues(alpha: 0.5), fontSize: 12),
-                              ),
-                          ],
-                        ),
-                      ),
-                      Text(
-                        plan['price']!,
-                        style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w800),
-                      ),
-                    ],
-                  ),
-                ),
-              );
-            }),
-            const Spacer(flex: 2),
-            SizedBox(
-              width: double.infinity,
-              height: 56,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: s.primary,
-                  foregroundColor: Colors.black,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                ),
-                onPressed: widget.onSuccessUnlock,
-                child: const Text(
-                  'Commencer l’essai gratuit',
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
-                ),
-              ),
-            ),
-            const SizedBox(height: 10),
-            TextButton(
-              onPressed: () async {
-                final uri = Uri.parse(
-                  defaultTargetPlatform == TargetPlatform.iOS
-                      ? 'https://apps.apple.com/account/subscriptions'
-                      : 'https://play.google.com/store/account/subscriptions',
-                );
-                await launchUrl(uri, mode: LaunchMode.externalApplication);
-              },
-              child: Text(
-                'Gérer ou annuler mon abonnement',
-                style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.65),
-                  fontSize: 13,
-                  decoration: TextDecoration.underline,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 }

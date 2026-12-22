@@ -24,10 +24,18 @@ class VipPackConfig {
     required this.bannerAsset,
   });
 
-  /// Convertit ce pack en SeasonConfig temporaire pour réutiliser SeasonEventSetupScreen
+  /// Convertit ce pack en SeasonConfig temporaire pour réutiliser SeasonEventSetupScreen.
+  /// Les packs VIP sont permanents (badgeText == 'PACK VIP'), donc sans compte à rebours.
   SeasonConfig toSeasonConfig() {
+    AppSeason mappedSeason = AppSeason.auto;
+    if (key == 'pirate') {
+      mappedSeason = AppSeason.aventurePirate;
+    } else if (key == 'football') {
+      mappedSeason = AppSeason.football;
+    }
+
     return SeasonConfig(
-      season: AppSeason.auto,
+      season: mappedSeason,
       name: name,
       badgeText: 'PACK VIP',
       icon: icon,

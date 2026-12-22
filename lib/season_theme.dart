@@ -39,6 +39,7 @@ class SeasonConfig {
   final Color secondary;
   final Color accentText;
   final bool showSnow;
+  final bool isPermanentPack;
   final List<String> featuredGameKeys;
 
   const SeasonConfig({
@@ -56,8 +57,48 @@ class SeasonConfig {
     required this.secondary,
     required this.accentText,
     this.showSnow = false,
+    this.isPermanentPack = false,
     required this.featuredGameKeys,
   });
+
+  bool get isVipPack => isPermanentPack || badgeText == 'PACK VIP';
+}
+
+class SeasonCountdownPill extends StatelessWidget {
+  final SeasonConfig season;
+
+  const SeasonCountdownPill({super.key, required this.season});
+
+  @override
+  Widget build(BuildContext context) {
+    if (season.isVipPack) return const SizedBox.shrink();
+
+    final daysLeft = SeasonManager.daysRemaining(season.season);
+    final label = daysLeft == 0 ? 'JOUR J' : 'J-$daysLeft';
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+        color: Colors.black.withValues(alpha: 0.72),
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(
+          color: season.primary.withValues(alpha: 0.9),
+          width: 1.2,
+        ),
+      ),
+      child: Text(
+        label,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(
+          color: season.primary,
+          fontSize: 10.5,
+          fontWeight: FontWeight.w900,
+          letterSpacing: 0.5,
+        ),
+      ),
+    );
+  }
 }
 
 class SeasonManager {
@@ -89,6 +130,10 @@ class SeasonManager {
     AppSeason.aventurePirate,
     AppSeason.football,
   ];
+
+  static bool isPermanentSeason(AppSeason season) {
+    return season == AppSeason.aventurePirate || season == AppSeason.football;
+  }
 
   static SeasonConfig getSeason(AppSeason selected) {
     if (selected == AppSeason.auto) {
@@ -145,10 +190,15 @@ class SeasonManager {
   }
 
   /// Nombre de jours restants jusqu'à la fin de la fenêtre de la saison.
+  /// Retourne 0 pour les packs permanents (pas de compte à rebours).
   static int daysRemaining(AppSeason season, {DateTime? date}) {
     final now = date ?? DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
-    final resolved = season == AppSeason.auto ? getCurrentSeason(overrideDate: now).season : season;
+    final resolved = season == AppSeason.auto
+        ? getCurrentSeason(overrideDate: now).season
+        : season;
+
+    if (isPermanentSeason(resolved)) return 0;
 
     DateTime end;
     switch (resolved) {
@@ -156,10 +206,14 @@ class SeasonManager {
         end = DateTime(now.year, 12, 28);
         break;
       case AppSeason.nouvelAn:
-        end = now.month == 12 ? DateTime(now.year + 1, 1, 5) : DateTime(now.year, 1, 5);
+        end = now.month == 12
+            ? DateTime(now.year + 1, 1, 5)
+            : DateTime(now.year, 1, 5);
         break;
       case AppSeason.nouvelAnChinois:
-        end = now.month == 1 ? DateTime(now.year, 2, 5) : DateTime(now.year, 2, 5);
+        end = now.month > 2
+            ? DateTime(now.year + 1, 2, 5)
+            : DateTime(now.year, 2, 5);
         break;
       case AppSeason.saintValentin:
         end = DateTime(now.year, 2, 16);
@@ -221,12 +275,20 @@ class SeasonManager {
     final d = now.day;
 
     if (m == 12 && d >= 1 && d <= 28) return _configFor(AppSeason.noel);
-    if ((m == 12 && d >= 29) || (m == 1 && d <= 5)) return _configFor(AppSeason.nouvelAn);
-    if ((m == 1 && d >= 20) || (m == 2 && d <= 5)) return _configFor(AppSeason.nouvelAnChinois);
-    if (m == 2 && d >= 6 && d <= 16) return _configFor(AppSeason.saintValentin);
+    if ((m == 12 && d >= 29) || (m == 1 && d <= 5)) {
+      return _configFor(AppSeason.nouvelAn);
+    }
+    if ((m == 1 && d >= 20) || (m == 2 && d <= 5)) {
+      return _configFor(AppSeason.nouvelAnChinois);
+    }
+    if (m == 2 && d >= 6 && d <= 16) {
+      return _configFor(AppSeason.saintValentin);
+    }
     if (m == 2 && d >= 17) return _configFor(AppSeason.carnavalMardiGras);
     if (m == 1) return _configFor(AppSeason.sportsHiver);
-    if (m == 3 && d >= 14 && d <= 20) return _configFor(AppSeason.saintPatrick);
+    if (m == 3 && d >= 14 && d <= 20) {
+      return _configFor(AppSeason.saintPatrick);
+    }
     if (m == 4 && d <= 20) return _configFor(AppSeason.paques);
     if (m == 3 || m == 4) return _configFor(AppSeason.printempsCerisier);
     if (m == 5 && d <= 5) return _configFor(AppSeason.feteTravail);
@@ -234,9 +296,15 @@ class SeasonManager {
     if (m == 6 && d >= 14 && d <= 18) return _configFor(AppSeason.fetePeres);
     if (m == 6 && d >= 19 && d <= 23) return _configFor(AppSeason.feteMusique);
     if (m == 6 || m == 7 || m == 8) return _configFor(AppSeason.etePlage);
-    if ((m == 10 && d >= 20) || (m == 11 && d <= 2)) return _configFor(AppSeason.halloweenNuit);
-    if (m == 11 && d >= 20 && d <= 28) return _configFor(AppSeason.thanksgiving);
-    if (m == 9 || m == 10 || m == 11) return _configFor(AppSeason.automneCitrouilles);
+    if ((m == 10 && d >= 20) || (m == 11 && d <= 2)) {
+      return _configFor(AppSeason.halloweenNuit);
+    }
+    if (m == 11 && d >= 20 && d <= 28) {
+      return _configFor(AppSeason.thanksgiving);
+    }
+    if (m == 9 || m == 10 || m == 11) {
+      return _configFor(AppSeason.automneCitrouilles);
+    }
     return _configFor(AppSeason.auroreHivernale);
   }
 
@@ -555,7 +623,7 @@ class SeasonManager {
         return const SeasonConfig(
           season: AppSeason.aventurePirate,
           name: 'Pirate',
-          badgeText: 'ÉDITION AVENTURE',
+          badgeText: 'PACK VIP',
           icon: '🏴‍☠️',
           subtitle: 'À l’abordage des défis & du bluff',
           backgroundAsset: 'assets/images/seasons/aventure_pirate.png',
@@ -566,13 +634,14 @@ class SeasonManager {
           primary: Color(0xFFEAB308),
           secondary: Color(0xFF0EA5E9),
           accentText: Color(0xFFFEF08A),
+          isPermanentPack: true,
           featuredGameKeys: ['quitte_ou_double', 'cercle_maudit', 'tremie'],
         );
       case AppSeason.football:
         return const SeasonConfig(
           season: AppSeason.football,
           name: 'Football',
-          badgeText: 'ÉDITION STADE',
+          badgeText: 'PACK VIP',
           icon: '⚽',
           subtitle: 'Soirées match & troisième mi-temps',
           backgroundAsset: 'assets/images/seasons/football.png',
@@ -583,6 +652,7 @@ class SeasonManager {
           primary: Color(0xFF22C55E),
           secondary: Color(0xFFF8FAFC),
           accentText: Color(0xFFDCFCE7),
+          isPermanentPack: true,
           featuredGameKeys: ['chrono', 'bizkit', 'autoroute'],
         );
       case AppSeason.auto:

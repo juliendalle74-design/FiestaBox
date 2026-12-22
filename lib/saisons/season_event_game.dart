@@ -63,9 +63,9 @@ class SeasonCard {
 }
 
 // ==========================================
-// 2. ÉCRAN DE CONFIGURATION (CENTRALISÉ)
+// 2. PAGE D'ACCUEIL / RÈGLES SAISON (AVANT JOUEURS)
 // ==========================================
-class SeasonEventSetupScreen extends StatelessWidget {
+class SeasonEventSetupScreen extends StatefulWidget {
   final SeasonConfig season;
   final String? jsonUrl; // Optionnel : permet de charger data/packs_vip.json
 
@@ -76,32 +76,312 @@ class SeasonEventSetupScreen extends StatelessWidget {
   });
 
   @override
+  State<SeasonEventSetupScreen> createState() => _SeasonEventSetupScreenState();
+}
+
+class _SeasonEventSetupScreenState extends State<SeasonEventSetupScreen> {
+  static const List<int?> _limitOptions = [50, 100, 150, null];
+  int? _selectedLimit = 50;
+  bool _isOpeningPlayers = false;
+
+  bool get _isVipPack => widget.season.badgeText == 'PACK VIP';
+
+  void _openPlayerSelection() {
+    if (_isOpeningPlayers) return;
+    setState(() => _isOpeningPlayers = true);
+
+    final s = widget.season;
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => SelectPlayersScreen(
+          title: '${s.icon} Mode ${s.name}',
+          startButtonLabel: 'LANCER L\'ÉVÉNEMENT ${s.icon}',
+          limitLabel: 'LIMITE DE MANCHES',
+          limitOptions: _limitOptions,
+          initialLimit: _selectedLimit,
+          onStart: (players, limit) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => SeasonEventGameBoard(
+                  initialPlayers: players,
+                  season: s,
+                  maxRounds: limit,
+                  jsonUrl: widget.jsonUrl,
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    ).whenComplete(() {
+      if (mounted) setState(() => _isOpeningPlayers = false);
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return SelectPlayersScreen(
-      title: '${season.icon} Mode ${season.name}',
-      startButtonLabel: 'LANCER L\'ÉVÉNEMENT ${season.icon}',
-      limitLabel: 'LIMITE DE MANCHES',
-      limitOptions: const [50, 100, 150, null],
-      initialLimit: 50,
-      onStart: (players, limit) {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (_) => SeasonEventGameBoard(
-              initialPlayers: players,
-              season: season,
-              maxRounds: limit,
-              jsonUrl: jsonUrl,
+    final s = widget.season;
+    final daysLeft = SeasonManager.daysRemaining(s.season);
+
+    return Scaffold(
+      backgroundColor: s.background,
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: Image.asset(
+              s.backgroundAsset,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
             ),
           ),
-        );
-      },
+          Positioned.fill(
+            child: Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.black.withValues(alpha: 0.42),
+                    s.backgroundBottom.withValues(alpha: 0.92),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          SafeArea(
+            child: AbsorbPointer(
+              absorbing: _isOpeningPlayers,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        IconButton(
+                          onPressed: () => Navigator.pop(context),
+                          icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+                          style: IconButton.styleFrom(
+                            backgroundColor: Colors.black.withValues(alpha: 0.45),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                              side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            '${s.icon} Mode ${s.name}',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 20,
+                              fontWeight: FontWeight.w900,
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 18),
+                    Expanded(
+                      child: SingleChildScrollView(
+                        physics: const BouncingScrollPhysics(),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              width: double.infinity,
+                              padding: const EdgeInsets.all(20),
+                              decoration: BoxDecoration(
+                                color: s.surface.withValues(alpha: 0.78),
+                                borderRadius: BorderRadius.circular(24),
+                                border: Border.all(color: s.primary.withValues(alpha: 0.55), width: 1.6),
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    '${s.icon} ${s.name}',
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 26,
+                                      fontWeight: FontWeight.w900,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 6),
+                                  Text(
+                                    s.subtitle,
+                                    style: TextStyle(
+                                      color: Colors.white.withValues(alpha: 0.85),
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 14),
+                                  Wrap(
+                                    spacing: 8,
+                                    runSpacing: 8,
+                                    children: [
+                                      _MetaPill(label: '👥 2+ joueurs', color: s.primary),
+                                      _MetaPill(
+                                        label: _isVipPack ? '👑 Pack VIP' : '🎯 20 défis / jour',
+                                        color: const Color(0xFF10B981),
+                                      ),
+                                      _MetaPill(
+                                        label: _isVipPack
+                                            ? '♾️ Pack permanent'
+                                            : (daysLeft == 0 ? '⏳ Jour J' : '⏳ J-$daysLeft restants'),
+                                        color: const Color(0xFFFFB800),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(height: 16),
+                            Container(
+                              width: double.infinity,
+                              padding: const EdgeInsets.all(20),
+                              decoration: BoxDecoration(
+                                color: Colors.black.withValues(alpha: 0.55),
+                                borderRadius: BorderRadius.circular(24),
+                                border: Border.all(color: Colors.white.withValues(alpha: 0.14)),
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'COMMENT JOUER',
+                                    style: TextStyle(
+                                      color: s.primary,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w900,
+                                      letterSpacing: 1.4,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 12),
+                                  Text(
+                                    _isVipPack
+                                        ? '• Thème permanent accessible à tout moment sans compte à rebours.'
+                                        : '• 20 défis renouvelés chaque jour selon le compte à rebours de la saison.',
+                                    style: const TextStyle(color: Color(0xFF6EE7B7), fontSize: 14.5, fontWeight: FontWeight.w700, height: 1.45),
+                                  ),
+                                  const SizedBox(height: 8),
+                                  const Text(
+                                    '• DÉFI & QUIZ : réussis pour distribuer les gorgées, sinon bois la pénalité.',
+                                    style: TextStyle(color: Colors.white, fontSize: 14.5, fontWeight: FontWeight.w600, height: 1.45),
+                                  ),
+                                  const SizedBox(height: 8),
+                                  const Text(
+                                    '• VOTE : désignez le joueur concerné à voix haute, puis répartissez les gorgées.',
+                                    style: TextStyle(color: Color(0xFFFFB800), fontSize: 14.5, fontWeight: FontWeight.w700, height: 1.45),
+                                  ),
+                                  const SizedBox(height: 8),
+                                  const Text(
+                                    '• RÈGLE : s\'applique à toute la table jusqu\'au prochain tour.',
+                                    style: TextStyle(color: Colors.white70, fontSize: 14, fontWeight: FontWeight.w600, height: 1.45),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(height: 16),
+                            Text(
+                              'LIMITE DE MANCHES',
+                              style: TextStyle(
+                                color: s.primary,
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w900,
+                                letterSpacing: 1.2,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Row(
+                              children: _limitOptions.map((limit) {
+                                final isSel = _selectedLimit == limit;
+                                return Expanded(
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                                    child: GestureDetector(
+                                      onTap: () => setState(() => _selectedLimit = limit),
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(vertical: 12),
+                                        alignment: Alignment.center,
+                                        decoration: BoxDecoration(
+                                          color: isSel ? s.primary : s.surface.withValues(alpha: 0.78),
+                                          borderRadius: BorderRadius.circular(14),
+                                          border: Border.all(
+                                            color: isSel ? Colors.white : Colors.white24,
+                                            width: isSel ? 1.8 : 1,
+                                          ),
+                                        ),
+                                        child: Text(
+                                          limit == null ? '∞' : '$limit',
+                                          style: TextStyle(
+                                            color: isSel ? Colors.black : Colors.white,
+                                            fontWeight: FontWeight.w900,
+                                            fontSize: 15,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              }).toList(),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    _SeasonButton3D(
+                      label: _isOpeningPlayers ? 'CHARGEMENT...' : 'CHOISIR LES JOUEURS & LANCER ${s.icon}',
+                      color: s.primary,
+                      textColor: Colors.black,
+                      onTap: _openPlayerSelection,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MetaPill extends StatelessWidget {
+  final String label;
+  final Color color;
+
+  const _MetaPill({required this.label, required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.18),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: color.withValues(alpha: 0.7)),
+      ),
+      child: Text(
+        label,
+        style: const TextStyle(
+          color: Colors.white,
+          fontSize: 11.5,
+          fontWeight: FontWeight.w800,
+        ),
+      ),
     );
   }
 }
 
 // ==========================================
-// 3. ÉCRAN PRINCIPAL DU JEU (DESIGN 3D + QCM + IMAGE)
+// 3. ÉCRAN PRINCIPAL DU JEU (DESIGN 3D + QCM)
 // ==========================================
 class SeasonEventGameBoard extends StatefulWidget {
   final List<String> initialPlayers;
@@ -127,6 +407,7 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
   static const int _maxChallengesPerDay = 20;
 
   String get _activeJsonUrl => widget.jsonUrl ?? _defaultJsonUrl;
+  bool get _isVipPack => widget.season.badgeText == 'PACK VIP';
 
   final Random _rng = Random();
   late List<String> _players;
@@ -175,7 +456,7 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
     for (final p in _players) {
       _sipsTracker[p] = 0;
     }
-    _daysRemaining = SeasonManager.daysRemaining(widget.season.season);
+    _daysRemaining = _isVipPack ? 0 : SeasonManager.daysRemaining(widget.season.season);
     _loadData();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && _players.isNotEmpty) {
@@ -238,6 +519,12 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
         .replaceAll(RegExp(r'^_|_$'), '');
   }
 
+  String get _storageKey {
+    final slug = _seasonKey(widget.season.name);
+    if (_isVipPack) return 'vip_$slug';
+    return SeasonManager.jsonKeyForSeason(widget.season.season);
+  }
+
   List<SeasonCard> _parseCardList(dynamic raw) {
     if (raw is! List) return const [];
     return raw
@@ -250,15 +537,27 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
   List<SeasonCard> _extractCardsForSeason(Map<String, dynamic> decoded, String key) {
     final entry = decoded[key] ?? decoded['default'];
 
-    // Format historique : liste directe
     if (entry is List) {
       return _parseCardList(entry);
     }
 
-    // Nouveau format : { "pool": [...], "by_day": { "3": [...20 max...] } }
     if (entry is Map) {
       final map = Map<String, dynamic>.from(entry);
       final pool = _parseCardList(map['pool']);
+
+      if (_isVipPack) {
+        if (pool.isNotEmpty) return pool;
+        final byDayRaw = map['by_day'];
+        if (byDayRaw is Map) {
+          final merged = <SeasonCard>[];
+          for (final v in byDayRaw.values) {
+            merged.addAll(_parseCardList(v));
+          }
+          if (merged.isNotEmpty) return merged;
+        }
+        return const [];
+      }
+
       final byDayRaw = map['by_day'];
       final byDay = byDayRaw is Map ? Map<String, dynamic>.from(byDayRaw) : const <String, dynamic>{};
 
@@ -267,7 +566,6 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
         return dayCards;
       }
 
-      // Complète avec le pool de la saison jusqu'à 20 cartes maximum si le jour n'est pas complet
       final merged = <SeasonCard>[...dayCards];
       final seenIds = merged.map((c) => c.id).where((id) => id.isNotEmpty).toSet();
       for (final card in pool) {
@@ -304,10 +602,13 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
         final decoded = jsonDecode(rawJson);
         if (decoded is Map) {
           final map = Map<String, dynamic>.from(decoded);
-          final key = SeasonManager.jsonKeyForSeason(widget.season.season);
-          _cards = _extractCardsForSeason(map, key);
-          if (_cards.isEmpty) {
-            _cards = _extractCardsForSeason(map, _seasonKey(widget.season.name));
+          final slug = _seasonKey(widget.season.name);
+          final primaryKey = _isVipPack
+              ? slug
+              : SeasonManager.jsonKeyForSeason(widget.season.season);
+          _cards = _extractCardsForSeason(map, primaryKey);
+          if (_cards.isEmpty && !_isVipPack) {
+            _cards = _extractCardsForSeason(map, slug);
           }
         }
       } catch (_) {}
@@ -318,7 +619,9 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
         SeasonCard(
           id: 'fb_1',
           type: 'DÉFI',
-          text: 'J-$_daysRemaining : Fais un toast spécial ${widget.season.name} et distribue 2 gorgées !',
+          text: _isVipPack
+              ? 'Fais un toast spécial ${widget.season.name} et distribue 2 gorgées !'
+              : 'J-$_daysRemaining : Fais un toast spécial ${widget.season.name} et distribue 2 gorgées !',
           sips: 2,
         ),
         SeasonCard(
@@ -344,8 +647,9 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
 
   Future<void> _pickNextCard() async {
     final prefs = await SharedPreferences.getInstance();
-    final key = SeasonManager.jsonKeyForSeason(widget.season.season);
-    final seenKey = 'seen_season_${key}_d$_daysRemaining';
+    final seenKey = _isVipPack
+        ? 'seen_season_$_storageKey'
+        : 'seen_season_${_storageKey}_d$_daysRemaining';
     final seen = prefs.getStringList(seenKey) ?? [];
 
     var available = _cards.where((c) => !seen.contains(c.id)).toList();
@@ -411,7 +715,7 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
       MaterialPageRoute(
         builder: (context) => GameEndScreen(
           gameTitle: '${widget.season.icon} Mode ${widget.season.name}',
-          gameKey: 'season_${SeasonManager.jsonKeyForSeason(widget.season.season)}',
+          gameKey: 'season_$_storageKey',
           sipsTracker: Map.from(_sipsTracker),
           season: widget.season,
           onReplay: () {
@@ -750,16 +1054,27 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
           '📜 Règles : Mode ${widget.season.name}',
           style: TextStyle(color: widget.season.primary, fontWeight: FontWeight.bold),
         ),
-        content: const SingleChildScrollView(
+        content: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text("1. À chaque tour, une carte spéciale s'affiche (DÉFI, QUIZ, RÈGLE ou VOTE).", style: TextStyle(color: Colors.white70, height: 1.4)),
-              SizedBox(height: 8),
-              Text("2. Réussi / Bonne réponse ➔ Le joueur distribue le nombre de gorgées indiquées ! 🎉", style: TextStyle(color: Color(0xFF10B981), height: 1.4, fontWeight: FontWeight.bold)),
-              SizedBox(height: 8),
-              Text("3. Refusé / Mauvaise réponse ➔ Il boit lui-même la pénalité ! 💥", style: TextStyle(color: Color(0xFFFF2A75), height: 1.4, fontWeight: FontWeight.bold)),
+              Text(
+                _isVipPack
+                    ? "1. À chaque tour, une carte du pack VIP s'affiche (DÉFI, QUIZ, RÈGLE ou VOTE)."
+                    : "1. À chaque tour, une carte spéciale s'affiche (DÉFI, QUIZ, RÈGLE ou VOTE) — 20 défis/jour.",
+                style: const TextStyle(color: Colors.white70, height: 1.4),
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                "2. Réussi / Bonne réponse ➔ Le joueur distribue le nombre de gorgées indiquées ! 🎉",
+                style: TextStyle(color: Color(0xFF10B981), height: 1.4, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                "3. Refusé / Mauvaise réponse ➔ Il boit lui-même la pénalité ! 💥",
+                style: TextStyle(color: Color(0xFFFF2A75), height: 1.4, fontWeight: FontWeight.bold),
+              ),
             ],
           ),
         ),
@@ -924,9 +1239,10 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
     final card = _currentCard!;
     final color = _typeColor(card.type);
     final player = _currentPlayer;
+    final String prefix = _isVipPack ? 'PACK VIP' : 'J-$_daysRemaining';
     final String roundText = widget.maxRounds == null
-        ? 'J-$_daysRemaining • MANCHE ${_roundsPlayed + 1} • ∞'
-        : 'J-$_daysRemaining • MANCHE ${_roundsPlayed + 1} / ${widget.maxRounds}';
+        ? '$prefix • MANCHE ${_roundsPlayed + 1} • ∞'
+        : '$prefix • MANCHE ${_roundsPlayed + 1} / ${widget.maxRounds}';
 
     return Scaffold(
       backgroundColor: s.background,
@@ -1288,44 +1604,19 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
                     ),
                   ),
                 ),
-                const SizedBox(height: 18),
-                if (card.hasImage) ...[
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(16),
-                    child: Image.network(
-                      card.image!,
-                      height: 150,
-                      width: double.infinity,
-                      fit: BoxFit.cover,
-                      loadingBuilder: (context, child, progress) {
-                        if (progress == null) return child;
-                        return const SizedBox(
-                          height: 150,
-                          child: Center(child: CircularProgressIndicator()),
-                        );
-                      },
-                      errorBuilder: (_, _, _) => const SizedBox(
-                        height: 80,
-                        child: Center(
-                          child: Icon(Icons.movie_rounded, color: Colors.white38, size: 48),
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                ],
+                const SizedBox(height: 22),
                 Text(
                   card.text,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 22,
+                    fontSize: 23,
                     fontWeight: FontWeight.w900,
-                    height: 1.32,
+                    height: 1.35,
                     shadows: [Shadow(color: Colors.black87, blurRadius: 12)],
                   ),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 22),
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
                   decoration: BoxDecoration(
