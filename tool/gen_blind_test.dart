@@ -1,4 +1,4 @@
-import 'dart:convert';
+﻿import 'dart:convert';
 import 'dart:io';
 
 String _normalize(String input) {
@@ -12,23 +12,40 @@ String _normalize(String input) {
       .trim();
 }
 
+Future<Map<String, dynamic>?> _getJson(HttpClient client, Uri uri) async {
+  for (int attempt = 0; attempt < 3; attempt++) {
+    try {
+      final request = await client.getUrl(uri);
+      final response =
+          await request.close().timeout(const Duration(seconds: 10));
+      final body = await response.transform(utf8.decoder).join();
+      final data = jsonDecode(body) as Map<String, dynamic>;
+
+      if (data.containsKey('error')) {
+        await Future.delayed(Duration(milliseconds: 1200 * (attempt + 1)));
+        continue;
+      }
+      return data;
+    } catch (_) {
+      await Future.delayed(const Duration(milliseconds: 800));
+    }
+  }
+  return null;
+}
+
 Future<void> main(List<String> args) async {
-  // Passe --reset dans PowerShell pour écraser et tout régénérer proprement
+  // Passe --reset si tu veux tout écraser un jour
   final bool resetMode = args.contains('--reset');
 
-  // Filtres optionnels passés dans PowerShell (ex: dart run gen_blind_test.dart rap funk)
   final filters = args
       .where((a) => !a.startsWith('--'))
       .map((a) => a.toLowerCase().trim())
       .where((a) => a.isNotEmpty)
       .toList();
 
-  // Quota global de nouveaux titres par sous-catégorie (label)
-  const int targetAddPerLabel = 500;
-  // Max de gros hits par artiste (évite d'avoir 20 fois le même chanteur)
-  const int maxPerArtist = 4;
+  const int maxPerArtist = 15;
+  const int targetPerOtherTheme = 500;
 
-  // Correspondance thème -> fichier JSON dans assets/data/blind_test/
   const themeFiles = <String, String>{
     'Musique': 'musique.json',
     'Séries': 'series.json',
@@ -36,10 +53,8 @@ Future<void> main(List<String> args) async {
     'Films': 'films.json',
     'Jeux Vidéo': 'jeux_video.json',
     'Pubs': 'pubs.json',
-    'Noël': 'noel.json',
   };
 
-  // [requête Deezer, label (sous-catégorie), thème]
   final searches = <List<String>>[
     // --- HIT FRANCE / VARIÉTÉ / CLASSIQUES FR ---
     ['Stromae', 'Hit France', 'Musique'],
@@ -77,7 +92,7 @@ Future<void> main(List<String> args) async {
     ['Calogero', 'Classique FR', 'Musique'],
     ['Zazie', 'Classique FR', 'Musique'],
 
-    // --- RAP FR (gros classiques + hits récents) ---
+    // --- RAP FR ---
     ['IAM', 'Rap FR', 'Musique'],
     ['NTM', 'Rap FR', 'Musique'],
     ['MC Solaar', 'Rap FR', 'Musique'],
@@ -121,7 +136,26 @@ Future<void> main(List<String> args) async {
     ['Vegedream', 'Rap FR', 'Musique'],
     ['13 Organisé', 'Rap FR', 'Musique'],
 
-    // --- RAP US (uniquement les légendes mondiales) ---
+    // --- NOUVELLE ÉCOLE ---
+    ['Fresh laPeufra', 'Rap FR', 'Musique'],
+    ['Leys', 'Rap FR', 'Musique'],
+    ['Yuz Boy', 'Rap FR', 'Musique'],
+    ['Coelho', 'Rap FR', 'Musique'],
+    ['Dau', 'Rap FR', 'Musique'],
+    ["Youssef Swatt's", 'Rap FR', 'Musique'],
+    ['Dadi', 'Rap FR', 'Musique'],
+    ['Jyeuhair', 'Rap FR', 'Musique'],
+    ['AMK', 'Rap FR', 'Musique'],
+    ['Shayne', 'Rap FR', 'Musique'],
+    ['2L', 'Rap FR', 'Musique'],
+    ['TRZ', 'Rap FR', 'Musique'],
+    ['Typhee', 'Rap FR', 'Musique'],
+    ['Nayte', 'Rap FR', 'Musique'],
+    ['Mischa', 'Rap FR', 'Musique'],
+    ['Shay', 'Rap FR', 'Musique'],
+    ['Theodora', 'Rap FR', 'Musique'],
+
+    // --- RAP US ---
     ['Eminem', 'Rap US', 'Musique'],
     ['50 Cent', 'Rap US', 'Musique'],
     ['Dr. Dre', 'Rap US', 'Musique'],
@@ -159,18 +193,12 @@ Future<void> main(List<String> args) async {
     ['Queen', 'Rock', 'Musique'],
     ['AC/DC', 'Rock', 'Musique'],
     ['Nirvana', 'Rock', 'Musique'],
-    ['Red Hot Chili Peppers', 'Rock', 'Musique'],
-    ['Linkin Park', 'Rock', 'Musique'],
-    ['Muse', 'Rock', 'Musique'],
-    ['Green Day', 'Rock', 'Musique'],
-    ['Guns N\' Roses', 'Rock', 'Musique'],
     ['The Rolling Stones', 'Rock', 'Musique'],
     ['The Beatles', 'Rock', 'Musique'],
     ['Indochine', 'Rock', 'Musique'],
     ['Téléphone', 'Rock', 'Musique'],
     ['Noir Désir', 'Rock', 'Musique'],
     ['Kyo', 'Rock', 'Musique'],
-    ['Superbus', 'Rock', 'Musique'],
     ['Louise Attaque', 'Rock', 'Musique'],
 
     // --- FUNK / DISCO ---
@@ -187,19 +215,6 @@ Future<void> main(List<String> args) async {
     ['Jamiroquai', 'Funk', 'Musique'],
     ['Imagination', 'Funk', 'Musique'],
 
-    // --- ELECTRO / DANCE ---
-    ['David Guetta', 'Electro', 'Musique'],
-    ['DJ Snake', 'Electro', 'Musique'],
-    ['Calvin Harris', 'Electro', 'Musique'],
-    ['Avicii', 'Electro', 'Musique'],
-    ['Martin Garrix', 'Electro', 'Musique'],
-    ['Justice', 'Electro', 'Musique'],
-    ['Bob Sinclar', 'Electro', 'Musique'],
-    ['Martin Solveig', 'Electro', 'Musique'],
-    ['Kungs', 'Electro', 'Musique'],
-    ['Ofenbach', 'Electro', 'Musique'],
-    ['Stromae', 'Electro', 'Musique'],
-
     // --- ANNÉES 80 / 90 / 2000 / AMBIANCE ---
     ['Émile & Images', 'Années 80', 'Musique'],
     ['Début de Soirée', 'Années 80', 'Musique'],
@@ -208,7 +223,7 @@ Future<void> main(List<String> args) async {
     ['Desireless', 'Années 80', 'Musique'],
     ['Images', 'Années 80', 'Musique'],
     ['Niagara', 'Années 80', 'Musique'],
-    ['Rita Mitsouko', 'Années 80', 'Musique'],
+    ['Les Rita Mitsouko', 'Années 80', 'Musique'],
     ['Tears for Fears', 'Années 80', 'Musique'],
     ['a-ha', 'Années 80', 'Musique'],
     ['Cyndi Lauper', 'Années 80', 'Musique'],
@@ -228,13 +243,12 @@ Future<void> main(List<String> args) async {
     ['Tragédie', 'Années 2000', 'Musique'],
     ['Alizée', 'Années 2000', 'Musique'],
     ['Lorie', 'Années 2000', 'Musique'],
-    ['Shy\'m', 'Années 2000', 'Musique'],
+    ["Shy'm", 'Années 2000', 'Musique'],
     ['M. Pokora', 'Années 2000', 'Musique'],
     ['Fatal Bazooka', 'Années 2000', 'Musique'],
     ['Cascada', 'Années 2000', 'Musique'],
     ['Sean Paul', 'Années 2000', 'Musique'],
     ['Willy Denzey', 'Années 2000', 'Musique'],
-    ['Vitaa Diam\'s', 'Années 2000', 'Musique'],
     ['Nâdiya', 'Années 2000', 'Musique'],
     ['Christophe Maé', 'Années 2000', 'Musique'],
 
@@ -242,20 +256,18 @@ Future<void> main(List<String> args) async {
     ['Magic System', 'Ambiance Soirée', 'Musique'],
     ['Collectif Métissé', 'Ambiance Soirée', 'Musique'],
     ['Francky Vincent', 'Ambiance Soirée', 'Musique'],
-    ['Keen\'V', 'Ambiance Soirée', 'Musique'],
-    ['Kaoma', 'Ambiance Soirée', 'Musique'],
-    ['Los Del Rio', 'Ambiance Soirée', 'Musique'],
-    ['Las Ketchup', 'Ambiance Soirée', 'Musique'],
-    ['O-Zone', 'Ambiance Soirée', 'Musique'],
-    ['PSY', 'Ambiance Soirée', 'Musique'],
+    ["Keen'V", 'Ambiance Soirée', 'Musique'],
 
     // --- SÉRIES & ANIMÉS ---
     ['generique serie tv culte', 'Série TV', 'Séries'],
+    ['tv theme song', 'Série TV', 'Séries'],
     ['generique serie francaise', 'Série FR', 'Séries'],
     ['generique dessin anime 90', 'Dessin Animé', 'Séries'],
     ['generique dessin anime 2000', 'Dessin Animé', 'Séries'],
+    ['generique dessin anime 80', 'Dessin Animé', 'Séries'],
     ['generique anime francais', 'Animé', 'Séries'],
-    ['anime opening culte', 'Animé', 'Séries'],
+    ['anime opening', 'Animé', 'Séries'],
+    ['series netflix soundtrack', 'Série TV', 'Séries'],
 
     // --- DISNEY ---
     ['disney francais classique', 'Disney FR', 'Disney'],
@@ -266,32 +278,39 @@ Future<void> main(List<String> args) async {
     ['princesses disney francais', 'Disney FR', 'Disney'],
 
     // --- FILMS ---
-    ['Hans Zimmer', 'Cinéma', 'Films'],
-    ['John Williams', 'Cinéma', 'Films'],
-    ['Ennio Morricone', 'Cinéma', 'Films'],
-    ['Vladimir Cosma', 'Cinéma FR', 'Films'],
     ['musique de film culte', 'Cinéma', 'Films'],
+    ['generique film culte', 'Cinéma', 'Films'],
     ['bande originale film francais', 'Cinéma FR', 'Films'],
+    ['movie theme song', 'Cinéma', 'Films'],
+    ['soundtrack film culte', 'Cinéma', 'Films'],
+    ['bo film', 'Cinéma', 'Films'],
 
-    // --- JEUX VIDÉO / PUBS / NOËL ---
+    // --- JEUX VIDÉO ---
     ['musique jeu video culte', 'Jeux Vidéo', 'Jeux Vidéo'],
     ['nintendo theme', 'Jeux Vidéo', 'Jeux Vidéo'],
     ['video game soundtrack', 'Jeux Vidéo', 'Jeux Vidéo'],
-    ['musique de pub culte', 'Pubs Cultes', 'Pubs'],
-    ['chanson de noel francais', 'Noël', 'Noël'],
-    ['christmas hits', 'Noël', 'Noël'],
+    ['pokemon theme', 'Jeux Vidéo', 'Jeux Vidéo'],
+    ['zelda theme', 'Jeux Vidéo', 'Jeux Vidéo'],
+    ['mario theme', 'Jeux Vidéo', 'Jeux Vidéo'],
+    ['playstation soundtrack', 'Jeux Vidéo', 'Jeux Vidéo'],
+
+    // --- PUBS ---
+    ['musique de pub', 'Pubs Cultes', 'Pubs'],
+    ['musique pub tv', 'Pubs Cultes', 'Pubs'],
+    ['pub tv hits', 'Pubs Cultes', 'Pubs'],
+    ['publicite tv', 'Pubs Cultes', 'Pubs'],
+    ['commercial music', 'Pubs Cultes', 'Pubs'],
+    ['ad music hits', 'Pubs Cultes', 'Pubs'],
+    ['musique spot pub', 'Pubs Cultes', 'Pubs'],
   ];
 
-  // Mots bannis sur le titre, l'artiste ET l'album (anti-compilations / faux artistes)
   const bannedWords = [
-    'karaoke', 'karaoké', 'instrumental', 'tribute', 'cover',
+    'karaoke', 'karaoké', 'tribute', 'cover',
     'piano version', 'lullaby', 'berceuse', 'music box', '8-bit',
-    'english version', 'remix', 'slowed', 'sped up', 'nightcore',
-    // Anti-compilations & faux artistes
-    'generation ', 'génération ', 'various artists', 'multi-artistes',
-    'hits 20', 'hits 90', 'hits 80', 'top hits', 'party hits',
-    'compilation', 'best of', 'reprise', 'made famous', 'in the style of',
-    'stars ', 'les plus grands', '100% ', 'hit machine', 'nrj ',
+    'english version', 'slowed', 'sped up', 'nightcore',
+    'christmas', 'noël', 'noel', 'xmas', 'santa claus', 'santa baby',
+    'parodie', 'lullabeats', 'piano rendition', 'cours de langue',
+    'méditation', 'meditation', 'gtavi', 'made famous', 'in the style of',
   ];
 
   final outputDir = Directory('assets/data/blind_test');
@@ -299,62 +318,53 @@ Future<void> main(List<String> args) async {
 
   final byTheme = <String, List>{};
   final addedByTheme = <String, int>{};
-  final addedByLabel = <String, int>{};
   final seen = <String>{};
-  var removedFake = 0;
 
-  // 1. CHARGEMENT DES FICHIERS EXISTANTS (ignoré si --reset)
   for (final entry in themeFiles.entries) {
     byTheme[entry.key] = [];
     addedByTheme[entry.key] = 0;
   }
 
+  // 1. CHARGEMENT DES FICHIERS EXISTANTS (sans écraser, sauf si --reset)
   if (resetMode) {
-    print('🧹 MODE RESET ACTIF : on repart de zéro et on écrase les anciens fichiers !\n');
+    print('🧹 MODE RESET : on écrase tous les anciens fichiers JSON.\n');
   } else {
-    print('📂 Chargement et nettoyage des fichiers existants...');
+    print('📂 Chargement des JSON existants (mode ajout sans doublon)...');
     for (final entry in themeFiles.entries) {
       final theme = entry.key;
       final file = File('${outputDir.path}/${entry.value}');
-
       if (file.existsSync()) {
         try {
           final decoded = jsonDecode(await file.readAsString(encoding: utf8));
           if (decoded is List) {
             for (final item in decoded) {
-              if (item is Map<String, dynamic>) {
-                final title = (item['title'] ?? '').toString();
-                final artist = (item['artist'] ?? '').toString().split(' • ').first;
-                final lowerT = title.toLowerCase();
-                final lowerA = artist.toLowerCase();
-
-                if (bannedWords.any((w) => lowerT.contains(w) || lowerA.contains(w))) {
-                  removedFake++;
-                  continue;
-                }
-
-                final key = '${_normalize(title)}::${_normalize(artist)}';
-                if (seen.add(key)) {
-                  byTheme[theme]!.add(Map<String, dynamic>.from(item));
+              if (item is Map) {
+                final map = Map<String, dynamic>.from(item);
+                final title = (map['title'] ?? '').toString();
+                final artistRaw =
+                    (map['artist'] ?? '').toString().split(' • ').first;
+                final key = '${_normalize(title)}::${_normalize(artistRaw)}';
+                if (title.isNotEmpty && seen.add(key)) {
+                  byTheme[theme]!.add(map);
                 }
               }
             }
           }
-          print('   • $theme : ${byTheme[theme]!.length} titres propres conservés');
+          print('   • $theme : ${byTheme[theme]!.length} titres existants conservés');
         } catch (e) {
           print('   ⚠️ Erreur lecture ${file.path} : $e');
         }
       }
     }
-    if (removedFake > 0) {
-      print('   🗑️ $removedFake faux artistes / compilations supprimés automatiquement.');
-    }
+    print('');
   }
 
   if (filters.isNotEmpty) {
-    print('\n🎯 Filtre actif : ${filters.join(', ')}');
+    print('🎯 Filtre actif : ${filters.join(', ')}\n');
   }
-  print('\n🚀 Recherche des plus gros hits (max $maxPerArtist par artiste en Musique)...\n');
+  print('🚀 Musique : Ajout jusqu\'à $maxPerArtist nouveaux/existants par artiste');
+  print('🚀 Séries / Disney / Films / Jeux Vidéo / Pubs : jusqu\'à $targetPerOtherTheme titres chacun\n');
+
   final client = HttpClient();
 
   for (final s in searches) {
@@ -369,31 +379,78 @@ Future<void> main(List<String> args) async {
       if (!matchesFilter) continue;
     }
 
-    final labelKey = '$theme::$label';
-    addedByLabel.putIfAbsent(labelKey, () => 0);
-
-    if (addedByLabel[labelKey]! >= targetAddPerLabel) continue;
+    if (theme != 'Musique' && byTheme[theme]!.length >= targetPerOtherTheme) {
+      continue;
+    }
 
     var addedForQuery = 0;
-    var index = 0;
 
-    try {
-      while (addedByLabel[labelKey]! < targetAddPerLabel) {
+    if (theme == 'Musique') {
+      final artistUri = Uri.parse(
+        'https://api.deezer.com/search/artist?q=${Uri.encodeComponent(query)}&limit=1',
+      );
+      final artistData = await _getJson(client, artistUri);
+      final artistList = (artistData?['data'] as List<dynamic>?) ?? [];
+      if (artistList.isEmpty) {
+        print('⚠️  [$theme - $label] "$query" introuvable');
+        continue;
+      }
+
+      final artistObj = artistList.first as Map<String, dynamic>;
+      final artistId = artistObj['id'];
+      final artistName = ((artistObj['name'] as String?) ?? query).trim();
+
+      final topUri = Uri.parse(
+        'https://api.deezer.com/artist/$artistId/top?limit=50',
+      );
+      final topData = await _getJson(client, topUri);
+      final results = (topData?['data'] as List<dynamic>?) ?? [];
+
+      for (final item in results) {
+        if (addedForQuery >= maxPerArtist) break;
+        final t = item as Map<String, dynamic>;
+        final preview = t['preview'] as String?;
+        final rawTitle = ((t['title'] as String?) ?? '').trim();
+        if (preview == null || preview.isEmpty || rawTitle.isEmpty) continue;
+
+        final lowerTitle = rawTitle.toLowerCase();
+        final lowerArtist = artistName.toLowerCase();
+        if (bannedWords.any((w) =>
+            lowerTitle.contains(w) || lowerArtist.contains(w))) {
+          continue;
+        }
+
+        final key = '${_normalize(rawTitle)}::${_normalize(artistName)}';
+        if (!seen.add(key)) continue;
+
+        byTheme[theme]!.add({
+          'theme': theme,
+          'label': label,
+          'title': rawTitle,
+          'artist': artistName,
+          'query': '$artistName $rawTitle',
+          'rank': (t['rank'] as int?) ?? 0,
+        });
+        addedForQuery++;
+        addedByTheme[theme] = (addedByTheme[theme] ?? 0) + 1;
+      }
+
+      if (addedForQuery > 0) {
+        print('OK  [$theme - $label] "$artistName" -> +$addedForQuery nouveaux titres');
+      }
+      await Future.delayed(const Duration(milliseconds: 220));
+    } else {
+      var index = 0;
+      while (byTheme[theme]!.length < targetPerOtherTheme) {
         final uri = Uri.parse(
           'https://api.deezer.com/search?q=${Uri.encodeComponent(query)}&limit=100&index=$index',
         );
-
-        final request = await client.getUrl(uri);
-        final response = await request.close().timeout(const Duration(seconds: 10));
-        final body = await response.transform(utf8.decoder).join();
-        final data = jsonDecode(body) as Map<String, dynamic>;
-        final results = (data['data'] as List<dynamic>?) ?? [];
-
+        final data = await _getJson(client, uri);
+        final results = (data?['data'] as List<dynamic>?) ?? [];
         if (results.isEmpty) break;
 
         for (final item in results) {
-          if (addedByLabel[labelKey]! >= targetAddPerLabel) break;
-
+          if (byTheme[theme]!.length >= targetPerOtherTheme) break;
           final t = item as Map<String, dynamic>;
           final preview = t['preview'] as String?;
           final rawTitle = ((t['title'] as String?) ?? '').trim();
@@ -406,96 +463,61 @@ Future<void> main(List<String> args) async {
 
           final lowerTitle = rawTitle.toLowerCase();
           final lowerArtist = artistName.toLowerCase();
-          final lowerAlbum = albumTitle.toLowerCase();
           if (bannedWords.any((w) =>
-              lowerTitle.contains(w) ||
-              lowerArtist.contains(w) ||
-              lowerAlbum.contains(w))) {
+              lowerTitle.contains(w) || lowerArtist.contains(w))) {
             continue;
           }
 
-          final normTitle = _normalize(rawTitle);
-          final normArtist = _normalize(artistName);
-          final key = '$normTitle::$normArtist';
-          if (normTitle.isEmpty || seen.contains(key)) continue;
+          final key = '${_normalize(rawTitle)}::${_normalize(artistName)}';
+          if (!seen.add(key)) continue;
 
-          // Limite à max 4 gros hits par artiste sur TOUTE la catégorie Musique
-          if (theme == 'Musique') {
-            final artistCount = byTheme[theme]!
-                .where((x) =>
-                    x['label'] == label &&
-                    _normalize((x['artist'] ?? '').toString()) == normArtist)
-                .length;
-            if (artistCount >= maxPerArtist) continue;
-          }
+          final displayArtist =
+              (theme == 'Disney' || theme == 'Séries' || theme == 'Films') &&
+                      albumTitle.isNotEmpty
+                  ? '$artistName • $albumTitle'
+                  : artistName;
 
-          // Seuils de popularité stricts pour ne garder QUE les plus gros hits
-          final rank = (t['rank'] as int?) ?? 0;
-          final int minRank;
-          if (label.startsWith('Rap') || label == 'Pop' || label == 'Electro') {
-            minRank = 450000;
-          } else if (theme == 'Musique') {
-            minRank = 300000;
-          } else if (theme == 'Jeux Vidéo' || theme == 'Pubs') {
-            minRank = 50000;
-          } else {
-            minRank = 150000;
-          }
-          if (rank < minRank) continue;
-
-          final String displayArtist;
-          if ((theme == 'Disney' || theme == 'Séries' || theme == 'Films') &&
-              albumTitle.isNotEmpty) {
-            displayArtist = '$artistName • $albumTitle';
-          } else {
-            displayArtist = artistName;
-          }
-
-          seen.add(key);
           byTheme[theme]!.add({
             'theme': theme,
             'label': label,
             'title': rawTitle,
             'artist': displayArtist,
             'query': '$artistName $rawTitle',
-            'rank': rank,
+            'rank': (t['rank'] as int?) ?? 0,
           });
           addedForQuery++;
-          addedByLabel[labelKey] = addedByLabel[labelKey]! + 1;
           addedByTheme[theme] = (addedByTheme[theme] ?? 0) + 1;
         }
 
-        if (data['next'] == null) break;
+        if (data?['next'] == null) break;
         index += results.length;
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future.delayed(const Duration(milliseconds: 220));
       }
 
       if (addedForQuery > 0) {
-        print('OK  [$theme - $label] "$query" -> +$addedForQuery titres');
+        print('OK  [$theme - $label] "$query" -> +$addedForQuery nouveaux titres');
       }
-    } catch (e) {
-      print('ERR [$theme - $label] "$query": $e');
     }
-    await Future.delayed(const Duration(milliseconds: 300));
   }
 
   client.close();
 
-  // 2. SAUVEGARDE + RÉÉQUILIBRAGE DES DIFFICULTÉS
   print('\n💾 Sauvegarde des fichiers...');
   const encoder = JsonEncoder.withIndent('  ');
-  var totalAdded = 0;
-  var totalAll = 0;
+  int totalAdded = 0;
+  int totalAll = 0;
 
   for (final entry in byTheme.entries) {
     final theme = entry.key;
     final tracks = entry.value;
 
-    tracks.sort((a, b) => ((b['rank'] as int?) ?? 0).compareTo((a['rank'] as int?) ?? 0));
+    tracks.sort(
+      (a, b) => ((b['rank'] as int?) ?? 0).compareTo((a['rank'] as int?) ?? 0),
+    );
 
-    final total = tracks.length;
-    final facileEnd = (total * 0.35).ceil();
-    final moyenEnd = (total * 0.70).ceil();
+    final int total = tracks.length;
+    final int facileEnd = (total * 0.35).ceil();
+    final int moyenEnd = (total * 0.70).ceil();
 
     for (var i = 0; i < total; i++) {
       if (i < facileEnd) {
@@ -511,11 +533,11 @@ Future<void> main(List<String> args) async {
     final file = File('${outputDir.path}/$fileName');
     await file.writeAsString(encoder.convert(tracks), encoding: utf8);
 
-    final added = addedByTheme[theme] ?? 0;
+    final int added = addedByTheme[theme] ?? 0;
     totalAdded += added;
     totalAll += total;
     print('• $theme : +$added ajoutés (Total : $total) -> ${file.path}');
   }
 
-  print('\n✅ Terminé ! +$totalAdded gros hits ajoutés sans faux artistes ni doublons (Total global : $totalAll).');
+  print('\n✅ Terminé ! +$totalAdded nouveaux titres ajoutés sans doublon (Total global : $totalAll).');
 }

@@ -59,7 +59,7 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
   static const String _playersKey = 'fiesta_saved_players';
   static const List<int> _trackLimitOptions = [50, 100, 150];
 
-static const List<String> _catalogFiles = [
+  static const List<String> _catalogFiles = [
     'assets/data/blind_test/dessins_animes.json',
     'assets/data/blind_test/disney.json',
     'assets/data/blind_test/films.json',
@@ -284,7 +284,7 @@ static const List<String> _catalogFiles = [
         final list = jsonDecode(raw) as List<dynamic>;
         parsed.addAll(
           list
-              .whereType()
+              .whereType<Map<String, dynamic>>()
               .map((e) => _BlindTrack.fromJson(Map<String, dynamic>.from(e)))
               .where((t) => t.title.isNotEmpty),
         );
@@ -1387,49 +1387,49 @@ static const List<String> _catalogFiles = [
                         ),
                       ),
                       if (id == 'Musique' && showMusicLabels) ...[
-  const SizedBox(height: 5),
-  Wrap(
-    spacing: 5,
-    runSpacing: 4,
-    children: _availableMusicLabels.map((label) {
-      final isSel = _selectedLabels.contains(label);
-      final lCount = _countForLabel(label);
-      return GestureDetector(
-        onTap: () {
-          FiestaFeedback.vibrateLight();
-          setState(() {
-            if (_selectedLabels.contains(label)) {
-              _selectedLabels.remove(label);
-            } else {
-              _selectedLabels.add(label);
-            }
-          });
-        },
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-          decoration: BoxDecoration(
-            color: isSel
-                ? s.primary.withValues(alpha: 0.35)
-                : s.surface.withValues(alpha: 0.85),
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(
-              color: isSel ? s.primary : Colors.white24,
-              width: isSel ? 1.5 : 1,
-            ),
-          ),
-          child: Text(
-            '$label ($lCount)',
-            style: TextStyle(
-              color: isSel ? Colors.white : Colors.white70,
-              fontWeight: FontWeight.w700,
-              fontSize: 10.5,
-            ),
-          ),
-        ),
-      );
-    }).toList(),
-  ),
-],
+                        const SizedBox(height: 5),
+                        Wrap(
+                          spacing: 5,
+                          runSpacing: 4,
+                          children: _availableMusicLabels.map((label) {
+                            final isSel = _selectedLabels.contains(label);
+                            final lCount = _countForLabel(label);
+                            return GestureDetector(
+                              onTap: () {
+                                FiestaFeedback.vibrateLight();
+                                setState(() {
+                                  if (_selectedLabels.contains(label)) {
+                                    _selectedLabels.remove(label);
+                                  } else {
+                                    _selectedLabels.add(label);
+                                  }
+                                });
+                              },
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                decoration: BoxDecoration(
+                                  color: isSel
+                                      ? s.primary.withValues(alpha: 0.35)
+                                      : s.surface.withValues(alpha: 0.85),
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(
+                                    color: isSel ? s.primary : Colors.white24,
+                                    width: isSel ? 1.5 : 1,
+                                  ),
+                                ),
+                                child: Text(
+                                  '$label ($lCount)',
+                                  style: TextStyle(
+                                    color: isSel ? Colors.white : Colors.white70,
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 10.5,
+                                  ),
+                                ),
+                              ),
+                            );
+                          }).toList(),
+                        ),
+                      ],
                     ],
                   ),
                 );
@@ -1517,7 +1517,7 @@ static const List<String> _catalogFiles = [
                     border: Border.all(color: primary.withValues(alpha: 0.45)),
                   ),
                   child: Text(
-                    'EXTRAIT ${_playedCount + 1}/$_targetCount • ${current.label.toUpperCase()} • ${current.difficulty.toUpperCase()}',
+                    'EXTRAIT ${_playedCount + 1}/$_targetCount • ${current.theme.toUpperCase()} • ${current.difficulty.toUpperCase()}',
                     style: TextStyle(color: primary, fontSize: 11, fontWeight: FontWeight.w900, letterSpacing: 1.0),
                   ),
                 ),
@@ -1561,9 +1561,37 @@ static const List<String> _catalogFiles = [
                           padding: const EdgeInsets.symmetric(horizontal: 12),
                           child: Column(
                             children: [
-                              Text(_currentTrack!.title, textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900)),
-                              const SizedBox(height: 6),
-                              Text(_currentTrack!.artist, textAlign: TextAlign.center, style: const TextStyle(color: Color(0xFF6EE7B7), fontSize: 16, fontWeight: FontWeight.w800)),
+                              if (_currentTrack!.theme != 'Musique') ...[
+                                Text(
+                                  _currentTrack!.label,
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: primary,
+                                    fontSize: 24,
+                                    fontWeight: FontWeight.w900,
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                              ],
+                              Text(
+                                _currentTrack!.title,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: _currentTrack!.theme != 'Musique' ? 18 : 22,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                _currentTrack!.artist,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  color: Color(0xFF6EE7B7),
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
                             ],
                           ),
                         )
