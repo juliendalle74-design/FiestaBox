@@ -28,6 +28,15 @@ class GameEndScreen extends StatefulWidget {
 
 class _GameEndScreenState extends State<GameEndScreen> {
   int _userRating = 0;
+  bool _mixCommitted = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _commitMixSipsOnce();
+    });
+  }
 
   String get _resolvedGameKey {
     if (widget.gameKey != null && widget.gameKey!.isNotEmpty) {
@@ -73,8 +82,10 @@ class _GameEndScreenState extends State<GameEndScreen> {
   }
 
   void _commitMixSipsOnce() {
+    if (_mixCommitted) return;
     final mix = FiestaMixManager.instance;
     if (mix.isActive && !widget.isMixFinalSummary) {
+      _mixCommitted = true;
       mix.recordCurrentGameSips(widget.sipsTracker);
     }
   }

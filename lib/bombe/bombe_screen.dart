@@ -39,12 +39,18 @@ class BombeScreen extends StatelessWidget {
     return SelectPlayersScreen(
       title: '💣 La Bombe',
       startButtonLabel: 'LANCER LA PARTIE 💥',
+      limitLabel: 'LIMITE DE MANCHES',
+      limitOptions: const [10, 20, 30, null],
+      initialLimit: 20,
       minPlayers: 2,
-      onStart: (players, _) {
+      onStart: (players, limit) {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (_) => BombeGameBoard(initialPlayers: players),
+            builder: (_) => BombeGameBoard(
+              initialPlayers: players,
+              maxRounds: limit,
+            ),
           ),
         );
       },
@@ -55,11 +61,13 @@ class BombeScreen extends StatelessWidget {
 class BombeGameBoard extends StatefulWidget {
   final List<String> initialPlayers;
   final SeasonConfig? season;
+  final int? maxRounds; // null = Illimité
 
   const BombeGameBoard({
     super.key,
     required this.initialPlayers,
     this.season,
+    this.maxRounds,
   });
 
   @override
@@ -74,14 +82,26 @@ class _BombeGameBoardState extends State<BombeGameBoard> {
 
   Timer? _tickTimer;
   Timer? _explodeTimer;
+  Timer? _countdownTimer;
 
   bool _isRunning = false;
   bool _exploded = false;
   bool _pulse = false;
+  bool _isDialogOpen = false;
+  bool _navigatedToEnd = false;
   int _remainingSeconds = 0;
   String _currentTheme = '';
   int _round = 0;
+  int _currentPlayerIndex = 0;
   String? _lastVictim;
+
+  bool _showTurnWatermark = false;
+  String _turnWatermarkName = '';
+  Timer? _watermarkTimer;
+
+  String? _toastMessage;
+  Color _toastColor = const Color(0xFFFF2A75);
+  Timer? _toastTimer;
 
   final List<String> _themes = const [
     'Marques de voitures',
@@ -106,6 +126,12 @@ class _BombeGameBoardState extends State<BombeGameBoard> {
     'Choses qui coûtent trop cher',
   ];
 
+  bool get _isUiLocked =>
+      _isRunning || _isDialogOpen || _toastMessage != null || _showTurnWatermark;
+
+  String get _currentPlayer =>
+      _players.isEmpty ? 'Joueur 1' : _players[_currentPlayerIndex % _players.length];
+
   @override
   void initState() {
     super.initState();
@@ -115,6 +141,19 @@ class _BombeGameBoardState extends State<BombeGameBoard> {
       _sipsTracker[p] = 0;
     }
     _init();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _players.isNotEmpty) {
+        _triggerTurnWatermark(_currentPlayer);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _cancelTimers();
+    _toastTimer?.cancel();
+    _watermarkTimer?.cancel();
+    super.dispose();
   }
 
   Future<void> _init() async {
@@ -126,14 +165,55 @@ class _BombeGameBoardState extends State<BombeGameBoard> {
     if (mounted) setState(() {});
   }
 
+  void _syncMixSips() {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      mix.recordCurrentGameSips(Map<String, int>.from(_sipsTracker));
+    }
+  }
+
+  void _triggerTurnWatermark(String playerName) {
+    _watermarkTimer?.cancel();
+    if (!mounted) return;
+    setState(() {
+      _turnWatermarkName = playerName;
+      _showTurnWatermark = true;
+    });
+    _watermarkTimer = Timer(const Duration(milliseconds: 1400), () {
+      if (!mounted) return;
+      setState(() => _showTurnWatermark = false);
+    });
+  }
+
+  void _showToast(String message, {Color color = const Color(0xFFFF2A75)}) {
+    _toastTimer?.cancel();
+    if (!mounted) return;
+    setState(() {
+      _toastMessage = message;
+      _toastColor = color;
+    });
+    _toastTimer = Timer(const Duration(seconds: 2), () {
+      if (!mounted) return;
+      setState(() => _toastMessage = null);
+    });
+  }
+
   void _startBomb() {
+    if (_isUiLocked) return;
+
     final mix = FiestaMixManager.instance;
     if (mix.isActive &&
         mix.mode == FiestaMixMode.fiveMinutes &&
         mix.gameEndTime != null &&
         DateTime.now().isAfter(mix.gameEndTime!)) {
       _cancelTimers();
+      _syncMixSips();
       mix.finishCurrentGame(context);
+      return;
+    }
+
+    if (widget.maxRounds != null && _round >= widget.maxRounds!) {
+      _finishGame();
       return;
     }
 
@@ -149,6 +229,16 @@ class _BombeGameBoardState extends State<BombeGameBoard> {
       _exploded = false;
       _pulse = false;
       _lastVictim = null;
+    });
+
+    _countdownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (!mounted || !_isRunning) {
+        timer.cancel();
+        return;
+      }
+      if (_remainingSeconds > 0) {
+        _remainingSeconds--;
+      }
     });
 
     _explodeTimer = Timer(Duration(seconds: durationSec), () {
@@ -181,16 +271,11 @@ class _BombeGameBoardState extends State<BombeGameBoard> {
       setState(() => _pulse = !_pulse);
       _scheduleTick();
     });
-
-    Future.delayed(const Duration(seconds: 1), () {
-      if (mounted && _isRunning && _remainingSeconds > 0) {
-        _remainingSeconds--;
-      }
-    });
   }
 
   void _showVictimPickerDialog() {
     const int penalty = 4;
+    _isDialogOpen = true;
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -258,8 +343,12 @@ class _BombeGameBoardState extends State<BombeGameBoard> {
                             _sipsTracker[player] =
                                 (_sipsTracker[player] ?? 0) + penalty;
                             _lastVictim = player;
+                            _currentPlayerIndex =
+                                (_currentPlayerIndex + 1) % _players.length;
                           });
+                          _syncMixSips();
                           Navigator.pop(ctx);
+                          _isDialogOpen = false;
 
                           final mix = FiestaMixManager.instance;
                           if (mix.isActive &&
@@ -267,13 +356,29 @@ class _BombeGameBoardState extends State<BombeGameBoard> {
                               mix.gameEndTime != null &&
                               DateTime.now().isAfter(mix.gameEndTime!)) {
                             _cancelTimers();
+                            _syncMixSips();
                             mix.finishCurrentGame(context);
                             return;
                           }
                           if (mix.isActive &&
                               mix.mode == FiestaMixMode.oneRoundPerPlayer) {
+                            _syncMixSips();
                             mix.registerTurn(context);
+                            if (!mounted || mix.currentTurn >= mix.players.length) {
+                              return;
+                            }
                           }
+
+                          if (widget.maxRounds != null &&
+                              _round >= widget.maxRounds!) {
+                            _finishGame();
+                            return;
+                          }
+
+                          _showToast(
+                            '💥 $player prend $penalty gorgées ! 🍺',
+                            color: const Color(0xFFFF2A75),
+                          );
                         },
                       ),
                     );
@@ -284,18 +389,34 @@ class _BombeGameBoardState extends State<BombeGameBoard> {
           ),
         ),
       ),
-    );
+    ).then((_) {
+      _isDialogOpen = false;
+    });
   }
 
   void _cancelTimers() {
     _tickTimer?.cancel();
     _explodeTimer?.cancel();
+    _countdownTimer?.cancel();
     _tickTimer = null;
     _explodeTimer = null;
+    _countdownTimer = null;
   }
 
   void _finishGame() {
+    if (_navigatedToEnd || !mounted) return;
+    _navigatedToEnd = true;
     _cancelTimers();
+    _toastTimer?.cancel();
+    _watermarkTimer?.cancel();
+    _syncMixSips();
+
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      mix.finishCurrentGame(context);
+      return;
+    }
+
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
@@ -311,6 +432,7 @@ class _BombeGameBoardState extends State<BombeGameBoard> {
                 builder: (context) => BombeGameBoard(
                   initialPlayers: _players,
                   season: _season,
+                  maxRounds: widget.maxRounds,
                 ),
               ),
             );
@@ -460,15 +582,23 @@ class _BombeGameBoardState extends State<BombeGameBoard> {
             ),
             onPressed: () async {
               final name = ctrl.text.trim();
-              if (name.isNotEmpty &&
-                  !_players.any((p) => p.toLowerCase() == name.toLowerCase())) {
-                setState(() {
-                  _players.add(name);
-                  _sipsTracker[name] = 0;
-                });
-                await _BombeSavedPlayers.save(_players);
-                if (context.mounted) Navigator.pop(context);
+              if (name.isEmpty ||
+                  _players.any((p) => p.toLowerCase() == name.toLowerCase())) {
+                return;
               }
+              setState(() {
+                _players.add(name);
+                _sipsTracker[name] = 0;
+              });
+              await _BombeSavedPlayers.save(_players);
+
+              final mix = FiestaMixManager.instance;
+              if (mix.isActive && !mix.isCompleted) {
+                if (!mix.players.contains(name)) mix.players.add(name);
+                mix.totalSips.putIfAbsent(name, () => 0);
+              }
+
+              if (context.mounted) Navigator.pop(context);
             },
             child: const Text('Ajouter',
                 style: TextStyle(
@@ -480,14 +610,14 @@ class _BombeGameBoardState extends State<BombeGameBoard> {
   }
 
   @override
-  void dispose() {
-    _cancelTimers();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     final s = _season;
+    final roundText = widget.maxRounds == null
+        ? 'MANCHE $_round • ∞'
+        : 'MANCHE $_round / ${widget.maxRounds}';
+    final isLimitReached =
+        widget.maxRounds != null && _round >= widget.maxRounds! && !_isRunning;
+
     final bgTint = _exploded
         ? const Color(0xFF7F1D1D).withValues(alpha: 0.78)
         : _isRunning
@@ -523,200 +653,285 @@ class _BombeGameBoardState extends State<BombeGameBoard> {
             ),
           ),
           SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(12, 6, 12, 18),
-              child: Column(
-                children: [
-                  Row(
-                    children: [
-                      IconButton(
-                        onPressed: () => Navigator.pop(context),
-                        icon: const Icon(Icons.arrow_back_rounded,
-                            color: Colors.white),
-                        style: IconButton.styleFrom(
-                          backgroundColor: Colors.black.withValues(alpha: 0.4),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            side: BorderSide(
-                                color: Colors.white.withValues(alpha: 0.18)),
+            child: AbsorbPointer(
+              absorbing: _isUiLocked,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(12, 6, 12, 18),
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        IconButton(
+                          onPressed: _isUiLocked ? null : () => Navigator.pop(context),
+                          icon: const Icon(Icons.arrow_back_rounded,
+                              color: Colors.white),
+                          style: IconButton.styleFrom(
+                            backgroundColor: Colors.black.withValues(alpha: 0.4),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                              side: BorderSide(
+                                  color: Colors.white.withValues(alpha: 0.18)),
+                            ),
                           ),
                         ),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              '💣 La Bombe',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 17,
-                                fontWeight: FontWeight.w900,
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                '💣 La Bombe',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w900,
+                                ),
+                                overflow: TextOverflow.ellipsis,
                               ),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            Text(
-                              'MANCHE $_round • ${_players.length} JOUEURS',
-                              style: const TextStyle(
-                                color: Color(0xFFFFB800),
-                                fontSize: 10.5,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: 1.0,
+                              Text(
+                                '$roundText • ${_players.length} JOUEURS',
+                                style: const TextStyle(
+                                  color: Color(0xFFFFB800),
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: 1.0,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
-                      IconButton(
-                        icon: Icon(Icons.help_outline_rounded, color: s.primary),
-                        onPressed: _showRulesDialog,
-                      ),
-                      IconButton(
-                        icon: const Icon(Icons.person_add_alt_1_rounded,
-                            color: Color(0xFF10B981)),
-                        onPressed: _showAddPlayerDialog,
-                      ),
-                      IconButton(
-                        icon: const Icon(Icons.emoji_events_outlined,
-                            color: Color(0xFFFFB800)),
-                        onPressed: _showLeaderboardDialog,
-                      ),
-                      IconButton(
-                        icon: const Icon(Icons.stop_circle_outlined,
-                            color: Color(0xFFFF2A75)),
-                        tooltip: 'Arrêter la partie',
-                        onPressed: _finishGame,
-                      ),
-                    ],
-                  ),
-                  const Spacer(),
-                  AnimatedScale(
-                    scale: _isRunning && _pulse ? 1.14 : 1.0,
-                    duration: const Duration(milliseconds: 180),
-                    child: Text(
-                      _exploded ? '💥' : '💣',
-                      style: const TextStyle(fontSize: 120),
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  if (!_isRunning && !_exploded) ...[
-                    const Text(
-                      'Prêts à passer le téléphone ?',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 24,
-                        fontWeight: FontWeight.w900,
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      'Un thème s’affiche. Donne une réponse puis passe vite le téléphone avant que la bombe n’explose !',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.78),
-                        fontSize: 15,
-                      ),
-                    ),
-                  ],
-                  if (_isRunning) ...[
-                    Text(
-                      'THÈME',
-                      style: TextStyle(
-                        color: s.primary,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 2,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Container(
-                      width: double.infinity,
-                      margin: const EdgeInsets.symmetric(horizontal: 10),
-                      padding: const EdgeInsets.all(22),
-                      decoration: BoxDecoration(
-                        color: Colors.black.withValues(alpha: 0.4),
-                        borderRadius: BorderRadius.circular(22),
-                        border: Border.all(
-                          color: s.primary.withValues(alpha: 0.7),
-                          width: 1.5,
+                        IconButton(
+                          icon: Icon(Icons.help_outline_rounded, color: s.primary),
+                          onPressed: _isUiLocked ? null : _showRulesDialog,
                         ),
-                      ),
+                        IconButton(
+                          icon: const Icon(Icons.person_add_alt_1_rounded,
+                              color: Color(0xFF10B981)),
+                          onPressed: _isUiLocked ? null : _showAddPlayerDialog,
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.emoji_events_outlined,
+                              color: Color(0xFFFFB800)),
+                          onPressed: _isUiLocked ? null : _showLeaderboardDialog,
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.stop_circle_outlined,
+                              color: Color(0xFFFF2A75)),
+                          tooltip: 'Arrêter la partie',
+                          onPressed: _isUiLocked ? null : _finishGame,
+                        ),
+                      ],
+                    ),
+                    const Spacer(),
+                    AnimatedScale(
+                      scale: _isRunning && _pulse ? 1.14 : 1.0,
+                      duration: const Duration(milliseconds: 180),
                       child: Text(
-                        _currentTheme,
+                        _exploded ? '💥' : '💣',
+                        style: const TextStyle(fontSize: 120),
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                    if (!_isRunning && !_exploded) ...[
+                      const Text(
+                        'Prêts à passer le téléphone ?',
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: Colors.white,
                           fontSize: 24,
                           fontWeight: FontWeight.w900,
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 16),
-                    Text(
-                      'TIC... TAC... PASSE LE TÉLÉPHONE !',
-                      style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.8),
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 1,
+                      const SizedBox(height: 10),
+                      Text(
+                        'Un thème s’affiche. Donne une réponse puis passe vite le téléphone avant que la bombe n’explose !',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.78),
+                          fontSize: 15,
+                        ),
                       ),
-                    ),
-                  ],
-                  if (_exploded) ...[
-                    const Text(
-                      'BOUM !',
-                      style: TextStyle(
-                        color: Color(0xFFFACC15),
-                        fontSize: 44,
-                        fontWeight: FontWeight.w900,
+                    ],
+                    if (_isRunning) ...[
+                      Text(
+                        'THÈME',
+                        style: TextStyle(
+                          color: s.primary,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 2,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      _lastVictim != null
-                          ? '$_lastVictim a pris 4 gorgées ! 🍺'
-                          : 'Celui qui tient le téléphone boit 4 gorgées !',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ],
-                  const Spacer(),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    child: SizedBox(
-                      width: double.infinity,
-                      height: 56,
-                      child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: s.primary,
-                          foregroundColor: Colors.black,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(18),
+                      const SizedBox(height: 8),
+                      Container(
+                        width: double.infinity,
+                        margin: const EdgeInsets.symmetric(horizontal: 10),
+                        padding: const EdgeInsets.all(22),
+                        decoration: BoxDecoration(
+                          color: Colors.black.withValues(alpha: 0.4),
+                          borderRadius: BorderRadius.circular(22),
+                          border: Border.all(
+                            color: s.primary.withValues(alpha: 0.7),
+                            width: 1.5,
                           ),
                         ),
-                        onPressed: _isRunning ? null : _startBomb,
                         child: Text(
-                          _exploded
-                              ? 'NOUVELLE BOMBE'
-                              : (_isRunning ? 'EN COURS...' : 'LANCER LA BOMBE'),
+                          _currentTheme,
+                          textAlign: TextAlign.center,
                           style: const TextStyle(
-                            fontSize: 15.5,
+                            color: Colors.white,
+                            fontSize: 24,
                             fontWeight: FontWeight.w900,
-                            letterSpacing: 0.8,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      Text(
+                        'TIC... TAC... PASSE LE TÉLÉPHONE !',
+                        style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.8),
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 1,
+                        ),
+                      ),
+                    ],
+                    if (_exploded) ...[
+                      const Text(
+                        'BOUM !',
+                        style: TextStyle(
+                          color: Color(0xFFFACC15),
+                          fontSize: 44,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        _lastVictim != null
+                            ? '$_lastVictim a pris 4 gorgées ! 🍺'
+                            : 'Celui qui tient le téléphone boit 4 gorgées !',
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 20,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ],
+                    const Spacer(),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: SizedBox(
+                        width: double.infinity,
+                        height: 56,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor:
+                                isLimitReached ? const Color(0xFFFFB800) : s.primary,
+                            foregroundColor: Colors.black,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(18),
+                            ),
+                          ),
+                          onPressed: _isUiLocked
+                              ? null
+                              : (isLimitReached ? _finishGame : _startBomb),
+                          child: Text(
+                            isLimitReached
+                                ? 'VOIR LE CLASSEMENT FINAL 🏆'
+                                : (_exploded
+                                    ? 'NOUVELLE BOMBE'
+                                    : (_isRunning ? 'EN COURS...' : 'LANCER LA BOMBE')),
+                            style: const TextStyle(
+                              fontSize: 15.5,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 0.8,
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
+          if (_toastMessage != null)
+            Positioned.fill(
+              child: AbsorbPointer(
+                absorbing: true,
+                child: Container(
+                  color: Colors.black.withValues(alpha: 0.45),
+                  alignment: Alignment.center,
+                  child: Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 28),
+                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+                    decoration: BoxDecoration(
+                      color: _toastColor,
+                      borderRadius: BorderRadius.circular(24),
+                      boxShadow: [
+                        BoxShadow(color: _toastColor.withValues(alpha: 0.55), blurRadius: 28),
+                      ],
+                    ),
+                    child: Text(
+                      _toastMessage!,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: Colors.white, fontSize: 21, fontWeight: FontWeight.w900),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          if (_showTurnWatermark)
+            Positioned.fill(
+              child: AbsorbPointer(
+                absorbing: true,
+                child: AnimatedOpacity(
+                  opacity: _showTurnWatermark ? 1.0 : 0.0,
+                  duration: const Duration(milliseconds: 280),
+                  curve: Curves.easeOutCubic,
+                  child: Container(
+                    color: Colors.black.withValues(alpha: 0.42),
+                    alignment: Alignment.center,
+                    child: AnimatedScale(
+                      scale: _showTurnWatermark ? 1.0 : 0.82,
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeOutBack,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          PlayerAvatar(
+                            name: _turnWatermarkName.isEmpty ? _currentPlayer : _turnWatermarkName,
+                            size: 86,
+                            borderColor: s.primary,
+                          ),
+                          const SizedBox(height: 14),
+                          Text(
+                            'AU TOUR DE',
+                            style: TextStyle(
+                              color: s.primary.withValues(alpha: 0.9),
+                              fontSize: 16,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 3.0,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            (_turnWatermarkName.isEmpty ? _currentPlayer : _turnWatermarkName).toUpperCase(),
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 38,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 1.5,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
         ],
       ),
     );

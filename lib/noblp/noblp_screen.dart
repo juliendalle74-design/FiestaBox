@@ -64,13 +64,14 @@ class _LyricCard {
   });
 
   factory _LyricCard.fromJson(Map<String, dynamic> json) {
-    final artist = (json['artist'] as String?) ?? '';
-    final title = (json['title'] as String?) ?? '';
+    final artist = ((json['artist'] as String?) ?? '').trim();
+    final title = ((json['title'] as String?) ?? '').trim();
     final rawCat = (json['category'] as String?)?.trim();
+    final rawQuery = ((json['query'] as String?) ?? '').trim();
     return _LyricCard(
       artist: artist,
       title: title,
-      query: (json['query'] as String?) ?? '$artist $title',
+      query: rawQuery.isNotEmpty ? rawQuery : '$artist $title'.trim(),
       category: (rawCat != null && rawCat.isNotEmpty) ? rawCat : 'Variété FR',
       start: (json['start'] as String?) ?? '',
       missing: (json['missing'] as String?) ?? '',
@@ -113,7 +114,8 @@ class _ParolesScreenState extends State<ParolesScreen> {
       final raw = await rootBundle.loadString('assets/data/noblp.json');
       final list = jsonDecode(raw) as List<dynamic>;
       final parsed = list
-          .map((e) => _LyricCard.fromJson(e as Map<String, dynamic>))
+          .whereType()
+          .map((e) => _LyricCard.fromJson(Map<String, dynamic>.from(e)))
           .where((c) => c.title.isNotEmpty)
           .toList();
 
@@ -173,8 +175,10 @@ class _ParolesScreenState extends State<ParolesScreen> {
         builder: (_) => SelectPlayersScreen(
           title: '🎤 Joueurs Paroles',
           startButtonLabel: 'VALIDER LES JOUEURS ✅',
-          onStart: (players, _) {
+          onStart: (players, _) async {
             setState(() => _players = List.from(players));
+            await _NoblpSavedPlayers.save(_players);
+            if (!mounted) return;
             Navigator.pop(context);
           },
         ),
@@ -529,13 +533,37 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
   int _currentPlayerIndex = 0;
   int _roundsPlayed = 0;
   int _index = 0;
+  int _requestToken = 0;
   bool _revealed = false;
+  bool _isTransitioning = false;
+  bool _isDistributionOpen = false;
+  bool _navigatedToEnd = false;
 
   String? _currentPreviewUrl;
   bool _loadingAudio = false;
   bool _playing = false;
   bool _hasStartedPlaying = false;
   Timer? _cutTimer;
+
+  bool _showTurnWatermark = false;
+  String _turnWatermarkName = '';
+  Timer? _watermarkTimer;
+
+  String? _turnChangeBadge;
+  Timer? _turnBadgeTimer;
+
+  String? _toastMessage;
+  Color _toastColor = const Color(0xFFFF2A75);
+  Timer? _toastTimer;
+
+  bool get _isUiLocked =>
+      _isTransitioning ||
+      _isDistributionOpen ||
+      _toastMessage != null ||
+      _showTurnWatermark;
+
+  String get _currentPlayer =>
+      _players.isEmpty ? 'Joueur 1' : _players[_currentPlayerIndex % _players.length];
 
   @override
   void initState() {
@@ -561,7 +589,11 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
 
   @override
   void dispose() {
+    _requestToken++;
     _stopCutTimer();
+    _toastTimer?.cancel();
+    _watermarkTimer?.cancel();
+    _turnBadgeTimer?.cancel();
     _player.dispose();
     super.dispose();
   }
@@ -571,6 +603,49 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
     _cutTimer = null;
   }
 
+  void _syncMixSips() {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      mix.recordCurrentGameSips(Map<String, int>.from(_sipsTracker));
+    }
+  }
+
+  void _triggerTurnWatermark(String playerName) {
+    _watermarkTimer?.cancel();
+    if (!mounted) return;
+    setState(() {
+      _turnWatermarkName = playerName;
+      _showTurnWatermark = true;
+    });
+    _watermarkTimer = Timer(const Duration(milliseconds: 1400), () {
+      if (!mounted) return;
+      setState(() => _showTurnWatermark = false);
+    });
+  }
+
+  void _showTurnChangeBadge(String label) {
+    _turnBadgeTimer?.cancel();
+    if (!mounted) return;
+    setState(() => _turnChangeBadge = label);
+    _turnBadgeTimer = Timer(const Duration(seconds: 2), () {
+      if (!mounted) return;
+      setState(() => _turnChangeBadge = null);
+    });
+  }
+
+  void _showToast(String message, {Color color = const Color(0xFFFF2A75)}) {
+    _toastTimer?.cancel();
+    if (!mounted) return;
+    setState(() {
+      _toastMessage = message;
+      _toastColor = color;
+    });
+    _toastTimer = Timer(const Duration(seconds: 2), () {
+      if (!mounted) return;
+      setState(() => _toastMessage = null);
+    });
+  }
+
   Future<void> _init() async {
     await PlayerAvatarService.loadAll();
     final season = await _loadCurrentSeason();
@@ -578,6 +653,10 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
     if (!mounted) return;
     setState(() => _season = season);
     if (_queue.isNotEmpty) {
+      if (!widget.isTeamMode && _players.isNotEmpty) {
+        _triggerTurnWatermark(_currentPlayer);
+        _showTurnChangeBadge('🎤 Au tour de $_currentPlayer');
+      }
       await _prepareAudioForCurrentCard(autoPlay: false);
     }
   }
@@ -587,7 +666,8 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
       final raw = await rootBundle.loadString('assets/data/noblp.json');
       final list = jsonDecode(raw) as List<dynamic>;
       var parsed = list
-          .map((e) => _LyricCard.fromJson(e as Map<String, dynamic>))
+          .whereType()
+          .map((e) => _LyricCard.fromJson(Map<String, dynamic>.from(e)))
           .where((c) => c.title.isNotEmpty)
           .toList();
 
@@ -622,6 +702,7 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
 
   Future<String?> _fetchFreshPreviewUrl(String query) async {
     final cleanQuery = query.replaceAll('’', "'").replaceAll('‘', "'").trim();
+    if (cleanQuery.isEmpty) return null;
 
     if (kIsWeb && !_vercelApiUrl.contains('TON-SITE')) {
       try {
@@ -644,9 +725,10 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
       final res = await http.get(uri).timeout(const Duration(seconds: 6));
       if (res.statusCode == 200 && res.body.trimLeft().startsWith('{')) {
         final data = jsonDecode(res.body) as Map<String, dynamic>;
-        final results = (data['data'] as List<dynamic>?) ?? [];
-        if (results.isNotEmpty) {
-          final preview = (results.first as Map<String, dynamic>)['preview'] as String?;
+        final results = (data['data'] as List?) ?? [];
+        if (results.isNotEmpty && results.first is Map) {
+          final first = Map<String, dynamic>.from(results.first as Map);
+          final preview = first['preview'] as String?;
           if (preview != null && preview.isNotEmpty) return preview;
         }
       }
@@ -661,9 +743,11 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
       final res = await http.get(itunesUri).timeout(const Duration(seconds: 6));
       if (res.statusCode == 200 && res.body.trimLeft().startsWith('{')) {
         final data = jsonDecode(res.body) as Map<String, dynamic>;
-        final results = (data['results'] as List<dynamic>?) ?? [];
+        final results = (data['results'] as List?) ?? [];
         for (final item in results) {
-          final preview = (item as Map<String, dynamic>)['previewUrl'] as String?;
+          if (item is! Map) continue;
+          final map = Map<String, dynamic>.from(item);
+          final preview = map['previewUrl'] as String?;
           if (preview != null && preview.isNotEmpty) return preview;
         }
       }
@@ -675,9 +759,10 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
   }
 
   Future<void> _prepareAudioForCurrentCard({bool autoPlay = false}) async {
+    final token = ++_requestToken;
     _stopCutTimer();
     await _player.stop();
-    if (!mounted || _queue.isEmpty) return;
+    if (!mounted || token != _requestToken || _queue.isEmpty) return;
 
     final card = _queue[_index];
     setState(() {
@@ -688,20 +773,20 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
     });
 
     final url = await _fetchFreshPreviewUrl(card.query);
-    if (!mounted) return;
+    if (!mounted || token != _requestToken) return;
 
     setState(() {
       _currentPreviewUrl = url;
       _loadingAudio = false;
     });
 
-    if (autoPlay && url != null && !_revealed) {
+    if (autoPlay && url != null && !_revealed && !_isUiLocked) {
       await _togglePlay();
     }
   }
 
   Future<void> _togglePlay() async {
-    if (_queue.isEmpty || _revealed) return;
+    if (_isUiLocked || _queue.isEmpty || _revealed) return;
     final card = _queue[_index];
 
     if (_playing) {
@@ -711,8 +796,9 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
       return;
     }
 
+    final token = _requestToken;
     final url = _currentPreviewUrl ?? await _fetchFreshPreviewUrl(card.query);
-    if (url == null || !mounted) return;
+    if (url == null || !mounted || token != _requestToken) return;
     _currentPreviewUrl = url;
 
     try {
@@ -726,14 +812,14 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
       } else {
         await _player.resume();
       }
-      if (!mounted) return;
+      if (!mounted || token != _requestToken) return;
       setState(() => _playing = true);
 
       final cutMs = card.stopAtMs > 0 ? card.stopAtMs : 15000;
       _stopCutTimer();
       _cutTimer = Timer(Duration(milliseconds: cutMs), () async {
         await _player.pause();
-        if (!mounted) return;
+        if (!mounted || token != _requestToken) return;
         FiestaFeedback.vibrateError();
         setState(() => _playing = false);
       });
@@ -744,11 +830,18 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
   }
 
   void _finishGame() {
+    if (_navigatedToEnd || !mounted) return;
+    _navigatedToEnd = true;
+    _requestToken++;
     _stopCutTimer();
+    _toastTimer?.cancel();
+    _watermarkTimer?.cancel();
+    _turnBadgeTimer?.cancel();
     _player.stop();
+    _syncMixSips();
+
     final mix = FiestaMixManager.instance;
     if (mix.isActive && !mix.isCompleted) {
-      mix.recordCurrentGameSips(Map.from(_sipsTracker));
       mix.finishCurrentGame(context);
       return;
     }
@@ -781,6 +874,7 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
   }
 
   Future<void> _confirmStopGame() async {
+    if (_isUiLocked) return;
     final ok = await confirmDoubleQuit(
       context,
       surfaceColor: _season.surface,
@@ -793,15 +887,20 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
   }
 
   void _nextTurn({required bool failed}) {
+    if (_isTransitioning || _isDistributionOpen) return;
+    _isTransitioning = true;
+    _requestToken++;
     _stopCutTimer();
     _player.stop();
 
-    final currentPlayer = _players[_currentPlayerIndex];
+    final currentPlayer = _currentPlayer;
     final card = _queue[_index];
 
     if (failed) {
       FiestaFeedback.vibrateError();
       _sipsTracker[currentPlayer] = (_sipsTracker[currentPlayer] ?? 0) + card.sips;
+      _syncMixSips();
+      _showToast('💥 $currentPlayer prend ${card.sips} gorgée(s) ! 🍺');
     } else {
       FiestaFeedback.vibrateMedium();
     }
@@ -811,23 +910,23 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
         mix.mode == FiestaMixMode.fiveMinutes &&
         mix.gameEndTime != null &&
         DateTime.now().isAfter(mix.gameEndTime!)) {
-      mix.recordCurrentGameSips(Map.from(_sipsTracker));
-      mix.finishCurrentGame(context);
+      _isTransitioning = false;
+      _finishGame();
       return;
     }
 
     _roundsPlayed++;
     if (mix.isActive && mix.mode == FiestaMixMode.oneRoundPerPlayer) {
+      _syncMixSips();
       mix.registerTurn(context);
       if (!mounted || mix.currentTurn >= mix.players.length) {
-        if (mix.isActive && !mix.isCompleted) {
-          mix.recordCurrentGameSips(Map.from(_sipsTracker));
-        }
+        _isTransitioning = false;
         return;
       }
     }
 
     if (widget.maxRounds != null && _roundsPlayed >= widget.maxRounds!) {
+      _isTransitioning = false;
       _finishGame();
       return;
     }
@@ -842,15 +941,22 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
         _queue.shuffle(_random);
         _index = 0;
       }
+      _isTransitioning = false;
     });
+
+    if (!widget.isTeamMode && _players.isNotEmpty) {
+      _triggerTurnWatermark(_currentPlayer);
+      _showTurnChangeBadge('🎤 Au tour de $_currentPlayer');
+    }
     _prepareAudioForCurrentCard(autoPlay: false);
   }
 
   void _onSuccess() {
+    if (_isUiLocked) return;
     _stopCutTimer();
     _player.pause();
 
-    final winner = _players[_currentPlayerIndex];
+    final winner = _currentPlayer;
     final card = _queue[_index];
     final int sipsToGive = card.sips;
     final Map<String, int> distribution = {for (var p in _players) p: 0};
@@ -858,6 +964,7 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
     const Color accent = Color(0xFF10B981);
 
     FiestaFeedback.vibrateMedium();
+    _isDistributionOpen = true;
 
     showGeneralDialog(
       context: context,
@@ -1077,6 +1184,8 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
                                     _teamScores[winner] = (_teamScores[winner] ?? 0) + 1;
                                   }
                                 });
+                                _syncMixSips();
+                                _isDistributionOpen = false;
                                 Navigator.pop(context);
                                 _nextTurn(failed: false);
                               },
@@ -1096,10 +1205,13 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
           ),
         );
       },
-    );
+    ).then((_) {
+      _isDistributionOpen = false;
+    });
   }
 
   Future<void> _reveal() async {
+    if (_isUiLocked) return;
     _stopCutTimer();
     await _player.pause();
     FiestaFeedback.vibrateMedium();
@@ -1216,14 +1328,22 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
             ),
             onPressed: () async {
               final name = ctrl.text.trim();
-              if (name.isNotEmpty && !_players.contains(name)) {
-                setState(() {
-                  _players.add(name);
-                  _sipsTracker[name] = 0;
-                });
-                await _NoblpSavedPlayers.save(_players);
-                if (context.mounted) Navigator.pop(context);
+              if (name.isEmpty) return;
+              if (_players.any((p) => p.toLowerCase() == name.toLowerCase())) return;
+
+              setState(() {
+                _players.add(name);
+                _sipsTracker[name] = 0;
+              });
+              await _NoblpSavedPlayers.save(_players);
+
+              final mix = FiestaMixManager.instance;
+              if (mix.isActive && !mix.isCompleted) {
+                if (!mix.players.contains(name)) mix.players.add(name);
+                mix.totalSips.putIfAbsent(name, () => 0);
               }
+
+              if (context.mounted) Navigator.pop(context);
             },
             child: const Text(
               'Ajouter',
@@ -1238,6 +1358,7 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
   @override
   Widget build(BuildContext context) {
     final s = _season;
+    final currentPlayer = _currentPlayer;
 
     return Scaffold(
       backgroundColor: s.background,
@@ -1265,21 +1386,101 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
             ),
           ),
           SafeArea(
-            child: _loadingCatalog
-                ? Center(child: CircularProgressIndicator(color: s.primary))
-                : _catalogError != null
-                    ? Center(
-                        child: Padding(
-                          padding: const EdgeInsets.all(24),
-                          child: Text(
-                            _catalogError!,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(color: Colors.white, fontSize: 16),
+            child: AbsorbPointer(
+              absorbing: _isUiLocked,
+              child: _loadingCatalog
+                  ? Center(child: CircularProgressIndicator(color: s.primary))
+                  : _catalogError != null
+                      ? Center(
+                          child: Padding(
+                            padding: const EdgeInsets.all(24),
+                            child: Text(
+                              _catalogError!,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(color: Colors.white, fontSize: 16),
+                            ),
                           ),
-                        ),
-                      )
-                    : _buildGameView(s),
+                        )
+                      : _buildGameView(s),
+            ),
           ),
+          if (_toastMessage != null)
+            Positioned.fill(
+              child: AbsorbPointer(
+                absorbing: true,
+                child: Container(
+                  color: Colors.black.withValues(alpha: 0.45),
+                  alignment: Alignment.center,
+                  child: Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 28),
+                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+                    decoration: BoxDecoration(
+                      color: _toastColor,
+                      borderRadius: BorderRadius.circular(24),
+                      boxShadow: [
+                        BoxShadow(color: _toastColor.withValues(alpha: 0.55), blurRadius: 28),
+                      ],
+                    ),
+                    child: Text(
+                      _toastMessage!,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: Colors.white, fontSize: 21, fontWeight: FontWeight.w900),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          if (_showTurnWatermark)
+            Positioned.fill(
+              child: AbsorbPointer(
+                absorbing: true,
+                child: AnimatedOpacity(
+                  opacity: _showTurnWatermark ? 1.0 : 0.0,
+                  duration: const Duration(milliseconds: 280),
+                  curve: Curves.easeOutCubic,
+                  child: Container(
+                    color: Colors.black.withValues(alpha: 0.42),
+                    alignment: Alignment.center,
+                    child: AnimatedScale(
+                      scale: _showTurnWatermark ? 1.0 : 0.82,
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeOutBack,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          PlayerAvatar(
+                            name: _turnWatermarkName.isEmpty ? currentPlayer : _turnWatermarkName,
+                            size: 86,
+                            borderColor: s.primary,
+                          ),
+                          const SizedBox(height: 14),
+                          Text(
+                            'AU TOUR DE',
+                            style: TextStyle(
+                              color: s.primary.withValues(alpha: 0.9),
+                              fontSize: 16,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 3.0,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            (_turnWatermarkName.isEmpty ? currentPlayer : _turnWatermarkName).toUpperCase(),
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 38,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 1.5,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
         ],
       ),
     );
@@ -1288,7 +1489,7 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
   Widget _buildGameView(SeasonConfig s) {
     final primary = s.primary;
     final card = _queue[_index];
-    final currentPlayer = _players[_currentPlayerIndex];
+    final currentPlayer = _currentPlayer;
     final roundText = widget.maxRounds == null
         ? 'TOUR ${_roundsPlayed + 1} • ∞'
         : 'TOUR ${_roundsPlayed + 1} / ${widget.maxRounds}';
@@ -1300,7 +1501,7 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
           Row(
             children: [
               IconButton(
-                onPressed: () => Navigator.pop(context),
+                onPressed: _isUiLocked ? null : () => Navigator.pop(context),
                 icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
                 style: IconButton.styleFrom(
                   backgroundColor: Colors.black.withValues(alpha: 0.4),
@@ -1335,16 +1536,16 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
               if (!widget.isTeamMode)
                 IconButton(
                   icon: const Icon(Icons.person_add_alt_1_rounded, color: Color(0xFF10B981)),
-                  onPressed: _showAddPlayerDialog,
+                  onPressed: _isUiLocked ? null : _showAddPlayerDialog,
                 ),
               IconButton(
                 icon: const Icon(Icons.emoji_events_outlined, color: Color(0xFFFFB800)),
-                onPressed: _showLeaderboardDialog,
+                onPressed: _isUiLocked ? null : _showLeaderboardDialog,
               ),
               IconButton(
                 icon: const Icon(Icons.stop_circle_outlined, color: Color(0xFFFF2A75)),
                 tooltip: 'Arrêter la partie',
-                onPressed: _confirmStopGame,
+                onPressed: _isUiLocked ? null : _confirmStopGame,
               ),
             ],
           ),
@@ -1375,7 +1576,7 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
             ),
           ],
           Padding(
-            padding: const EdgeInsets.only(top: 12, bottom: 8),
+            padding: const EdgeInsets.only(top: 12, bottom: 6),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -1405,6 +1606,26 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
               ],
             ),
           ),
+          if (_turnChangeBadge != null) ...[
+            Container(
+              margin: const EdgeInsets.only(bottom: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
+              decoration: BoxDecoration(
+                color: primary.withValues(alpha: 0.22),
+                borderRadius: BorderRadius.circular(999),
+                border: Border.all(color: primary.withValues(alpha: 0.85), width: 1.4),
+              ),
+              child: Text(
+                _turnChangeBadge!,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: 0.5,
+                ),
+              ),
+            ),
+          ],
           Expanded(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -1444,7 +1665,7 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
                           backgroundColor: Colors.black.withValues(alpha: 0.35),
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                         ),
-                        onPressed: _currentPreviewUrl == null ? null : _togglePlay,
+                        onPressed: (_isUiLocked || _currentPreviewUrl == null) ? null : _togglePlay,
                         icon: Icon(
                           _playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
                           color: primary,
@@ -1540,7 +1761,7 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
                   foregroundColor: Colors.black,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
                 ),
-                onPressed: _reveal,
+                onPressed: _isUiLocked ? null : _reveal,
                 child: const Text(
                   'RÉVÉLER LES PAROLES',
                   style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900, letterSpacing: 0.8),
@@ -1559,7 +1780,7 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
                         foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
                       ),
-                      onPressed: () => _nextTurn(failed: true),
+                      onPressed: _isUiLocked ? null : () => _nextTurn(failed: true),
                       child: Text(
                         'RATÉ (+${card.sips} 🍺)',
                         style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w900),
@@ -1577,7 +1798,7 @@ class _ParolesGameBoardState extends State<ParolesGameBoard> {
                         foregroundColor: Colors.black,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
                       ),
-                      onPressed: _onSuccess,
+                      onPressed: _isUiLocked ? null : _onSuccess,
                       child: const Text(
                         'RÉUSSI ! 🎉',
                         style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w900),

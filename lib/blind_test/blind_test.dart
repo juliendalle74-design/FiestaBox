@@ -32,15 +32,16 @@ class _BlindTrack {
   });
 
   factory _BlindTrack.fromJson(Map<String, dynamic> json) {
-    final title = (json['title'] as String?) ?? '';
-    final artist = (json['artist'] as String?) ?? '';
+    final title = ((json['title'] as String?) ?? '').trim();
+    final artist = ((json['artist'] as String?) ?? '').trim();
+    final rawQuery = ((json['query'] as String?) ?? '').trim();
     return _BlindTrack(
-      theme: (json['theme'] as String?) ?? 'Musique',
-      label: (json['label'] as String?) ?? 'Musique',
+      theme: ((json['theme'] as String?) ?? 'Musique').trim(),
+      label: ((json['label'] as String?) ?? 'Musique').trim(),
       title: title,
       artist: artist,
-      difficulty: (json['difficulty'] as String?) ?? 'Moyen',
-      query: (json['query'] as String?) ?? '$artist $title',
+      difficulty: ((json['difficulty'] as String?) ?? 'Moyen').trim(),
+      query: rawQuery.isNotEmpty ? rawQuery : '$artist $title'.trim(),
     );
   }
 }
@@ -63,7 +64,6 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
     'assets/data/blind_test/films.json',
     'assets/data/blind_test/jeux_video.json',
     'assets/data/blind_test/musique.json',
-    'assets/data/blind_test/noel.json',
     'assets/data/blind_test/pubs.json',
     'assets/data/blind_test/series.json',
   ];
@@ -83,7 +83,6 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
     {'id': 'Films', 'title': 'Films', 'icon': '🎬', 'desc': 'Bandes originales de cinéma'},
     {'id': 'Jeux Vidéo', 'title': 'Jeux Vidéo', 'icon': '🎮', 'desc': 'Bandes originales gaming'},
     {'id': 'Pubs', 'title': 'Pubs Cultes', 'icon': '📢', 'desc': 'Les jingles inoubliables'},
-    {'id': 'Noël', 'title': 'Spécial Noël', 'icon': '🎄', 'desc': 'Classiques des fêtes'},
   ];
 
   final Random _random = Random();
@@ -110,6 +109,8 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
   int _playedCount = 0;
   int _targetCount = 50;
   int _consecutiveSkips = 0;
+  int _requestToken = 0;
+  int _currentPlayerIndex = 0;
 
   int _scoreA = 0;
   int _scoreB = 0;
@@ -122,12 +123,26 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
   bool _hasStartedPlaying = false;
   bool _revealed = false;
   bool _roundAnswered = false;
+  bool _navigatedToEnd = false;
   String? _error;
 
   _BlindTrack? _currentTrack;
   String? _currentPreviewUrl;
   Timer? _listenTimer;
   int _secondsLeft = 15;
+
+  bool _showTurnWatermark = false;
+  String _turnWatermarkName = '';
+  Timer? _watermarkTimer;
+
+  String? _toastMessage;
+  Color _toastColor = const Color(0xFFFF2A75);
+  Timer? _toastTimer;
+
+  bool get _isUiLocked => _toastMessage != null || _showTurnWatermark;
+
+  String get _currentPlayer =>
+      _players.isEmpty ? 'Joueur 1' : _players[_currentPlayerIndex % _players.length];
 
   int _listenDurationFor(_BlindTrack? track) {
     final diff = _selectedDifficulty != 'Tout'
@@ -151,9 +166,7 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
     super.initState();
     _player.setAudioContext(
       AudioContext(
-        iOS: AudioContextIOS(
-          category: AVAudioSessionCategory.playback,
-        ),
+        iOS: AudioContextIOS(category: AVAudioSessionCategory.playback),
         android: const AudioContextAndroid(
           usageType: AndroidUsageType.media,
           contentType: AndroidContentType.music,
@@ -167,9 +180,51 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
 
   @override
   void dispose() {
-    _listenTimer?.cancel();
+    _requestToken++;
+    _stopTimer();
+    _toastTimer?.cancel();
+    _watermarkTimer?.cancel();
     _player.dispose();
     super.dispose();
+  }
+
+  void _triggerTurnWatermark(String playerName) {
+    _watermarkTimer?.cancel();
+    if (!mounted) return;
+    setState(() {
+      _turnWatermarkName = playerName;
+      _showTurnWatermark = true;
+    });
+    _watermarkTimer = Timer(const Duration(milliseconds: 1400), () {
+      if (!mounted) return;
+      setState(() => _showTurnWatermark = false);
+    });
+  }
+
+  void _showToast(String message, {Color color = const Color(0xFFFF2A75)}) {
+    _toastTimer?.cancel();
+    if (!mounted) return;
+    setState(() {
+      _toastMessage = message;
+      _toastColor = color;
+    });
+    _toastTimer = Timer(const Duration(seconds: 2), () {
+      if (!mounted) return;
+      setState(() => _toastMessage = null);
+    });
+  }
+
+  Map<String, int> _currentSipsMap() {
+    return _isTeamMode
+        ? {'Équipe A': _sipsA, 'Équipe B': _sipsB}
+        : Map<String, int>.from(_playerSips);
+  }
+
+  void _syncMixSips(Map<String, int> sips) {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      mix.recordCurrentGameSips(Map<String, int>.from(sips));
+    }
   }
 
   Future<void> _loadPlayers() async {
@@ -181,7 +236,16 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
       _players
         ..clear()
         ..addAll(saved);
+      for (final p in _players) {
+        _playerScores.putIfAbsent(p, () => 0);
+        _playerSips.putIfAbsent(p, () => 0);
+      }
     });
+  }
+
+  Future<void> _savePlayers() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList(_playersKey, List<String>.from(_players));
   }
 
   void _openPlayerSelector() {
@@ -191,12 +255,18 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
         builder: (_) => SelectPlayersScreen(
           title: '🎵 Joueurs Blind Test',
           startButtonLabel: 'VALIDER LES JOUEURS ✅',
-          onStart: (players, _) {
+          onStart: (players, _) async {
             setState(() {
               _players
                 ..clear()
                 ..addAll(players);
+              for (final p in _players) {
+                _playerScores.putIfAbsent(p, () => 0);
+                _playerSips.putIfAbsent(p, () => 0);
+              }
             });
+            await _savePlayers();
+            if (!mounted) return;
             Navigator.pop(context);
           },
         ),
@@ -206,13 +276,14 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
 
   Future<void> _loadJsonCatalog() async {
     try {
-      final List <_BlindTrack> parsed = [];
+      final List<_BlindTrack> parsed = [];
       for (final path in _catalogFiles) {
         final raw = await rootBundle.loadString(path);
         final list = jsonDecode(raw) as List<dynamic>;
         parsed.addAll(
           list
-              .map((e) => _BlindTrack.fromJson(e as Map<String, dynamic>))
+              .whereType()
+              .map((e) => _BlindTrack.fromJson(Map<String, dynamic>.from(e)))
               .where((t) => t.title.isNotEmpty),
         );
       }
@@ -237,6 +308,7 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
 
   Future<String?> _fetchFreshPreviewUrl(String query) async {
     final cleanQuery = query.replaceAll('’', "'").replaceAll('‘', "'").trim();
+    if (cleanQuery.isEmpty) return null;
 
     if (kIsWeb && !_vercelApiUrl.contains('TON-SITE')) {
       try {
@@ -259,9 +331,10 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
       final res = await http.get(uri).timeout(const Duration(seconds: 6));
       if (res.statusCode == 200 && res.body.trimLeft().startsWith('{')) {
         final data = jsonDecode(res.body) as Map<String, dynamic>;
-        final results = (data['data'] as List<dynamic>?) ?? [];
-        if (results.isNotEmpty) {
-          final preview = (results.first as Map<String, dynamic>)['preview'] as String?;
+        final results = (data['data'] as List?) ?? [];
+        if (results.isNotEmpty && results.first is Map) {
+          final first = Map<String, dynamic>.from(results.first as Map);
+          final preview = first['preview'] as String?;
           if (preview != null && preview.isNotEmpty) return preview;
         }
       }
@@ -276,9 +349,11 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
       final res = await http.get(itunesUri).timeout(const Duration(seconds: 6));
       if (res.statusCode == 200 && res.body.trimLeft().startsWith('{')) {
         final data = jsonDecode(res.body) as Map<String, dynamic>;
-        final results = (data['results'] as List<dynamic>?) ?? [];
+        final results = (data['results'] as List?) ?? [];
         for (final item in results) {
-          final preview = (item as Map<String, dynamic>)['previewUrl'] as String?;
+          if (item is! Map) continue;
+          final map = Map<String, dynamic>.from(item);
+          final preview = map['previewUrl'] as String?;
           if (preview != null && preview.isNotEmpty) return preview;
         }
       }
@@ -360,6 +435,8 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
     _playedCount = 0;
     _targetCount = min(_selectedTrackLimit, _pool.length);
     _consecutiveSkips = 0;
+    _currentPlayerIndex = 0;
+    _navigatedToEnd = false;
     _scoreA = 0;
     _scoreB = 0;
     _sipsA = 0;
@@ -372,16 +449,11 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
       ..addEntries(_players.map((p) => MapEntry(p, 0)));
     _roundVerdict = null;
     setState(() => _gameStarted = true);
-    _loadCurrentTrack();
-  }
 
-  void _backToCategories() {
-    _stopTimer();
-    _player.stop();
-    setState(() {
-      _gameStarted = false;
-      _playing = false;
-    });
+    if (!_isTeamMode && _players.isNotEmpty) {
+      _triggerTurnWatermark(_currentPlayer);
+    }
+    _loadCurrentTrack();
   }
 
   void _stopTimer() {
@@ -389,14 +461,15 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
     _listenTimer = null;
   }
 
-  Future<void> _silentSkipToNext() async {
+  Future<void> _silentSkipToNext(int token) async {
+    if (token != _requestToken || !mounted) return;
     _consecutiveSkips++;
     if (_consecutiveSkips >= _maxConsecutiveSkips) {
-      if (!mounted) return;
       setState(() {
         _loading = false;
         _playing = false;
-        _error = 'Impossible de charger les extraits audio pour le moment.\nVérifie ta connexion et réessaie.';
+        _error =
+            'Impossible de charger les extraits audio pour le moment.\nVérifie ta connexion et réessaie.';
       });
       return;
     }
@@ -410,9 +483,10 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
   }
 
   Future<void> _loadCurrentTrack() async {
+    final token = ++_requestToken;
     _stopTimer();
     await _player.stop();
-    if (!mounted) return;
+    if (!mounted || token != _requestToken) return;
 
     if (_poolIndex >= _pool.length || _playedCount >= _targetCount) {
       _endGame();
@@ -434,25 +508,26 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
     });
 
     final freshUrl = await _fetchFreshPreviewUrl(track.query);
-    if (!mounted) return;
+    if (!mounted || token != _requestToken) return;
 
     if (freshUrl == null) {
-      debugPrint('SILENT SKIP (no previewUrl): ${track.query}');
-      await _silentSkipToNext();
+      await _silentSkipToNext(token);
       return;
     }
 
     _consecutiveSkips = 0;
-    _currentPreviewUrl = freshUrl;
-    setState(() => _loading = false);
+    setState(() {
+      _currentPreviewUrl = freshUrl;
+      _loading = false;
+    });
   }
 
   Future<void> _togglePlay() async {
-    if (_currentTrack == null || _currentPreviewUrl == null) return;
+    if (_isUiLocked || _currentTrack == null || _currentPreviewUrl == null) return;
     if (_playing) {
       _stopTimer();
       await _player.pause();
-      setState(() => _playing = false);
+      if (mounted) setState(() => _playing = false);
       return;
     }
 
@@ -495,22 +570,36 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
           setState(() => _secondsLeft--);
         }
       });
-    } catch (e) {
-      debugPrint('SILENT SKIP (play error): $e');
+    } catch (_) {
       if (!mounted) return;
       _stopTimer();
       setState(() {
         _loading = true;
         _playing = false;
       });
-      await _silentSkipToNext();
+      await _silentSkipToNext(_requestToken);
     }
   }
 
   Future<void> _awardWinner(String? team) async {
+    if (_isUiLocked || _roundAnswered) return;
     _stopTimer();
     await _player.pause();
     FiestaFeedback.vibrateMedium();
+
+    final String verdict;
+    final Color toastColor;
+    if (team == 'A') {
+      verdict = 'Équipe A gagne ! Équipe B boit 1 gorgée 🍺';
+      toastColor = const Color(0xFF10B981);
+    } else if (team == 'B') {
+      verdict = 'Équipe B gagne ! Équipe A boit 1 gorgée 🍺';
+      toastColor = const Color(0xFF10B981);
+    } else {
+      verdict = 'Personne n’a trouvé ! Tout le monde boit 1 gorgée 🍻';
+      toastColor = const Color(0xFFFF2A75);
+    }
+
     setState(() {
       _playing = false;
       _revealed = true;
@@ -518,23 +607,36 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
       if (team == 'A') {
         _scoreA++;
         _sipsB += 1;
-        _roundVerdict = 'Équipe A gagne ! Équipe B boit 1 gorgée 🍺';
       } else if (team == 'B') {
         _scoreB++;
         _sipsA += 1;
-        _roundVerdict = 'Équipe B gagne ! Équipe A boit 1 gorgée 🍺';
       } else {
         _sipsA += 1;
         _sipsB += 1;
-        _roundVerdict = 'Personne n’a trouvé ! Tout le monde boit 1 gorgée 🍻';
       }
+      _roundVerdict = verdict;
     });
+
+    _syncMixSips(_currentSipsMap());
+    _showToast(verdict, color: toastColor);
   }
 
   Future<void> _awardPlayerWinner(String? winner) async {
+    if (_isUiLocked || _roundAnswered) return;
     _stopTimer();
     await _player.pause();
     FiestaFeedback.vibrateMedium();
+
+    final String verdict;
+    final Color toastColor;
+    if (winner != null) {
+      verdict = '$winner gagne 1 point ! Les autres boivent 1 gorgée 🍺';
+      toastColor = const Color(0xFF10B981);
+    } else {
+      verdict = 'Personne n’a trouvé ! Tout le monde boit 1 gorgée 🍻';
+      toastColor = const Color(0xFFFF2A75);
+    }
+
     setState(() {
       _playing = false;
       _revealed = true;
@@ -546,14 +648,116 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
             _playerSips[p] = (_playerSips[p] ?? 0) + 1;
           }
         }
-        _roundVerdict = '$winner gagne 1 point ! Les autres boivent 1 gorgée 🍺';
       } else {
         for (final p in _players) {
           _playerSips[p] = (_playerSips[p] ?? 0) + 1;
         }
-        _roundVerdict = 'Personne n’a trouvé ! Tout le monde boit 1 gorgée 🍻';
       }
+      _roundVerdict = verdict;
     });
+
+    _syncMixSips(_currentSipsMap());
+    _showToast(verdict, color: toastColor);
+  }
+
+  void _showRulesDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: _season.surface,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        title: Text(
+          '📜 Règles : Blind Test',
+          style: TextStyle(color: _season.primary, fontWeight: FontWeight.bold),
+        ),
+        content: const SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                '1. Lance l’extrait et écoute le chrono (10s, 15s ou 20s selon la difficulté).',
+                style: TextStyle(color: Colors.white70, height: 1.4),
+              ),
+              SizedBox(height: 8),
+              Text(
+                '2. Trouve le titre ou l’artiste : l’équipe ou le joueur gagnant marque 1 point et les autres boivent 1 gorgée 🍺.',
+                style: TextStyle(color: Color(0xFF10B981), height: 1.4, fontWeight: FontWeight.bold),
+              ),
+              SizedBox(height: 8),
+              Text(
+                '3. Si personne ne trouve : tout le monde boit 1 gorgée 🍻.',
+                style: TextStyle(color: Color(0xFFFF2A75), height: 1.4, fontWeight: FontWeight.bold),
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text('Compris !', style: TextStyle(color: _season.primary, fontWeight: FontWeight.bold)),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showAddPlayerDialog() {
+    final ctrl = TextEditingController();
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: _season.surface,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        title: const Text('👤 Ajouter un joueur', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        content: TextField(
+          controller: ctrl,
+          autofocus: true,
+          textCapitalization: TextCapitalization.words,
+          style: const TextStyle(color: Colors.white),
+          decoration: const InputDecoration(
+            hintText: 'Nom du nouveau joueur...',
+            hintStyle: TextStyle(color: Colors.white38),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Annuler', style: TextStyle(color: Colors.white38)),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: _season.primary,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            ),
+            onPressed: () async {
+              final name = ctrl.text.trim();
+              if (name.isEmpty) return;
+              if (_players.any((p) => p.toLowerCase() == name.toLowerCase())) return;
+
+              setState(() {
+                _players.add(name);
+                _playerScores[name] = 0;
+                _playerSips[name] = 0;
+                if (_isTeamMode) {
+                  _isTeamMode = false;
+                }
+              });
+              await _savePlayers();
+
+              final mix = FiestaMixManager.instance;
+              if (mix.isActive && !mix.isCompleted) {
+                if (!mix.players.contains(name)) mix.players.add(name);
+                mix.totalSips.putIfAbsent(name, () => 0);
+              }
+
+              if (context.mounted) Navigator.pop(context);
+            },
+            child: const Text('Ajouter', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
+          ),
+        ],
+      ),
+    );
   }
 
   void _showArtistsStatsSheet() {
@@ -583,8 +787,7 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
             final filtered = searchQuery.isEmpty
                 ? sortedArtists
                 : sortedArtists
-                    .where((e) =>
-                        e.key.toLowerCase().contains(searchQuery.toLowerCase()))
+                    .where((e) => e.key.toLowerCase().contains(searchQuery.toLowerCase()))
                     .toList();
 
             return DraggableScrollableSheet(
@@ -611,19 +814,11 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                         children: [
                           Text(
                             'Artistes (${sortedArtists.length})',
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 18,
-                              fontWeight: FontWeight.w900,
-                            ),
+                            style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w900),
                           ),
                           Text(
                             '${_allTracks.length} musiques',
-                            style: TextStyle(
-                              color: s.primary,
-                              fontSize: 13.5,
-                              fontWeight: FontWeight.w800,
-                            ),
+                            style: TextStyle(color: s.primary, fontSize: 13.5, fontWeight: FontWeight.w800),
                           ),
                         ],
                       ),
@@ -642,45 +837,32 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                           ),
                           contentPadding: const EdgeInsets.symmetric(vertical: 0),
                         ),
-                        onChanged: (val) =>
-                            setModalState(() => searchQuery = val.trim()),
+                        onChanged: (val) => setModalState(() => searchQuery = val.trim()),
                       ),
                       const SizedBox(height: 10),
                       Expanded(
                         child: ListView.separated(
                           controller: scrollController,
                           itemCount: filtered.length,
-                          separatorBuilder: (_, _) =>
-                              const Divider(color: Colors.white10, height: 1),
+                          separatorBuilder: (_, _) => const Divider(color: Colors.white10, height: 1),
                           itemBuilder: (_, i) {
                             final entry = filtered[i];
                             return ListTile(
                               dense: true,
-                              contentPadding:
-                                  const EdgeInsets.symmetric(horizontal: 4),
+                              contentPadding: const EdgeInsets.symmetric(horizontal: 4),
                               title: Text(
                                 entry.key,
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w600,
-                                ),
+                                style: const TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w600),
                               ),
                               trailing: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 4,
-                                ),
+                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                                 decoration: BoxDecoration(
                                   color: s.primary.withValues(alpha: 0.2),
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: Text(
                                   '${entry.value}',
-                                  style: TextStyle(
-                                    color: s.primary,
-                                    fontWeight: FontWeight.w900,
-                                  ),
+                                  style: TextStyle(color: s.primary, fontWeight: FontWeight.w900),
                                 ),
                               ),
                             );
@@ -699,14 +881,37 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
   }
 
   void _showLeaderboardDialog() {
+    if (_isTeamMode) {
+      showDialog(
+        context: context,
+        builder: (context) => AlertDialog(
+          backgroundColor: _season.surface,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+          title: const Text('🏆 Compteur de Gorgées', style: TextStyle(color: Color(0xFFFFB800), fontWeight: FontWeight.bold)),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _ScoreCard(label: 'Équipe A', score: _scoreA, sips: _sipsA, color: _season.primary),
+              const SizedBox(height: 10),
+              _ScoreCard(label: 'Équipe B', score: _scoreB, sips: _sipsB, color: const Color(0xFFF59E0B)),
+            ],
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(context), child: const Text('Fermer', style: TextStyle(color: Colors.white70))),
+          ],
+        ),
+      );
+      return;
+    }
+
     final ranking = _players.toList()
-      ..sort((a, b) => (_playerScores[b] ?? 0).compareTo(_playerScores[a] ?? 0));
+      ..sort((a, b) => (_playerSips[b] ?? 0).compareTo(_playerSips[a] ?? 0));
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: _season.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        title: const Text('🏆 Classement', style: TextStyle(color: Color(0xFFFFB800), fontWeight: FontWeight.bold)),
+        title: const Text('🏆 Compteur de Gorgées', style: TextStyle(color: Color(0xFFFFB800), fontWeight: FontWeight.bold)),
         content: SizedBox(
           width: double.maxFinite,
           child: ListView.builder(
@@ -726,21 +931,16 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                 ),
                 child: Row(
                   children: [
-                    PlayerAvatar(
-                      name: p,
-                      size: 32,
-                      borderColor: index == 0 ? const Color(0xFFFFB800) : _season.primary,
-                    ),
+                    PlayerAvatar(name: p, size: 32, borderColor: index == 0 ? const Color(0xFFFFB800) : _season.primary),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        '${index + 1}. $p',
+                        '${index + 1}. $p ($pts pt${pts > 1 ? "s" : ""})',
                         style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
-                    Text('$pts pt${pts > 1 ? "s" : ""} • 🍺 $sips',
-                        style: TextStyle(color: _season.primary, fontWeight: FontWeight.bold, fontSize: 12.5)),
+                    Text('$sips 🍺', style: TextStyle(color: _season.primary, fontWeight: FontWeight.bold, fontSize: 13)),
                   ],
                 ),
               );
@@ -748,23 +948,30 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
           ),
         ),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Fermer', style: TextStyle(color: Colors.white70)),
-          ),
+          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Fermer', style: TextStyle(color: Colors.white70))),
         ],
       ),
     );
   }
 
   void _endGame() {
+    if (_navigatedToEnd || !mounted) return;
+    _navigatedToEnd = true;
+    _requestToken++;
     _stopTimer();
+    _toastTimer?.cancel();
+    _watermarkTimer?.cancel();
     _player.stop();
-    final Map<String, int> finalSips = _isTeamMode
-        ? {'Équipe A': _sipsA, 'Équipe B': _sipsB}
-        : Map<String, int>.from(_playerSips);
 
-    Navigator.push(
+    final finalSips = _currentSipsMap();
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      mix.recordCurrentGameSips(finalSips);
+      mix.finishCurrentGame(context);
+      return;
+    }
+
+    Navigator.pushReplacement(
       context,
       MaterialPageRoute(
         builder: (context) => GameEndScreen(
@@ -773,8 +980,10 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
           sipsTracker: finalSips,
           season: _season,
           onReplay: () {
-            Navigator.pop(context);
-            _startGame();
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (_) => const BlindTestScreen()),
+            );
           },
         ),
       ),
@@ -782,21 +991,22 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
   }
 
   void _nextTrack() {
+    if (_isUiLocked) return;
     FiestaFeedback.vibrateLight();
     final mix = FiestaMixManager.instance;
     if (mix.isActive &&
         mix.mode == FiestaMixMode.fiveMinutes &&
         mix.gameEndTime != null &&
         DateTime.now().isAfter(mix.gameEndTime!)) {
-      _stopTimer();
-      _player.stop();
-      mix.finishCurrentGame(context);
+      _endGame();
       return;
     }
 
     if (mix.isActive && mix.mode == FiestaMixMode.oneRoundPerPlayer) {
+      _syncMixSips(_currentSipsMap());
       mix.registerTurn(context);
       if (!mounted || mix.currentTurn >= mix.players.length) {
+        _requestToken++;
         _stopTimer();
         _player.stop();
         return;
@@ -810,6 +1020,10 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
       return;
     }
     _consecutiveSkips = 0;
+    if (!_isTeamMode && _players.isNotEmpty) {
+      _currentPlayerIndex = (_currentPlayerIndex + 1) % _players.length;
+      _triggerTurnWatermark(_currentPlayer);
+    }
     _loadCurrentTrack();
   }
 
@@ -826,31 +1040,25 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
         title: const Text('Blind Test', style: TextStyle(fontWeight: FontWeight.w900)),
         actions: _gameStarted
             ? [
-                if (!_isTeamMode)
-                  IconButton(
-                    tooltip: 'Classement',
-                    onPressed: _showLeaderboardDialog,
-                    icon: const Icon(Icons.emoji_events_outlined, color: Color(0xFFFFB800)),
-                  ),
                 IconButton(
-                  tooltip: 'Changer de catégorie',
-                  onPressed: _backToCategories,
-                  icon: const Icon(Icons.category_rounded),
+                  tooltip: 'Règles',
+                  onPressed: _isUiLocked ? null : _showRulesDialog,
+                  icon: Icon(Icons.help_outline_rounded, color: s.primary),
                 ),
                 IconButton(
-                  tooltip: 'Réinitialiser les scores',
-                  onPressed: () => setState(() {
-                    _scoreA = 0;
-                    _scoreB = 0;
-                    _sipsA = 0;
-                    _sipsB = 0;
-                    for (final p in _players) {
-                      _playerScores[p] = 0;
-                      _playerSips[p] = 0;
-                    }
-                    _roundVerdict = null;
-                  }),
-                  icon: const Icon(Icons.refresh_rounded),
+                  tooltip: 'Ajouter un joueur',
+                  onPressed: _isUiLocked ? null : _showAddPlayerDialog,
+                  icon: const Icon(Icons.person_add_alt_1_rounded, color: Color(0xFF10B981)),
+                ),
+                IconButton(
+                  tooltip: 'Classement',
+                  onPressed: _isUiLocked ? null : _showLeaderboardDialog,
+                  icon: const Icon(Icons.emoji_events_outlined, color: Color(0xFFFFB800)),
+                ),
+                IconButton(
+                  tooltip: 'Arrêter la partie',
+                  onPressed: _isUiLocked ? null : _endGame,
+                  icon: const Icon(Icons.stop_circle_outlined, color: Color(0xFFFF2A75)),
                 ),
               ]
             : [
@@ -886,8 +1094,88 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
             ),
           ),
           SafeArea(
-            child: _gameStarted ? _buildGameView(s) : _buildSetupView(s),
+            child: AbsorbPointer(
+              absorbing: _isUiLocked,
+              child: _gameStarted ? _buildGameView(s) : _buildSetupView(s),
+            ),
           ),
+          if (_toastMessage != null)
+            Positioned.fill(
+              child: AbsorbPointer(
+                absorbing: true,
+                child: Container(
+                  color: Colors.black.withValues(alpha: 0.45),
+                  alignment: Alignment.center,
+                  child: Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 28),
+                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
+                    decoration: BoxDecoration(
+                      color: _toastColor,
+                      borderRadius: BorderRadius.circular(24),
+                      boxShadow: [
+                        BoxShadow(color: _toastColor.withValues(alpha: 0.55), blurRadius: 28),
+                      ],
+                    ),
+                    child: Text(
+                      _toastMessage!,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w900),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          if (_showTurnWatermark)
+            Positioned.fill(
+              child: AbsorbPointer(
+                absorbing: true,
+                child: AnimatedOpacity(
+                  opacity: _showTurnWatermark ? 1.0 : 0.0,
+                  duration: const Duration(milliseconds: 280),
+                  curve: Curves.easeOutCubic,
+                  child: Container(
+                    color: Colors.black.withValues(alpha: 0.42),
+                    alignment: Alignment.center,
+                    child: AnimatedScale(
+                      scale: _showTurnWatermark ? 1.0 : 0.82,
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeOutBack,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          PlayerAvatar(
+                            name: _turnWatermarkName.isEmpty ? _currentPlayer : _turnWatermarkName,
+                            size: 86,
+                            borderColor: s.primary,
+                          ),
+                          const SizedBox(height: 14),
+                          Text(
+                            'AU TOUR DE',
+                            style: TextStyle(
+                              color: s.primary.withValues(alpha: 0.9),
+                              fontSize: 16,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 3.0,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            (_turnWatermarkName.isEmpty ? _currentPlayer : _turnWatermarkName).toUpperCase(),
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 38,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 1.5,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
         ],
       ),
     );
@@ -897,32 +1185,23 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
     if (_loadingCatalog) {
       return Center(child: CircularProgressIndicator(color: s.primary));
     }
-
     if (_catalogError != null) {
       return Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
-          child: Text(
-            _catalogError!,
-            textAlign: TextAlign.center,
-            style: const TextStyle(color: Colors.white, fontSize: 16),
-          ),
+          child: Text(_catalogError!, textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontSize: 16)),
         ),
       );
     }
 
-    final showMusicLabels =
-        _selectedThemes.contains('Musique') && _availableMusicLabels.isNotEmpty;
+    final showMusicLabels = _selectedThemes.contains('Musique') && _availableMusicLabels.isNotEmpty;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 10, 20, 18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'Mode de jeu',
-            style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900),
-          ),
+          const Text('Mode de jeu', style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900)),
           const SizedBox(height: 8),
           Row(
             children: [
@@ -967,19 +1246,14 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                 onPressed: _openPlayerSelector,
                 icon: Icon(Icons.group_rounded, color: s.primary),
                 label: Text(
-                  _players.isEmpty
-                      ? 'Sélectionner les joueurs (min. 2)'
-                      : 'Gérer les joueurs (${_players.length})',
+                  _players.isEmpty ? 'Sélectionner les joueurs (min. 2)' : 'Gérer les joueurs (${_players.length})',
                   style: const TextStyle(fontWeight: FontWeight.w800),
                 ),
               ),
             ),
           ],
           const SizedBox(height: 14),
-          const Text(
-            'Nombre d’extraits',
-            style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900),
-          ),
+          const Text('Nombre d’extraits', style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900)),
           const SizedBox(height: 8),
           Row(
             children: _trackLimitOptions.map((limit) {
@@ -996,22 +1270,13 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                       padding: const EdgeInsets.symmetric(vertical: 10),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                        color: selected
-                            ? s.primary.withValues(alpha: 0.28)
-                            : s.surface.withValues(alpha: 0.8),
+                        color: selected ? s.primary.withValues(alpha: 0.28) : s.surface.withValues(alpha: 0.8),
                         borderRadius: BorderRadius.circular(14),
-                        border: Border.all(
-                          color: selected ? s.primary : Colors.white.withValues(alpha: 0.14),
-                          width: selected ? 2 : 1,
-                        ),
+                        border: Border.all(color: selected ? s.primary : Colors.white.withValues(alpha: 0.14), width: selected ? 2 : 1),
                       ),
                       child: Text(
                         '$limit extraits',
-                        style: TextStyle(
-                          color: selected ? Colors.white : Colors.white70,
-                          fontWeight: FontWeight.w800,
-                          fontSize: 12.5,
-                        ),
+                        style: TextStyle(color: selected ? Colors.white : Colors.white70, fontWeight: FontWeight.w800, fontSize: 12.5),
                       ),
                     ),
                   ),
@@ -1020,10 +1285,7 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
             }).toList(),
           ),
           const SizedBox(height: 14),
-          const Text(
-            'Difficulté des musiques',
-            style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900),
-          ),
+          const Text('Difficulté des musiques', style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900)),
           const SizedBox(height: 8),
           Row(
             children: _difficultyOptions.map((diff) {
@@ -1043,35 +1305,16 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                       padding: const EdgeInsets.symmetric(vertical: 8),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                        color: selected
-                            ? color.withValues(alpha: 0.28)
-                            : s.surface.withValues(alpha: 0.8),
+                        color: selected ? color.withValues(alpha: 0.28) : s.surface.withValues(alpha: 0.8),
                         borderRadius: BorderRadius.circular(14),
-                        border: Border.all(
-                          color: selected ? color : Colors.white.withValues(alpha: 0.14),
-                          width: selected ? 2 : 1,
-                        ),
+                        border: Border.all(color: selected ? color : Colors.white.withValues(alpha: 0.14), width: selected ? 2 : 1),
                       ),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text(
-                            id,
-                            style: TextStyle(
-                              color: selected ? Colors.white : Colors.white70,
-                              fontWeight: FontWeight.w800,
-                              fontSize: 12.5,
-                            ),
-                          ),
+                          Text(id, style: TextStyle(color: selected ? Colors.white : Colors.white70, fontWeight: FontWeight.w800, fontSize: 12.5)),
                           const SizedBox(height: 2),
-                          Text(
-                            sec,
-                            style: TextStyle(
-                              color: selected ? color : Colors.white38,
-                              fontWeight: FontWeight.w900,
-                              fontSize: 10.5,
-                            ),
-                          ),
+                          Text(sec, style: TextStyle(color: selected ? color : Colors.white38, fontWeight: FontWeight.w900, fontSize: 10.5)),
                         ],
                       ),
                     ),
@@ -1081,151 +1324,101 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
             }).toList(),
           ),
           const SizedBox(height: 16),
-          const Text(
-            'Choisis tes catégories',
-            style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w900),
-          ),
+          const Text('Choisis tes catégories', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w900)),
           const SizedBox(height: 10),
           Expanded(
             child: ListView(
               physics: const BouncingScrollPhysics(),
-              children: [
-                ..._themeOptions.map((opt) {
-                  final id = opt['id']!;
-                  final selected = _selectedThemes.contains(id);
-                  final count = _countForTheme(id);
-
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        GestureDetector(
-                          onTap: () {
-                            FiestaFeedback.vibrateLight();
-                            setState(() {
-                              if (id == 'Tout') {
-                                _selectedThemes
-                                  ..clear()
-                                  ..add('Tout');
-                                _selectedLabels.clear();
+              children: _themeOptions.map((opt) {
+                final id = opt['id'] as String;
+                final selected = _selectedThemes.contains(id);
+                final count = _countForTheme(id);
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      GestureDetector(
+                        onTap: () {
+                          FiestaFeedback.vibrateLight();
+                          setState(() {
+                            if (id == 'Tout') {
+                              _selectedThemes
+                                ..clear()
+                                ..add('Tout');
+                              _selectedLabels.clear();
+                            } else {
+                              _selectedThemes.remove('Tout');
+                              if (_selectedThemes.contains(id)) {
+                                _selectedThemes.remove(id);
+                                if (_selectedThemes.isEmpty) _selectedThemes.add('Tout');
                               } else {
-                                _selectedThemes.remove('Tout');
-                                if (_selectedThemes.contains(id)) {
-                                  _selectedThemes.remove(id);
-                                  if (_selectedThemes.isEmpty) {
-                                    _selectedThemes.add('Tout');
-                                  }
-                                } else {
-                                  _selectedThemes.add(id);
-                                }
-                                if (!_selectedThemes.contains('Musique')) {
-                                  _selectedLabels.clear();
-                                }
+                                _selectedThemes.add(id);
                               }
-                            });
-                          },
-                          child: Container(
-                            padding: const EdgeInsets.all(14),
-                            decoration: BoxDecoration(
-                              color: selected
-                                  ? s.primary.withValues(alpha: 0.22)
-                                  : s.surface.withValues(alpha: 0.85),
-                              borderRadius: BorderRadius.circular(18),
-                              border: Border.all(
-                                color: selected ? s.primary : Colors.white.withValues(alpha: 0.12),
-                                width: selected ? 2 : 1,
+                              if (!_selectedThemes.contains('Musique')) _selectedLabels.clear();
+                            }
+                          });
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.all(14),
+                          decoration: BoxDecoration(
+                            color: selected ? s.primary.withValues(alpha: 0.22) : s.surface.withValues(alpha: 0.85),
+                            borderRadius: BorderRadius.circular(18),
+                            border: Border.all(color: selected ? s.primary : Colors.white.withValues(alpha: 0.12), width: selected ? 2 : 1),
+                          ),
+                          child: Row(
+                            children: [
+                              Text(opt['icon'] as String, style: const TextStyle(fontSize: 26)),
+                              const SizedBox(width: 14),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text('${opt['title']} ($count)', style: const TextStyle(color: Colors.white, fontSize: 15.5, fontWeight: FontWeight.w800)),
+                                    const SizedBox(height: 2),
+                                    Text(opt['desc'] as String, style: TextStyle(color: Colors.white.withValues(alpha: 0.65), fontSize: 12)),
+                                  ],
+                                ),
                               ),
-                            ),
-                            child: Row(
-                              children: [
-                                Text(opt['icon']!, style: const TextStyle(fontSize: 26)),
-                                const SizedBox(width: 14),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        '${opt['title']} ($count)',
-                                        style: const TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 15.5,
-                                          fontWeight: FontWeight.w800,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 2),
-                                      Text(
-                                        opt['desc']!,
-                                        style: TextStyle(
-                                          color: Colors.white.withValues(alpha: 0.65),
-                                          fontSize: 12,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                Icon(
-                                  selected ? Icons.check_circle_rounded : Icons.circle_outlined,
-                                  color: selected ? s.primary : Colors.white30,
-                                ),
-                              ],
-                            ),
+                              Icon(selected ? Icons.check_circle_rounded : Icons.circle_outlined, color: selected ? s.primary : Colors.white30),
+                            ],
                           ),
                         ),
-                        if (id == 'Musique' && showMusicLabels) ...[
-                          const SizedBox(height: 8),
-                          Padding(
-                            padding: const EdgeInsets.only(left: 4, bottom: 2),
-                            child: Text(
-                              _selectedLabels.isEmpty
-                                  ? 'Styles de musique (tous inclus)'
-                                  : 'Styles sélectionnés (${_selectedLabels.length})',
-                              style: const TextStyle(
-                                color: Colors.white70,
-                                fontSize: 12.5,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                          ),
-                          Wrap(
-                            spacing: 8,
-                            runSpacing: 6,
-                            children: _availableMusicLabels.map((label) {
-                              final isSel = _selectedLabels.contains(label);
-                              final lCount = _countForLabel(label);
-                              return FilterChip(
-                                label: Text('$label ($lCount)'),
-                                selected: isSel,
-                                selectedColor: s.primary.withValues(alpha: 0.35),
-                                checkmarkColor: Colors.white,
-                                backgroundColor: s.surface.withValues(alpha: 0.8),
-                                labelStyle: TextStyle(
-                                  color: isSel ? Colors.white : Colors.white70,
-                                  fontWeight: FontWeight.w700,
-                                  fontSize: 12,
-                                ),
-                                side: BorderSide(
-                                  color: isSel ? s.primary : Colors.white24,
-                                ),
-                                onSelected: (val) {
-                                  FiestaFeedback.vibrateLight();
-                                  setState(() {
-                                    if (val) {
-                                      _selectedLabels.add(label);
-                                    } else {
-                                      _selectedLabels.remove(label);
-                                    }
-                                  });
-                                },
-                              );
-                            }).toList(),
-                          ),
-                        ],
+                      ),
+                      if (id == 'Musique' && showMusicLabels) ...[
+                        const SizedBox(height: 8),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 6,
+                          children: _availableMusicLabels.map((label) {
+                            final isSel = _selectedLabels.contains(label);
+                            final lCount = _countForLabel(label);
+                            return FilterChip(
+                              label: Text('$label ($lCount)'),
+                              selected: isSel,
+                              selectedColor: s.primary.withValues(alpha: 0.35),
+                              checkmarkColor: Colors.white,
+                              backgroundColor: s.surface.withValues(alpha: 0.8),
+                              labelStyle: TextStyle(color: isSel ? Colors.white : Colors.white70, fontWeight: FontWeight.w700, fontSize: 12),
+                              side: BorderSide(color: isSel ? s.primary : Colors.white24),
+                              onSelected: (val) {
+                                FiestaFeedback.vibrateLight();
+                                setState(() {
+                                  if (val) {
+                                    _selectedLabels.add(label);
+                                  } else {
+                                    _selectedLabels.remove(label);
+                                  }
+                                });
+                              },
+                            );
+                          }).toList(),
+                        ),
                       ],
-                    ),
-                  );
-                }),
-              ],
+                    ],
+                  ),
+                );
+              }).toList(),
             ),
           ),
           const SizedBox(height: 12),
@@ -1239,10 +1432,7 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
               ),
               onPressed: _startGame,
-              child: const Text(
-                'LANCER LA PARTIE',
-                style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w900, letterSpacing: 0.8),
-              ),
+              child: const Text('LANCER LA PARTIE', style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w900, letterSpacing: 0.8)),
             ),
           ),
         ],
@@ -1264,23 +1454,9 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
           if (_isTeamMode)
             Row(
               children: [
-                Expanded(
-                  child: _ScoreCard(
-                    label: 'Équipe A',
-                    score: _scoreA,
-                    sips: _sipsA,
-                    color: primary,
-                  ),
-                ),
+                Expanded(child: _ScoreCard(label: 'Équipe A', score: _scoreA, sips: _sipsA, color: primary)),
                 const SizedBox(width: 12),
-                Expanded(
-                  child: _ScoreCard(
-                    label: 'Équipe B',
-                    score: _scoreB,
-                    sips: _sipsB,
-                    color: teamBColor,
-                  ),
-                ),
+                Expanded(child: _ScoreCard(label: 'Équipe B', score: _scoreB, sips: _sipsB, color: teamBColor)),
               ],
             )
           else
@@ -1294,21 +1470,19 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                   final p = _players[i];
                   final pts = _playerScores[p] ?? 0;
                   final sips = _playerSips[p] ?? 0;
+                  final isActive = i == (_currentPlayerIndex % _players.length);
                   return Container(
                     padding: const EdgeInsets.only(left: 5, right: 10),
                     decoration: BoxDecoration(
-                      color: s.surface.withValues(alpha: 0.85),
+                      color: isActive ? primary.withValues(alpha: 0.24) : s.surface.withValues(alpha: 0.85),
                       borderRadius: BorderRadius.circular(24),
-                      border: Border.all(color: primary.withValues(alpha: 0.45)),
+                      border: Border.all(color: isActive ? primary : primary.withValues(alpha: 0.45), width: isActive ? 2 : 1),
                     ),
                     child: Row(
                       children: [
                         PlayerAvatar(name: p, size: 32, borderColor: primary),
                         const SizedBox(width: 7),
-                        Text(
-                          '$p : $pts pt${pts > 1 ? "s" : ""} • 🍺 $sips',
-                          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 12),
-                        ),
+                        Text('$p : $pts pt${pts > 1 ? "s" : ""} • 🍺 $sips', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 12)),
                       ],
                     ),
                   );
@@ -1329,12 +1503,7 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                   ),
                   child: Text(
                     'EXTRAIT ${_playedCount + 1}/$_targetCount • ${current.label.toUpperCase()} • ${current.difficulty.toUpperCase()}',
-                    style: TextStyle(
-                      color: primary,
-                      fontSize: 11,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 1.0,
-                    ),
+                    style: TextStyle(color: primary, fontSize: 11, fontWeight: FontWeight.w900, letterSpacing: 1.0),
                   ),
                 ),
                 const SizedBox(height: 24),
@@ -1343,11 +1512,7 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                 else if (_error != null)
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 12),
-                    child: Text(
-                      _error!,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(color: Colors.white70, fontSize: 14),
-                    ),
+                    child: Text(_error!, textAlign: TextAlign.center, style: const TextStyle(color: Colors.white70, fontSize: 14)),
                   )
                 else ...[
                   GestureDetector(
@@ -1359,35 +1524,18 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                         color: _secondsLeft == 0 ? Colors.white24 : primary,
                         shape: BoxShape.circle,
                         boxShadow: [
-                          BoxShadow(
-                            color: (_secondsLeft == 0 ? Colors.black : primary)
-                                .withValues(alpha: _playing ? 0.55 : 0.3),
-                            blurRadius: _playing ? 32 : 18,
-                            spreadRadius: _playing ? 6 : 2,
-                          ),
+                          BoxShadow(color: (_secondsLeft == 0 ? Colors.black : primary).withValues(alpha: _playing ? 0.55 : 0.3), blurRadius: _playing ? 32 : 18, spreadRadius: _playing ? 6 : 2),
                         ],
                       ),
                       child: Icon(
-                        _playing
-                            ? Icons.pause_rounded
-                            : (_secondsLeft == 0
-                                ? Icons.replay_rounded
-                                : Icons.play_arrow_rounded),
+                        _playing ? Icons.pause_rounded : (_secondsLeft == 0 ? Icons.replay_rounded : Icons.play_arrow_rounded),
                         size: 58,
                         color: Colors.black,
                       ),
                     ),
                   ),
                   const SizedBox(height: 14),
-                  Text(
-                    '$_secondsLeft s',
-                    style: TextStyle(
-                      color: _secondsLeft <= 3 ? const Color(0xFFFF2A75) : Colors.white,
-                      fontSize: 32,
-                      fontWeight: FontWeight.w900,
-                      shadows: const [Shadow(color: Colors.black54, blurRadius: 8)],
-                    ),
-                  ),
+                  Text('$_secondsLeft s', style: TextStyle(color: _secondsLeft <= 3 ? const Color(0xFFFF2A75) : Colors.white, fontSize: 32, fontWeight: FontWeight.w900)),
                 ],
                 const SizedBox(height: 18),
                 AnimatedSwitcher(
@@ -1398,56 +1546,20 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                           padding: const EdgeInsets.symmetric(horizontal: 12),
                           child: Column(
                             children: [
-                              Text(
-                                _currentTrack!.title,
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 22,
-                                  fontWeight: FontWeight.w900,
-                                  shadows: [Shadow(color: Colors.black87, blurRadius: 10)],
-                                ),
-                              ),
+                              Text(_currentTrack!.title, textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900)),
                               const SizedBox(height: 6),
-                              Text(
-                                _currentTrack!.artist,
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                  color: Color(0xFF6EE7B7),
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w800,
-                                  shadows: [Shadow(color: Colors.black87, blurRadius: 10)],
-                                ),
-                              ),
+                              Text(_currentTrack!.artist, textAlign: TextAlign.center, style: const TextStyle(color: Color(0xFF6EE7B7), fontSize: 16, fontWeight: FontWeight.w800)),
                             ],
                           ),
                         )
-                      : Text(
-                          '$listenDuration secondes d’écoute.\nQui a trouvé le titre ou l’artiste ?',
-                          key: const ValueKey('hid'),
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            color: Colors.white70,
-                            fontSize: 14,
-                            height: 1.4,
-                            shadows: [Shadow(color: Colors.black87, blurRadius: 8)],
-                          ),
-                        ),
+                      : Text('$listenDuration secondes d’écoute.\nQui a trouvé le titre ou l’artiste ?', key: const ValueKey('hid'), textAlign: TextAlign.center, style: const TextStyle(color: Colors.white70, fontSize: 14, height: 1.4)),
                 ),
               ],
             ),
           ),
           const SizedBox(height: 12),
           if (!_roundAnswered && !_loading && _error == null) ...[
-            Text(
-              _isTeamMode ? 'QUELLE ÉQUIPE A EU BON ?' : 'QUI A TROUVÉ ?',
-              style: const TextStyle(
-                color: Colors.white70,
-                fontSize: 11,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 1.2,
-              ),
-            ),
+            Text(_isTeamMode ? 'QUELLE ÉQUIPE A EU BON ?' : 'QUI A TROUVÉ ?', style: const TextStyle(color: Colors.white70, fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 1.2)),
             const SizedBox(height: 8),
             if (_isTeamMode)
               Row(
@@ -1456,11 +1568,7 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                     child: SizedBox(
                       height: 50,
                       child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: primary,
-                          foregroundColor: Colors.black,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                        ),
+                        style: ElevatedButton.styleFrom(backgroundColor: primary, foregroundColor: Colors.black, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
                         onPressed: () => _awardWinner('A'),
                         child: const Text('ÉQUIPE A ✓', style: TextStyle(fontWeight: FontWeight.w900)),
                       ),
@@ -1471,11 +1579,7 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                     child: SizedBox(
                       height: 50,
                       child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: teamBColor,
-                          foregroundColor: Colors.black,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                        ),
+                        style: ElevatedButton.styleFrom(backgroundColor: teamBColor, foregroundColor: Colors.black, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
                         onPressed: () => _awardWinner('B'),
                         child: const Text('ÉQUIPE B ✓', style: TextStyle(fontWeight: FontWeight.w900)),
                       ),
@@ -1515,11 +1619,7 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
               width: double.infinity,
               height: 44,
               child: OutlinedButton(
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: Colors.white70,
-                  side: const BorderSide(color: Colors.white24),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                ),
+                style: OutlinedButton.styleFrom(foregroundColor: Colors.white70, side: const BorderSide(color: Colors.white24), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
                 onPressed: () => _isTeamMode ? _awardWinner(null) : _awardPlayerWinner(null),
                 child: const Text('PERSONNE (Révéler)', style: TextStyle(fontWeight: FontWeight.w700)),
               ),
@@ -1535,30 +1635,15 @@ class _BlindTestScreenState extends State<BlindTestScreen> {
                   borderRadius: BorderRadius.circular(14),
                   border: Border.all(color: const Color(0xFFF59E0B).withValues(alpha: 0.6)),
                 ),
-                child: Text(
-                  _roundVerdict!,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
+                child: Text(_roundVerdict!, textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontSize: 13.5, fontWeight: FontWeight.w800)),
               ),
             SizedBox(
               width: double.infinity,
               height: 54,
               child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: isLastTrack ? const Color(0xFFFFB800) : const Color(0xFF10B981),
-                  foregroundColor: Colors.black,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                ),
+                style: ElevatedButton.styleFrom(backgroundColor: isLastTrack ? const Color(0xFFFFB800) : const Color(0xFF10B981), foregroundColor: Colors.black, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
                 onPressed: _nextTrack,
-                child: Text(
-                  isLastTrack ? 'VOIR LE CLASSEMENT FINAL 🏆' : 'MANCHE SUIVANTE',
-                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w900, letterSpacing: 0.8),
-                ),
+                child: Text(isLastTrack ? 'VOIR LE CLASSEMENT FINAL 🏆' : 'MANCHE SUIVANTE', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w900, letterSpacing: 0.8)),
               ),
             ),
           ],
@@ -1575,13 +1660,7 @@ class _ModeToggleButton extends StatelessWidget {
   final Color surface;
   final VoidCallback onTap;
 
-  const _ModeToggleButton({
-    required this.label,
-    required this.selected,
-    required this.color,
-    required this.surface,
-    required this.onTap,
-  });
+  const _ModeToggleButton({required this.label, required this.selected, required this.color, required this.surface, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -1593,19 +1672,9 @@ class _ModeToggleButton extends StatelessWidget {
         decoration: BoxDecoration(
           color: selected ? color.withValues(alpha: 0.28) : surface.withValues(alpha: 0.82),
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(
-            color: selected ? color : Colors.white.withValues(alpha: 0.14),
-            width: selected ? 2 : 1,
-          ),
+          border: Border.all(color: selected ? color : Colors.white.withValues(alpha: 0.14), width: selected ? 2 : 1),
         ),
-        child: Text(
-          label,
-          style: TextStyle(
-            color: selected ? Colors.white : Colors.white70,
-            fontWeight: FontWeight.w800,
-            fontSize: 13,
-          ),
-        ),
+        child: Text(label, style: TextStyle(color: selected ? Colors.white : Colors.white70, fontWeight: FontWeight.w800, fontSize: 13)),
       ),
     );
   }
@@ -1617,12 +1686,7 @@ class _ScoreCard extends StatelessWidget {
   final int sips;
   final Color color;
 
-  const _ScoreCard({
-    required this.label,
-    required this.score,
-    required this.sips,
-    required this.color,
-  });
+  const _ScoreCard({required this.label, required this.score, required this.sips, required this.color});
 
   @override
   Widget build(BuildContext context) {
@@ -1641,18 +1705,8 @@ class _ScoreCard extends StatelessWidget {
           const SizedBox(height: 4),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-            decoration: BoxDecoration(
-              color: Colors.black.withValues(alpha: 0.35),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Text(
-              '🍺 $sips ${sips <= 1 ? "gorgée" : "gorgées"}',
-              style: const TextStyle(
-                color: Color(0xFFFCD34D),
-                fontSize: 11,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
+            decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.35), borderRadius: BorderRadius.circular(10)),
+            child: Text('🍺 $sips ${sips <= 1 ? "gorgée" : "gorgées"}', style: const TextStyle(color: Color(0xFFFCD34D), fontSize: 11, fontWeight: FontWeight.w800)),
           ),
         ],
       ),

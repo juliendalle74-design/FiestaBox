@@ -194,7 +194,9 @@ class ChronoGameBoard extends StatefulWidget {
 
 class _ChronoGameBoardState extends State<ChronoGameBoard> {
   static const String _jsonUrl =
-    'https://raw.githubusercontent.com/juliendalle74-design/FiestaBox/refs/heads/main/data/chrono.json';
+      'https://raw.githubusercontent.com/juliendalle74-design/FiestaBox/refs/heads/main/data/chrono.json';
+  static const int _readingDelaySeconds = 3;
+  static const int _chronoSeconds = 5;
 
   late SeasonConfig _season;
   late List<String> _players;
@@ -202,21 +204,34 @@ class _ChronoGameBoardState extends State<ChronoGameBoard> {
 
   List<ChronoTheme> _themes = [];
   bool _isLoading = true;
+  bool _navigatedToEnd = false;
 
   int _currentPlayerIndex = 0;
   int _roundsPlayed = 0;
   String _currentQuestion = '';
-  int _secondsLeft = 5;
+  int _secondsLeft = _chronoSeconds;
+  int _readingLeft = 0;
   Timer? _timer;
+  Timer? _readingTimer;
+  bool _isReadingDelay = false;
   bool _isTimerRunning = false;
   bool _timeOver = false;
   bool _hasRevealed = false;
+
+  bool _showTurnWatermark = false;
+  String _turnWatermarkName = '';
+  Timer? _watermarkTimer;
 
   String? _toastMessage;
   Timer? _toastTimer;
 
   double _rotateX = 0.0;
   double _rotateY = 0.0;
+
+  bool get _isUiLocked => _toastMessage != null || _showTurnWatermark;
+
+  String get _currentPlayer =>
+      _players.isEmpty ? 'Joueur 1' : _players[_currentPlayerIndex % _players.length];
 
   @override
   void initState() {
@@ -227,13 +242,46 @@ class _ChronoGameBoardState extends State<ChronoGameBoard> {
       _sipsTracker[p] = 0;
     }
     _loadData();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _players.isNotEmpty) {
+        _triggerTurnWatermark(_currentPlayer);
+      }
+    });
   }
 
   @override
   void dispose() {
-    _timer?.cancel();
+    _cancelRoundTimers();
     _toastTimer?.cancel();
+    _watermarkTimer?.cancel();
     super.dispose();
+  }
+
+  void _cancelRoundTimers() {
+    _timer?.cancel();
+    _timer = null;
+    _readingTimer?.cancel();
+    _readingTimer = null;
+  }
+
+  void _syncMixSips() {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      mix.recordCurrentGameSips(Map<String, int>.from(_sipsTracker));
+    }
+  }
+
+  void _triggerTurnWatermark(String playerName) {
+    _watermarkTimer?.cancel();
+    if (!mounted) return;
+    setState(() {
+      _turnWatermarkName = playerName;
+      _showTurnWatermark = true;
+    });
+    _watermarkTimer = Timer(const Duration(milliseconds: 1400), () {
+      if (!mounted) return;
+      setState(() => _showTurnWatermark = false);
+    });
   }
 
   Future<void> _loadData() async {
@@ -255,11 +303,14 @@ class _ChronoGameBoardState extends State<ChronoGameBoard> {
     }
 
     if (rawJson != null) {
-      final decoded = jsonDecode(rawJson) as Map<String, dynamic>;
-      final rawThemes = (decoded['themes'] as List? ?? []).whereType();
-      _themes = rawThemes
-          .map((e) => ChronoTheme.fromJson(Map<String, dynamic>.from(e)))
-          .toList();
+      final decoded = jsonDecode(rawJson);
+      if (decoded is Map) {
+        final map = Map<String, dynamic>.from(decoded);
+        final rawThemes = (map['themes'] as List? ?? []).whereType();
+        _themes = rawThemes
+            .map((e) => ChronoTheme.fromJson(Map<String, dynamic>.from(e)))
+            .toList();
+      }
     }
 
     if (_themes.isEmpty) _themes = List.from(_fallbackThemes);
@@ -270,7 +321,7 @@ class _ChronoGameBoardState extends State<ChronoGameBoard> {
   }
 
   Future<void> _pickNewQuestion() async {
-    _timer?.cancel();
+    _cancelRoundTimers();
     final prefs = await SharedPreferences.getInstance();
     const seenKey = 'seen_chrono_themes';
     final seen = prefs.getStringList(seenKey) ?? [];
@@ -289,7 +340,9 @@ class _ChronoGameBoardState extends State<ChronoGameBoard> {
     if (!mounted) return;
     setState(() {
       _currentQuestion = picked.text;
-      _secondsLeft = 5;
+      _secondsLeft = _chronoSeconds;
+      _readingLeft = 0;
+      _isReadingDelay = false;
       _isTimerRunning = false;
       _timeOver = false;
       _hasRevealed = false;
@@ -297,19 +350,51 @@ class _ChronoGameBoardState extends State<ChronoGameBoard> {
   }
 
   void _startTimer() {
-    if (_isTimerRunning) return;
+    if (_isUiLocked || _isTimerRunning || _isReadingDelay) return;
+
     setState(() {
-      _secondsLeft = 5;
-      _isTimerRunning = true;
+      _secondsLeft = _chronoSeconds;
+      _readingLeft = _readingDelaySeconds;
+      _isReadingDelay = true;
+      _isTimerRunning = false;
       _timeOver = false;
       _hasRevealed = true;
     });
 
+    _readingTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (!mounted) {
+        timer.cancel();
+        return;
+      }
+      if (_readingLeft > 1) {
+        setState(() => _readingLeft--);
+      } else {
+        timer.cancel();
+        _readingTimer = null;
+        _beginChronoCountdown();
+      }
+    });
+  }
+
+  void _beginChronoCountdown() {
+    if (!mounted) return;
+    setState(() {
+      _isReadingDelay = false;
+      _readingLeft = 0;
+      _isTimerRunning = true;
+      _secondsLeft = _chronoSeconds;
+    });
+
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (!mounted) {
+        timer.cancel();
+        return;
+      }
       if (_secondsLeft > 1) {
         setState(() => _secondsLeft--);
       } else {
-        _timer?.cancel();
+        timer.cancel();
+        _timer = null;
         setState(() {
           _secondsLeft = 0;
           _isTimerRunning = false;
@@ -321,12 +406,15 @@ class _ChronoGameBoardState extends State<ChronoGameBoard> {
   }
 
   void _onTimeOut() {
-    _timer?.cancel();
-    final player = _players[_currentPlayerIndex];
+    if (_isUiLocked) return;
+    _cancelRoundTimers();
+    final player = _currentPlayer;
     _sipsTracker[player] = (_sipsTracker[player] ?? 0) + 3;
+    _syncMixSips();
 
     _toastTimer?.cancel();
     setState(() {
+      _isReadingDelay = false;
       _isTimerRunning = false;
       _timeOver = true;
       _toastMessage = "💥 $player prend 3 gorgées ! 🍺";
@@ -340,9 +428,13 @@ class _ChronoGameBoardState extends State<ChronoGameBoard> {
   }
 
   void _onSuccess() {
-    _timer?.cancel();
-    setState(() => _isTimerRunning = false);
-    final winner = _players[_currentPlayerIndex];
+    if (_isUiLocked) return;
+    _cancelRoundTimers();
+    setState(() {
+      _isReadingDelay = false;
+      _isTimerRunning = false;
+    });
+    final winner = _currentPlayer;
     const int sipsToGive = 3;
     final Map<String, int> distribution = {for (var p in _players) p: 0};
     int remainingSips = sipsToGive;
@@ -576,6 +668,7 @@ class _ChronoGameBoardState extends State<ChronoGameBoard> {
                                           _sipsTracker[p] = (_sipsTracker[p] ?? 0) + sips;
                                         });
                                       });
+                                      _syncMixSips();
                                       Navigator.pop(context);
                                       _nextPlayer();
                                     },
@@ -598,13 +691,25 @@ class _ChronoGameBoardState extends State<ChronoGameBoard> {
   }
 
   void _finishGame() {
-    _timer?.cancel();
+    if (_navigatedToEnd || !mounted) return;
+    _navigatedToEnd = true;
+    _cancelRoundTimers();
     _toastTimer?.cancel();
+    _watermarkTimer?.cancel();
+    _syncMixSips();
+
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      mix.finishCurrentGame(context);
+      return;
+    }
+
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
         builder: (context) => GameEndScreen(
           gameTitle: '⏱️ Le Chrono 5s',
+          gameKey: 'chrono',
           sipsTracker: Map.from(_sipsTracker),
           season: _season,
           onReplay: () {
@@ -630,14 +735,13 @@ class _ChronoGameBoardState extends State<ChronoGameBoard> {
         mix.mode == FiestaMixMode.fiveMinutes &&
         mix.gameEndTime != null &&
         DateTime.now().isAfter(mix.gameEndTime!)) {
-      _timer?.cancel();
-      _toastTimer?.cancel();
-      mix.finishCurrentGame(context);
+      _finishGame();
       return;
     }
 
     _roundsPlayed++;
     if (mix.isActive && mix.mode == FiestaMixMode.oneRoundPerPlayer) {
+      _syncMixSips();
       mix.registerTurn(context);
       if (!mounted || mix.currentTurn >= mix.players.length) return;
     }
@@ -649,6 +753,7 @@ class _ChronoGameBoardState extends State<ChronoGameBoard> {
     setState(() {
       _currentPlayerIndex = (_currentPlayerIndex + 1) % _players.length;
     });
+    _triggerTurnWatermark(_currentPlayer);
     _pickNewQuestion();
   }
 
@@ -666,7 +771,7 @@ class _ChronoGameBoardState extends State<ChronoGameBoard> {
             children: [
               Text("1. Appuie sur 'LANCER LE CHRONO' pour révéler la question.", style: TextStyle(color: Colors.white70, height: 1.4)),
               SizedBox(height: 8),
-              Text("2. Tu as 5 SECONDES pour donner 3 réponses valides !", style: TextStyle(color: Colors.white70, height: 1.4)),
+              Text("2. 3 secondes de lecture s'affichent, puis tu as 5 SECONDES pour donner 3 réponses valides !", style: TextStyle(color: Colors.white70, height: 1.4)),
               SizedBox(height: 8),
               Text("3. Réussi à temps ➔ Tu distribues 3 gorgées !", style: TextStyle(color: Color(0xFF10B981), height: 1.4, fontWeight: FontWeight.bold)),
               SizedBox(height: 8),
@@ -769,14 +874,22 @@ class _ChronoGameBoardState extends State<ChronoGameBoard> {
             ),
             onPressed: () async {
               String name = newPlayerCtrl.text.trim();
-              if (name.isNotEmpty && !_players.contains(name)) {
-                setState(() {
-                  _players.add(name);
-                  _sipsTracker[name] = 0;
-                });
-                await _ChronoSavedPlayers.save(_players);
-                if (context.mounted) Navigator.pop(context);
+              if (name.isEmpty) return;
+              if (_players.any((p) => p.toLowerCase() == name.toLowerCase())) return;
+
+              setState(() {
+                _players.add(name);
+                _sipsTracker[name] = 0;
+              });
+              await _ChronoSavedPlayers.save(_players);
+
+              final mix = FiestaMixManager.instance;
+              if (mix.isActive && !mix.isCompleted) {
+                if (!mix.players.contains(name)) mix.players.add(name);
+                mix.totalSips.putIfAbsent(name, () => 0);
               }
+
+              if (context.mounted) Navigator.pop(context);
             },
             child: const Text('Ajouter', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
           ),
@@ -811,10 +924,12 @@ class _ChronoGameBoardState extends State<ChronoGameBoard> {
       );
     }
 
-    final currentPlayerName = _players[_currentPlayerIndex];
+    final currentPlayerName = _currentPlayer;
     final Color timerColor = _timeOver
         ? const Color(0xFFFF2A75)
-        : (_isTimerRunning ? const Color(0xFF00F0FF) : s.primary);
+        : (_isReadingDelay
+            ? const Color(0xFFFFB800)
+            : (_isTimerRunning ? const Color(0xFF00F0FF) : s.primary));
     final String roundText = widget.maxRounds == null
         ? 'TOUR ${_roundsPlayed + 1} • ∞'
         : 'TOUR ${_roundsPlayed + 1} / ${widget.maxRounds}';
@@ -845,151 +960,154 @@ class _ChronoGameBoardState extends State<ChronoGameBoard> {
             ),
           ),
           SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-              child: Column(
-                children: [
-                  Row(
-                    children: [
-                      IconButton(
-                        onPressed: () => Navigator.pop(context),
-                        icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
-                        style: IconButton.styleFrom(
-                          backgroundColor: Colors.black.withValues(alpha: 0.4),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              '⏱️ Le Chrono 5s',
-                              style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            Text(
-                              roundText,
-                              style: TextStyle(
-                                color: s.primary,
-                                fontSize: 10.5,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: 1.1,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      IconButton(icon: Icon(Icons.help_outline_rounded, color: s.primary), onPressed: _showRulesDialog),
-                      IconButton(icon: const Icon(Icons.person_add_alt_1_rounded, color: Color(0xFF10B981)), onPressed: _showAddPlayerDialog),
-                      IconButton(icon: const Icon(Icons.emoji_events_outlined, color: Color(0xFFFFB800)), onPressed: _showLeaderboardDialog),
-                      IconButton(
-                        icon: const Icon(Icons.stop_circle_outlined, color: Color(0xFFFF2A75)),
-                        tooltip: 'Arrêter la partie',
-                        onPressed: _finishGame,
-                      ),
-                    ],
-                  ),
-
-                  // PRÉNOM EN HAUT UNIQUEMENT APRÈS LANCEMENT
-                  AnimatedSize(
-                    duration: const Duration(milliseconds: 300),
-                    curve: Curves.easeOutCubic,
-                    child: _hasRevealed
-                        ? Padding(
-                            padding: const EdgeInsets.only(top: 8, bottom: 12),
-                            child: Text(
-                              currentPlayerName.toUpperCase(),
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 28,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: 1.5,
-                                shadows: [
-                                  Shadow(color: timerColor.withValues(alpha: 0.9), blurRadius: 18),
-                                  const Shadow(color: Colors.black, blurRadius: 8),
-                                ],
-                              ),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          )
-                        : const SizedBox(height: 14),
-                  ),
-
-                  // GRANDE CARTE 3D
-                  Expanded(
-                    child: LayoutBuilder(
-                      builder: (context, constraints) {
-                        final size = Size(constraints.maxWidth, constraints.maxHeight);
-                        final tiltMatrix = Matrix4.identity()
-                          ..setEntry(3, 2, 0.0014)
-                          ..rotateX(_rotateX)
-                          ..rotateY(_rotateY);
-
-                        return MouseRegion(
-                          onHover: (e) => _updateTilt(e.localPosition, size),
-                          onExit: (_) => _resetTilt(),
-                          child: GestureDetector(
-                            onPanUpdate: (d) => _updateTilt(d.localPosition, size),
-                            onPanEnd: (_) => _resetTilt(),
-                            onTapCancel: _resetTilt,
-                            child: TweenAnimationBuilder<Matrix4>(
-                              duration: const Duration(milliseconds: 160),
-                              curve: Curves.easeOutCubic,
-                              tween: Matrix4Tween(begin: tiltMatrix, end: tiltMatrix),
-                              builder: (context, matrix, child) => Transform(
-                                alignment: Alignment.center,
-                                transform: matrix,
-                                child: child,
-                              ),
-                              child: _buildCard3DFace(
-                                timerColor: timerColor,
-                                season: s,
-                                playerName: currentPlayerName,
-                              ),
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                  const SizedBox(height: 18),
-
-                  if (!_isTimerRunning && !_hasRevealed)
-                    _ChronoButton3D(
-                      label: 'LANCER LE CHRONO ⏱️',
-                      color: const Color(0xFF00F0FF),
-                      textColor: Colors.black,
-                      onTap: _startTimer,
-                    )
-                  else
+            child: AbsorbPointer(
+              absorbing: _isUiLocked,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+                child: Column(
+                  children: [
                     Row(
                       children: [
-                        Expanded(
-                          child: _ChronoButton3D(
-                            label: 'ÉCHOUÉ 💥',
-                            color: const Color(0xFFFF2A75),
-                            textColor: Colors.white,
-                            onTap: _onTimeOut,
+                        IconButton(
+                          onPressed: _isUiLocked ? null : () => Navigator.pop(context),
+                          icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+                          style: IconButton.styleFrom(
+                            backgroundColor: Colors.black.withValues(alpha: 0.4),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                              side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
+                            ),
                           ),
                         ),
-                        const SizedBox(width: 14),
+                        const SizedBox(width: 10),
                         Expanded(
-                          child: _ChronoButton3D(
-                            label: 'RÉUSSI 🎉',
-                            color: const Color(0xFF10B981),
-                            textColor: Colors.black,
-                            onTap: _onSuccess,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                '⏱️ Le Chrono 5s',
+                                style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              Text(
+                                roundText,
+                                style: TextStyle(
+                                  color: s.primary,
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: 1.1,
+                                ),
+                              ),
+                            ],
                           ),
+                        ),
+                        IconButton(icon: Icon(Icons.help_outline_rounded, color: s.primary), onPressed: _isUiLocked ? null : _showRulesDialog),
+                        IconButton(icon: const Icon(Icons.person_add_alt_1_rounded, color: Color(0xFF10B981)), onPressed: _isUiLocked ? null : _showAddPlayerDialog),
+                        IconButton(icon: const Icon(Icons.emoji_events_outlined, color: Color(0xFFFFB800)), onPressed: _isUiLocked ? null : _showLeaderboardDialog),
+                        IconButton(
+                          icon: const Icon(Icons.stop_circle_outlined, color: Color(0xFFFF2A75)),
+                          tooltip: 'Arrêter la partie',
+                          onPressed: _isUiLocked ? null : _finishGame,
                         ),
                       ],
                     ),
-                ],
+
+                    // PRÉNOM EN HAUT UNIQUEMENT APRÈS LANCEMENT
+                    AnimatedSize(
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeOutCubic,
+                      child: _hasRevealed
+                          ? Padding(
+                              padding: const EdgeInsets.only(top: 8, bottom: 12),
+                              child: Text(
+                                currentPlayerName.toUpperCase(),
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 28,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: 1.5,
+                                  shadows: [
+                                    Shadow(color: timerColor.withValues(alpha: 0.9), blurRadius: 18),
+                                    const Shadow(color: Colors.black, blurRadius: 8),
+                                  ],
+                                ),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            )
+                          : const SizedBox(height: 14),
+                    ),
+
+                    // GRANDE CARTE 3D
+                    Expanded(
+                      child: LayoutBuilder(
+                        builder: (context, constraints) {
+                          final size = Size(constraints.maxWidth, constraints.maxHeight);
+                          final tiltMatrix = Matrix4.identity()
+                            ..setEntry(3, 2, 0.0014)
+                            ..rotateX(_rotateX)
+                            ..rotateY(_rotateY);
+
+                          return MouseRegion(
+                            onHover: (e) => _updateTilt(e.localPosition, size),
+                            onExit: (_) => _resetTilt(),
+                            child: GestureDetector(
+                              onPanUpdate: (d) => _updateTilt(d.localPosition, size),
+                              onPanEnd: (_) => _resetTilt(),
+                              onTapCancel: _resetTilt,
+                              child: TweenAnimationBuilder<Matrix4>(
+                                duration: const Duration(milliseconds: 160),
+                                curve: Curves.easeOutCubic,
+                                tween: Matrix4Tween(begin: tiltMatrix, end: tiltMatrix),
+                                builder: (context, matrix, child) => Transform(
+                                  alignment: Alignment.center,
+                                  transform: matrix,
+                                  child: child,
+                                ),
+                                child: _buildCard3DFace(
+                                  timerColor: timerColor,
+                                  season: s,
+                                  playerName: currentPlayerName,
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                    const SizedBox(height: 18),
+
+                    if (!_isTimerRunning && !_isReadingDelay && !_hasRevealed)
+                      _ChronoButton3D(
+                        label: 'LANCER LE CHRONO ⏱️',
+                        color: const Color(0xFF00F0FF),
+                        textColor: Colors.black,
+                        onTap: _startTimer,
+                      )
+                    else
+                      Row(
+                        children: [
+                          Expanded(
+                            child: _ChronoButton3D(
+                              label: 'ÉCHOUÉ 💥',
+                              color: const Color(0xFFFF2A75),
+                              textColor: Colors.white,
+                              onTap: _onTimeOut,
+                            ),
+                          ),
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: _ChronoButton3D(
+                              label: 'RÉUSSI 🎉',
+                              color: const Color(0xFF10B981),
+                              textColor: Colors.black,
+                              onTap: _onSuccess,
+                            ),
+                          ),
+                        ],
+                      ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -997,7 +1115,8 @@ class _ChronoGameBoardState extends State<ChronoGameBoard> {
           // BANNIÈRE TEMPORAIRE ÉCHEC (2 SECONDES)
           if (_toastMessage != null)
             Positioned.fill(
-              child: IgnorePointer(
+              child: AbsorbPointer(
+                absorbing: true,
                 child: Container(
                   color: Colors.black.withValues(alpha: 0.45),
                   alignment: Alignment.center,
@@ -1019,6 +1138,59 @@ class _ChronoGameBoardState extends State<ChronoGameBoard> {
                       _toastMessage!,
                       textAlign: TextAlign.center,
                       style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+
+          // FILIGRANE "AU TOUR DE X"
+          if (_showTurnWatermark)
+            Positioned.fill(
+              child: AbsorbPointer(
+                absorbing: true,
+                child: AnimatedOpacity(
+                  opacity: _showTurnWatermark ? 1.0 : 0.0,
+                  duration: const Duration(milliseconds: 280),
+                  curve: Curves.easeOutCubic,
+                  child: Container(
+                    color: Colors.black.withValues(alpha: 0.42),
+                    alignment: Alignment.center,
+                    child: AnimatedScale(
+                      scale: _showTurnWatermark ? 1.0 : 0.82,
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeOutBack,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          PlayerAvatar(
+                            name: _turnWatermarkName.isEmpty ? currentPlayerName : _turnWatermarkName,
+                            size: 86,
+                            borderColor: s.primary,
+                          ),
+                          const SizedBox(height: 14),
+                          Text(
+                            'AU TOUR DE',
+                            style: TextStyle(
+                              color: s.primary.withValues(alpha: 0.9),
+                              fontSize: 16,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 3.0,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            (_turnWatermarkName.isEmpty ? currentPlayerName : _turnWatermarkName).toUpperCase(),
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 38,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 1.5,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -1111,7 +1283,7 @@ class _ChronoGameBoardState extends State<ChronoGameBoard> {
                           ),
                           const SizedBox(height: 10),
                           Text(
-                            "3 réponses en 5 secondes top chrono !",
+                            "3s de lecture puis 5s top chrono !",
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.75),
@@ -1138,10 +1310,10 @@ class _ChronoGameBoardState extends State<ChronoGameBoard> {
                             ),
                             child: Center(
                               child: Text(
-                                '$_secondsLeft',
+                                _isReadingDelay ? '${_readingLeft}s' : '$_secondsLeft',
                                 style: TextStyle(
                                   color: timerColor,
-                                  fontSize: 56,
+                                  fontSize: _isReadingDelay ? 42 : 56,
                                   fontWeight: FontWeight.w900,
                                 ),
                               ),
@@ -1162,9 +1334,9 @@ class _ChronoGameBoardState extends State<ChronoGameBoard> {
                               color: timerColor,
                               borderRadius: BorderRadius.circular(20),
                             ),
-                            child: const Text(
-                              '3 RÉPONSES EN 5S',
-                              style: TextStyle(
+                            child: Text(
+                              _isReadingDelay ? 'LECTURE ($_readingLeft s)...' : '3 RÉPONSES EN 5S',
+                              style: const TextStyle(
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w900,
                                 color: Colors.black,

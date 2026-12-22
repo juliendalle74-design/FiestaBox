@@ -283,6 +283,8 @@ class _TruthOrDareGameBoardState extends State<TruthOrDareGameBoard> {
   List<Challenge> _truths = [];
   List<Challenge> _dares = [];
   bool _isLoading = true;
+  bool _isPickingChallenge = false;
+  bool _navigatedToEnd = false;
 
   int _currentPlayerIndex = 0;
   int _roundsPlayed = 0;
@@ -291,11 +293,21 @@ class _TruthOrDareGameBoardState extends State<TruthOrDareGameBoard> {
   int _currentPenalty = 0;
   bool _hasChosen = false;
 
+  bool _showTurnWatermark = false;
+  String _turnWatermarkName = '';
+  Timer? _watermarkTimer;
+
   String? _toastMessage;
   Timer? _toastTimer;
 
   double _rotateX = 0.0;
   double _rotateY = 0.0;
+
+  bool get _isUiLocked =>
+      _toastMessage != null || _showTurnWatermark || _isPickingChallenge;
+
+  String get _currentPlayer =>
+      _players.isEmpty ? 'Joueur 1' : _players[_currentPlayerIndex % _players.length];
 
   @override
   void initState() {
@@ -306,12 +318,38 @@ class _TruthOrDareGameBoardState extends State<TruthOrDareGameBoard> {
       _sipsTracker[p] = 0;
     }
     _loadData();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _players.isNotEmpty) {
+        _triggerTurnWatermark(_currentPlayer);
+      }
+    });
   }
 
   @override
   void dispose() {
     _toastTimer?.cancel();
+    _watermarkTimer?.cancel();
     super.dispose();
+  }
+
+  void _syncMixSips() {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      mix.recordCurrentGameSips(Map<String, int>.from(_sipsTracker));
+    }
+  }
+
+  void _triggerTurnWatermark(String playerName) {
+    _watermarkTimer?.cancel();
+    if (!mounted) return;
+    setState(() {
+      _turnWatermarkName = playerName;
+      _showTurnWatermark = true;
+    });
+    _watermarkTimer = Timer(const Duration(milliseconds: 1400), () {
+      if (!mounted) return;
+      setState(() => _showTurnWatermark = false);
+    });
   }
 
   Future<void> _loadData() async {
@@ -333,16 +371,19 @@ class _TruthOrDareGameBoardState extends State<TruthOrDareGameBoard> {
     }
 
     if (rawJson != null) {
-      final decoded = jsonDecode(rawJson) as Map<String, dynamic>;
-      final rawActions = (decoded['actions'] as List? ?? []).whereType();
-      final rawVerites = (decoded['verites'] as List? ?? []).whereType();
+      final decoded = jsonDecode(rawJson);
+      if (decoded is Map) {
+        final map = Map<String, dynamic>.from(decoded);
+        final rawActions = (map['actions'] as List? ?? []).whereType();
+        final rawVerites = (map['verites'] as List? ?? []).whereType();
 
-      _dares = rawActions
-          .map((e) => Challenge.fromJson(Map<String, dynamic>.from(e), defaultSips: 3))
-          .toList();
-      _truths = rawVerites
-          .map((e) => Challenge.fromJson(Map<String, dynamic>.from(e), defaultSips: 3))
-          .toList();
+        _dares = rawActions
+            .map((e) => Challenge.fromJson(Map<String, dynamic>.from(e), defaultSips: 3))
+            .toList();
+        _truths = rawVerites
+            .map((e) => Challenge.fromJson(Map<String, dynamic>.from(e), defaultSips: 3))
+            .toList();
+      }
     }
 
     if (_dares.isEmpty) _dares = List.from(_fallbackDares);
@@ -380,12 +421,24 @@ class _TruthOrDareGameBoardState extends State<TruthOrDareGameBoard> {
   }
 
   void _finishGame() {
+    if (_navigatedToEnd || !mounted) return;
+    _navigatedToEnd = true;
     _toastTimer?.cancel();
+    _watermarkTimer?.cancel();
+    _syncMixSips();
+
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      mix.finishCurrentGame(context);
+      return;
+    }
+
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
         builder: (context) => GameEndScreen(
           gameTitle: '🔥 Action ou Vérité',
+          gameKey: 'action_verite',
           sipsTracker: Map.from(_sipsTracker),
           season: _season,
           onReplay: () {
@@ -411,12 +464,13 @@ class _TruthOrDareGameBoardState extends State<TruthOrDareGameBoard> {
         mix.mode == FiestaMixMode.fiveMinutes &&
         mix.gameEndTime != null &&
         DateTime.now().isAfter(mix.gameEndTime!)) {
-      mix.finishCurrentGame(context);
+      _finishGame();
       return;
     }
 
     _roundsPlayed++;
     if (mix.isActive && mix.mode == FiestaMixMode.oneRoundPerPlayer) {
+      _syncMixSips();
       mix.registerTurn(context);
       if (!mounted || mix.currentTurn >= mix.players.length) return;
     }
@@ -429,9 +483,12 @@ class _TruthOrDareGameBoardState extends State<TruthOrDareGameBoard> {
       _currentPlayerIndex = (_currentPlayerIndex + 1) % _players.length;
       _resetTurn();
     });
+    _triggerTurnWatermark(_currentPlayer);
   }
 
   Future<void> _selectTruth() async {
+    if (_isUiLocked || _hasChosen) return;
+    setState(() => _isPickingChallenge = true);
     final challenge = await _pickUnique(_truths, 'seen_av_verites');
     if (!mounted) return;
     setState(() {
@@ -439,10 +496,13 @@ class _TruthOrDareGameBoardState extends State<TruthOrDareGameBoard> {
       _currentChallengeText = challenge.text;
       _currentPenalty = challenge.penaltySips;
       _hasChosen = true;
+      _isPickingChallenge = false;
     });
   }
 
   Future<void> _selectDare() async {
+    if (_isUiLocked || _hasChosen) return;
+    setState(() => _isPickingChallenge = true);
     final challenge = await _pickUnique(_dares, 'seen_av_actions');
     if (!mounted) return;
     setState(() {
@@ -450,12 +510,15 @@ class _TruthOrDareGameBoardState extends State<TruthOrDareGameBoard> {
       _currentChallengeText = challenge.text;
       _currentPenalty = challenge.penaltySips;
       _hasChosen = true;
+      _isPickingChallenge = false;
     });
   }
 
   void _onChallengeRefused() {
-    final player = _players[_currentPlayerIndex];
+    if (_isUiLocked) return;
+    final player = _currentPlayer;
     _sipsTracker[player] = (_sipsTracker[player] ?? 0) + _currentPenalty;
+    _syncMixSips();
 
     _toastTimer?.cancel();
     setState(() {
@@ -470,7 +533,8 @@ class _TruthOrDareGameBoardState extends State<TruthOrDareGameBoard> {
   }
 
   void _onChallengeSuccess() {
-    final winner = _players[_currentPlayerIndex];
+    if (_isUiLocked) return;
+    final winner = _currentPlayer;
     final int sipsToGive = _currentPenalty;
     final Map<String, int> distribution = {for (var p in _players) p: 0};
     int remainingSips = sipsToGive;
@@ -711,6 +775,7 @@ class _TruthOrDareGameBoardState extends State<TruthOrDareGameBoard> {
                                           _sipsTracker[p] = (_sipsTracker[p] ?? 0) + sips;
                                         });
                                       });
+                                      _syncMixSips();
                                       Navigator.pop(context);
                                       _nextPlayer();
                                     },
@@ -850,14 +915,22 @@ class _TruthOrDareGameBoardState extends State<TruthOrDareGameBoard> {
             ),
             onPressed: () async {
               String name = newPlayerCtrl.text.trim();
-              if (name.isNotEmpty && !_players.contains(name)) {
-                setState(() {
-                  _players.add(name);
-                  _sipsTracker[name] = 0;
-                });
-                await SavedPlayers.save(_players);
-                if (context.mounted) Navigator.pop(context);
+              if (name.isEmpty) return;
+              if (_players.any((p) => p.toLowerCase() == name.toLowerCase())) return;
+
+              setState(() {
+                _players.add(name);
+                _sipsTracker[name] = 0;
+              });
+              await SavedPlayers.save(_players);
+
+              final mix = FiestaMixManager.instance;
+              if (mix.isActive && !mix.isCompleted) {
+                if (!mix.players.contains(name)) mix.players.add(name);
+                mix.totalSips.putIfAbsent(name, () => 0);
               }
+
+              if (context.mounted) Navigator.pop(context);
             },
             child: const Text('Ajouter', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
           ),
@@ -896,7 +969,7 @@ class _TruthOrDareGameBoardState extends State<TruthOrDareGameBoard> {
         ? const Color(0xFFFF2A75)
         : (_currentType == "VÉRITÉ" ? const Color(0xFF00F0FF) : s.primary);
 
-    String currentPlayerName = _players[_currentPlayerIndex];
+    String currentPlayerName = _currentPlayer;
     final String roundText = widget.maxRounds == null
         ? 'TOUR ${_roundsPlayed + 1} • ∞'
         : 'TOUR ${_roundsPlayed + 1} / ${widget.maxRounds}';
@@ -927,190 +1000,194 @@ class _TruthOrDareGameBoardState extends State<TruthOrDareGameBoard> {
             ),
           ),
           SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-              child: Column(
-                children: [
-                  Row(
-                    children: [
-                      IconButton(
-                        onPressed: () => Navigator.pop(context),
-                        icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
-                        style: IconButton.styleFrom(
-                          backgroundColor: Colors.black.withValues(alpha: 0.4),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
+            child: AbsorbPointer(
+              absorbing: _isUiLocked,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        IconButton(
+                          onPressed: _isUiLocked ? null : () => Navigator.pop(context),
+                          icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+                          style: IconButton.styleFrom(
+                            backgroundColor: Colors.black.withValues(alpha: 0.4),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                              side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
+                            ),
                           ),
                         ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              '🔥 Action ou Vérité',
-                              style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            Text(
-                              roundText,
-                              style: TextStyle(
-                                color: s.primary,
-                                fontSize: 10.5,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: 1.1,
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                '🔥 Action ou Vérité',
+                                style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900),
+                                overflow: TextOverflow.ellipsis,
                               ),
-                            ),
-                          ],
+                              Text(
+                                roundText,
+                                style: TextStyle(
+                                  color: s.primary,
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: 1.1,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                      IconButton(icon: Icon(Icons.help_outline_rounded, color: s.primary), onPressed: _showRulesDialog),
-                      IconButton(icon: const Icon(Icons.person_add_alt_1_rounded, color: Color(0xFF10B981)), onPressed: _showAddPlayerDialog),
-                      IconButton(icon: const Icon(Icons.emoji_events_outlined, color: Color(0xFFFFB800)), onPressed: _showLeaderboardDialog),
-                      IconButton(
-                        icon: const Icon(Icons.stop_circle_outlined, color: Color(0xFFFF2A75)),
-                        tooltip: 'Arrêter la partie',
-                        onPressed: _finishGame,
-                      ),
-                    ],
-                  ),
-                  AnimatedSize(
-                    duration: const Duration(milliseconds: 300),
-                    curve: Curves.easeOutCubic,
-                    child: _hasChosen
-                        ? Padding(
-                            padding: const EdgeInsets.only(top: 8, bottom: 12),
-                            child: Text(
-                              currentPlayerName.toUpperCase(),
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 28,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: 1.5,
-                                shadows: [
-                                  Shadow(color: typeColor.withValues(alpha: 0.9), blurRadius: 18),
-                                  const Shadow(color: Colors.black, blurRadius: 8),
-                                ],
+                        IconButton(icon: Icon(Icons.help_outline_rounded, color: s.primary), onPressed: _isUiLocked ? null : _showRulesDialog),
+                        IconButton(icon: const Icon(Icons.person_add_alt_1_rounded, color: Color(0xFF10B981)), onPressed: _isUiLocked ? null : _showAddPlayerDialog),
+                        IconButton(icon: const Icon(Icons.emoji_events_outlined, color: Color(0xFFFFB800)), onPressed: _isUiLocked ? null : _showLeaderboardDialog),
+                        IconButton(
+                          icon: const Icon(Icons.stop_circle_outlined, color: Color(0xFFFF2A75)),
+                          tooltip: 'Arrêter la partie',
+                          onPressed: _isUiLocked ? null : _finishGame,
+                        ),
+                      ],
+                    ),
+                    AnimatedSize(
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeOutCubic,
+                      child: _hasChosen
+                          ? Padding(
+                              padding: const EdgeInsets.only(top: 8, bottom: 12),
+                              child: Text(
+                                currentPlayerName.toUpperCase(),
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 28,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: 1.5,
+                                  shadows: [
+                                    Shadow(color: typeColor.withValues(alpha: 0.9), blurRadius: 18),
+                                    const Shadow(color: Colors.black, blurRadius: 8),
+                                  ],
+                                ),
+                                overflow: TextOverflow.ellipsis,
                               ),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          )
-                        : const SizedBox(height: 14),
-                  ),
-                  Expanded(
-                    child: LayoutBuilder(
-                      builder: (context, constraints) {
-                        final size = Size(constraints.maxWidth, constraints.maxHeight);
-                        final tiltMatrix = Matrix4.identity()
-                          ..setEntry(3, 2, 0.0014)
-                          ..rotateX(_rotateX)
-                          ..rotateY(_rotateY);
+                            )
+                          : const SizedBox(height: 14),
+                    ),
+                    Expanded(
+                      child: LayoutBuilder(
+                        builder: (context, constraints) {
+                          final size = Size(constraints.maxWidth, constraints.maxHeight);
+                          final tiltMatrix = Matrix4.identity()
+                            ..setEntry(3, 2, 0.0014)
+                            ..rotateX(_rotateX)
+                            ..rotateY(_rotateY);
 
-                        return MouseRegion(
-                          onHover: (e) => _updateTilt(e.localPosition, size),
-                          onExit: (_) => _resetTilt(),
-                          child: GestureDetector(
-                            onPanUpdate: (d) => _updateTilt(d.localPosition, size),
-                            onPanEnd: (_) => _resetTilt(),
-                            onTapCancel: _resetTilt,
-                            child: TweenAnimationBuilder<Matrix4>(
-                              duration: const Duration(milliseconds: 160),
-                              curve: Curves.easeOutCubic,
-                              tween: Matrix4Tween(begin: tiltMatrix, end: tiltMatrix),
-                              builder: (context, matrix, child) => Transform(
-                                alignment: Alignment.center,
-                                transform: matrix,
-                                child: child,
-                              ),
-                              child: AnimatedSwitcher(
-                                duration: const Duration(milliseconds: 420),
-                                transitionBuilder: (child, animation) {
-                                  final rotate = Tween(begin: pi / 2, end: 0.0).animate(
-                                    CurvedAnimation(parent: animation, curve: Curves.easeOutBack),
-                                  );
-                                  return AnimatedBuilder(
-                                    animation: rotate,
-                                    child: child,
-                                    builder: (context, child) {
-                                      return Transform(
-                                        alignment: Alignment.center,
-                                        transform: Matrix4.identity()
-                                          ..setEntry(3, 2, 0.0014)
-                                          ..rotateY(rotate.value),
-                                        child: child,
-                                      );
-                                    },
-                                  );
-                                },
-                                child: _buildCard3DFace(
-                                  key: ValueKey('$_currentType-$_currentChallengeText'),
-                                  typeColor: typeColor,
-                                  season: s,
-                                  playerName: currentPlayerName,
+                          return MouseRegion(
+                            onHover: (e) => _updateTilt(e.localPosition, size),
+                            onExit: (_) => _resetTilt(),
+                            child: GestureDetector(
+                              onPanUpdate: (d) => _updateTilt(d.localPosition, size),
+                              onPanEnd: (_) => _resetTilt(),
+                              onTapCancel: _resetTilt,
+                              child: TweenAnimationBuilder<Matrix4>(
+                                duration: const Duration(milliseconds: 160),
+                                curve: Curves.easeOutCubic,
+                                tween: Matrix4Tween(begin: tiltMatrix, end: tiltMatrix),
+                                builder: (context, matrix, child) => Transform(
+                                  alignment: Alignment.center,
+                                  transform: matrix,
+                                  child: child,
+                                ),
+                                child: AnimatedSwitcher(
+                                  duration: const Duration(milliseconds: 420),
+                                  transitionBuilder: (child, animation) {
+                                    final rotate = Tween(begin: pi / 2, end: 0.0).animate(
+                                      CurvedAnimation(parent: animation, curve: Curves.easeOutBack),
+                                    );
+                                    return AnimatedBuilder(
+                                      animation: rotate,
+                                      child: child,
+                                      builder: (context, child) {
+                                        return Transform(
+                                          alignment: Alignment.center,
+                                          transform: Matrix4.identity()
+                                            ..setEntry(3, 2, 0.0014)
+                                            ..rotateY(rotate.value),
+                                          child: child,
+                                        );
+                                      },
+                                    );
+                                  },
+                                  child: _buildCard3DFace(
+                                    key: ValueKey('$_currentType-$_currentChallengeText'),
+                                    typeColor: typeColor,
+                                    season: s,
+                                    playerName: currentPlayerName,
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                        );
-                      },
+                          );
+                        },
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 18),
-                  if (!_hasChosen) ...[
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _Button3D(
-                            label: 'VÉRITÉ 🤫',
-                            color: const Color(0xFF00F0FF),
-                            textColor: Colors.black,
-                            onTap: _selectTruth,
+                    const SizedBox(height: 18),
+                    if (!_hasChosen) ...[
+                      Row(
+                        children: [
+                          Expanded(
+                            child: _Button3D(
+                              label: 'VÉRITÉ 🤫',
+                              color: const Color(0xFF00F0FF),
+                              textColor: Colors.black,
+                              onTap: _selectTruth,
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: _Button3D(
-                            label: 'ACTION 🔥',
-                            color: const Color(0xFFFF2A75),
-                            textColor: Colors.white,
-                            onTap: _selectDare,
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: _Button3D(
+                              label: 'ACTION 🔥',
+                              color: const Color(0xFFFF2A75),
+                              textColor: Colors.white,
+                              onTap: _selectDare,
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
-                  ] else ...[
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _Button3D(
-                            label: 'REFUSÉ 💥',
-                            color: const Color(0xFFFF2A75),
-                            textColor: Colors.white,
-                            onTap: _onChallengeRefused,
+                        ],
+                      ),
+                    ] else ...[
+                      Row(
+                        children: [
+                          Expanded(
+                            child: _Button3D(
+                              label: 'REFUSÉ 💥',
+                              color: const Color(0xFFFF2A75),
+                              textColor: Colors.white,
+                              onTap: _onChallengeRefused,
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: _Button3D(
-                            label: 'RÉUSSI 🎉',
-                            color: const Color(0xFF10B981),
-                            textColor: Colors.black,
-                            onTap: _onChallengeSuccess,
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: _Button3D(
+                              label: 'RÉUSSI 🎉',
+                              color: const Color(0xFF10B981),
+                              textColor: Colors.black,
+                              onTap: _onChallengeSuccess,
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
+                        ],
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
           ),
           if (_toastMessage != null)
             Positioned.fill(
-              child: IgnorePointer(
+              child: AbsorbPointer(
+                absorbing: true,
                 child: Container(
                   color: Colors.black.withValues(alpha: 0.45),
                   alignment: Alignment.center,
@@ -1135,6 +1212,62 @@ class _TruthOrDareGameBoardState extends State<TruthOrDareGameBoard> {
                         color: Colors.white,
                         fontSize: 22,
                         fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          if (_showTurnWatermark)
+            Positioned.fill(
+              child: AbsorbPointer(
+                absorbing: true,
+                child: AnimatedOpacity(
+                  opacity: _showTurnWatermark ? 1.0 : 0.0,
+                  duration: const Duration(milliseconds: 280),
+                  curve: Curves.easeOutCubic,
+                  child: Container(
+                    color: Colors.black.withValues(alpha: 0.42),
+                    alignment: Alignment.center,
+                    child: AnimatedScale(
+                      scale: _showTurnWatermark ? 1.0 : 0.82,
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeOutBack,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          PlayerAvatar(
+                            name: _turnWatermarkName.isEmpty
+                                ? currentPlayerName
+                                : _turnWatermarkName,
+                            size: 86,
+                            borderColor: s.primary,
+                          ),
+                          const SizedBox(height: 14),
+                          Text(
+                            'AU TOUR DE',
+                            style: TextStyle(
+                              color: s.primary.withValues(alpha: 0.9),
+                              fontSize: 16,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 3.0,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            (_turnWatermarkName.isEmpty
+                                    ? currentPlayerName
+                                    : _turnWatermarkName)
+                                .toUpperCase(),
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 38,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 1.5,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),

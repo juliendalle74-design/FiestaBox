@@ -23,24 +23,29 @@ class FiestaMixManager {
   int currentTurn = 0;
   int gamesCompleted = 0;
 
-  /// Cumul total des gorgées de tous les jeux de la session
+  /// Cumul total des gorgées de tous les jeux de la session en cours
   final Map<String, int> totalSips = {};
 
-  /// Empêche d'enregistrer deux fois les gorgées du même index de jeu
-  final Set<int> _recordedGameIndices = {};
+  /// Snapshot conservé après stopSession() pour l'écran récapitulatif final
+  Map<String, int> lastSessionSips = {};
+
+  /// Dernier compteur reçu par index de jeu (permet de cumuler les deltas sans doublon)
+  final Map<int, Map<String, int>> _gameSipsByIndex = {};
 
   Timer? _gameTimer;
   DateTime? gameEndTime;
   VoidCallback? _onTimerExpired;
 
-  /// Vérifie si l'utilisateur peut lancer le Mode Aléatoire (VIP = toujours oui, Gratuit = 1x / 7 jours)
+  /// Retourne la map à afficher dans le tableau final (session active ou dernier snapshot)
+  Map<String, int> get summarySips =>
+      totalSips.isNotEmpty ? Map<String, int>.from(totalSips) : Map<String, int>.from(lastSessionSips);
+
   static Future<bool> canStartFreeMix({required bool isPremium}) async {
     if (isPremium) return true;
     final remaining = await timeUntilNextFreeMix();
     return remaining <= Duration.zero;
   }
 
-  /// Retourne la durée exacte restante avant la libération du prochain essai gratuit
   static Future<Duration> timeUntilNextFreeMix() async {
     final prefs = await SharedPreferences.getInstance();
     final lastMs = prefs.getInt(_lastFreeMixKey);
@@ -52,14 +57,12 @@ class FiestaMixManager {
     return remaining.isNegative ? Duration.zero : remaining;
   }
 
-  /// Retourne le nombre de jours restants avant le prochain essai gratuit
   static Future<int> daysUntilNextFreeMix() async {
     final remaining = await timeUntilNextFreeMix();
     if (remaining <= Duration.zero) return 0;
     return (remaining.inHours / 24).ceil();
   }
 
-  /// Formate une durée restante en texte lisible (ex. "6j 23h", "4h 12min", "18min")
   static String formatRemainingDuration(Duration d) {
     if (d <= Duration.zero) return 'disponible';
     final days = d.inDays;
@@ -75,13 +78,11 @@ class FiestaMixManager {
     return '${minutes > 0 ? minutes : 1}min';
   }
 
-  /// Enregistre la date de la session gratuite
   static Future<void> markFreeMixUsed() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setInt(_lastFreeMixKey, DateTime.now().millisecondsSinceEpoch);
   }
 
-  /// Démarre une nouvelle session Fiesta Mix
   void startSession({
     required List<String> players,
     required List<dynamic> games,
@@ -96,7 +97,8 @@ class FiestaMixManager {
     gamesCompleted = 0;
     isCompleted = false;
     isActive = true;
-    _recordedGameIndices.clear();
+    _gameSipsByIndex.clear();
+    lastSessionSips.clear();
 
     totalSips
       ..clear()
@@ -105,20 +107,35 @@ class FiestaMixManager {
     cancelTimer();
   }
 
-  /// Ajoute les gorgées d'un jeu au cumul global de la soirée (sans doublon par index)
+  /// Synchronise le compteur local d'un jeu avec le cumul global (par delta sur currentIndex)
   void recordCurrentGameSips(Map<String, int> gameSips) {
     if (!isActive) return;
-    if (_recordedGameIndices.contains(currentIndex)) return;
-    _recordedGameIndices.add(currentIndex);
-    addGameSips(gameSips);
+
+    final previous = _gameSipsByIndex[currentIndex] ?? const <String, int>{};
+    final snapshot = <String, int>{};
+
+    final allPlayers = <String>{...previous.keys, ...gameSips.keys};
+    for (final player in allPlayers) {
+      final prevVal = previous[player] ?? 0;
+      final newVal = gameSips[player] ?? 0;
+      final delta = newVal - prevVal;
+      if (delta != 0) {
+        totalSips[player] = (totalSips[player] ?? 0) + delta;
+      }
+      snapshot[player] = newVal;
+    }
+
+    _gameSipsByIndex[currentIndex] = snapshot;
+    lastSessionSips = Map<String, int>.from(totalSips);
   }
 
-  /// Ajoute les gorgées d'un jeu au cumul global de la soirée
+  /// Ajoute un delta ponctuel (utile si un jeu ne garde pas de map cumulative)
   void addGameSips(Map<String, int> gameSips) {
     if (!isActive) return;
     gameSips.forEach((player, sips) {
       totalSips[player] = (totalSips[player] ?? 0) + sips;
     });
+    lastSessionSips = Map<String, int>.from(totalSips);
   }
 
   Map<String, dynamic>? get currentGame =>
@@ -129,7 +146,6 @@ class FiestaMixManager {
   bool get hasNextGame =>
       isActive && !isCompleted && currentIndex + 1 < queue.length;
 
-  /// Lance le timer de 5 min si on est en mode temps
   void startTimerForCurrentGame({required VoidCallback onExpired}) {
     cancelTimer();
     currentTurn = 0;
@@ -142,7 +158,6 @@ class FiestaMixManager {
     });
   }
 
-  /// À appeler à la fin de chaque manche / tour dans un jeu
   void registerTurn(BuildContext context) {
     if (!isActive || isCompleted || mode != FiestaMixMode.oneRoundPerPlayer) {
       return;
@@ -153,9 +168,9 @@ class FiestaMixManager {
     }
   }
 
-  /// Ferme le jeu en cours et revient à l'écran de transition / classement final
   void finishCurrentGame(BuildContext context) {
     cancelTimer();
+    lastSessionSips = Map<String, int>.from(totalSips);
     gamesCompleted = (currentIndex + 1).clamp(0, queue.length);
     if (currentIndex + 1 >= queue.length) {
       isCompleted = true;
@@ -172,7 +187,6 @@ class FiestaMixManager {
     _onTimerExpired = null;
   }
 
-  /// Passe au jeu suivant dans la playlist (sans re-mélanger en boucle à la fin)
   bool advanceToNext() {
     cancelTimer();
     currentTurn = 0;
@@ -184,14 +198,16 @@ class FiestaMixManager {
     return true;
   }
 
-  /// Arrête complètement la session
   void stopSession() {
     cancelTimer();
+    if (totalSips.isNotEmpty) {
+      lastSessionSips = Map<String, int>.from(totalSips);
+    }
     isActive = false;
     isCompleted = false;
     queue.clear();
     totalSips.clear();
-    _recordedGameIndices.clear();
+    _gameSipsByIndex.clear();
     currentIndex = 0;
     currentTurn = 0;
     gamesCompleted = 0;

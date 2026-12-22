@@ -175,14 +175,25 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
   String _currentDefi = "";
   bool _defiLaunched = false;
   bool _defiSuccess = false;
-  bool _isPlayerIntro = true;
+  bool _isDistributionOpen = false;
+  bool _navigatedToEnd = false;
+
+  bool _showTurnWatermark = false;
+  String _turnWatermarkName = '';
+  Timer? _watermarkTimer;
 
   String? _toastMessage;
+  Color _toastColor = const Color(0xFFFF2A75);
   Timer? _toastTimer;
-  Timer? _introTimer;
 
   double _rotateX = 0.0;
   double _rotateY = 0.0;
+
+  bool get _isUiLocked =>
+      _isDistributionOpen || _toastMessage != null || _showTurnWatermark;
+
+  String get _currentPlayer =>
+      _players.isEmpty ? 'Joueur 1' : _players[_currentPlayerIndex % _players.length];
 
   bool get _canDouble => _currentLevel < _maxLevel;
 
@@ -196,7 +207,11 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
     }
     _loadAvatars();
     _loadRemoteDefis();
-    _startIntroTimer();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _players.isNotEmpty) {
+        _triggerTurnWatermark(_currentPlayer);
+      }
+    });
   }
 
   Future<void> _loadAvatars() async {
@@ -221,27 +236,62 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
   @override
   void dispose() {
     _toastTimer?.cancel();
-    _introTimer?.cancel();
+    _watermarkTimer?.cancel();
     super.dispose();
   }
 
-  void _startIntroTimer() {
-    _introTimer?.cancel();
-    setState(() => _isPlayerIntro = true);
-    _introTimer = Timer(const Duration(seconds: 2), () {
+  void _syncMixSips() {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      mix.recordCurrentGameSips(Map<String, int>.from(_sipsTracker));
+    }
+  }
+
+  void _triggerTurnWatermark(String playerName) {
+    _watermarkTimer?.cancel();
+    if (!mounted) return;
+    setState(() {
+      _turnWatermarkName = playerName;
+      _showTurnWatermark = true;
+    });
+    _watermarkTimer = Timer(const Duration(milliseconds: 1400), () {
       if (!mounted) return;
-      setState(() => _isPlayerIntro = false);
+      setState(() => _showTurnWatermark = false);
+    });
+  }
+
+  void _showToast(String msg, {Color color = const Color(0xFFFF2A75)}) {
+    _toastTimer?.cancel();
+    if (!mounted) return;
+    setState(() {
+      _toastMessage = msg;
+      _toastColor = color;
+    });
+    _toastTimer = Timer(const Duration(seconds: 2), () {
+      if (!mounted) return;
+      setState(() => _toastMessage = null);
     });
   }
 
   void _finishGame() {
+    if (_navigatedToEnd || !mounted) return;
+    _navigatedToEnd = true;
     _toastTimer?.cancel();
-    _introTimer?.cancel();
+    _watermarkTimer?.cancel();
+    _syncMixSips();
+
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      mix.finishCurrentGame(context);
+      return;
+    }
+
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
         builder: (context) => GameEndScreen(
           gameTitle: '💰 Quitte ou Double',
+          gameKey: 'quitte_ou_double',
           sipsTracker: Map.from(_sipsTracker),
           season: _season,
           onReplay: () {
@@ -274,7 +324,7 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
   }
 
   void _flipAndGenerateDefi() {
-    if (_defiLaunched) return;
+    if (_isUiLocked || _defiLaunched) return;
     final String defi = _currentLevel <= 1
         ? _pickUniqueDefi(_facilePool, _usedFacile)
         : (_currentLevel == 2
@@ -289,16 +339,20 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
   }
 
   void _onDefiSuccess() {
+    if (_isUiLocked) return;
     setState(() => _defiSuccess = true);
   }
 
   void _onDefiFail() {
-    final String player = _players[_currentPlayerIndex];
+    if (_isUiLocked) return;
+    final String player = _currentPlayer;
     _sipsTracker[player] = (_sipsTracker[player] ?? 0) + _currentSips;
+    _syncMixSips();
 
     _toastTimer?.cancel();
     setState(() {
       _toastMessage = "💥 PERDU !\n$player boit $_currentSips gorgée(s) 🍺";
+      _toastColor = const Color(0xFFFF2A75);
     });
 
     _toastTimer = Timer(const Duration(seconds: 2), () {
@@ -309,10 +363,13 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
   }
 
   void _quitter() {
-    final String winner = _players[_currentPlayerIndex];
+    if (_isUiLocked) return;
+    final String winner = _currentPlayer;
     final Map<String, int> distribution = {for (var p in _players) p: 0};
     int remainingSips = _currentSips;
     const Color accent = Color(0xFF10B981);
+
+    _isDistributionOpen = true;
 
     showGeneralDialog(
       context: context,
@@ -530,6 +587,8 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
                                           _sipsTracker[p] = (_sipsTracker[p] ?? 0) + sips;
                                         });
                                       });
+                                      _syncMixSips();
+                                      _isDistributionOpen = false;
                                       Navigator.pop(context);
                                       _nextPlayer();
                                     },
@@ -548,10 +607,13 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
           ),
         );
       },
-    );
+    ).then((_) {
+      _isDistributionOpen = false;
+    });
   }
 
   void _doubler() {
+    if (_isUiLocked) return;
     if (!_canDouble) {
       _quitter();
       return;
@@ -571,14 +633,13 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
         mix.mode == FiestaMixMode.fiveMinutes &&
         mix.gameEndTime != null &&
         DateTime.now().isAfter(mix.gameEndTime!)) {
-      _toastTimer?.cancel();
-      _introTimer?.cancel();
-      mix.finishCurrentGame(context);
+      _finishGame();
       return;
     }
 
     _roundsPlayed++;
     if (mix.isActive && mix.mode == FiestaMixMode.oneRoundPerPlayer) {
+      _syncMixSips();
       mix.registerTurn(context);
       if (!mounted || mix.currentTurn >= mix.players.length) return;
     }
@@ -595,7 +656,7 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
       _defiLaunched = false;
       _defiSuccess = false;
     });
-    _startIntroTimer();
+    _triggerTurnWatermark(_currentPlayer);
   }
 
   void _showRulesDialog() {
@@ -715,14 +776,22 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
             ),
             onPressed: () async {
               String name = newPlayerCtrl.text.trim();
-              if (name.isNotEmpty && !_players.contains(name)) {
-                setState(() {
-                  _players.add(name);
-                  _sipsTracker[name] = 0;
-                });
-                await _QuitteSavedPlayers.save(_players);
-                if (context.mounted) Navigator.pop(context);
+              if (name.isEmpty) return;
+              if (_players.any((p) => p.toLowerCase() == name.toLowerCase())) return;
+
+              setState(() {
+                _players.add(name);
+                _sipsTracker[name] = 0;
+              });
+              await _QuitteSavedPlayers.save(_players);
+
+              final mix = FiestaMixManager.instance;
+              if (mix.isActive && !mix.isCompleted) {
+                if (!mix.players.contains(name)) mix.players.add(name);
+                mix.totalSips.putIfAbsent(name, () => 0);
               }
+
+              if (context.mounted) Navigator.pop(context);
             },
             child: const Text('Ajouter', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
           ),
@@ -750,7 +819,7 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
   @override
   Widget build(BuildContext context) {
     final s = _season;
-    final String currentPlayerName = _players[_currentPlayerIndex];
+    final String currentPlayerName = _currentPlayer;
     final String roundText = widget.maxRounds == null
         ? 'MANCHE ${_roundsPlayed + 1} • ∞'
         : 'MANCHE ${_roundsPlayed + 1} / ${widget.maxRounds}';
@@ -800,93 +869,57 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
             ),
           ),
           SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(18, 8, 18, 18),
-              child: Column(
-                children: [
-                  Row(
-                    children: [
-                      IconButton(
-                        onPressed: () => Navigator.pop(context),
-                        icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
-                        style: IconButton.styleFrom(
-                          backgroundColor: Colors.black.withValues(alpha: 0.4),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
+            child: AbsorbPointer(
+              absorbing: _isUiLocked,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(18, 8, 18, 18),
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        IconButton(
+                          onPressed: _isUiLocked ? null : () => Navigator.pop(context),
+                          icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+                          style: IconButton.styleFrom(
+                            backgroundColor: Colors.black.withValues(alpha: 0.4),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                              side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
+                            ),
                           ),
                         ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              '💰 Quitte ou Double',
-                              style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            Text(
-                              '$roundText  •  DÉFI $_currentLevel/$_maxLevel',
-                              style: TextStyle(
-                                color: s.primary,
-                                fontSize: 10.5,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: 1.0,
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                '💰 Quitte ou Double',
+                                style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900),
+                                overflow: TextOverflow.ellipsis,
                               ),
-                            ),
-                          ],
+                              Text(
+                                '$roundText  •  DÉFI $_currentLevel/$_maxLevel',
+                                style: TextStyle(
+                                  color: s.primary,
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: 1.0,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                      IconButton(icon: Icon(Icons.help_outline_rounded, color: s.primary), onPressed: _showRulesDialog),
-                      IconButton(icon: const Icon(Icons.person_add_alt_1_rounded, color: Color(0xFF10B981)), onPressed: _showAddPlayerDialog),
-                      IconButton(icon: const Icon(Icons.emoji_events_outlined, color: Color(0xFFFFB800)), onPressed: _showLeaderboardDialog),
-                      IconButton(
-                        icon: const Icon(Icons.stop_circle_outlined, color: Color(0xFFFF2A75)),
-                        tooltip: 'Arrêter la partie',
-                        onPressed: _finishGame,
-                      ),
-                    ],
-                  ),
-                  if (_isPlayerIntro) ...[
-                    Expanded(
-                      child: Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            PlayerAvatar(name: currentPlayerName, size: 112, borderColor: s.primary),
-                            const SizedBox(height: 20),
-                            Text(
-                              "C'EST AU TOUR DE",
-                              style: TextStyle(
-                                color: s.primary,
-                                fontSize: 15,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: 2.0,
-                                shadows: const [Shadow(color: Colors.black, blurRadius: 10)],
-                              ),
-                            ),
-                            const SizedBox(height: 12),
-                            Text(
-                              currentPlayerName.toUpperCase(),
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 48,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: 1.8,
-                                shadows: [
-                                  Shadow(color: s.primary.withValues(alpha: 0.9), blurRadius: 24),
-                                  const Shadow(color: Colors.black, blurRadius: 12),
-                                ],
-                              ),
-                            ),
-                          ],
+                        IconButton(icon: Icon(Icons.help_outline_rounded, color: s.primary), onPressed: _isUiLocked ? null : _showRulesDialog),
+                        IconButton(icon: const Icon(Icons.person_add_alt_1_rounded, color: Color(0xFF10B981)), onPressed: _isUiLocked ? null : _showAddPlayerDialog),
+                        IconButton(icon: const Icon(Icons.emoji_events_outlined, color: Color(0xFFFFB800)), onPressed: _isUiLocked ? null : _showLeaderboardDialog),
+                        IconButton(
+                          icon: const Icon(Icons.stop_circle_outlined, color: Color(0xFFFF2A75)),
+                          tooltip: 'Arrêter la partie',
+                          onPressed: _isUiLocked ? null : _finishGame,
                         ),
-                      ),
+                      ],
                     ),
-                  ] else ...[
                     Padding(
                       padding: const EdgeInsets.only(top: 6, bottom: 10),
                       child: Column(
@@ -1022,13 +1055,14 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
                         onTap: _quitter,
                       ),
                   ],
-                ],
+                ),
               ),
             ),
           ),
           if (_toastMessage != null)
             Positioned.fill(
-              child: IgnorePointer(
+              child: AbsorbPointer(
+                absorbing: true,
                 child: Container(
                   color: Colors.black.withValues(alpha: 0.48),
                   alignment: Alignment.center,
@@ -1036,20 +1070,67 @@ class _QuitteOuDoubleGameBoardState extends State<QuitteOuDoubleGameBoard> {
                     margin: const EdgeInsets.symmetric(horizontal: 28),
                     padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFF2A75),
+                      color: _toastColor,
                       borderRadius: BorderRadius.circular(24),
                       boxShadow: [
-                        BoxShadow(
-                          color: const Color(0xFFFF2A75).withValues(alpha: 0.6),
-                          blurRadius: 30,
-                          spreadRadius: 2,
-                        ),
+                        BoxShadow(color: _toastColor.withValues(alpha: 0.55), blurRadius: 28),
                       ],
                     ),
                     child: Text(
                       _toastMessage!,
                       textAlign: TextAlign.center,
                       style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          if (_showTurnWatermark && _players.isNotEmpty)
+            Positioned.fill(
+              child: AbsorbPointer(
+                absorbing: true,
+                child: AnimatedOpacity(
+                  opacity: _showTurnWatermark ? 1.0 : 0.0,
+                  duration: const Duration(milliseconds: 280),
+                  curve: Curves.easeOutCubic,
+                  child: Container(
+                    color: Colors.black.withValues(alpha: 0.42),
+                    alignment: Alignment.center,
+                    child: AnimatedScale(
+                      scale: _showTurnWatermark ? 1.0 : 0.82,
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeOutBack,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          PlayerAvatar(
+                            name: _turnWatermarkName.isEmpty ? currentPlayerName : _turnWatermarkName,
+                            size: 86,
+                            borderColor: s.primary,
+                          ),
+                          const SizedBox(height: 14),
+                          Text(
+                            'AU TOUR DE',
+                            style: TextStyle(
+                              color: s.primary.withValues(alpha: 0.9),
+                              fontSize: 16,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 3.0,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            (_turnWatermarkName.isEmpty ? currentPlayerName : _turnWatermarkName).toUpperCase(),
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 38,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 1.5,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),

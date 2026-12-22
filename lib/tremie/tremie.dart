@@ -82,6 +82,25 @@ class _TremieGameBoardState extends State<TremieGameBoard> {
   String _actionMessage = "Touche les dés pour lancer !";
   String _subMessage = "Chaque lancer déclenche ton tour.";
   bool _isRolling = false;
+  bool _isDistributionOpen = false;
+  bool _navigatedToEnd = false;
+
+  bool _showTurnWatermark = false;
+  String _turnWatermarkName = '';
+  Timer? _watermarkTimer;
+
+  String? _toastMessage;
+  Color _toastColor = const Color(0xFFFF2A75);
+  Timer? _toastTimer;
+
+  bool get _isUiLocked =>
+      _isRolling ||
+      _isDistributionOpen ||
+      _toastMessage != null ||
+      _showTurnWatermark;
+
+  String get _currentPlayer =>
+      _players.isEmpty ? 'Joueur 1' : _players[_currentPlayerIndex % _players.length];
 
   @override
   void initState() {
@@ -92,6 +111,18 @@ class _TremieGameBoardState extends State<TremieGameBoard> {
       _sipsTracker[p] = 0;
     }
     _loadAvatars();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _players.isNotEmpty) {
+        _triggerTurnWatermark(_currentPlayer);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _toastTimer?.cancel();
+    _watermarkTimer?.cancel();
+    super.dispose();
   }
 
   Future<void> _loadAvatars() async {
@@ -99,10 +130,48 @@ class _TremieGameBoardState extends State<TremieGameBoard> {
     if (mounted) setState(() {});
   }
 
-  void _finishGame() {
+  void _syncMixSips() {
     final mix = FiestaMixManager.instance;
     if (mix.isActive && !mix.isCompleted) {
-      mix.recordCurrentGameSips(Map.from(_sipsTracker));
+      mix.recordCurrentGameSips(Map<String, int>.from(_sipsTracker));
+    }
+  }
+
+  void _triggerTurnWatermark(String playerName) {
+    _watermarkTimer?.cancel();
+    if (!mounted) return;
+    setState(() {
+      _turnWatermarkName = playerName;
+      _showTurnWatermark = true;
+    });
+    _watermarkTimer = Timer(const Duration(milliseconds: 1400), () {
+      if (!mounted) return;
+      setState(() => _showTurnWatermark = false);
+    });
+  }
+
+  void _showToast(String msg, {Color color = const Color(0xFFFF2A75)}) {
+    _toastTimer?.cancel();
+    if (!mounted) return;
+    setState(() {
+      _toastMessage = msg;
+      _toastColor = color;
+    });
+    _toastTimer = Timer(const Duration(seconds: 2), () {
+      if (!mounted) return;
+      setState(() => _toastMessage = null);
+    });
+  }
+
+  void _finishGame() {
+    if (_navigatedToEnd || !mounted) return;
+    _navigatedToEnd = true;
+    _toastTimer?.cancel();
+    _watermarkTimer?.cancel();
+    _syncMixSips();
+
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
       mix.finishCurrentGame(context);
       return;
     }
@@ -111,6 +180,7 @@ class _TremieGameBoardState extends State<TremieGameBoard> {
       MaterialPageRoute(
         builder: (context) => GameEndScreen(
           gameTitle: '🎲 Le Trémie',
+          gameKey: 'tremie',
           sipsTracker: Map.from(_sipsTracker),
           season: _season,
           onReplay: () {
@@ -257,15 +327,23 @@ class _TremieGameBoardState extends State<TremieGameBoard> {
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
             onPressed: () async {
-              String name = newPlayerCtrl.text.trim();
-              if (name.isNotEmpty && !_players.contains(name)) {
-                setState(() {
-                  _players.add(name);
-                  _sipsTracker[name] = 0;
-                });
-                await _TremieSavedPlayers.save(_players);
-                if (context.mounted) Navigator.pop(context);
+              final name = newPlayerCtrl.text.trim();
+              if (name.isEmpty) return;
+              if (_players.any((p) => p.toLowerCase() == name.toLowerCase())) return;
+
+              setState(() {
+                _players.add(name);
+                _sipsTracker[name] = 0;
+              });
+              await _TremieSavedPlayers.save(_players);
+
+              final mix = FiestaMixManager.instance;
+              if (mix.isActive && !mix.isCompleted) {
+                if (!mix.players.contains(name)) mix.players.add(name);
+                mix.totalSips.putIfAbsent(name, () => 0);
               }
+
+              if (context.mounted) Navigator.pop(context);
             },
             child: const Text('Ajouter', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
           ),
@@ -278,6 +356,8 @@ class _TremieGameBoardState extends State<TremieGameBoard> {
     final Map<String, int> distribution = {for (var p in _players) p: 0};
     int remainingSips = totalSips;
     const Color accent = Color(0xFF10B981);
+
+    _isDistributionOpen = true;
 
     showGeneralDialog(
       context: context,
@@ -489,6 +569,8 @@ class _TremieGameBoardState extends State<TremieGameBoard> {
                                           _sipsTracker[p] = (_sipsTracker[p] ?? 0) + sips;
                                         });
                                       });
+                                      _syncMixSips();
+                                      _isDistributionOpen = false;
                                       Navigator.pop(context);
                                     },
                                   ),
@@ -506,11 +588,13 @@ class _TremieGameBoardState extends State<TremieGameBoard> {
           ),
         );
       },
-    );
+    ).then((_) {
+      _isDistributionOpen = false;
+    });
   }
 
   Future<void> _rollDiceWithSuspense() async {
-    if (_isRolling) return;
+    if (_isUiLocked) return;
 
     setState(() {
       _isRolling = true;
@@ -537,12 +621,23 @@ class _TremieGameBoardState extends State<TremieGameBoard> {
   }
 
   void _analyzeDice() {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive &&
+        mix.mode == FiestaMixMode.fiveMinutes &&
+        mix.gameEndTime != null &&
+        DateTime.now().isAfter(mix.gameEndTime!)) {
+      _finishGame();
+      return;
+    }
+
     _rollsPlayed++;
     final bool isGameOver =
         (widget.maxRolls != null && _rollsPlayed >= widget.maxRolls!);
-    final String currentPlayer = _players[_currentPlayerIndex];
+    final String currentPlayer = _currentPlayer;
     bool shouldReplay = false;
     bool newTremieHit = false;
+    String? toastMsg;
+    Color toastCol = const Color(0xFFFF2A75);
 
     if (_die1 == _die2) {
       _actionMessage = "🔥 DOUBLE $_die1 !";
@@ -582,6 +677,7 @@ class _TremieGameBoardState extends State<TremieGameBoard> {
         _actionMessage = "💥 EFFET 3 !";
         _subMessage = "$_tremiePlayer (Trémie) boit $countOfThrees gorgée(s) !\n$currentPlayer rejoue !";
         _sipsTracker[_tremiePlayer!] = (_sipsTracker[_tremiePlayer!] ?? 0) + countOfThrees;
+        toastMsg = "🚨 $_tremiePlayer boit $countOfThrees gorgée(s) ! 🍺";
       } else {
         shouldReplay = false;
         _actionMessage = "Un 3... mais pas de Trémie !";
@@ -592,24 +688,14 @@ class _TremieGameBoardState extends State<TremieGameBoard> {
       _subMessage = "Passez les dés au joueur suivant.";
     }
 
-    final mix = FiestaMixManager.instance;
-    if (mix.isActive &&
-        mix.mode == FiestaMixMode.fiveMinutes &&
-        mix.gameEndTime != null &&
-        DateTime.now().isAfter(mix.gameEndTime!)) {
-      mix.recordCurrentGameSips(Map.from(_sipsTracker));
-      mix.finishCurrentGame(context);
-      return;
-    }
+    _syncMixSips();
 
     if (mix.isActive &&
         mix.mode == FiestaMixMode.oneRoundPerPlayer &&
         !shouldReplay) {
       mix.registerTurn(context);
       if (!mounted || mix.currentTurn >= mix.players.length) {
-        if (mix.isActive && !mix.isCompleted) {
-          mix.recordCurrentGameSips(Map.from(_sipsTracker));
-        }
+        _syncMixSips();
         return;
       }
     }
@@ -634,13 +720,19 @@ class _TremieGameBoardState extends State<TremieGameBoard> {
         _currentPlayerIndex = (_currentPlayerIndex + 1) % _players.length;
       }
     });
+
+    if (toastMsg != null) {
+      _showToast(toastMsg, color: toastCol);
+    } else if (!shouldReplay && _players.isNotEmpty) {
+      _triggerTurnWatermark(_currentPlayer);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final s = _season;
     final bool hasTremie = _tremiePlayer != null;
-    final String currentPlayerName = _players[_currentPlayerIndex];
+    final String currentPlayerName = _currentPlayer;
     final String rollText = widget.maxRolls == null
         ? 'LANCER ${_rollsPlayed + 1} • ∞'
         : 'LANCER ${_rollsPlayed + 1} / ${widget.maxRolls}';
@@ -671,197 +763,273 @@ class _TremieGameBoardState extends State<TremieGameBoard> {
             ),
           ),
           SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 18),
-              child: Column(
-                children: [
-                  Row(
-                    children: [
-                      IconButton(
-                        onPressed: () => Navigator.pop(context),
-                        icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
-                        style: IconButton.styleFrom(
-                          backgroundColor: Colors.black.withValues(alpha: 0.4),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              '🎲 Le Trémie',
-                              style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            Text(
-                              hasTremie ? '$rollText  •  🚨 $_tremiePlayer' : rollText,
-                              style: TextStyle(
-                                color: hasTremie ? const Color(0xFFFF2A75) : s.primary,
-                                fontSize: 10.5,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: 1.0,
-                              ),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ],
-                        ),
-                      ),
-                      IconButton(icon: Icon(Icons.help_outline_rounded, color: s.primary), onPressed: _showRulesDialog),
-                      IconButton(icon: const Icon(Icons.person_add_alt_1_rounded, color: Color(0xFF10B981)), onPressed: _showAddPlayerDialog),
-                      IconButton(icon: const Icon(Icons.emoji_events_outlined, color: Color(0xFFFFB800)), onPressed: _showLeaderboardDialog),
-                      IconButton(
-                        icon: const Icon(Icons.stop_circle_outlined, color: Color(0xFFFF2A75)),
-                        tooltip: 'Arrêter la partie',
-                        onPressed: _finishGame,
-                      ),
-                    ],
-                  ),
-
-                  // INDICATEUR DE TOURS DE TRÉMIE (3 BARRES)
-                  if (hasTremie) ...[
-                    const SizedBox(height: 6),
+            child: AbsorbPointer(
+              absorbing: _isUiLocked,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 18),
+                child: Column(
+                  children: [
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: List.generate(3, (index) {
-                        final bool isActive = index < _tremieTurnsCount;
-                        return Container(
-                          width: 40,
-                          height: 8,
-                          margin: const EdgeInsets.symmetric(horizontal: 4),
-                          decoration: BoxDecoration(
-                            color: isActive ? const Color(0xFFFFB800) : Colors.white24,
-                            borderRadius: BorderRadius.circular(4),
-                            boxShadow: isActive
-                                ? [const BoxShadow(color: Color(0xFFFFB800), blurRadius: 8)]
-                                : [],
-                          ),
-                        );
-                      }),
-                    ),
-                  ],
-
-                  // AVATAR + PRÉNOM EN GROS EN HAUT
-                  Padding(
-                    padding: const EdgeInsets.only(top: 10, bottom: 4),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        PlayerAvatar(
-                          name: currentPlayerName,
-                          size: 46,
-                          borderColor: s.primary,
-                        ),
-                        const SizedBox(width: 12),
-                        Flexible(
-                          child: Text(
-                            currentPlayerName.toUpperCase(),
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 30,
-                              fontWeight: FontWeight.w900,
-                              letterSpacing: 1.6,
-                              shadows: [
-                                Shadow(color: s.primary.withValues(alpha: 0.9), blurRadius: 18),
-                                const Shadow(color: Colors.black, blurRadius: 8),
-                              ],
+                        IconButton(
+                          onPressed: _isUiLocked ? null : () => Navigator.pop(context),
+                          icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+                          style: IconButton.styleFrom(
+                            backgroundColor: Colors.black.withValues(alpha: 0.4),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                              side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
                             ),
-                            overflow: TextOverflow.ellipsis,
                           ),
                         ),
-                      ],
-                    ),
-                  ),
-
-                  // ZONE CENTRALE DES DÉS
-                  Expanded(
-                    child: LayoutBuilder(
-                      builder: (context, constraints) {
-                        double diceSize = constraints.maxHeight * 0.28;
-                        diceSize = diceSize.clamp(100.0, 156.0);
-                        double spacing = constraints.maxHeight * 0.05;
-
-                        return GestureDetector(
-                          onTap: _isRolling ? null : _rollDiceWithSuspense,
-                          behavior: HitTestBehavior.opaque,
-                          child: Center(
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                _buildClassicWhiteDice(diceSize, _die1),
-                                SizedBox(height: spacing),
-                                _buildClassicWhiteDice(diceSize, _die2),
-                                const SizedBox(height: 16),
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Icon(Icons.touch_app_rounded, size: 16, color: s.primary),
-                                    const SizedBox(width: 6),
-                                    Text(
-                                      "TAPE SUR LES DÉS POUR LANCER",
-                                      style: TextStyle(
-                                        color: s.primary,
-                                        fontSize: 11.5,
-                                        fontWeight: FontWeight.w900,
-                                        letterSpacing: 1,
-                                        shadows: const [Shadow(color: Colors.black, blurRadius: 8)],
-                                      ),
-                                    ),
-                                  ],
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                '🎲 Le Trémie',
+                                style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              Text(
+                                hasTremie ? '$rollText  •  🚨 $_tremiePlayer' : rollText,
+                                style: TextStyle(
+                                  color: hasTremie ? const Color(0xFFFF2A75) : s.primary,
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: 1.0,
                                 ),
-                              ],
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-
-                  // RÉSULTAT EN GROS DIRECTEMENT SUR LE FOND (SANS CARTE)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          _actionMessage,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            color: Color(0xFFFFB800),
-                            fontSize: 26,
-                            fontWeight: FontWeight.w900,
-                            shadows: [
-                              Shadow(color: Colors.black, blurRadius: 14),
-                              Shadow(color: Color(0xFFFFB800), blurRadius: 10),
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             ],
                           ),
                         ),
-                        if (_subMessage.isNotEmpty) ...[
-                          const SizedBox(height: 6),
-                          Text(
-                            _subMessage,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 15,
-                              fontWeight: FontWeight.w700,
-                              height: 1.35,
-                              shadows: [Shadow(color: Colors.black, blurRadius: 10)],
+                        IconButton(icon: Icon(Icons.help_outline_rounded, color: s.primary), onPressed: _isUiLocked ? null : _showRulesDialog),
+                        IconButton(icon: const Icon(Icons.person_add_alt_1_rounded, color: Color(0xFF10B981)), onPressed: _isUiLocked ? null : _showAddPlayerDialog),
+                        IconButton(icon: const Icon(Icons.emoji_events_outlined, color: Color(0xFFFFB800)), onPressed: _isUiLocked ? null : _showLeaderboardDialog),
+                        IconButton(
+                          icon: const Icon(Icons.stop_circle_outlined, color: Color(0xFFFF2A75)),
+                          tooltip: 'Arrêter la partie',
+                          onPressed: _isUiLocked ? null : _finishGame,
+                        ),
+                      ],
+                    ),
+
+                    if (hasTremie) ...[
+                      const SizedBox(height: 6),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: List.generate(3, (index) {
+                          final bool isActive = index < _tremieTurnsCount;
+                          return Container(
+                            width: 40,
+                            height: 8,
+                            margin: const EdgeInsets.symmetric(horizontal: 4),
+                            decoration: BoxDecoration(
+                              color: isActive ? const Color(0xFFFFB800) : Colors.white24,
+                              borderRadius: BorderRadius.circular(4),
+                              boxShadow: isActive
+                                  ? [const BoxShadow(color: Color(0xFFFFB800), blurRadius: 8)]
+                                  : [],
+                            ),
+                          );
+                        }),
+                      ),
+                    ],
+
+                    Padding(
+                      padding: const EdgeInsets.only(top: 10, bottom: 4),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          PlayerAvatar(
+                            name: currentPlayerName,
+                            size: 46,
+                            borderColor: s.primary,
+                          ),
+                          const SizedBox(width: 12),
+                          Flexible(
+                            child: Text(
+                              currentPlayerName.toUpperCase(),
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 30,
+                                fontWeight: FontWeight.w900,
+                                letterSpacing: 1.6,
+                                shadows: [
+                                  Shadow(color: s.primary.withValues(alpha: 0.9), blurRadius: 18),
+                                  const Shadow(color: Colors.black, blurRadius: 8),
+                                ],
+                              ),
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
                         ],
-                      ],
+                      ),
                     ),
-                  ),
-                ],
+
+                    Expanded(
+                      child: LayoutBuilder(
+                        builder: (context, constraints) {
+                          double diceSize = constraints.maxHeight * 0.28;
+                          diceSize = diceSize.clamp(100.0, 156.0);
+                          double spacing = constraints.maxHeight * 0.05;
+
+                          return GestureDetector(
+                            onTap: _isUiLocked ? null : _rollDiceWithSuspense,
+                            behavior: HitTestBehavior.opaque,
+                            child: Center(
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  _buildClassicWhiteDice(diceSize, _die1),
+                                  SizedBox(height: spacing),
+                                  _buildClassicWhiteDice(diceSize, _die2),
+                                  const SizedBox(height: 16),
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Icon(Icons.touch_app_rounded, size: 16, color: s.primary),
+                                      const SizedBox(width: 6),
+                                      Text(
+                                        "TAPE SUR LES DÉS POUR LANCER",
+                                        style: TextStyle(
+                                          color: s.primary,
+                                          fontSize: 11.5,
+                                          fontWeight: FontWeight.w900,
+                                          letterSpacing: 1,
+                                          shadows: const [Shadow(color: Colors.black, blurRadius: 8)],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            _actionMessage,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: Color(0xFFFFB800),
+                              fontSize: 26,
+                              fontWeight: FontWeight.w900,
+                              shadows: [
+                                Shadow(color: Colors.black, blurRadius: 14),
+                                Shadow(color: Color(0xFFFFB800), blurRadius: 10),
+                              ],
+                            ),
+                          ),
+                          if (_subMessage.isNotEmpty) ...[
+                            const SizedBox(height: 6),
+                            Text(
+                              _subMessage,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 15,
+                                fontWeight: FontWeight.w700,
+                                height: 1.35,
+                                shadows: [Shadow(color: Colors.black, blurRadius: 10)],
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
+          if (_toastMessage != null)
+            Positioned.fill(
+              child: AbsorbPointer(
+                absorbing: true,
+                child: Container(
+                  color: Colors.black.withValues(alpha: 0.45),
+                  alignment: Alignment.center,
+                  child: Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 28),
+                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+                    decoration: BoxDecoration(
+                      color: _toastColor,
+                      borderRadius: BorderRadius.circular(24),
+                      boxShadow: [
+                        BoxShadow(color: _toastColor.withValues(alpha: 0.55), blurRadius: 28),
+                      ],
+                    ),
+                    child: Text(
+                      _toastMessage!,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: Colors.white, fontSize: 21, fontWeight: FontWeight.w900),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          if (_showTurnWatermark && _players.isNotEmpty)
+            Positioned.fill(
+              child: AbsorbPointer(
+                absorbing: true,
+                child: AnimatedOpacity(
+                  opacity: _showTurnWatermark ? 1.0 : 0.0,
+                  duration: const Duration(milliseconds: 280),
+                  curve: Curves.easeOutCubic,
+                  child: Container(
+                    color: Colors.black.withValues(alpha: 0.42),
+                    alignment: Alignment.center,
+                    child: AnimatedScale(
+                      scale: _showTurnWatermark ? 1.0 : 0.82,
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeOutBack,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          PlayerAvatar(
+                            name: _turnWatermarkName.isEmpty ? currentPlayerName : _turnWatermarkName,
+                            size: 86,
+                            borderColor: s.primary,
+                          ),
+                          const SizedBox(height: 14),
+                          Text(
+                            'AU TOUR DE',
+                            style: TextStyle(
+                              color: s.primary.withValues(alpha: 0.9),
+                              fontSize: 16,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 3.0,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            (_turnWatermarkName.isEmpty ? currentPlayerName : _turnWatermarkName).toUpperCase(),
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 38,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 1.5,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
         ],
       ),
     );

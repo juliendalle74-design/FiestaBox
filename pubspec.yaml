@@ -42,3 +42,4 @@ flutter:
     - data/
     - assets/images/
     - assets/data/noblp.json
+    - assets/data/blind_test/config.json

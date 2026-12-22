@@ -184,6 +184,9 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
   Animation<double>? _animation;
   double _currentAngle = 0.0;
   bool _isSpinning = false;
+  bool _isResultDialogOpen = false;
+  bool _isDistributionOpen = false;
+  bool _navigatedToEnd = false;
   _WheelSlice? _result;
   int _resultIndex = -1;
   int _currentPlayerIndex = 0;
@@ -196,6 +199,7 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
 
   // Toast de confirmation
   String? _toastMessage;
+  Color _toastColor = const Color(0xFFFF2A75);
   Timer? _toastTimer;
 
   final List<_WheelSlice> _defaultSlices = const [
@@ -211,7 +215,15 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
 
   late List<_WheelSlice> _slices;
 
-  String get _currentPlayer => _players[_currentPlayerIndex];
+  bool get _isUiLocked =>
+      _isSpinning ||
+      _isResultDialogOpen ||
+      _isDistributionOpen ||
+      _toastMessage != null ||
+      _showTurnWatermark;
+
+  String get _currentPlayer =>
+      _players.isEmpty ? 'Joueur 1' : _players[_currentPlayerIndex % _players.length];
   String get _prevPlayer =>
       _players[(_currentPlayerIndex - 1 + _players.length) % _players.length];
   String get _nextPlayer =>
@@ -232,7 +244,7 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
       vsync: this,
       duration: const Duration(milliseconds: 3600),
     )..addListener(() {
-        if (_animation != null) {
+        if (_animation != null && mounted) {
           setState(() => _currentAngle = _animation!.value);
         }
       });
@@ -246,8 +258,25 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
 
     _init();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _triggerTurnWatermark(_currentPlayer);
+      if (mounted && _players.isNotEmpty) {
+        _triggerTurnWatermark(_currentPlayer);
+      }
     });
+  }
+
+  @override
+  void dispose() {
+    _toastTimer?.cancel();
+    _watermarkTimer?.cancel();
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _syncMixSips() {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      mix.recordCurrentGameSips(Map<String, int>.from(_sipsTracker));
+    }
   }
 
   List<_WheelSlice> _buildSlicesFromPool(List<_WheelSlice> pool) {
@@ -277,8 +306,8 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
       debugPrint('✅ roulette.json chargé : ${rawSlices?.length ?? 0} cases trouvées');
 
       if (rawSlices != null && rawSlices.isNotEmpty) {
-        final loaded = rawSlices.map((item) {
-          final map = item as Map<String, dynamic>;
+        final loaded = rawSlices.whereType().map((item) {
+          final map = Map<String, dynamic>.from(item);
           return _WheelSlice(
             (map['label'] ?? 'DÉFI').toString(),
             (map['detail'] ?? '').toString(),
@@ -286,7 +315,7 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
             emoji: (map['emoji'] ?? '').toString(),
           );
         }).toList();
-        if (mounted) {
+        if (mounted && loaded.isNotEmpty) {
           setState(() {
             _slices = _buildSlicesFromPool(loaded);
           });
@@ -316,13 +345,12 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
         mix.mode == FiestaMixMode.fiveMinutes &&
         mix.gameEndTime != null &&
         DateTime.now().isAfter(mix.gameEndTime!)) {
-      _toastTimer?.cancel();
-      _watermarkTimer?.cancel();
-      mix.finishCurrentGame(context);
+      _finishGame();
       return;
     }
 
     if (mix.isActive && mix.mode == FiestaMixMode.oneRoundPerPlayer) {
+      _syncMixSips();
       mix.registerTurn(context);
       if (!mounted || mix.currentTurn >= mix.players.length) return;
     }
@@ -347,9 +375,12 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
     _triggerTurnWatermark(_currentPlayer);
   }
 
-  void _showToastAndAdvance(String msg) {
+  void _showToastAndAdvance(String msg, {Color color = const Color(0xFFFF2A75)}) {
     _toastTimer?.cancel();
-    setState(() => _toastMessage = msg);
+    setState(() {
+      _toastMessage = msg;
+      _toastColor = color;
+    });
     _toastTimer = Timer(const Duration(seconds: 2), () {
       if (!mounted) return;
       setState(() => _toastMessage = null);
@@ -358,7 +389,7 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
   }
 
   void _spin() {
-    if (_isSpinning || _slices.isEmpty) return;
+    if (_isUiLocked || _slices.isEmpty) return;
     HapticFeedback.lightImpact();
     setState(() {
       _isSpinning = true;
@@ -380,6 +411,7 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
   }
 
   void _computeResult() {
+    if (_slices.isEmpty) return;
     final sliceAngle = (2 * math.pi) / _slices.length;
     // Le pointeur est fixe à droite (0 rad = 3h)
     final normalized =
@@ -398,6 +430,7 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
 
   void _showResultOverlay(_WheelSlice slice) {
     final p = _currentPlayer;
+    _isResultDialogOpen = true;
     showGeneralDialog(
       context: context,
       barrierDismissible: false,
@@ -482,6 +515,7 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
                             ),
                           ),
                           onPressed: () {
+                            _isResultDialogOpen = false;
                             Navigator.pop(ctx);
                             _applySliceEffect(slice);
                           },
@@ -502,7 +536,9 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
           ),
         );
       },
-    );
+    ).then((_) {
+      _isResultDialogOpen = false;
+    });
   }
 
   void _applySliceEffect(_WheelSlice slice) {
@@ -515,6 +551,7 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
       _showDistributionDialog(p, numVal);
     } else if (upper.startsWith('BOIS ')) {
       _sipsTracker[p] = (_sipsTracker[p] ?? 0) + numVal;
+      _syncMixSips();
       _showToastAndAdvance('🍺 $p boit $numVal gorgée(s) !');
     } else if (upper.contains('TOUS SAUF TOI')) {
       for (final player in _players) {
@@ -522,6 +559,7 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
           _sipsTracker[player] = (_sipsTracker[player] ?? 0) + 1;
         }
       }
+      _syncMixSips();
       _showToastAndAdvance('🍻 Tout le monde boit sauf $p !');
     } else if (upper.contains('VOISINS')) {
       final prev = _prevPlayer;
@@ -530,14 +568,16 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
       if (next != prev) {
         _sipsTracker[next] = (_sipsTracker[next] ?? 0) + 2;
       }
+      _syncMixSips();
       _showToastAndAdvance('↔️ $prev et $next boivent 2 gorgées !');
     } else if (upper.contains('CUL SEC')) {
       _sipsTracker[p] = (_sipsTracker[p] ?? 0) + 5;
+      _syncMixSips();
       _showToastAndAdvance('💥 $p : CUL SEC ! 🍺');
     } else if (upper.contains('DUEL')) {
       _showDuelLoserDialog();
     } else if (upper.contains('IMMUNITÉ')) {
-      _showToastAndAdvance('🛡️ $p est immunisé !');
+      _showToastAndAdvance('🛡️ $p est immunisé !', color: const Color(0xFF14B8A6));
     } else {
       _removeCurrentSliceAndAdvance();
     }
@@ -545,6 +585,7 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
 
   void _showDuelLoserDialog() {
     const int penalty = 4;
+    _isDistributionOpen = true;
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -603,6 +644,8 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
                         _sipsTracker[player] =
                             (_sipsTracker[player] ?? 0) + penalty;
                       });
+                      _syncMixSips();
+                      _isDistributionOpen = false;
                       Navigator.pop(ctx);
                       _showToastAndAdvance('⚔️ $player boit $penalty gorgées !');
                     },
@@ -613,13 +656,17 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
           ),
         ),
       ),
-    );
+    ).then((_) {
+      _isDistributionOpen = false;
+    });
   }
 
   void _showDistributionDialog(String giver, int sipsToGive) {
     final Map<String, int> distribution = {for (var p in _players) p: 0};
     int remainingSips = sipsToGive;
     const Color accent = Color(0xFF10B981);
+
+    _isDistributionOpen = true;
 
     showGeneralDialog(
       context: context,
@@ -836,6 +883,8 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
                                               (_sipsTracker[p] ?? 0) + sips;
                                         });
                                       });
+                                      _syncMixSips();
+                                      _isDistributionOpen = false;
                                       Navigator.pop(context);
                                       _removeCurrentSliceAndAdvance();
                                     }
@@ -859,12 +908,24 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
           ),
         );
       },
-    );
+    ).then((_) {
+      _isDistributionOpen = false;
+    });
   }
 
   void _finishGame() {
+    if (_navigatedToEnd || !mounted) return;
+    _navigatedToEnd = true;
     _toastTimer?.cancel();
     _watermarkTimer?.cancel();
+    _syncMixSips();
+
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      mix.finishCurrentGame(context);
+      return;
+    }
+
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
@@ -1031,15 +1092,23 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
             ),
             onPressed: () async {
               final name = ctrl.text.trim();
-              if (name.isNotEmpty &&
-                  !_players.any((p) => p.toLowerCase() == name.toLowerCase())) {
-                setState(() {
-                  _players.add(name);
-                  _sipsTracker[name] = 0;
-                });
-                await _RouletteSavedPlayers.save(_players);
-                if (context.mounted) Navigator.pop(context);
+              if (name.isEmpty) return;
+              if (_players.any((p) => p.toLowerCase() == name.toLowerCase())) {
+                return;
               }
+              setState(() {
+                _players.add(name);
+                _sipsTracker[name] = 0;
+              });
+              await _RouletteSavedPlayers.save(_players);
+
+              final mix = FiestaMixManager.instance;
+              if (mix.isActive && !mix.isCompleted) {
+                if (!mix.players.contains(name)) mix.players.add(name);
+                mix.totalSips.putIfAbsent(name, () => 0);
+              }
+
+              if (context.mounted) Navigator.pop(context);
             },
             child: const Text('Ajouter',
                 style: TextStyle(
@@ -1048,14 +1117,6 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
         ],
       ),
     );
-  }
-
-  @override
-  void dispose() {
-    _toastTimer?.cancel();
-    _watermarkTimer?.cancel();
-    _controller.dispose();
-    super.dispose();
   }
 
   @override
@@ -1088,198 +1149,201 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
             ),
           ),
           SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(12, 6, 12, 16),
-              child: Column(
-                children: [
-                  // HEADER UNIFIÉ
-                  Row(
-                    children: [
-                      IconButton(
-                        onPressed: () => Navigator.pop(context),
-                        icon: const Icon(Icons.arrow_back_rounded,
-                            color: Colors.white),
-                        style: IconButton.styleFrom(
-                          backgroundColor: Colors.black.withValues(alpha: 0.4),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            side: BorderSide(
-                                color: Colors.white.withValues(alpha: 0.18)),
+            child: AbsorbPointer(
+              absorbing: _isUiLocked,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(12, 6, 12, 16),
+                child: Column(
+                  children: [
+                    // HEADER UNIFIÉ
+                    Row(
+                      children: [
+                        IconButton(
+                          onPressed: _isUiLocked ? null : () => Navigator.pop(context),
+                          icon: const Icon(Icons.arrow_back_rounded,
+                              color: Colors.white),
+                          style: IconButton.styleFrom(
+                            backgroundColor: Colors.black.withValues(alpha: 0.4),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                              side: BorderSide(
+                                  color: Colors.white.withValues(alpha: 0.18)),
+                            ),
                           ),
                         ),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              '🎡 Roulette',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 17,
-                                fontWeight: FontWeight.w900,
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                '🎡 Roulette',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w900,
+                                ),
+                                overflow: TextOverflow.ellipsis,
                               ),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            Text(
-                              '${_slices.length} / ${widget.initialSliceCount} CASES • ${_players.length} JOUEURS',
-                              style: const TextStyle(
-                                color: Color(0xFFFFB800),
-                                fontSize: 10.5,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: 1.0,
+                              Text(
+                                '${_slices.length} / ${widget.initialSliceCount} CASES • ${_players.length} JOUEURS',
+                                style: const TextStyle(
+                                  color: Color(0xFFFFB800),
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: 1.0,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
-                      IconButton(
-                        icon: Icon(Icons.help_outline_rounded, color: s.primary),
-                        onPressed: _showRulesDialog,
-                      ),
-                      IconButton(
-                        icon: const Icon(Icons.person_add_alt_1_rounded,
-                            color: Color(0xFF10B981)),
-                        onPressed: _showAddPlayerDialog,
-                      ),
-                      IconButton(
-                        icon: const Icon(Icons.emoji_events_outlined,
-                            color: Color(0xFFFFB800)),
-                        onPressed: _showLeaderboardDialog,
-                      ),
-                      IconButton(
-                        icon: const Icon(Icons.stop_circle_outlined,
-                            color: Color(0xFFFF2A75)),
-                        tooltip: 'Arrêter la partie',
-                        onPressed: _finishGame,
-                      ),
-                    ],
-                  ),
-
-                  const SizedBox(height: 6),
-
-                  // JOUEUR ACTIF
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      PlayerAvatar(
-                        name: _currentPlayer,
-                        size: 38,
-                        borderColor: s.primary,
-                      ),
-                      const SizedBox(width: 10),
-                      Text(
-                        'Tour de ${_currentPlayer.toUpperCase()}',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 18,
-                          fontWeight: FontWeight.w900,
-                          letterSpacing: 0.8,
+                        IconButton(
+                          icon: Icon(Icons.help_outline_rounded, color: s.primary),
+                          onPressed: _isUiLocked ? null : _showRulesDialog,
                         ),
-                      ),
-                    ],
-                  ),
+                        IconButton(
+                          icon: const Icon(Icons.person_add_alt_1_rounded,
+                              color: Color(0xFF10B981)),
+                          onPressed: _isUiLocked ? null : _showAddPlayerDialog,
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.emoji_events_outlined,
+                              color: Color(0xFFFFB800)),
+                          onPressed: _isUiLocked ? null : _showLeaderboardDialog,
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.stop_circle_outlined,
+                              color: Color(0xFFFF2A75)),
+                          tooltip: 'Arrêter la partie',
+                          onPressed: _isUiLocked ? null : _finishGame,
+                        ),
+                      ],
+                    ),
 
-                  const SizedBox(height: 16),
+                    const SizedBox(height: 6),
 
-                  // Roue + pointeur fin à droite (style fête foraine)
-                  Expanded(
-                    child: Center(
-                      child: AspectRatio(
-                        aspectRatio: 1,
-                        child: Stack(
-                          alignment: Alignment.centerRight,
-                          clipBehavior: Clip.none,
-                          children: [
-                            Positioned.fill(
-                              child: GestureDetector(
-                                onTap: _spin,
-                                child: Transform.rotate(
-                                  angle: _currentAngle,
-                                  child: CustomPaint(
-                                    painter: _WheelPainter(
-                                      _slices,
-                                      const Color(0xFFDC2626),
-                                      const Color(0xFFFACC15),
+                    // JOUEUR ACTIF
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        PlayerAvatar(
+                          name: _currentPlayer,
+                          size: 38,
+                          borderColor: s.primary,
+                        ),
+                        const SizedBox(width: 10),
+                        Text(
+                          'Tour de ${_currentPlayer.toUpperCase()}',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: 0.8,
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    // Roue + pointeur fin à droite (style fête foraine)
+                    Expanded(
+                      child: Center(
+                        child: AspectRatio(
+                          aspectRatio: 1,
+                          child: Stack(
+                            alignment: Alignment.centerRight,
+                            clipBehavior: Clip.none,
+                            children: [
+                              Positioned.fill(
+                                child: GestureDetector(
+                                  onTap: _isUiLocked ? null : _spin,
+                                  child: Transform.rotate(
+                                    angle: _currentAngle,
+                                    child: CustomPaint(
+                                      painter: _WheelPainter(
+                                        _slices,
+                                        const Color(0xFFDC2626),
+                                        const Color(0xFFFACC15),
+                                      ),
+                                      child: const SizedBox.expand(),
                                     ),
-                                    child: const SizedBox.expand(),
                                   ),
                                 ),
                               ),
-                            ),
-                            Positioned(
-                              right: -12,
-                              child: IgnorePointer(
-                                child: CustomPaint(
-                                  size: const Size(44, 34),
-                                  painter: _PointerPainter(),
+                              Positioned(
+                                right: -12,
+                                child: IgnorePointer(
+                                  child: CustomPaint(
+                                    size: const Size(44, 34),
+                                    painter: _PointerPainter(),
+                                  ),
                                 ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                     ),
-                  ),
 
-                  const SizedBox(height: 12),
+                    const SizedBox(height: 12),
 
-                  // Résultat
-                  AnimatedContainer(
-                    duration: const Duration(milliseconds: 250),
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
-                      color: _result != null
-                          ? _result!.color.withValues(alpha: 0.2)
-                          : Colors.black.withValues(alpha: 0.35),
-                      borderRadius: BorderRadius.circular(18),
-                      border: Border.all(
+                    // Résultat
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 250),
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
                         color: _result != null
-                            ? _result!.color
-                            : s.primary.withValues(alpha: 0.35),
-                      ),
-                    ),
-                    child: Text(
-                      _isSpinning
-                          ? 'La roue tourne...'
-                          : (_result?.label ??
-                              'Appuie sur la roue pour tourner 🎡'),
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 17,
-                        fontWeight: FontWeight.w900,
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 12),
-
-                  SizedBox(
-                    width: double.infinity,
-                    height: 54,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: s.primary,
-                        foregroundColor: Colors.black,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
+                            ? _result!.color.withValues(alpha: 0.2)
+                            : Colors.black.withValues(alpha: 0.35),
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(
+                          color: _result != null
+                              ? _result!.color
+                              : s.primary.withValues(alpha: 0.35),
                         ),
                       ),
-                      onPressed: _isSpinning ? null : _spin,
                       child: Text(
-                        _isSpinning ? 'EN COURS...' : 'TOURNER LA ROUE',
+                        _isSpinning
+                            ? 'La roue tourne...'
+                            : (_result?.label ??
+                                'Appuie sur la roue pour tourner 🎡'),
+                        textAlign: TextAlign.center,
                         style: const TextStyle(
-                          fontSize: 15,
+                          color: Colors.white,
+                          fontSize: 17,
                           fontWeight: FontWeight.w900,
-                          letterSpacing: 0.8,
                         ),
                       ),
                     ),
-                  ),
-                ],
+
+                    const SizedBox(height: 12),
+
+                    SizedBox(
+                      width: double.infinity,
+                      height: 54,
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: s.primary,
+                          foregroundColor: Colors.black,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                        ),
+                        onPressed: _isUiLocked ? null : _spin,
+                        child: Text(
+                          _isSpinning ? 'EN COURS...' : 'TOURNER LA ROUE',
+                          style: const TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: 0.8,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -1287,7 +1351,8 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
           // TOAST TEMPORAIRE
           if (_toastMessage != null)
             Positioned.fill(
-              child: IgnorePointer(
+              child: AbsorbPointer(
+                absorbing: true,
                 child: Container(
                   color: Colors.black.withValues(alpha: 0.45),
                   alignment: Alignment.center,
@@ -1296,7 +1361,7 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
                     padding: const EdgeInsets.symmetric(
                         horizontal: 24, vertical: 20),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFF2A75),
+                      color: _toastColor,
                       borderRadius: BorderRadius.circular(24),
                     ),
                     child: Text(
@@ -1314,60 +1379,62 @@ class _RouletteGameBoardState extends State<RouletteGameBoard>
             ),
 
           // FILIGRANE "AU TOUR DE X"
-          Positioned.fill(
-            child: IgnorePointer(
-              child: AnimatedOpacity(
-                opacity: _showTurnWatermark ? 1.0 : 0.0,
-                duration: const Duration(milliseconds: 280),
-                curve: Curves.easeOutCubic,
-                child: Container(
-                  color: Colors.black.withValues(alpha: 0.35),
-                  alignment: Alignment.center,
-                  child: AnimatedScale(
-                    scale: _showTurnWatermark ? 1.0 : 0.82,
-                    duration: const Duration(milliseconds: 300),
-                    curve: Curves.easeOutBack,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        PlayerAvatar(
-                          name: _turnWatermarkName.isEmpty
-                              ? _currentPlayer
-                              : _turnWatermarkName,
-                          size: 86,
-                          borderColor: s.primary,
-                        ),
-                        const SizedBox(height: 14),
-                        Text(
-                          'AU TOUR DE',
-                          style: TextStyle(
-                            color: s.primary.withValues(alpha: 0.9),
-                            fontSize: 16,
-                            fontWeight: FontWeight.w900,
-                            letterSpacing: 3.0,
+          if (_showTurnWatermark && _players.isNotEmpty)
+            Positioned.fill(
+              child: AbsorbPointer(
+                absorbing: true,
+                child: AnimatedOpacity(
+                  opacity: _showTurnWatermark ? 1.0 : 0.0,
+                  duration: const Duration(milliseconds: 280),
+                  curve: Curves.easeOutCubic,
+                  child: Container(
+                    color: Colors.black.withValues(alpha: 0.35),
+                    alignment: Alignment.center,
+                    child: AnimatedScale(
+                      scale: _showTurnWatermark ? 1.0 : 0.82,
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeOutBack,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          PlayerAvatar(
+                            name: _turnWatermarkName.isEmpty
+                                ? _currentPlayer
+                                : _turnWatermarkName,
+                            size: 86,
+                            borderColor: s.primary,
                           ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          (_turnWatermarkName.isEmpty
-                                  ? _currentPlayer
-                                  : _turnWatermarkName)
-                              .toUpperCase(),
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 38,
-                            fontWeight: FontWeight.w900,
-                            letterSpacing: 1.5,
+                          const SizedBox(height: 14),
+                          Text(
+                            'AU TOUR DE',
+                            style: TextStyle(
+                              color: s.primary.withValues(alpha: 0.9),
+                              fontSize: 16,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 3.0,
+                            ),
                           ),
-                        ),
-                      ],
+                          const SizedBox(height: 4),
+                          Text(
+                            (_turnWatermarkName.isEmpty
+                                    ? _currentPlayer
+                                    : _turnWatermarkName)
+                                .toUpperCase(),
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 38,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 1.5,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
               ),
             ),
-          ),
         ],
       ),
     );
@@ -1380,7 +1447,6 @@ class _PointerPainter extends CustomPainter {
     final w = size.width;
     final h = size.height;
 
-    // 1. Petit support rouge fixé à droite de la couronne
     final tabRect = RRect.fromRectAndCorners(
       Rect.fromLTWH(w * 0.56, h * 0.08, w * 0.44, h * 0.84),
       topRight: const Radius.circular(3),
@@ -1398,7 +1464,6 @@ class _PointerPainter extends CustomPainter {
         ..strokeWidth = 1.2,
     );
 
-    // 2. Aiguille blanche très fine pointant vers la gauche
     final needlePath = Path()
       ..moveTo(0, h / 2)
       ..lineTo(w * 0.92, h * 0.34)
@@ -1408,7 +1473,6 @@ class _PointerPainter extends CustomPainter {
     canvas.drawShadow(needlePath, Colors.black.withValues(alpha: 0.45), 3, false);
     canvas.drawPath(needlePath, Paint()..color = Colors.white);
 
-    // 3. Petit pivot noir à la base de l'aiguille
     canvas.drawCircle(
       Offset(w * 0.80, h / 2),
       2.6,
@@ -1437,7 +1501,6 @@ class _WheelPainter extends CustomPainter {
     final rect = Rect.fromCircle(center: center, radius: wheelRadius);
     final sliceAngle = (2 * math.pi) / slices.length;
 
-    // 1. Couronne extérieure rouge
     canvas.drawCircle(
       center,
       outerRadius,
@@ -1452,7 +1515,6 @@ class _WheelPainter extends CustomPainter {
         ..strokeWidth = 3,
     );
 
-    // 2. Ampoules blanches sur la couronne
     final bulbCount = math.max(12, slices.length);
     final bulbRadius = outerRadius - rimThickness / 2;
     for (int i = 0; i < bulbCount; i++) {
@@ -1466,7 +1528,6 @@ class _WheelPainter extends CustomPainter {
       );
     }
 
-    // 3. Cases colorées + emoji + indice
     final double fontSize = slices.length > 20
         ? 7.5
         : slices.length > 12
@@ -1481,7 +1542,6 @@ class _WheelPainter extends CustomPainter {
       final midAngle = startAngle + sliceAngle / 2;
       final slice = slices[i];
 
-      // Tranche
       canvas.drawArc(
         rect,
         startAngle,
@@ -1492,7 +1552,6 @@ class _WheelPainter extends CustomPainter {
           ..style = PaintingStyle.fill,
       );
 
-      // Séparation fine
       canvas.drawArc(
         rect,
         startAngle,
@@ -1508,7 +1567,6 @@ class _WheelPainter extends CustomPainter {
       canvas.translate(center.dx, center.dy);
       canvas.rotate(midAngle);
 
-      // Pastille + Emoji vers le bord extérieur
       final emojiX = wheelRadius * 0.80;
       canvas.drawCircle(
         Offset(emojiX, 0),
@@ -1527,7 +1585,6 @@ class _WheelPainter extends CustomPainter {
         Offset(emojiX - emojiTp.width / 2, -emojiTp.height / 2),
       );
 
-      // Indice texte court du centre vers la pastille
       final textTp = TextPainter(
         text: TextSpan(
           text: slice.shortHint,
@@ -1555,7 +1612,6 @@ class _WheelPainter extends CustomPainter {
       canvas.restore();
     }
 
-    // 4. Bouton central rouge + étoile
     final centerR = wheelRadius * 0.20;
     canvas.drawCircle(
       center,

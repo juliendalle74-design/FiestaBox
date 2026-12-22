@@ -131,6 +131,7 @@ class _TribunalGameBoardState extends State<TribunalGameBoard> {
   Timer? _timer;
   int _secondsLeft = 20;
   bool _timerRunning = false;
+  bool _navigatedToEnd = false;
   String? _verdict; // 'COUPABLE' ou 'INNOCENT'
   int _currentRound = 0;
   int _accusedIndex = 0;
@@ -161,9 +162,12 @@ class _TribunalGameBoardState extends State<TribunalGameBoard> {
 
   late List<String> _accusations;
 
-  String get _accusedPlayer => _players[_accusedIndex];
+  bool get _isUiLocked => _toastMessage != null || _showTurnWatermark;
+
+  String get _accusedPlayer =>
+      _players.isEmpty ? 'Joueur 1' : _players[_accusedIndex % _players.length];
   String get _judgePlayer =>
-      _players[(_accusedIndex + 1) % _players.length];
+      _players.isEmpty ? 'Juge' : _players[(_accusedIndex + 1) % _players.length];
   List<String> get _juryPlayers => _players
       .where((p) => p != _accusedPlayer && p != _judgePlayer)
       .toList();
@@ -183,8 +187,25 @@ class _TribunalGameBoardState extends State<TribunalGameBoard> {
     _init();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _triggerTurnWatermark(_accusedPlayer);
+      if (mounted && _players.isNotEmpty) {
+        _triggerTurnWatermark(_accusedPlayer);
+      }
     });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _toastTimer?.cancel();
+    _watermarkTimer?.cancel();
+    super.dispose();
+  }
+
+  void _syncMixSips() {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      mix.recordCurrentGameSips(Map<String, int>.from(_sipsTracker));
+    }
   }
 
   Future<void> _init() async {
@@ -244,14 +265,14 @@ class _TribunalGameBoardState extends State<TribunalGameBoard> {
       builder: (ctx) => AlertDialog(
         backgroundColor: _season.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        title: Row(
+        title: const Row(
           children: [
-            const Text('📋 ', style: TextStyle(fontSize: 22)),
+            Text('📋 ', style: TextStyle(fontSize: 22)),
             Expanded(
               child: Text(
                 'CHEF D’ACCUSATION',
                 style: TextStyle(
-                  color: const Color(0xFFFACC15),
+                  color: Color(0xFFFACC15),
                   fontWeight: FontWeight.w900,
                   fontSize: 16,
                   letterSpacing: 1.2,
@@ -314,6 +335,7 @@ class _TribunalGameBoardState extends State<TribunalGameBoard> {
   }
 
   void _startDefenseTimer() {
+    if (_isUiLocked) return;
     _timer?.cancel();
     HapticFeedback.lightImpact();
     setState(() {
@@ -323,7 +345,10 @@ class _TribunalGameBoardState extends State<TribunalGameBoard> {
     });
 
     _timer = Timer.periodic(const Duration(seconds: 1), (t) {
-      if (!mounted) return;
+      if (!mounted) {
+        t.cancel();
+        return;
+      }
       if (_secondsLeft <= 1) {
         t.cancel();
         HapticFeedback.heavyImpact();
@@ -338,6 +363,7 @@ class _TribunalGameBoardState extends State<TribunalGameBoard> {
   }
 
   void _setVerdict(String verdict) {
+    if (_isUiLocked) return;
     _timer?.cancel();
     HapticFeedback.heavyImpact();
     final accused = _accusedPlayer;
@@ -355,6 +381,7 @@ class _TribunalGameBoardState extends State<TribunalGameBoard> {
         }
       }
     });
+    _syncMixSips();
 
     _showToast(
       verdict == 'COUPABLE'
@@ -364,6 +391,7 @@ class _TribunalGameBoardState extends State<TribunalGameBoard> {
   }
 
   void _nextCase() {
+    if (_isUiLocked) return;
     _timer?.cancel();
 
     final mix = FiestaMixManager.instance;
@@ -371,13 +399,12 @@ class _TribunalGameBoardState extends State<TribunalGameBoard> {
         mix.mode == FiestaMixMode.fiveMinutes &&
         mix.gameEndTime != null &&
         DateTime.now().isAfter(mix.gameEndTime!)) {
-      _toastTimer?.cancel();
-      _watermarkTimer?.cancel();
-      mix.finishCurrentGame(context);
+      _finishGame();
       return;
     }
 
     if (mix.isActive && mix.mode == FiestaMixMode.oneRoundPerPlayer) {
+      _syncMixSips();
       mix.registerTurn(context);
       if (!mounted || mix.currentTurn >= mix.players.length) return;
     }
@@ -398,9 +425,19 @@ class _TribunalGameBoardState extends State<TribunalGameBoard> {
   }
 
   void _finishGame() {
+    if (_navigatedToEnd || !mounted) return;
+    _navigatedToEnd = true;
     _timer?.cancel();
     _toastTimer?.cancel();
     _watermarkTimer?.cancel();
+    _syncMixSips();
+
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      mix.finishCurrentGame(context);
+      return;
+    }
+
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
@@ -573,15 +610,23 @@ class _TribunalGameBoardState extends State<TribunalGameBoard> {
             ),
             onPressed: () async {
               final name = ctrl.text.trim();
-              if (name.isNotEmpty &&
-                  !_players.any((p) => p.toLowerCase() == name.toLowerCase())) {
-                setState(() {
-                  _players.add(name);
-                  _sipsTracker[name] = 0;
-                });
-                await _TribunalSavedPlayers.save(_players);
-                if (context.mounted) Navigator.pop(context);
+              if (name.isEmpty) return;
+              if (_players.any((p) => p.toLowerCase() == name.toLowerCase())) {
+                return;
               }
+              setState(() {
+                _players.add(name);
+                _sipsTracker[name] = 0;
+              });
+              await _TribunalSavedPlayers.save(_players);
+
+              final mix = FiestaMixManager.instance;
+              if (mix.isActive && !mix.isCompleted) {
+                if (!mix.players.contains(name)) mix.players.add(name);
+                mix.totalSips.putIfAbsent(name, () => 0);
+              }
+
+              if (context.mounted) Navigator.pop(context);
             },
             child: const Text('Ajouter',
                 style: TextStyle(
@@ -615,18 +660,9 @@ class _TribunalGameBoardState extends State<TribunalGameBoard> {
   }
 
   @override
-  void dispose() {
-    _timer?.cancel();
-    _toastTimer?.cancel();
-    _watermarkTimer?.cancel();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     final s = _season;
     final jury = _juryPlayers;
-    // Positions en pourcentage des 10 têtes du jury sur les 2 rangées de bancs
     const juryPositions = <Offset>[
       Offset(0.108, 0.722),
       Offset(0.302, 0.722),
@@ -684,329 +720,361 @@ class _TribunalGameBoardState extends State<TribunalGameBoard> {
                 ),
               ),
 
-              // 3. PANNEAU BLANC "PREUVES" -> CHEF D'ACCUSATION (CLIQUABLE)
-              Positioned(
-                left: w * 0.042,
-                top: h * 0.205,
-                width: w * 0.238,
-                height: h * 0.175,
-                child: GestureDetector(
-                  onTap: _showAccusationZoomDialog,
-                  behavior: HitTestBehavior.opaque,
-                  child: Container(
-                    padding: const EdgeInsets.all(4),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Expanded(
-                          child: Center(
-                            child: Text(
-                              _currentAccusation,
-                              textAlign: TextAlign.center,
-                              maxLines: 6,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                color: Colors.black87,
-                                fontSize: 10.5,
-                                fontWeight: FontWeight.w800,
-                                height: 1.18,
-                              ),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 4, vertical: 2),
-                          decoration: BoxDecoration(
-                            color: Colors.black87,
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: const Text(
-                            '🔍 Agrandir',
-                            style: TextStyle(
-                              color: Color(0xFFFACC15),
-                              fontSize: 8.5,
-                              fontWeight: FontWeight.w900,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-
-              // 4. TÊTE DU JUGE (CENTRÉE DANS LA PERRUQUE)
-              Positioned(
-                left: w * 0.502 - judgeSize / 2,
-                top: h * 0.228 - judgeSize / 2,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    PlayerAvatar(
-                      name: _judgePlayer,
-                      size: judgeSize,
-                      borderColor: const Color(0xFFFACC15),
-                    ),
-                    const SizedBox(height: 2),
-                    _nameTag('⚖️ $_judgePlayer', bg: const Color(0xFFFACC15)),
-                  ],
-                ),
-              ),
-
-              // 5. TÊTE DE L'ACCUSÉ(E) (À LA BARRE)
-              Positioned(
-                left: w * 0.50 - accusedSize / 2,
-                top: h * 0.502 - accusedSize / 2,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    PlayerAvatar(
-                      name: _accusedPlayer,
-                      size: accusedSize,
-                      borderColor: const Color(0xFFDC2626),
-                    ),
-                    const SizedBox(height: 2),
-                    _nameTag(_accusedPlayer,
-                        bg: const Color(0xFFDC2626), fg: Colors.white),
-                  ],
-                ),
-              ),
-
-              // 6. LES MEMBRES DU JURY SUR LES BANCS (JUSQU'À 10)
-              for (int i = 0; i < jury.length && i < juryPositions.length; i++)
-                Positioned(
-                  left: w * juryPositions[i].dx - jurySize / 2,
-                  top: h * juryPositions[i].dy - jurySize / 2,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
+              // CONTENU INTERACTIF VERROUILLABLE
+              Positioned.fill(
+                child: AbsorbPointer(
+                  absorbing: _isUiLocked,
+                  child: Stack(
+                    fit: StackFit.expand,
                     children: [
-                      PlayerAvatar(
-                        name: jury[i],
-                        size: jurySize,
-                        borderColor: Colors.white,
+                      // 3. PANNEAU BLANC "PREUVES" -> CHEF D'ACCUSATION (CLIQUABLE)
+                      Positioned(
+                        left: w * 0.042,
+                        top: h * 0.205,
+                        width: w * 0.238,
+                        height: h * 0.175,
+                        child: GestureDetector(
+                          onTap: _isUiLocked ? null : _showAccusationZoomDialog,
+                          behavior: HitTestBehavior.opaque,
+                          child: Container(
+                            padding: const EdgeInsets.all(4),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Expanded(
+                                  child: Center(
+                                    child: Text(
+                                      _currentAccusation,
+                                      textAlign: TextAlign.center,
+                                      maxLines: 6,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        color: Colors.black87,
+                                        fontSize: 10.5,
+                                        fontWeight: FontWeight.w800,
+                                        height: 1.18,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 4, vertical: 2),
+                                  decoration: BoxDecoration(
+                                    color: Colors.black87,
+                                    borderRadius: BorderRadius.circular(4),
+                                  ),
+                                  child: const Text(
+                                    '🔍 Agrandir',
+                                    style: TextStyle(
+                                      color: Color(0xFFFACC15),
+                                      fontSize: 8.5,
+                                      fontWeight: FontWeight.w900,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
                       ),
-                      const SizedBox(height: 1),
-                      ConstrainedBox(
-                        constraints: BoxConstraints(maxWidth: w * 0.16),
-                        child: _nameTag(jury[i]),
-                      ),
-                    ],
-                  ),
-                ),
 
-              // 7. HEADER UNIFIÉ EN HAUT
-              Positioned(
-                top: 0,
-                left: 0,
-                right: 0,
-                child: SafeArea(
-                  bottom: false,
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(8, 2, 8, 0),
-                    child: Row(
-                      children: [
-                        IconButton(
-                          onPressed: () => Navigator.pop(context),
-                          icon: const Icon(Icons.arrow_back_rounded,
-                              color: Colors.white),
-                          style: IconButton.styleFrom(
-                            backgroundColor:
-                                Colors.black.withValues(alpha: 0.45),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 6),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 4),
-                          decoration: BoxDecoration(
-                            color: Colors.black.withValues(alpha: 0.55),
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Text(
-                            '${_currentRound + 1}/${widget.totalRounds}',
-                            style: const TextStyle(
-                              color: Color(0xFFFFB800),
-                              fontSize: 11,
-                              fontWeight: FontWeight.w900,
-                            ),
-                          ),
-                        ),
-                        const Spacer(),
-                        IconButton(
-                          icon: const Icon(Icons.help_outline_rounded,
-                              color: Colors.white),
-                          style: IconButton.styleFrom(
-                            backgroundColor:
-                                Colors.black.withValues(alpha: 0.45),
-                          ),
-                          onPressed: _showRulesDialog,
-                        ),
-                        IconButton(
-                          icon: const Icon(Icons.person_add_alt_1_rounded,
-                              color: Color(0xFF10B981)),
-                          style: IconButton.styleFrom(
-                            backgroundColor:
-                                Colors.black.withValues(alpha: 0.45),
-                          ),
-                          onPressed: _showAddPlayerDialog,
-                        ),
-                        IconButton(
-                          icon: const Icon(Icons.emoji_events_outlined,
-                              color: Color(0xFFFFB800)),
-                          style: IconButton.styleFrom(
-                            backgroundColor:
-                                Colors.black.withValues(alpha: 0.45),
-                          ),
-                          onPressed: _showLeaderboardDialog,
-                        ),
-                        IconButton(
-                          icon: const Icon(Icons.stop_circle_outlined,
-                              color: Color(0xFFFF2A75)),
-                          style: IconButton.styleFrom(
-                            backgroundColor:
-                                Colors.black.withValues(alpha: 0.45),
-                          ),
-                          tooltip: 'Arrêter la partie',
-                          onPressed: _finishGame,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-
-              // 8. CONTRÔLES EN BAS (COMPACTS, SANS OVERFLOW)
-              Positioned(
-                left: 12,
-                right: 12,
-                bottom: 8,
-                child: SafeArea(
-                  top: false,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (_verdict == null) ...[
-                        SizedBox(
-                          width: double.infinity,
-                          height: 36,
-                          child: ElevatedButton.icon(
-                            style: ElevatedButton.styleFrom(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 12),
-                              backgroundColor: _timerRunning
-                                  ? const Color(0xFFEF4444)
-                                  : Colors.black.withValues(alpha: 0.80),
-                              foregroundColor: Colors.white,
-                              side: BorderSide(
-                                color: _timerRunning
-                                    ? const Color(0xFFFECACA)
-                                    : const Color(0xFFFACC15),
-                                width: 1.5,
-                              ),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                            ),
-                            onPressed:
-                                _timerRunning ? null : _startDefenseTimer,
-                            icon: const Icon(Icons.timer_rounded, size: 16),
-                            label: Text(
-                              _timerRunning
-                                  ? 'PLAIDOIRIE : $_secondsLeft s'
-                                  : 'CHRONO 20s',
-                              style: const TextStyle(
-                                  fontWeight: FontWeight.w900, fontSize: 12.5),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        Row(
+                      // 4. TÊTE DU JUGE
+                      Positioned(
+                        left: w * 0.502 - judgeSize / 2,
+                        top: h * 0.228 - judgeSize / 2,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
                           children: [
-                            Expanded(
-                              child: SizedBox(
-                                height: 44,
-                                child: ElevatedButton(
-                                  style: ElevatedButton.styleFrom(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 6),
-                                    backgroundColor: const Color(0xFFDC2626),
-                                    foregroundColor: Colors.white,
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(14),
-                                    ),
-                                  ),
-                                  onPressed: () => _setVerdict('COUPABLE'),
-                                  child: const Text(
-                                    'COUPABLE (+4 🍺)',
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.w900,
-                                      fontSize: 12.5,
-                                    ),
-                                  ),
-                                ),
-                              ),
+                            PlayerAvatar(
+                              name: _judgePlayer,
+                              size: judgeSize,
+                              borderColor: const Color(0xFFFACC15),
                             ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: SizedBox(
-                                height: 44,
-                                child: ElevatedButton(
-                                  style: ElevatedButton.styleFrom(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 6),
-                                    backgroundColor: const Color(0xFF16A34A),
-                                    foregroundColor: Colors.white,
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(14),
-                                    ),
-                                  ),
-                                  onPressed: () => _setVerdict('INNOCENT'),
-                                  child: const Text(
-                                    'INNOCENT (+2 jury)',
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.w900,
-                                      fontSize: 12.5,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
+                            const SizedBox(height: 2),
+                            _nameTag('⚖️ $_judgePlayer',
+                                bg: const Color(0xFFFACC15)),
                           ],
                         ),
-                      ] else ...[
-                        SizedBox(
-                          width: double.infinity,
-                          height: 44,
-                          child: ElevatedButton(
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFFFACC15),
-                              foregroundColor: Colors.black,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(14),
-                              ),
+                      ),
+
+                      // 5. TÊTE DE L'ACCUSÉ(E)
+                      Positioned(
+                        left: w * 0.50 - accusedSize / 2,
+                        top: h * 0.502 - accusedSize / 2,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            PlayerAvatar(
+                              name: _accusedPlayer,
+                              size: accusedSize,
+                              borderColor: const Color(0xFFDC2626),
                             ),
-                            onPressed: _nextCase,
-                            child: Text(
-                              _currentRound + 1 >= widget.totalRounds
-                                  ? 'VOIR LES RÉSULTATS 🏆'
-                                  : 'AFFAIRE SUIVANTE ➜',
-                              style: const TextStyle(
-                                fontWeight: FontWeight.w900,
-                                fontSize: 14,
+                            const SizedBox(height: 2),
+                            _nameTag(_accusedPlayer,
+                                bg: const Color(0xFFDC2626), fg: Colors.white),
+                          ],
+                        ),
+                      ),
+
+                      // 6. LES MEMBRES DU JURY SUR LES BANCS
+                      for (int i = 0;
+                          i < jury.length && i < juryPositions.length;
+                          i++)
+                        Positioned(
+                          left: w * juryPositions[i].dx - jurySize / 2,
+                          top: h * juryPositions[i].dy - jurySize / 2,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              PlayerAvatar(
+                                name: jury[i],
+                                size: jurySize,
+                                borderColor: Colors.white,
                               ),
+                              const SizedBox(height: 1),
+                              ConstrainedBox(
+                                constraints: BoxConstraints(maxWidth: w * 0.16),
+                                child: _nameTag(jury[i]),
+                              ),
+                            ],
+                          ),
+                        ),
+
+                      // 7. HEADER UNIFIÉ EN HAUT
+                      Positioned(
+                        top: 0,
+                        left: 0,
+                        right: 0,
+                        child: SafeArea(
+                          bottom: false,
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(8, 2, 8, 0),
+                            child: Row(
+                              children: [
+                                IconButton(
+                                  onPressed: _isUiLocked
+                                      ? null
+                                      : () => Navigator.pop(context),
+                                  icon: const Icon(Icons.arrow_back_rounded,
+                                      color: Colors.white),
+                                  style: IconButton.styleFrom(
+                                    backgroundColor:
+                                        Colors.black.withValues(alpha: 0.45),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 6),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 8, vertical: 4),
+                                  decoration: BoxDecoration(
+                                    color: Colors.black.withValues(alpha: 0.55),
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  child: Text(
+                                    '${_currentRound + 1}/${widget.totalRounds}',
+                                    style: const TextStyle(
+                                      color: Color(0xFFFFB800),
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w900,
+                                    ),
+                                  ),
+                                ),
+                                const Spacer(),
+                                IconButton(
+                                  icon: const Icon(Icons.help_outline_rounded,
+                                      color: Colors.white),
+                                  style: IconButton.styleFrom(
+                                    backgroundColor:
+                                        Colors.black.withValues(alpha: 0.45),
+                                  ),
+                                  onPressed:
+                                      _isUiLocked ? null : _showRulesDialog,
+                                ),
+                                IconButton(
+                                  icon: const Icon(Icons.person_add_alt_1_rounded,
+                                      color: Color(0xFF10B981)),
+                                  style: IconButton.styleFrom(
+                                    backgroundColor:
+                                        Colors.black.withValues(alpha: 0.45),
+                                  ),
+                                  onPressed: _isUiLocked
+                                      ? null
+                                      : _showAddPlayerDialog,
+                                ),
+                                IconButton(
+                                  icon: const Icon(Icons.emoji_events_outlined,
+                                      color: Color(0xFFFFB800)),
+                                  style: IconButton.styleFrom(
+                                    backgroundColor:
+                                        Colors.black.withValues(alpha: 0.45),
+                                  ),
+                                  onPressed: _isUiLocked
+                                      ? null
+                                      : _showLeaderboardDialog,
+                                ),
+                                IconButton(
+                                  icon: const Icon(Icons.stop_circle_outlined,
+                                      color: Color(0xFFFF2A75)),
+                                  style: IconButton.styleFrom(
+                                    backgroundColor:
+                                        Colors.black.withValues(alpha: 0.45),
+                                  ),
+                                  tooltip: 'Arrêter la partie',
+                                  onPressed: _isUiLocked ? null : _finishGame,
+                                ),
+                              ],
                             ),
                           ),
                         ),
-                      ],
+                      ),
+
+                      // 8. CONTRÔLES EN BAS
+                      Positioned(
+                        left: 12,
+                        right: 12,
+                        bottom: 8,
+                        child: SafeArea(
+                          top: false,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (_verdict == null) ...[
+                                SizedBox(
+                                  width: double.infinity,
+                                  height: 36,
+                                  child: ElevatedButton.icon(
+                                    style: ElevatedButton.styleFrom(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 12),
+                                      backgroundColor: _timerRunning
+                                          ? const Color(0xFFEF4444)
+                                          : Colors.black.withValues(alpha: 0.80),
+                                      foregroundColor: Colors.white,
+                                      side: BorderSide(
+                                        color: _timerRunning
+                                            ? const Color(0xFFFECACA)
+                                            : const Color(0xFFFACC15),
+                                        width: 1.5,
+                                      ),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                    ),
+                                    onPressed: (_timerRunning || _isUiLocked)
+                                        ? null
+                                        : _startDefenseTimer,
+                                    icon: const Icon(Icons.timer_rounded,
+                                        size: 16),
+                                    label: Text(
+                                      _timerRunning
+                                          ? 'PLAIDOIRIE : $_secondsLeft s'
+                                          : 'CHRONO 20s',
+                                      style: const TextStyle(
+                                          fontWeight: FontWeight.w900,
+                                          fontSize: 12.5),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(height: 6),
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: SizedBox(
+                                        height: 44,
+                                        child: ElevatedButton(
+                                          style: ElevatedButton.styleFrom(
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 6),
+                                            backgroundColor:
+                                                const Color(0xFFDC2626),
+                                            foregroundColor: Colors.white,
+                                            shape: RoundedRectangleBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(14),
+                                            ),
+                                          ),
+                                          onPressed: _isUiLocked
+                                              ? null
+                                              : () => _setVerdict('COUPABLE'),
+                                          child: const Text(
+                                            'COUPABLE (+4 🍺)',
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: TextStyle(
+                                              fontWeight: FontWeight.w900,
+                                              fontSize: 12.5,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                      child: SizedBox(
+                                        height: 44,
+                                        child: ElevatedButton(
+                                          style: ElevatedButton.styleFrom(
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 6),
+                                            backgroundColor:
+                                                const Color(0xFF16A34A),
+                                            foregroundColor: Colors.white,
+                                            shape: RoundedRectangleBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(14),
+                                            ),
+                                          ),
+                                          onPressed: _isUiLocked
+                                              ? null
+                                              : () => _setVerdict('INNOCENT'),
+                                          child: const Text(
+                                            'INNOCENT (+2 jury)',
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: TextStyle(
+                                              fontWeight: FontWeight.w900,
+                                              fontSize: 12.5,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ] else ...[
+                                SizedBox(
+                                  width: double.infinity,
+                                  height: 44,
+                                  child: ElevatedButton(
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: const Color(0xFFFACC15),
+                                      foregroundColor: Colors.black,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(14),
+                                      ),
+                                    ),
+                                    onPressed: _isUiLocked ? null : _nextCase,
+                                    child: Text(
+                                      _currentRound + 1 >= widget.totalRounds
+                                          ? 'VOIR LES RÉSULTATS 🏆'
+                                          : 'AFFAIRE SUIVANTE ➜',
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.w900,
+                                        fontSize: 14,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -1015,7 +1083,8 @@ class _TribunalGameBoardState extends State<TribunalGameBoard> {
               // 9. TOAST TEMPORAIRE
               if (_toastMessage != null)
                 Positioned.fill(
-                  child: IgnorePointer(
+                  child: AbsorbPointer(
+                    absorbing: true,
                     child: Container(
                       color: Colors.black.withValues(alpha: 0.35),
                       alignment: Alignment.center,
@@ -1044,62 +1113,64 @@ class _TribunalGameBoardState extends State<TribunalGameBoard> {
                 ),
 
               // 10. FILIGRANE "ACCUSÉ(E) : X"
-              Positioned.fill(
-                child: IgnorePointer(
-                  child: AnimatedOpacity(
-                    opacity: _showTurnWatermark ? 1.0 : 0.0,
-                    duration: const Duration(milliseconds: 280),
-                    curve: Curves.easeOutCubic,
-                    child: Container(
-                      color: Colors.black.withValues(alpha: 0.35),
-                      alignment: Alignment.center,
-                      child: AnimatedScale(
-                        scale: _showTurnWatermark ? 1.0 : 0.82,
-                        duration: const Duration(milliseconds: 300),
-                        curve: Curves.easeOutBack,
-                        child: SingleChildScrollView(
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              PlayerAvatar(
-                                name: _turnWatermarkName.isEmpty
-                                    ? _accusedPlayer
-                                    : _turnWatermarkName,
-                                size: 86,
-                                borderColor: const Color(0xFFFACC15),
-                              ),
-                              const SizedBox(height: 14),
-                              const Text(
-                                'ACCUSÉ(E) À LA BARRE',
-                                style: TextStyle(
-                                  color: Color(0xFFFACC15),
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w900,
-                                  letterSpacing: 3.0,
+              if (_showTurnWatermark && _players.isNotEmpty)
+                Positioned.fill(
+                  child: AbsorbPointer(
+                    absorbing: true,
+                    child: AnimatedOpacity(
+                      opacity: _showTurnWatermark ? 1.0 : 0.0,
+                      duration: const Duration(milliseconds: 280),
+                      curve: Curves.easeOutCubic,
+                      child: Container(
+                        color: Colors.black.withValues(alpha: 0.35),
+                        alignment: Alignment.center,
+                        child: AnimatedScale(
+                          scale: _showTurnWatermark ? 1.0 : 0.82,
+                          duration: const Duration(milliseconds: 300),
+                          curve: Curves.easeOutBack,
+                          child: SingleChildScrollView(
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                PlayerAvatar(
+                                  name: _turnWatermarkName.isEmpty
+                                      ? _accusedPlayer
+                                      : _turnWatermarkName,
+                                  size: 86,
+                                  borderColor: const Color(0xFFFACC15),
                                 ),
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                (_turnWatermarkName.isEmpty
-                                        ? _accusedPlayer
-                                        : _turnWatermarkName)
-                                    .toUpperCase(),
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 38,
-                                  fontWeight: FontWeight.w900,
-                                  letterSpacing: 1.5,
+                                const SizedBox(height: 14),
+                                const Text(
+                                  'ACCUSÉ(E) À LA BARRE',
+                                  style: TextStyle(
+                                    color: Color(0xFFFACC15),
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w900,
+                                    letterSpacing: 3.0,
+                                  ),
                                 ),
-                              ),
-                            ],
+                                const SizedBox(height: 4),
+                                Text(
+                                  (_turnWatermarkName.isEmpty
+                                          ? _accusedPlayer
+                                          : _turnWatermarkName)
+                                      .toUpperCase(),
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 38,
+                                    fontWeight: FontWeight.w900,
+                                    letterSpacing: 1.5,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
                     ),
                   ),
                 ),
-              ),
             ],
           );
         },

@@ -1,11 +1,34 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../fiesta_mix/fiesta_mix_manager.dart';
 import '../season_theme.dart';
 import '../game_end_screen.dart';
 import '../player_avatar.dart';
 import '../select_players_screen.dart';
+
+class _PyramideSavedPlayers {
+  static const String _key = 'fiesta_saved_players';
+
+  static Future<void> save(List<String> players) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList(_key, players);
+  }
+}
+
+Future<SeasonConfig> _loadPyramideSeason() async {
+  final prefs = await SharedPreferences.getInstance();
+  final saved = prefs.getString('selected_season');
+  if (saved != null) {
+    final appSeason = AppSeason.values.firstWhere(
+      (e) => e.name == saved,
+      orElse: () => AppSeason.auto,
+    );
+    return SeasonManager.getSeason(appSeason);
+  }
+  return SeasonManager.getCurrentSeason();
+}
 
 class PyramideScreen extends StatelessWidget {
   const PyramideScreen({super.key});
@@ -346,10 +369,15 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
 
   PlayingCard? _currentDistribCard;
   bool _showingDistribResult = false;
-  bool _isPlayerIntro = true;
-  Timer? _introTimer;
+  bool _isDistributionOpen = false;
+  bool _navigatedToEnd = false;
+
+  bool _showTurnWatermark = false;
+  String _turnWatermarkName = '';
+  Timer? _watermarkTimer;
 
   String? _toastMessage;
+  Color _toastColor = const Color(0xFFFF2A75);
   Timer? _toastTimer;
   Timer? _dialogDelayTimer;
 
@@ -362,6 +390,15 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
 
   final List<String> _suits = ['♠️', '♥️', '♦️', '♣️'];
 
+  bool get _isUiLocked =>
+      _showingDistribResult ||
+      _isDistributionOpen ||
+      _toastMessage != null ||
+      _showTurnWatermark;
+
+  String get _currentDistribPlayer =>
+      _players.isEmpty ? 'Joueur 1' : _players[_distribPlayerIndex % _players.length];
+
   @override
   void initState() {
     super.initState();
@@ -373,27 +410,60 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
     }
     _initGame();
     _loadAvatars();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _players.isNotEmpty) {
+        _triggerTurnWatermark(_currentDistribPlayer);
+      }
+    });
   }
 
   Future<void> _loadAvatars() async {
+    if (widget.season == null) {
+      final season = await _loadPyramideSeason();
+      if (mounted) setState(() => _season = season);
+    }
     await PlayerAvatarService.loadAll();
     if (mounted) setState(() {});
   }
 
   @override
   void dispose() {
-    _introTimer?.cancel();
     _toastTimer?.cancel();
+    _watermarkTimer?.cancel();
     _dialogDelayTimer?.cancel();
     super.dispose();
   }
 
-  void _startIntroTimer() {
-    _introTimer?.cancel();
-    setState(() => _isPlayerIntro = true);
-    _introTimer = Timer(const Duration(seconds: 2), () {
+  void _syncMixSips() {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      mix.recordCurrentGameSips(Map<String, int>.from(_sipsTracker));
+    }
+  }
+
+  void _triggerTurnWatermark(String playerName) {
+    _watermarkTimer?.cancel();
+    if (!mounted) return;
+    setState(() {
+      _turnWatermarkName = playerName;
+      _showTurnWatermark = true;
+    });
+    _watermarkTimer = Timer(const Duration(milliseconds: 1400), () {
       if (!mounted) return;
-      setState(() => _isPlayerIntro = false);
+      setState(() => _showTurnWatermark = false);
+    });
+  }
+
+  void _showToast(String msg, {Color color = const Color(0xFFFF2A75)}) {
+    _toastTimer?.cancel();
+    if (!mounted) return;
+    setState(() {
+      _toastMessage = msg;
+      _toastColor = color;
+    });
+    _toastTimer = Timer(const Duration(seconds: 2), () {
+      if (!mounted) return;
+      setState(() => _toastMessage = null);
     });
   }
 
@@ -414,24 +484,37 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
       );
     }
 
+    _currentLevel = 0;
+    _currentCardIndexInLevel = 0;
     _isDistributionPhase = true;
     _distribPlayerIndex = 0;
     _distribQuestionStep = 0;
     _currentDistribCard = null;
     _showingDistribResult = false;
+    _isDistributionOpen = false;
     _updateDistributionMessage();
-    _startIntroTimer();
   }
 
   void _finishGame() {
-    _introTimer?.cancel();
+    if (_navigatedToEnd || !mounted) return;
+    _navigatedToEnd = true;
     _toastTimer?.cancel();
+    _watermarkTimer?.cancel();
     _dialogDelayTimer?.cancel();
+    _syncMixSips();
+
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      mix.finishCurrentGame(context);
+      return;
+    }
+
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
         builder: (context) => GameEndScreen(
           gameTitle: '📐 La Pyramide',
+          gameKey: 'pyramide',
           sipsTracker: Map.from(_sipsTracker),
           season: _season,
           onReplay: () {
@@ -479,6 +562,8 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
     final Map<String, int> distribution = {for (var p in _players) p: 0};
     int remainingSips = totalSips;
     const Color accent = Color(0xFF10B981);
+
+    _isDistributionOpen = true;
 
     showGeneralDialog(
       context: context,
@@ -712,6 +797,8 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
                                           _sipsTracker[p] = (_sipsTracker[p] ?? 0) + sips;
                                         });
                                       });
+                                      _syncMixSips();
+                                      _isDistributionOpen = false;
                                       Navigator.pop(context);
                                       _nextDistributionPlayer();
                                     },
@@ -730,12 +817,16 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
           ),
         );
       },
-    );
+    ).then((_) {
+      _isDistributionOpen = false;
+    });
   }
 
   void _answerDistribution(dynamic answer) {
+    if (_isUiLocked) return;
+
     final random = Random();
-    final String currentPlayer = _players[_distribPlayerIndex];
+    final String currentPlayer = _currentDistribPlayer;
     final List<PlayingCard> hand = _playerHands[currentPlayer]!;
 
     final PlayingCard newCard = PlayingCard(
@@ -773,9 +864,11 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
 
     if (!isCorrect) {
       _sipsTracker[currentPlayer] = (_sipsTracker[currentPlayer] ?? 0) + sipsForThisTurn;
-      setState(() {
-        _toastMessage = "🚨 PERDU (${newCard.rankText}${newCard.suit}) !\n$currentPlayer boit $sipsForThisTurn gorgée(s) 🍺";
-      });
+      _syncMixSips();
+      _showToast(
+        "🚨 PERDU (${newCard.rankText}${newCard.suit}) !\n$currentPlayer boit $sipsForThisTurn gorgée(s) 🍺",
+        color: const Color(0xFFFF2A75),
+      );
       _toastTimer?.cancel();
       _toastTimer = Timer(const Duration(seconds: 2), () {
         if (!mounted) return;
@@ -805,14 +898,12 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
         mix.mode == FiestaMixMode.fiveMinutes &&
         mix.gameEndTime != null &&
         DateTime.now().isAfter(mix.gameEndTime!)) {
-      _introTimer?.cancel();
-      _toastTimer?.cancel();
-      _dialogDelayTimer?.cancel();
-      mix.finishCurrentGame(context);
+      _finishGame();
       return;
     }
 
     if (mix.isActive && mix.mode == FiestaMixMode.oneRoundPerPlayer) {
+      _syncMixSips();
       mix.registerTurn(context);
       if (!mounted || mix.currentTurn >= mix.players.length) return;
     }
@@ -830,7 +921,6 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
 
       if (_distribQuestionStep >= 4) {
         _isDistributionPhase = false;
-        _isPlayerIntro = false;
         _playerHands.forEach((player, hand) {
           for (var c in hand) {
             c.isFlipped = false;
@@ -840,21 +930,20 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
         _subMessage = "Étage 1 — Valeur : 1 Gorgée 🍺";
       } else {
         _updateDistributionMessage();
-        _startIntroTimer();
+        _triggerTurnWatermark(_currentDistribPlayer);
       }
     });
   }
 
   void _flipPyramidCard(int levelIndex, int cardIndex) {
+    if (_isUiLocked) return;
+
     final mix = FiestaMixManager.instance;
     if (mix.isActive &&
         mix.mode == FiestaMixMode.fiveMinutes &&
         mix.gameEndTime != null &&
         DateTime.now().isAfter(mix.gameEndTime!)) {
-      _introTimer?.cancel();
-      _toastTimer?.cancel();
-      _dialogDelayTimer?.cancel();
-      mix.finishCurrentGame(context);
+      _finishGame();
       return;
     }
 
@@ -894,6 +983,11 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
         _subMessage = matchInfo;
       }
     });
+
+    if (mix.isActive && mix.mode == FiestaMixMode.oneRoundPerPlayer) {
+      _syncMixSips();
+      mix.registerTurn(context);
+    }
   }
 
   void _showRulesDialog() {
@@ -984,6 +1078,61 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
     );
   }
 
+  void _showAddPlayerDialog() {
+    final ctrl = TextEditingController();
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: _season.surface,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        title: const Text('👤 Ajouter un joueur', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        content: TextField(
+          controller: ctrl,
+          autofocus: true,
+          textCapitalization: TextCapitalization.words,
+          style: const TextStyle(color: Colors.white),
+          decoration: const InputDecoration(
+            hintText: 'Nom du nouveau joueur...',
+            hintStyle: TextStyle(color: Colors.white38),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Annuler', style: TextStyle(color: Colors.white38)),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: _season.primary,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            ),
+            onPressed: () async {
+              final name = ctrl.text.trim();
+              if (name.isEmpty) return;
+              if (_players.any((p) => p.toLowerCase() == name.toLowerCase())) return;
+
+              setState(() {
+                _players.add(name);
+                _sipsTracker[name] = 0;
+                _playerHands[name] = [];
+              });
+              await _PyramideSavedPlayers.save(_players);
+
+              final mix = FiestaMixManager.instance;
+              if (mix.isActive && !mix.isCompleted) {
+                if (!mix.players.contains(name)) mix.players.add(name);
+                mix.totalSips.putIfAbsent(name, () => 0);
+              }
+
+              if (context.mounted) Navigator.pop(context);
+            },
+            child: const Text('Ajouter', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
+          ),
+        ],
+      ),
+    );
+  }
+
   void _showPlayerHandDialog(String player) {
     final List<PlayingCard> hand = _playerHands[player] ?? [];
 
@@ -1044,7 +1193,7 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
   @override
   Widget build(BuildContext context) {
     final s = _season;
-    final String currentPlayerName = _players[_distribPlayerIndex];
+    final String currentPlayerName = _currentDistribPlayer;
     final List<PlayingCard> currentPlayerHand = _playerHands[currentPlayerName] ?? [];
 
     return Scaffold(
@@ -1073,94 +1222,59 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
             ),
           ),
           SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 14),
-              child: Column(
-                children: [
-                  Row(
-                    children: [
-                      IconButton(
-                        onPressed: () => Navigator.pop(context),
-                        icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
-                        style: IconButton.styleFrom(
-                          backgroundColor: Colors.black.withValues(alpha: 0.4),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
+            child: AbsorbPointer(
+              absorbing: _isUiLocked,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 14),
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        IconButton(
+                          onPressed: _isUiLocked ? null : () => Navigator.pop(context),
+                          icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+                          style: IconButton.styleFrom(
+                            backgroundColor: Colors.black.withValues(alpha: 0.4),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                              side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
+                            ),
                           ),
                         ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              '📐 La Pyramide',
-                              style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            Text(
-                              _isDistributionPhase
-                                  ? 'DISTRIBUTION  •  TOUR ${_distribQuestionStep + 1}/4'
-                                  : 'PYRAMIDE  •  ÉTAGE ${min(_currentLevel + 1, 5)}/5',
-                              style: TextStyle(
-                                color: s.primary,
-                                fontSize: 10.5,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: 1.0,
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                '📐 La Pyramide',
+                                style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900),
+                                overflow: TextOverflow.ellipsis,
                               ),
-                            ),
-                          ],
+                              Text(
+                                _isDistributionPhase
+                                    ? 'DISTRIBUTION  •  TOUR ${_distribQuestionStep + 1}/4'
+                                    : 'PYRAMIDE  •  ÉTAGE ${min(_currentLevel + 1, 5)}/5',
+                                style: TextStyle(
+                                  color: s.primary,
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: 1.0,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                      IconButton(icon: Icon(Icons.help_outline_rounded, color: s.primary), onPressed: _showRulesDialog),
-                      IconButton(icon: const Icon(Icons.emoji_events_outlined, color: Color(0xFFFFB800)), onPressed: _showLeaderboardDialog),
-                      IconButton(
-                        icon: const Icon(Icons.stop_circle_outlined, color: Color(0xFFFF2A75)),
-                        tooltip: 'Arrêter la partie',
-                        onPressed: _finishGame,
-                      ),
-                    ],
-                  ),
-                  if (_isDistributionPhase && _isPlayerIntro) ...[
-                    Expanded(
-                      child: Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            PlayerAvatar(name: currentPlayerName, size: 112, borderColor: s.primary),
-                            const SizedBox(height: 20),
-                            Text(
-                              "TOUR ${_distribQuestionStep + 1} / 4",
-                              style: TextStyle(
-                                color: s.primary,
-                                fontSize: 15,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: 2.0,
-                                shadows: const [Shadow(color: Colors.black, blurRadius: 10)],
-                              ),
-                            ),
-                            const SizedBox(height: 12),
-                            Text(
-                              currentPlayerName.toUpperCase(),
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 48,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: 1.8,
-                                shadows: [
-                                  Shadow(color: s.primary.withValues(alpha: 0.9), blurRadius: 24),
-                                  const Shadow(color: Colors.black, blurRadius: 12),
-                                ],
-                              ),
-                            ),
-                          ],
+                        IconButton(icon: Icon(Icons.help_outline_rounded, color: s.primary), onPressed: _isUiLocked ? null : _showRulesDialog),
+                        IconButton(icon: const Icon(Icons.person_add_alt_1_rounded, color: Color(0xFF10B981)), onPressed: _isUiLocked ? null : _showAddPlayerDialog),
+                        IconButton(icon: const Icon(Icons.emoji_events_outlined, color: Color(0xFFFFB800)), onPressed: _isUiLocked ? null : _showLeaderboardDialog),
+                        IconButton(
+                          icon: const Icon(Icons.stop_circle_outlined, color: Color(0xFFFF2A75)),
+                          tooltip: 'Arrêter la partie',
+                          onPressed: _isUiLocked ? null : _finishGame,
                         ),
-                      ),
+                      ],
                     ),
-                  ] else ...[
                     Expanded(
                       child: _isDistributionPhase
                           ? Column(
@@ -1326,13 +1440,14 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
                       ),
                     ),
                   ],
-                ],
+                ),
               ),
             ),
           ),
           if (_toastMessage != null)
             Positioned.fill(
-              child: IgnorePointer(
+              child: AbsorbPointer(
+                absorbing: true,
                 child: Container(
                   color: Colors.black.withValues(alpha: 0.48),
                   alignment: Alignment.center,
@@ -1340,11 +1455,11 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
                     margin: const EdgeInsets.symmetric(horizontal: 28),
                     padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFF2A75),
+                      color: _toastColor,
                       borderRadius: BorderRadius.circular(24),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFFFF2A75).withValues(alpha: 0.6),
+                          color: _toastColor.withValues(alpha: 0.6),
                           blurRadius: 30,
                           spreadRadius: 2,
                         ),
@@ -1354,6 +1469,57 @@ class _PyramideGameBoardState extends State<PyramideGameBoard> {
                       _toastMessage!,
                       textAlign: TextAlign.center,
                       style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          if (_showTurnWatermark && _players.isNotEmpty)
+            Positioned.fill(
+              child: AbsorbPointer(
+                absorbing: true,
+                child: AnimatedOpacity(
+                  opacity: _showTurnWatermark ? 1.0 : 0.0,
+                  duration: const Duration(milliseconds: 280),
+                  curve: Curves.easeOutCubic,
+                  child: Container(
+                    color: Colors.black.withValues(alpha: 0.42),
+                    alignment: Alignment.center,
+                    child: AnimatedScale(
+                      scale: _showTurnWatermark ? 1.0 : 0.82,
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeOutBack,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          PlayerAvatar(
+                            name: _turnWatermarkName.isEmpty ? currentPlayerName : _turnWatermarkName,
+                            size: 86,
+                            borderColor: s.primary,
+                          ),
+                          const SizedBox(height: 14),
+                          Text(
+                            'AU TOUR DE',
+                            style: TextStyle(
+                              color: s.primary.withValues(alpha: 0.9),
+                              fontSize: 16,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 3.0,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            (_turnWatermarkName.isEmpty ? currentPlayerName : _turnWatermarkName).toUpperCase(),
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 38,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 1.5,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),

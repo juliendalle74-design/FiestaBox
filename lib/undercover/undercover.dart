@@ -262,17 +262,17 @@ final List<String> _undercoversLoseChallenges = [
   "Les Undercovers doivent faire une pose de mannequin triste.",
   "Chaque Undercover doit épeler son prénom à l'envers.",
   "Les Undercovers doivent faire une vague mexicaine de la honte.",
-  "Chaque Undercover doit mimer qu'il ouvre un coffre-fort ultra protégé.",
+  "Les Undercovers doivent mimer qu'ils ouvrent un coffre-fort ultra protégé.",
   "Les Undercovers doivent dire 3 fois vite : 'Je suis un agent très peu discret'.",
   "Chaque Undercover doit avouer la dernière recherche embarrassante sur son téléphone.",
   "Les Undercovers doivent garder le menton levé fièrement pendant 15 secondes.",
-  "Chaque Undercover doit faire un bruit de laser de science-fiction.",
+  "Les Undercovers doivent faire un bruit de laser de science-fiction.",
   "Les Undercovers doivent demander gentiment la permission de s'asseoir.",
-  "Chaque Undercover doit mimer qu'il est pris en flagrant délit par un projecteur.",
+  "Les Undercovers doivent mimer qu'ils sont pris en flagrant délit par un projecteur.",
   "Les Undercovers doivent faire un check de respect avec le vainqueur de la manche.",
   "Chaque Undercover doit résumer son échec en 3 mots exactement.",
   "Les Undercovers doivent faire 10 secondes de silence religieux.",
-  "Chaque Undercover doit imiter un chef d'orchestre pendant 10 secondes.",
+  "Les Undercovers doivent imiter un chef d'orchestre pendant 10 secondes.",
   "Les Undercovers doivent jurer qu'ils feront mieux la prochaine fois.",
   "Chaque Undercover doit choisir le premier joueur qui commencera la manche suivante.",
 ];
@@ -294,13 +294,16 @@ Future<List<UndercoverPair>> _loadWordPairs() async {
   }
 
   if (rawJson != null) {
-    final decoded = jsonDecode(rawJson) as Map<String, dynamic>;
-    final rawPairs = (decoded['paires'] as List? ?? []).whereType();
-    final pairs = rawPairs
-        .map((e) => UndercoverPair.fromJson(Map<String, dynamic>.from(e)))
-        .where((p) => p.civil.isNotEmpty && p.undercover.isNotEmpty)
-        .toList();
-    if (pairs.isNotEmpty) return pairs;
+    final decoded = jsonDecode(rawJson);
+    if (decoded is Map) {
+      final map = Map<String, dynamic>.from(decoded);
+      final rawPairs = (map['paires'] as List? ?? []).whereType();
+      final pairs = rawPairs
+          .map((e) => UndercoverPair.fromJson(Map<String, dynamic>.from(e)))
+          .where((p) => p.civil.isNotEmpty && p.undercover.isNotEmpty)
+          .toList();
+      if (pairs.isNotEmpty) return pairs;
+    }
   }
 
   return List.from(_fallbackPairs);
@@ -496,7 +499,6 @@ class _UndercoverSetupScreenState extends State<UndercoverSetupScreen> {
                         ),
                         const SizedBox(height: 18),
 
-                        // BOUTON CENTRALISÉ SELECT PLAYERS
                         SizedBox(
                           width: double.infinity,
                           child: OutlinedButton.icon(
@@ -518,7 +520,6 @@ class _UndercoverSetupScreenState extends State<UndercoverSetupScreen> {
                         ),
                         const SizedBox(height: 14),
 
-                        // CHOIX DU NOMBRE D'IMPOSTEURS
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                           decoration: BoxDecoration(
@@ -570,7 +571,6 @@ class _UndercoverSetupScreenState extends State<UndercoverSetupScreen> {
                         ),
                         const SizedBox(height: 12),
 
-                        // CHOIX DU TEMPS DE DÉBAT
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                           decoration: BoxDecoration(
@@ -702,6 +702,7 @@ class _UndercoverRevealScreenState extends State<UndercoverRevealScreen> {
   late SeasonConfig _season;
   int _currentPlayerIndex = 0;
   bool _isWordRevealed = false;
+  bool _navigatedToBoard = false;
 
   double _rotateX = 0.0;
   double _rotateY = 0.0;
@@ -713,11 +714,13 @@ class _UndercoverRevealScreenState extends State<UndercoverRevealScreen> {
   }
 
   void _nextPlayer() {
+    if (_navigatedToBoard || !_isWordRevealed) return;
     setState(() {
       _isWordRevealed = false;
       if (_currentPlayerIndex < widget.players.length - 1) {
         _currentPlayerIndex++;
       } else {
+        _navigatedToBoard = true;
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
@@ -783,108 +786,121 @@ class _UndercoverRevealScreenState extends State<UndercoverRevealScreen> {
             ),
           ),
           SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 22),
-              child: Column(
-                children: [
-                  Row(
-                    children: [
-                      const Expanded(
-                        child: Text(
-                          '🕵️ Distribution des Rôles',
-                          style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w900),
+            child: AbsorbPointer(
+              absorbing: _navigatedToBoard,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 22),
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        IconButton(
+                          onPressed: () => Navigator.pop(context),
+                          icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+                          style: IconButton.styleFrom(
+                            backgroundColor: Colors.black.withValues(alpha: 0.4),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                              side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
+                            ),
+                          ),
                         ),
-                      ),
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                        decoration: BoxDecoration(
-                          color: s.surface.withValues(alpha: 0.9),
-                          borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: s.primary.withValues(alpha: 0.5)),
+                        const SizedBox(width: 10),
+                        const Expanded(
+                          child: Text(
+                            '🕵️ Distribution des Rôles',
+                            style: TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.w900),
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
-                        child: Text(
-                          '${_currentPlayerIndex + 1} / ${widget.players.length}',
-                          style: TextStyle(color: s.primary, fontWeight: FontWeight.w900, fontSize: 13),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                          decoration: BoxDecoration(
+                            color: s.surface.withValues(alpha: 0.9),
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(color: s.primary.withValues(alpha: 0.5)),
+                          ),
+                          child: Text(
+                            '${_currentPlayerIndex + 1} / ${widget.players.length}',
+                            style: TextStyle(color: s.primary, fontWeight: FontWeight.w900, fontSize: 13),
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 18),
+                      ],
+                    ),
+                    const SizedBox(height: 18),
 
-                  Expanded(
-                    child: LayoutBuilder(
-                      builder: (context, constraints) {
-                        final size = Size(constraints.maxWidth, constraints.maxHeight);
-                        final tiltMatrix = Matrix4.identity()
-                          ..setEntry(3, 2, 0.0014)
-                          ..rotateX(_rotateX)
-                          ..rotateY(_rotateY);
+                    Expanded(
+                      child: LayoutBuilder(
+                        builder: (context, constraints) {
+                          final size = Size(constraints.maxWidth, constraints.maxHeight);
+                          final tiltMatrix = Matrix4.identity()
+                            ..setEntry(3, 2, 0.0014)
+                            ..rotateX(_rotateX)
+                            ..rotateY(_rotateY);
 
-                        return MouseRegion(
-                          onHover: (e) => _updateTilt(e.localPosition, size),
-                          onExit: (_) => _resetTilt(),
-                          child: GestureDetector(
-                            onTap: () => setState(() => _isWordRevealed = !_isWordRevealed),
-                            onPanUpdate: (d) => _updateTilt(d.localPosition, size),
-                            onPanEnd: (_) => _resetTilt(),
-                            onTapCancel: _resetTilt,
-                            child: TweenAnimationBuilder<Matrix4>(
-                              duration: const Duration(milliseconds: 160),
-                              curve: Curves.easeOutCubic,
-                              tween: Matrix4Tween(begin: tiltMatrix, end: tiltMatrix),
-                              builder: (context, matrix, child) => Transform(
-                                alignment: Alignment.center,
-                                transform: matrix,
-                                child: child,
-                              ),
-                              child: AnimatedSwitcher(
-                                duration: const Duration(milliseconds: 420),
-                                transitionBuilder: (child, animation) {
-                                  final rotate = Tween(begin: pi / 2, end: 0.0).animate(
-                                    CurvedAnimation(parent: animation, curve: Curves.easeOutBack),
-                                  );
-                                  return AnimatedBuilder(
-                                    animation: rotate,
-                                    child: child,
-                                    builder: (context, child) {
-                                      return Transform(
-                                        alignment: Alignment.center,
-                                        transform: Matrix4.identity()
-                                          ..setEntry(3, 2, 0.0014)
-                                          ..rotateY(rotate.value),
-                                        child: child,
-                                      );
-                                    },
-                                  );
-                                },
-                                child: _buildRevealCard(
-                                  key: ValueKey('$_currentPlayerIndex-$_isWordRevealed'),
-                                  player: currentPlayer,
-                                  cardColor: cardColor,
-                                  season: s,
+                          return MouseRegion(
+                            onHover: (e) => _updateTilt(e.localPosition, size),
+                            onExit: (_) => _resetTilt(),
+                            child: GestureDetector(
+                              onTap: () => setState(() => _isWordRevealed = !_isWordRevealed),
+                              onPanUpdate: (d) => _updateTilt(d.localPosition, size),
+                              onPanEnd: (_) => _resetTilt(),
+                              onTapCancel: _resetTilt,
+                              child: TweenAnimationBuilder<Matrix4>(
+                                duration: const Duration(milliseconds: 160),
+                                curve: Curves.easeOutCubic,
+                                tween: Matrix4Tween(begin: tiltMatrix, end: tiltMatrix),
+                                builder: (context, matrix, child) => Transform(
+                                  alignment: Alignment.center,
+                                  transform: matrix,
+                                  child: child,
+                                ),
+                                child: AnimatedSwitcher(
+                                  duration: const Duration(milliseconds: 420),
+                                  transitionBuilder: (child, animation) {
+                                    final rotate = Tween(begin: pi / 2, end: 0.0).animate(
+                                      CurvedAnimation(parent: animation, curve: Curves.easeOutBack),
+                                    );
+                                    return AnimatedBuilder(
+                                      animation: rotate,
+                                      child: child,
+                                      builder: (context, child) {
+                                        return Transform(
+                                          alignment: Alignment.center,
+                                          transform: Matrix4.identity()
+                                            ..setEntry(3, 2, 0.0014)
+                                            ..rotateY(rotate.value),
+                                          child: child,
+                                        );
+                                      },
+                                    );
+                                  },
+                                  child: _buildRevealCard(
+                                    key: ValueKey('$_currentPlayerIndex-$_isWordRevealed'),
+                                    player: currentPlayer,
+                                    cardColor: cardColor,
+                                    season: s,
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                        );
-                      },
+                          );
+                        },
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 18),
+                    const SizedBox(height: 18),
 
-                  Opacity(
-                    opacity: _isWordRevealed ? 1.0 : 0.45,
-                    child: _UndercoverButton3D(
-                      label: isLastPlayer ? 'LANCER LE DÉBAT 🚀' : 'JOUEUR SUIVANT ➡️',
-                      color: _isWordRevealed ? const Color(0xFF00F0FF) : Colors.grey.shade700,
-                      textColor: Colors.black,
-                      onTap: () {
-                        if (!_isWordRevealed) return;
-                        _nextPlayer();
-                      },
+                    Opacity(
+                      opacity: _isWordRevealed ? 1.0 : 0.45,
+                      child: _UndercoverButton3D(
+                        label: isLastPlayer ? 'LANCER LE DÉBAT 🚀' : 'JOUEUR SUIVANT ➡️',
+                        color: _isWordRevealed ? const Color(0xFF00F0FF) : Colors.grey.shade700,
+                        textColor: Colors.black,
+                        onTap: _nextPlayer,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -1074,13 +1090,21 @@ class UndercoverGameBoard extends StatefulWidget {
 
 class _UndercoverGameBoardState extends State<UndercoverGameBoard> {
   late SeasonConfig _season;
+  final Map<String, int> _sipsTracker = {};
   Timer? _debateTimer;
   int _secondsLeft = 0;
+  bool _isEliminationOpen = false;
+  bool _navigatedToEnd = false;
+
+  bool get _isUiLocked => _isEliminationOpen || _navigatedToEnd;
 
   @override
   void initState() {
     super.initState();
     _season = widget.season ?? SeasonManager.getCurrentSeason();
+    for (final p in widget.players) {
+      _sipsTracker[p.name] = 0;
+    }
     if (widget.debateSeconds != null) {
       _secondsLeft = widget.debateSeconds!;
       _startDebateTimer();
@@ -1091,6 +1115,13 @@ class _UndercoverGameBoardState extends State<UndercoverGameBoard> {
   void dispose() {
     _debateTimer?.cancel();
     super.dispose();
+  }
+
+  void _syncMixSips() {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      mix.recordCurrentGameSips(Map<String, int>.from(_sipsTracker));
+    }
   }
 
   void _startDebateTimer() {
@@ -1117,9 +1148,14 @@ class _UndercoverGameBoardState extends State<UndercoverGameBoard> {
   }
 
   void _eliminatePlayer(UndercoverPlayer player) {
-    if (player.isDead) return;
+    if (_isUiLocked || player.isDead) return;
     _debateTimer?.cancel();
-    setState(() => player.isDead = true);
+    _isEliminationOpen = true;
+    setState(() {
+      player.isDead = true;
+      _sipsTracker[player.name] = (_sipsTracker[player.name] ?? 0) + 2;
+    });
+    _syncMixSips();
 
     final bool isUndercover = player.role == 'Undercover';
     final Color accent = isUndercover ? const Color(0xFF10B981) : const Color(0xFFFF2A75);
@@ -1183,6 +1219,7 @@ class _UndercoverGameBoardState extends State<UndercoverGameBoard> {
                         color: accent,
                         textColor: Colors.black,
                         onTap: () {
+                          _isEliminationOpen = false;
                           Navigator.of(context).pop();
                           final ended = _checkGameEnd();
                           if (!ended && widget.debateSeconds != null) {
@@ -1199,14 +1236,42 @@ class _UndercoverGameBoardState extends State<UndercoverGameBoard> {
           ),
         );
       },
-    );
+    ).then((_) {
+      _isEliminationOpen = false;
+    });
   }
 
   bool _checkGameEnd() {
     int aliveCivils = widget.players.where((p) => !p.isDead && p.role == 'Civil').length;
     int aliveUndercovers = widget.players.where((p) => !p.isDead && p.role == 'Undercover').length;
 
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      if (mix.mode == FiestaMixMode.fiveMinutes &&
+          mix.gameEndTime != null &&
+          DateTime.now().isAfter(mix.gameEndTime!)) {
+        _navigatedToEnd = true;
+        _syncMixSips();
+        mix.finishCurrentGame(context);
+        return true;
+      }
+      if (mix.mode == FiestaMixMode.oneRoundPerPlayer) {
+        _syncMixSips();
+        mix.registerTurn(context);
+        if (!mounted || mix.currentTurn >= mix.players.length) {
+          return true;
+        }
+      }
+    }
+
     if (aliveUndercovers == 0) {
+      for (final p in widget.players) {
+        if (p.role == 'Undercover') {
+          _sipsTracker[p.name] = (_sipsTracker[p.name] ?? 0) + 3;
+        }
+      }
+      _syncMixSips();
+      _navigatedToEnd = true;
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
@@ -1225,6 +1290,13 @@ class _UndercoverGameBoardState extends State<UndercoverGameBoard> {
       );
       return true;
     } else if (aliveCivils <= aliveUndercovers) {
+      for (final p in widget.players) {
+        if (p.role == 'Civil') {
+          _sipsTracker[p.name] = (_sipsTracker[p.name] ?? 0) + 3;
+        }
+      }
+      _syncMixSips();
+      _navigatedToEnd = true;
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
@@ -1278,149 +1350,174 @@ class _UndercoverGameBoardState extends State<UndercoverGameBoard> {
             ),
           ),
           SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      const Expanded(
-                        child: Text(
-                          '🗳️ Plateau de Vote',
-                          style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900),
-                        ),
-                      ),
-                      IconButton(
-                        icon: const Icon(Icons.close_rounded, color: Colors.white70),
-                        onPressed: () => Navigator.of(context).popUntil((route) => route.isFirst),
-                      ),
-                    ],
-                  ),
-
-                  // CHRONO DE DÉBAT EN GROS, CENTRÉ, SANS CADRE NI PAUSE/RESET
-                  if (widget.debateSeconds != null) ...[
-                    const SizedBox(height: 10),
-                    Center(
-                      child: Text(
-                        _secondsLeft == 0 ? 'TEMPS ÉCOULÉ ! VOTEZ !' : _formatTime(_secondsLeft),
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: _secondsLeft == 0 ? const Color(0xFFFF2A75) : timerColor,
-                          fontSize: _secondsLeft == 0 ? 24 : 52,
-                          fontWeight: FontWeight.w900,
-                          letterSpacing: 1.5,
-                          shadows: [
-                            Shadow(color: timerColor.withValues(alpha: 0.9), blurRadius: 20),
-                            const Shadow(color: Colors.black, blurRadius: 10),
-                          ],
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                  ],
-
-                  const SizedBox(height: 10),
-                  Text(
-                    'Débattez, puis touchez un suspect pour l\'éliminer :',
-                    style: TextStyle(color: Colors.white.withValues(alpha: 0.78), fontSize: 14.5, fontWeight: FontWeight.w500),
-                  ),
-                  const SizedBox(height: 14),
-                  Expanded(
-                    child: GridView.builder(
-                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,
-                        crossAxisSpacing: 14,
-                        mainAxisSpacing: 14,
-                        childAspectRatio: 1.25,
-                      ),
-                      itemCount: widget.players.length,
-                      itemBuilder: (context, index) {
-                        final player = widget.players[index];
-                        return GestureDetector(
-                          onTap: () => _eliminatePlayer(player),
-                          child: Opacity(
-                            opacity: player.isDead ? 0.38 : 1.0,
-                            child: Stack(
-                              children: [
-                                Positioned(
-                                  top: 5,
-                                  left: 0,
-                                  right: 0,
-                                  bottom: 0,
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                      color: player.isDead
-                                          ? Colors.black54
-                                          : s.primary.withValues(alpha: 0.38),
-                                      borderRadius: BorderRadius.circular(20),
-                                    ),
-                                  ),
-                                ),
-                                Positioned(
-                                  top: 0,
-                                  left: 0,
-                                  right: 0,
-                                  bottom: 5,
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                      color: s.surface.withValues(alpha: 0.94),
-                                      borderRadius: BorderRadius.circular(20),
-                                      border: Border.all(
-                                        color: player.isDead
-                                            ? Colors.white12
-                                            : s.primary.withValues(alpha: 0.65),
-                                        width: 1.6,
-                                      ),
-                                    ),
-                                    child: Column(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      children: [
-                                        PlayerAvatar(
-                                          name: player.name,
-                                          size: 46,
-                                          borderColor: player.isDead ? Colors.grey : s.primary,
-                                        ),
-                                        const SizedBox(height: 8),
-                                        Text(
-                                          player.name,
-                                          style: TextStyle(
-                                            fontSize: 17,
-                                            fontWeight: FontWeight.w900,
-                                            color: player.isDead ? Colors.grey : Colors.white,
-                                            decoration: player.isDead ? TextDecoration.lineThrough : null,
-                                          ),
-                                        ),
-                                        if (player.isDead) ...[
-                                          const SizedBox(height: 4),
-                                          Container(
-                                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                                            decoration: BoxDecoration(
-                                              color: const Color(0xFFFF2A75).withValues(alpha: 0.25),
-                                              borderRadius: BorderRadius.circular(10),
-                                            ),
-                                            child: Text(
-                                              player.role,
-                                              style: const TextStyle(
-                                                color: Color(0xFFFF2A75),
-                                                fontSize: 11,
-                                                fontWeight: FontWeight.w900,
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ],
+            child: AbsorbPointer(
+              absorbing: _isUiLocked,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        IconButton(
+                          icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+                          style: IconButton.styleFrom(
+                            backgroundColor: Colors.black.withValues(alpha: 0.4),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                              side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
                             ),
                           ),
-                        );
-                      },
+                          onPressed: _isUiLocked
+                              ? null
+                              : () {
+                                  _syncMixSips();
+                                  Navigator.pop(context);
+                                },
+                        ),
+                        const SizedBox(width: 10),
+                        const Expanded(
+                          child: Text(
+                            '🗳️ Plateau de Vote',
+                            style: TextStyle(color: Colors.white, fontSize: 21, fontWeight: FontWeight.w900),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.close_rounded, color: Colors.white70),
+                          onPressed: _isUiLocked
+                              ? null
+                              : () {
+                                  _syncMixSips();
+                                  Navigator.of(context).popUntil((route) => route.isFirst);
+                                },
+                        ),
+                      ],
                     ),
-                  ),
-                ],
+
+                    if (widget.debateSeconds != null) ...[
+                      const SizedBox(height: 10),
+                      Center(
+                        child: Text(
+                          _secondsLeft == 0 ? 'TEMPS ÉCOULÉ ! VOTEZ !' : _formatTime(_secondsLeft),
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: _secondsLeft == 0 ? const Color(0xFFFF2A75) : timerColor,
+                            fontSize: _secondsLeft == 0 ? 24 : 52,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: 1.5,
+                            shadows: [
+                              Shadow(color: timerColor.withValues(alpha: 0.9), blurRadius: 20),
+                              const Shadow(color: Colors.black, blurRadius: 10),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                    ],
+
+                    const SizedBox(height: 10),
+                    Text(
+                      'Débattez, puis touchez un suspect pour l\'éliminer :',
+                      style: TextStyle(color: Colors.white.withValues(alpha: 0.78), fontSize: 14.5, fontWeight: FontWeight.w500),
+                    ),
+                    const SizedBox(height: 14),
+                    Expanded(
+                      child: GridView.builder(
+                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          crossAxisSpacing: 14,
+                          mainAxisSpacing: 14,
+                          childAspectRatio: 1.25,
+                        ),
+                        itemCount: widget.players.length,
+                        itemBuilder: (context, index) {
+                          final player = widget.players[index];
+                          return GestureDetector(
+                            onTap: _isUiLocked || player.isDead ? null : () => _eliminatePlayer(player),
+                            child: Opacity(
+                              opacity: player.isDead ? 0.38 : 1.0,
+                              child: Stack(
+                                children: [
+                                  Positioned(
+                                    top: 5,
+                                    left: 0,
+                                    right: 0,
+                                    bottom: 0,
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                        color: player.isDead
+                                            ? Colors.black54
+                                            : s.primary.withValues(alpha: 0.38),
+                                        borderRadius: BorderRadius.circular(20),
+                                      ),
+                                    ),
+                                  ),
+                                  Positioned(
+                                    top: 0,
+                                    left: 0,
+                                    right: 0,
+                                    bottom: 5,
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                        color: s.surface.withValues(alpha: 0.94),
+                                        borderRadius: BorderRadius.circular(20),
+                                        border: Border.all(
+                                          color: player.isDead
+                                              ? Colors.white12
+                                              : s.primary.withValues(alpha: 0.65),
+                                          width: 1.6,
+                                        ),
+                                      ),
+                                      child: Column(
+                                        mainAxisAlignment: MainAxisAlignment.center,
+                                        children: [
+                                          PlayerAvatar(
+                                            name: player.name,
+                                            size: 46,
+                                            borderColor: player.isDead ? Colors.grey : s.primary,
+                                          ),
+                                          const SizedBox(height: 8),
+                                          Text(
+                                            player.name,
+                                            style: TextStyle(
+                                              fontSize: 17,
+                                              fontWeight: FontWeight.w900,
+                                              color: player.isDead ? Colors.grey : Colors.white,
+                                              decoration: player.isDead ? TextDecoration.lineThrough : null,
+                                            ),
+                                          ),
+                                          if (player.isDead) ...[
+                                            const SizedBox(height: 4),
+                                            Container(
+                                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                                              decoration: BoxDecoration(
+                                                color: const Color(0xFFFF2A75).withValues(alpha: 0.25),
+                                                borderRadius: BorderRadius.circular(10),
+                                              ),
+                                              child: Text(
+                                                player.role,
+                                                style: const TextStyle(
+                                                  color: Color(0xFFFF2A75),
+                                                  fontSize: 11,
+                                                  fontWeight: FontWeight.w900,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -1498,6 +1595,11 @@ class _UndercoverEndScreenState extends State<UndercoverEndScreen> {
     );
   }
 
+  void _quitToMenu() {
+    FiestaMixManager.instance.stopSession();
+    Navigator.of(context).popUntil((route) => route.isFirst);
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = widget.season;
@@ -1530,9 +1632,38 @@ class _UndercoverEndScreenState extends State<UndercoverEndScreen> {
           ),
           SafeArea(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 24, 20, 22),
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 22),
               child: Column(
                 children: [
+                  Row(
+                    children: [
+                      IconButton(
+                        onPressed: _quitToMenu,
+                        icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+                        tooltip: 'Retour au menu',
+                        style: IconButton.styleFrom(
+                          backgroundColor: Colors.black.withValues(alpha: 0.45),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                            side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
+                          ),
+                        ),
+                      ),
+                      const Spacer(),
+                      IconButton(
+                        onPressed: _quitToMenu,
+                        icon: const Icon(Icons.close_rounded, color: Colors.white70),
+                        tooltip: 'Quitter',
+                        style: IconButton.styleFrom(
+                          backgroundColor: Colors.black.withValues(alpha: 0.45),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                            side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                   const Text('🏆', style: TextStyle(fontSize: 64)),
                   const SizedBox(height: 10),
                   Text(
@@ -1558,7 +1689,6 @@ class _UndercoverEndScreenState extends State<UndercoverEndScreen> {
                   ),
                   const Spacer(),
 
-                  // DÉFI EN GROS, CENTRÉ, DIRECTEMENT SUR LE FOND (SANS CARTE)
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 10),
                     child: Column(
@@ -1647,11 +1777,7 @@ class _UndercoverEndScreenState extends State<UndercoverEndScreen> {
                       label: 'ARRÊTER LE MIX',
                       color: Colors.white.withValues(alpha: 0.14),
                       textColor: Colors.white,
-                      onTap: () {
-                        FiestaMixManager.instance.stopSession();
-                        Navigator.of(context)
-                            .popUntil((route) => route.isFirst);
-                      },
+                      onTap: _quitToMenu,
                     ),
                   ] else ...[
                     _UndercoverButton3D(
@@ -1661,20 +1787,35 @@ class _UndercoverEndScreenState extends State<UndercoverEndScreen> {
                       onTap: _replayGame,
                     ),
                     const SizedBox(height: 10),
-                    _UndercoverButton3D(
-                      label: 'MODIFIER LES JOUEURS',
-                      color: Colors.white.withValues(alpha: 0.14),
-                      textColor: Colors.white,
-                      onTap: () {
-                        Navigator.pushReplacement(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => UndercoverSetupScreen(
-                              initialPlayers: widget.originalPlayerNames,
-                            ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _UndercoverButton3D(
+                            label: 'MODIFIER JOUEURS',
+                            color: Colors.white.withValues(alpha: 0.14),
+                            textColor: Colors.white,
+                            onTap: () {
+                              Navigator.pushReplacement(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => UndercoverSetupScreen(
+                                    initialPlayers: widget.originalPlayerNames,
+                                  ),
+                                ),
+                              );
+                            },
                           ),
-                        );
-                      },
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: _UndercoverButton3D(
+                            label: 'QUITTER 🚪',
+                            color: const Color(0xFFFF2A75),
+                            textColor: Colors.white,
+                            onTap: _quitToMenu,
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ],

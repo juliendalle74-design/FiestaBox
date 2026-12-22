@@ -1,0 +1,33 @@
+{
+  "maxConsecutiveSkips": 10,
+  "vercelApiUrl": "https://fiesta-box.vercel.app/api/preview",
+  "trackLimits": [50, 100, 150],
+  "defaultDifficulty": "Moyen",
+  "defaultDurationSeconds": 15,
+  "sipPenaltyOnFail": 1,
+  "catalogFiles": [
+    "assets/data/blind_test/disney.json",
+    "assets/data/blind_test/films.json",
+    "assets/data/blind_test/jeux_video.json",
+    "assets/data/blind_test/musique.json",
+    "assets/data/blind_test/noel.json",
+    "assets/data/blind_test/pubs.json",
+    "assets/data/blind_test/series.json"
+  ],
+  "difficulties": [
+    { "id": "Tout", "label": "Tout", "secLabel": "Auto", "seconds": null, "colorHex": "#38BDF8" },
+    { "id": "Facile", "label": "Facile", "secLabel": "20s", "seconds": 20, "colorHex": "#10B981" },
+    { "id": "Moyen", "label": "Moyen", "secLabel": "15s", "seconds": 15, "colorHex": "#F59E0B" },
+    { "id": "Difficile", "label": "Difficile", "secLabel": "10s", "seconds": 10, "colorHex": "#FFFF2A75" }
+  ],
+  "themes": [
+    { "id": "Tout", "title": "Mélange total", "icon": "🎲", "desc": "Tous les thèmes mélangés" },
+    { "id": "Musique", "title": "Musique", "icon": "🎵", "desc": "Hits FR, rap, pop, funk, années 80..." },
+    { "id": "Séries", "title": "Séries & Animés", "icon": "📺", "desc": "Génériques cultes de séries" },
+    { "id": "Disney", "title": "Disney", "icon": "🏰", "desc": "Les classiques incontournables" },
+    { "id": "Films", "title": "Films", "icon": "🎬", "desc": "Bandes originales de cinéma" },
+    { "id": "Jeux Vidéo", "title": "Jeux Vidéo", "icon": "🎮", "desc": "Bandes originales gaming" },
+    { "id": "Pubs", "title": "Pubs Cultes", "icon": "📢", "desc": "Les jingles inoubliables" },
+    { "id": "Noël", "title": "Spécial Noël", "icon": "🎄", "desc": "Classiques des fêtes" }
+  ]
+}

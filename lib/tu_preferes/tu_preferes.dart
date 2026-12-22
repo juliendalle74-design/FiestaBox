@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 import 'package:flutter/material.dart';
@@ -96,7 +97,7 @@ class _TuPreferesRepository {
   static List<Dilemma> _parse(String jsonBody) {
     final decoded = jsonDecode(jsonBody);
     final List<dynamic> rawList;
-    if (decoded is Map<String, dynamic> && decoded['dilemmes'] is List) {
+    if (decoded is Map && decoded['dilemmes'] is List) {
       rawList = decoded['dilemmes'] as List<dynamic>;
     } else if (decoded is List) {
       rawList = decoded;
@@ -107,8 +108,8 @@ class _TuPreferesRepository {
     final List<Dilemma> result = [];
     for (int i = 0; i < rawList.length; i++) {
       final item = rawList[i];
-      if (item is Map<String, dynamic>) {
-        final d = Dilemma.fromJson(item, i);
+      if (item is Map) {
+        final d = Dilemma.fromJson(Map<String, dynamic>.from(item), i);
         if (d.optionA.isNotEmpty && d.optionB.isNotEmpty) {
           result.add(d);
         }
@@ -197,6 +198,7 @@ class TuPreferesGameBoard extends StatefulWidget {
 }
 
 class _TuPreferesGameBoardState extends State<TuPreferesGameBoard> {
+  final Random _rng = Random();
   late SeasonConfig _season;
   late List<String> _players;
   List<Dilemma> _pool = [];
@@ -204,10 +206,26 @@ class _TuPreferesGameBoardState extends State<TuPreferesGameBoard> {
   final Map<String, int> _sipsTracker = {};
 
   bool _isLoading = true;
+  bool _isDistributionOpen = false;
+  bool _navigatedToEnd = false;
   int _currentPlayerIndex = 0;
   int _roundsPlayed = 0;
   Dilemma? _currentDilemma;
   String? _selectedOption; // 'A' ou 'B'
+
+  bool _showTurnWatermark = false;
+  String _turnWatermarkName = '';
+  Timer? _watermarkTimer;
+
+  String? _toastMessage;
+  Color _toastColor = const Color(0xFFFFB800);
+  Timer? _toastTimer;
+
+  bool get _isUiLocked =>
+      _isDistributionOpen || _toastMessage != null || _showTurnWatermark;
+
+  String get _currentPlayer =>
+      _players.isEmpty ? 'Joueur 1' : _players[_currentPlayerIndex % _players.length];
 
   @override
   void initState() {
@@ -218,13 +236,58 @@ class _TuPreferesGameBoardState extends State<TuPreferesGameBoard> {
       _sipsTracker[p] = 0;
     }
     _init();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _players.isNotEmpty) {
+        _triggerTurnWatermark(_currentPlayer);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _toastTimer?.cancel();
+    _watermarkTimer?.cancel();
+    super.dispose();
+  }
+
+  void _syncMixSips() {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      mix.recordCurrentGameSips(Map<String, int>.from(_sipsTracker));
+    }
+  }
+
+  void _triggerTurnWatermark(String playerName) {
+    _watermarkTimer?.cancel();
+    if (!mounted) return;
+    setState(() {
+      _turnWatermarkName = playerName;
+      _showTurnWatermark = true;
+    });
+    _watermarkTimer = Timer(const Duration(milliseconds: 1300), () {
+      if (!mounted) return;
+      setState(() => _showTurnWatermark = false);
+    });
+  }
+
+  void _showToast(String msg, {Color color = const Color(0xFFFFB800)}) {
+    _toastTimer?.cancel();
+    if (!mounted) return;
+    setState(() {
+      _toastMessage = msg;
+      _toastColor = color;
+    });
+    _toastTimer = Timer(const Duration(seconds: 2), () {
+      if (!mounted) return;
+      setState(() => _toastMessage = null);
+    });
   }
 
   Future<void> _init() async {
     await PlayerAvatarService.loadAll();
     final loaded = widget.dilemmas ?? await _TuPreferesRepository.load();
     if (!mounted) return;
-    _pool = List.from(loaded)..shuffle(Random());
+    _pool = List.from(loaded)..shuffle(_rng);
     _poolIndex = 0;
     setState(() {
       _isLoading = false;
@@ -233,11 +296,24 @@ class _TuPreferesGameBoardState extends State<TuPreferesGameBoard> {
   }
 
   void _finishGame() {
+    if (_navigatedToEnd || !mounted) return;
+    _navigatedToEnd = true;
+    _toastTimer?.cancel();
+    _watermarkTimer?.cancel();
+    _syncMixSips();
+
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      mix.finishCurrentGame(context);
+      return;
+    }
+
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
         builder: (context) => GameEndScreen(
           gameTitle: '🤷‍♂️ Tu Préfères ?',
+          gameKey: 'tu_preferes',
           sipsTracker: Map.from(_sipsTracker),
           season: _season,
           onReplay: () {
@@ -261,7 +337,7 @@ class _TuPreferesGameBoardState extends State<TuPreferesGameBoard> {
   void _nextDilemma() {
     if (_pool.isEmpty) return;
     if (_poolIndex >= _pool.length) {
-      _pool.shuffle(Random());
+      _pool.shuffle(_rng);
       _poolIndex = 0;
     }
     setState(() {
@@ -276,12 +352,13 @@ class _TuPreferesGameBoardState extends State<TuPreferesGameBoard> {
         mix.mode == FiestaMixMode.fiveMinutes &&
         mix.gameEndTime != null &&
         DateTime.now().isAfter(mix.gameEndTime!)) {
-      mix.finishCurrentGame(context);
+      _finishGame();
       return;
     }
 
     _roundsPlayed++;
     if (mix.isActive && mix.mode == FiestaMixMode.oneRoundPerPlayer) {
+      _syncMixSips();
       mix.registerTurn(context);
       if (!mounted || mix.currentTurn >= mix.players.length) return;
     }
@@ -294,13 +371,16 @@ class _TuPreferesGameBoardState extends State<TuPreferesGameBoard> {
       _currentPlayerIndex = (_currentPlayerIndex + 1) % _players.length;
       _nextDilemma();
     });
+    _triggerTurnWatermark(_currentPlayer);
   }
 
   void _showDistributionDialog() {
-    if (_currentDilemma == null) return;
+    if (_isUiLocked || _currentDilemma == null) return;
     final int sips = _currentDilemma!.sips;
     final Map<String, int> sipsAssigned = {for (var p in _players) p: 0};
     const Color accent = Color(0xFFFFB800);
+
+    _isDistributionOpen = true;
 
     showGeneralDialog(
       context: context,
@@ -479,12 +559,19 @@ class _TuPreferesGameBoardState extends State<TuPreferesGameBoard> {
                                   color: accent,
                                   textColor: Colors.black,
                                   onTap: () {
+                                    int totalAdded = 0;
                                     setState(() {
                                       sipsAssigned.forEach((player, count) {
+                                        totalAdded += count;
                                         _sipsTracker[player] = (_sipsTracker[player] ?? 0) + count;
                                       });
                                     });
+                                    _syncMixSips();
+                                    _isDistributionOpen = false;
                                     Navigator.pop(context);
+                                    if (totalAdded > 0) {
+                                      _showToast('🍺 $totalAdded gorgée(s) distribuée(s) !');
+                                    }
                                     _nextPlayer();
                                   },
                                 ),
@@ -501,7 +588,9 @@ class _TuPreferesGameBoardState extends State<TuPreferesGameBoard> {
           ),
         );
       },
-    );
+    ).then((_) {
+      _isDistributionOpen = false;
+    });
   }
 
   void _showRulesDialog() {
@@ -620,15 +709,23 @@ class _TuPreferesGameBoardState extends State<TuPreferesGameBoard> {
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
             onPressed: () async {
-              String name = newPlayerCtrl.text.trim();
-              if (name.isNotEmpty && !_players.contains(name)) {
-                setState(() {
-                  _players.add(name);
-                  _sipsTracker[name] = 0;
-                });
-                await _TuPreferesSavedPlayers.save(_players);
-                if (context.mounted) Navigator.pop(context);
+              final String name = newPlayerCtrl.text.trim();
+              if (name.isEmpty) return;
+              if (_players.any((p) => p.toLowerCase() == name.toLowerCase())) return;
+
+              setState(() {
+                _players.add(name);
+                _sipsTracker[name] = 0;
+              });
+              await _TuPreferesSavedPlayers.save(_players);
+
+              final mix = FiestaMixManager.instance;
+              if (mix.isActive && !mix.isCompleted) {
+                if (!mix.players.contains(name)) mix.players.add(name);
+                mix.totalSips.putIfAbsent(name, () => 0);
               }
+
+              if (context.mounted) Navigator.pop(context);
             },
             child: const Text('Ajouter', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
           ),
@@ -648,7 +745,7 @@ class _TuPreferesGameBoardState extends State<TuPreferesGameBoard> {
     }
 
     final currentDilemma = _currentDilemma!;
-    final String currentPlayerName = _players[_currentPlayerIndex];
+    final String currentPlayerName = _currentPlayer;
     final String roundText = widget.maxRounds == null
         ? 'TOUR ${_roundsPlayed + 1} • ∞'
         : 'TOUR ${_roundsPlayed + 1} / ${widget.maxRounds}';
@@ -679,152 +776,232 @@ class _TuPreferesGameBoardState extends State<TuPreferesGameBoard> {
             ),
           ),
           SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(18, 8, 18, 18),
-              child: Column(
-                children: [
-                  Row(
-                    children: [
-                      IconButton(
-                        onPressed: () => Navigator.pop(context),
-                        icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
-                        style: IconButton.styleFrom(
-                          backgroundColor: Colors.black.withValues(alpha: 0.4),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              '🤷‍♂️ Tu Préfères ?',
-                              style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            Text(
-                              '$roundText  •  🍺 ${currentDilemma.sips} G.',
-                              style: TextStyle(
-                                color: s.primary,
-                                fontSize: 10.5,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: 1.0,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      IconButton(icon: Icon(Icons.help_outline_rounded, color: s.primary), onPressed: _showRulesDialog),
-                      IconButton(icon: const Icon(Icons.person_add_alt_1_rounded, color: Color(0xFF10B981)), onPressed: _showAddPlayerDialog),
-                      IconButton(icon: const Icon(Icons.emoji_events_outlined, color: Color(0xFFFFB800)), onPressed: _showLeaderboardDialog),
-                      IconButton(
-                        icon: const Icon(Icons.stop_circle_outlined, color: Color(0xFFFF2A75)),
-                        tooltip: 'Arrêter la partie',
-                        onPressed: _finishGame,
-                      ),
-                    ],
-                  ),
-
-                  // AVATAR + PRÉNOM EN GROS EN HAUT
-                  Padding(
-                    padding: const EdgeInsets.only(top: 6, bottom: 12),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+            child: AbsorbPointer(
+              absorbing: _isUiLocked,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(18, 8, 18, 18),
+                child: Column(
+                  children: [
+                    Row(
                       children: [
-                        PlayerAvatar(
-                          name: currentPlayerName,
-                          size: 46,
-                          borderColor: s.primary,
-                        ),
-                        const SizedBox(width: 12),
-                        Flexible(
-                          child: Text(
-                            currentPlayerName.toUpperCase(),
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 28,
-                              fontWeight: FontWeight.w900,
-                              letterSpacing: 1.5,
-                              shadows: [
-                                Shadow(color: s.primary.withValues(alpha: 0.9), blurRadius: 18),
-                                const Shadow(color: Colors.black, blurRadius: 8),
-                              ],
+                        IconButton(
+                          onPressed: _isUiLocked ? null : () => Navigator.pop(context),
+                          icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+                          style: IconButton.styleFrom(
+                            backgroundColor: Colors.black.withValues(alpha: 0.4),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                              side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
                             ),
-                            overflow: TextOverflow.ellipsis,
                           ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                '🤷‍♂️ Tu Préfères ?',
+                                style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              Text(
+                                '$roundText  •  🍺 ${currentDilemma.sips} G.',
+                                style: TextStyle(
+                                  color: s.primary,
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: 1.0,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        IconButton(icon: Icon(Icons.help_outline_rounded, color: s.primary), onPressed: _isUiLocked ? null : _showRulesDialog),
+                        IconButton(icon: const Icon(Icons.person_add_alt_1_rounded, color: Color(0xFF10B981)), onPressed: _isUiLocked ? null : _showAddPlayerDialog),
+                        IconButton(icon: const Icon(Icons.emoji_events_outlined, color: Color(0xFFFFB800)), onPressed: _isUiLocked ? null : _showLeaderboardDialog),
+                        IconButton(
+                          icon: const Icon(Icons.stop_circle_outlined, color: Color(0xFFFF2A75)),
+                          tooltip: 'Arrêter la partie',
+                          onPressed: _isUiLocked ? null : _finishGame,
                         ),
                       ],
                     ),
-                  ),
 
-                  // OPTION A (3D CYAN)
-                  Expanded(
-                    child: _OptionCard3D(
-                      text: currentDilemma.optionA,
-                      accentColor: const Color(0xFF00F0FF),
-                      surfaceColor: s.surface,
-                      isSelected: _selectedOption == 'A',
-                      onTap: () => setState(() => _selectedOption = 'A'),
-                    ),
-                  ),
-
-                  const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 10.0),
-                    child: Text(
-                      "⚡ OU ⚡",
-                      style: TextStyle(
-                        color: Color(0xFFFFB800),
-                        fontSize: 16,
-                        fontWeight: FontWeight.w900,
-                        letterSpacing: 2.5,
-                        shadows: [Shadow(color: Colors.black, blurRadius: 10)],
+                    // AVATAR + PRÉNOM EN GROS EN HAUT
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6, bottom: 12),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          PlayerAvatar(
+                            name: currentPlayerName,
+                            size: 46,
+                            borderColor: s.primary,
+                          ),
+                          const SizedBox(width: 12),
+                          Flexible(
+                            child: Text(
+                              currentPlayerName.toUpperCase(),
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 28,
+                                fontWeight: FontWeight.w900,
+                                letterSpacing: 1.5,
+                                shadows: [
+                                  Shadow(color: s.primary.withValues(alpha: 0.9), blurRadius: 18),
+                                  const Shadow(color: Colors.black, blurRadius: 8),
+                                ],
+                              ),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                  ),
 
-                  // OPTION B (3D ROSE)
-                  Expanded(
-                    child: _OptionCard3D(
-                      text: currentDilemma.optionB,
-                      accentColor: const Color(0xFFFF2A75),
-                      surfaceColor: s.surface,
-                      isSelected: _selectedOption == 'B',
-                      onTap: () => setState(() => _selectedOption = 'B'),
+                    // OPTION A (3D CYAN)
+                    Expanded(
+                      child: _OptionCard3D(
+                        text: currentDilemma.optionA,
+                        accentColor: const Color(0xFF00F0FF),
+                        surfaceColor: s.surface,
+                        isSelected: _selectedOption == 'A',
+                        onTap: _isUiLocked ? () {} : () => setState(() => _selectedOption = 'A'),
+                      ),
                     ),
-                  ),
 
-                  const SizedBox(height: 16),
-
-                  if (_selectedOption != null)
-                    _TuPreferesButton3D(
-                      label: 'DISTRIBUER LES GORGÉES (${currentDilemma.sips} 🍺)',
-                      color: s.primary,
-                      textColor: Colors.black,
-                      onTap: _showDistributionDialog,
-                    )
-                  else
                     const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 14),
+                      padding: EdgeInsets.symmetric(vertical: 10.0),
                       child: Text(
-                        "Touche une carte pour lancer le vote du groupe",
-                        textAlign: TextAlign.center,
+                        "⚡ OU ⚡",
                         style: TextStyle(
-                          color: Colors.white70,
-                          fontSize: 13.5,
-                          fontWeight: FontWeight.w700,
-                          shadows: [Shadow(color: Colors.black, blurRadius: 8)],
+                          color: Color(0xFFFFB800),
+                          fontSize: 16,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 2.5,
+                          shadows: [Shadow(color: Colors.black, blurRadius: 10)],
                         ),
                       ),
                     ),
-                ],
+
+                    // OPTION B (3D ROSE)
+                    Expanded(
+                      child: _OptionCard3D(
+                        text: currentDilemma.optionB,
+                        accentColor: const Color(0xFFFF2A75),
+                        surfaceColor: s.surface,
+                        isSelected: _selectedOption == 'B',
+                        onTap: _isUiLocked ? () {} : () => setState(() => _selectedOption = 'B'),
+                      ),
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    if (_selectedOption != null)
+                      _TuPreferesButton3D(
+                        label: 'DISTRIBUER LES GORGÉES (${currentDilemma.sips} 🍺)',
+                        color: s.primary,
+                        textColor: Colors.black,
+                        onTap: _showDistributionDialog,
+                      )
+                    else
+                      const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 14),
+                        child: Text(
+                          "Touche une carte pour lancer le vote du groupe",
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Colors.white70,
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w700,
+                            shadows: [Shadow(color: Colors.black, blurRadius: 8)],
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
               ),
             ),
           ),
+          if (_toastMessage != null)
+            Positioned.fill(
+              child: AbsorbPointer(
+                absorbing: true,
+                child: Container(
+                  color: Colors.black.withValues(alpha: 0.45),
+                  alignment: Alignment.center,
+                  child: Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 28),
+                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+                    decoration: BoxDecoration(
+                      color: _toastColor,
+                      borderRadius: BorderRadius.circular(24),
+                      boxShadow: [
+                        BoxShadow(color: _toastColor.withValues(alpha: 0.55), blurRadius: 28),
+                      ],
+                    ),
+                    child: Text(
+                      _toastMessage!,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: Colors.black, fontSize: 21, fontWeight: FontWeight.w900),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          if (_showTurnWatermark && _players.isNotEmpty)
+            Positioned.fill(
+              child: AbsorbPointer(
+                absorbing: true,
+                child: AnimatedOpacity(
+                  opacity: _showTurnWatermark ? 1.0 : 0.0,
+                  duration: const Duration(milliseconds: 280),
+                  curve: Curves.easeOutCubic,
+                  child: Container(
+                    color: Colors.black.withValues(alpha: 0.42),
+                    alignment: Alignment.center,
+                    child: AnimatedScale(
+                      scale: _showTurnWatermark ? 1.0 : 0.82,
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeOutBack,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          PlayerAvatar(
+                            name: _turnWatermarkName.isEmpty ? currentPlayerName : _turnWatermarkName,
+                            size: 86,
+                            borderColor: s.primary,
+                          ),
+                          const SizedBox(height: 14),
+                          Text(
+                            'AU TOUR DE',
+                            style: TextStyle(
+                              color: s.primary.withValues(alpha: 0.9),
+                              fontSize: 16,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 3.0,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            (_turnWatermarkName.isEmpty ? currentPlayerName : _turnWatermarkName).toUpperCase(),
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 38,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 1.5,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
         ],
       ),
     );

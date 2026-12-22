@@ -98,6 +98,7 @@ class _CercleMauditGameBoardState extends State<CercleMauditGameBoard>
   late List<CercleCard> _cards;
   CercleCard? _currentCard;
   int _currentPlayerIndex = 0;
+  bool _navigatedToEnd = false;
 
   late AnimationController _tokenAnimController;
   bool _isThrowing = false;
@@ -123,6 +124,9 @@ class _CercleMauditGameBoardState extends State<CercleMauditGameBoard>
   String _ruleTitle = 'Le Cercle Maudit';
   String _ruleDescription =
       'Touche l’endroit où tu veux lancer ton jeton sur le cercle !';
+
+  bool get _isUiLocked =>
+      _isThrowing || _revealCard != null || _toastMessage != null || _showTurnWatermark;
 
   @override
   void initState() {
@@ -170,6 +174,13 @@ class _CercleMauditGameBoardState extends State<CercleMauditGameBoard>
     }
     await PlayerAvatarService.loadAll();
     if (mounted) setState(() {});
+  }
+
+  void _syncMixSips() {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      mix.recordCurrentGameSips(Map<String, int>.from(_sipsTracker));
+    }
   }
 
   void _triggerTurnWatermark(String playerName) {
@@ -290,11 +301,13 @@ class _CercleMauditGameBoardState extends State<CercleMauditGameBoard>
         mix.mode == FiestaMixMode.fiveMinutes &&
         mix.gameEndTime != null &&
         DateTime.now().isAfter(mix.gameEndTime!)) {
+      _syncMixSips();
       mix.finishCurrentGame(context);
       return;
     }
 
     if (mix.isActive && mix.mode == FiestaMixMode.oneRoundPerPlayer) {
+      _syncMixSips();
       mix.registerTurn(context);
       if (!mounted || mix.currentTurn >= mix.players.length) return;
     }
@@ -306,7 +319,7 @@ class _CercleMauditGameBoardState extends State<CercleMauditGameBoard>
   }
 
   void _throwTokenAt(Offset tapPos, double boardSize) {
-    if (_isThrowing || _revealCard != null) return;
+    if (_isUiLocked) return;
 
     final remainingCards = _cards.where((c) => !c.isPicked).toList();
     if (remainingCards.isEmpty) {
@@ -371,6 +384,7 @@ class _CercleMauditGameBoardState extends State<CercleMauditGameBoard>
     if (_pendingHitCard == null) {
       final p = _currentPlayer;
       _sipsTracker[p] = (_sipsTracker[p] ?? 0) + 1;
+      _syncMixSips();
       setState(() {
         _currentCard = null;
         _isMissedShot = true;
@@ -469,6 +483,7 @@ class _CercleMauditGameBoardState extends State<CercleMauditGameBoard>
       case '5':
         final n = int.parse(card.value);
         _sipsTracker[p] = (_sipsTracker[p] ?? 0) + n;
+        _syncMixSips();
         _showToastAndAdvance('🍺 $p boit $n gorgées !');
         break;
       case '6':
@@ -480,21 +495,25 @@ class _CercleMauditGameBoardState extends State<CercleMauditGameBoard>
       case '9':
         final prev = _prevPlayer;
         _sipsTracker[prev] = (_sipsTracker[prev] ?? 0) + 2;
+        _syncMixSips();
         _showToastAndAdvance('⬅️ $prev boit 2 gorgées !');
         break;
       case '10':
         _sipsTracker[p] = (_sipsTracker[p] ?? 0) + 1;
+        _syncMixSips();
         _showToastAndAdvance('🔁 $p boit & rejoue !', advanceTurn: false);
         break;
       case 'V':
         final next = _nextPlayer;
         _sipsTracker[next] = (_sipsTracker[next] ?? 0) + 2;
+        _syncMixSips();
         _showToastAndAdvance('➡️ $next boit 2 gorgées !');
         break;
       case 'D':
         for (final player in _players) {
           _sipsTracker[player] = (_sipsTracker[player] ?? 0) + 1;
         }
+        _syncMixSips();
         _showToastAndAdvance('🍻 Santé ! Tout le monde boit !');
         break;
       case 'R':
@@ -502,6 +521,7 @@ class _CercleMauditGameBoardState extends State<CercleMauditGameBoard>
         break;
       case 'A':
         _sipsTracker[p] = (_sipsTracker[p] ?? 0) + 10;
+        _syncMixSips();
         _showToastAndAdvance('💥 $p : CUL SEC ! 🍺');
         break;
     }
@@ -755,6 +775,7 @@ class _CercleMauditGameBoardState extends State<CercleMauditGameBoard>
                                                         sips;
                                               });
                                             });
+                                            _syncMixSips();
                                             Navigator.pop(context);
                                             _nextPlayerTurn();
                                           }
@@ -784,8 +805,18 @@ class _CercleMauditGameBoardState extends State<CercleMauditGameBoard>
   }
 
   void _finishGame() {
+    if (_navigatedToEnd || !mounted) return;
+    _navigatedToEnd = true;
     _toastTimer?.cancel();
     _watermarkTimer?.cancel();
+    _syncMixSips();
+
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      mix.finishCurrentGame(context);
+      return;
+    }
+
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
@@ -967,15 +998,23 @@ class _CercleMauditGameBoardState extends State<CercleMauditGameBoard>
             ),
             onPressed: () async {
               final name = ctrl.text.trim();
-              if (name.isNotEmpty &&
-                  !_players.any((p) => p.toLowerCase() == name.toLowerCase())) {
-                setState(() {
-                  _players.add(name);
-                  _sipsTracker[name] = 0;
-                });
-                await _CercleSavedPlayers.save(_players);
-                if (context.mounted) Navigator.pop(context);
+              if (name.isEmpty ||
+                  _players.any((p) => p.toLowerCase() == name.toLowerCase())) {
+                return;
               }
+              setState(() {
+                _players.add(name);
+                _sipsTracker[name] = 0;
+              });
+              await _CercleSavedPlayers.save(_players);
+
+              final mix = FiestaMixManager.instance;
+              if (mix.isActive && !mix.isCompleted) {
+                if (!mix.players.contains(name)) mix.players.add(name);
+                mix.totalSips.putIfAbsent(name, () => 0);
+              }
+
+              if (context.mounted) Navigator.pop(context);
             },
             child: const Text('Ajouter',
                 style: TextStyle(
@@ -1019,303 +1058,307 @@ class _CercleMauditGameBoardState extends State<CercleMauditGameBoard>
             ),
           ),
           SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(8, 6, 8, 12),
-              child: Column(
-                children: [
-                  Row(
-                    children: [
-                      IconButton(
-                        onPressed: () => Navigator.pop(context),
-                        icon: const Icon(Icons.arrow_back_rounded,
-                            color: Colors.white),
-                        style: IconButton.styleFrom(
-                          backgroundColor: Colors.black.withValues(alpha: 0.4),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            side: BorderSide(
-                                color: Colors.white.withValues(alpha: 0.18)),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              '🔮 Cercle Maudit',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 17,
-                                fontWeight: FontWeight.w900,
-                              ),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            Text(
-                              '$remaining / $_circleCount CARTES',
-                              style: const TextStyle(
-                                color: Color(0xFFFFB800),
-                                fontSize: 10.5,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: 1.0,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      IconButton(
-                          icon: Icon(Icons.help_outline_rounded,
-                              color: s.primary),
-                          onPressed: _showRulesDialog),
-                      IconButton(
-                          icon: const Icon(Icons.person_add_alt_1_rounded,
-                              color: Color(0xFF10B981)),
-                          onPressed: _showAddPlayerDialog),
-                      IconButton(
-                          icon: const Icon(Icons.emoji_events_outlined,
-                              color: Color(0xFFFFB800)),
-                          onPressed: _showLeaderboardDialog),
-                      IconButton(
-                        icon: const Icon(Icons.stop_circle_outlined,
-                            color: Color(0xFFFF2A75)),
-                        tooltip: 'Arrêter la partie',
-                        onPressed: _finishGame,
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 4),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      PlayerAvatar(
-                        name: _currentPlayer,
-                        size: 38,
-                        borderColor: accent,
-                      ),
-                      const SizedBox(width: 10),
-                      Text(
-                        'Tour de ${_currentPlayer.toUpperCase()}',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 18,
-                          fontWeight: FontWeight.w900,
-                          letterSpacing: 0.8,
-                        ),
-                      ),
-                    ],
-                  ),
-                  Padding(
-                    padding:
-                        const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
-                    child: Column(
+            child: AbsorbPointer(
+              absorbing: _isUiLocked,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(8, 6, 8, 12),
+                child: Column(
+                  children: [
+                    Row(
                       children: [
-                        Text(
-                          _ruleTitle,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: isDanger
-                                ? const Color(0xFFFF2A75)
-                                : const Color(0xFFFFB800),
-                            fontSize: 20,
-                            fontWeight: FontWeight.w900,
+                        IconButton(
+                          onPressed: _isUiLocked ? null : () => Navigator.pop(context),
+                          icon: const Icon(Icons.arrow_back_rounded,
+                              color: Colors.white),
+                          style: IconButton.styleFrom(
+                            backgroundColor: Colors.black.withValues(alpha: 0.4),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                              side: BorderSide(
+                                  color: Colors.white.withValues(alpha: 0.18)),
+                            ),
                           ),
                         ),
-                        const SizedBox(height: 2),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                '🔮 Cercle Maudit',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w900,
+                                ),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              Text(
+                                '$remaining / $_circleCount CARTES',
+                                style: const TextStyle(
+                                  color: Color(0xFFFFB800),
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: 1.0,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        IconButton(
+                            icon: Icon(Icons.help_outline_rounded,
+                                color: s.primary),
+                            onPressed: _isUiLocked ? null : _showRulesDialog),
+                        IconButton(
+                            icon: const Icon(Icons.person_add_alt_1_rounded,
+                                color: Color(0xFF10B981)),
+                            onPressed: _isUiLocked ? null : _showAddPlayerDialog),
+                        IconButton(
+                            icon: const Icon(Icons.emoji_events_outlined,
+                                color: Color(0xFFFFB800)),
+                            onPressed: _isUiLocked ? null : _showLeaderboardDialog),
+                        IconButton(
+                          icon: const Icon(Icons.stop_circle_outlined,
+                              color: Color(0xFFFF2A75)),
+                          tooltip: 'Arrêter la partie',
+                          onPressed: _isUiLocked ? null : _finishGame,
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        PlayerAvatar(
+                          name: _currentPlayer,
+                          size: 38,
+                          borderColor: accent,
+                        ),
+                        const SizedBox(width: 10),
                         Text(
-                          _ruleDescription,
-                          textAlign: TextAlign.center,
+                          'Tour de ${_currentPlayer.toUpperCase()}',
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                            height: 1.25,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: 0.8,
                           ),
                         ),
                       ],
                     ),
-                  ),
-                  Expanded(
-                    child: Center(
-                      child: AspectRatio(
-                        aspectRatio: 1,
-                        child: LayoutBuilder(
-                          builder: (context, constraints) {
-                            final double size = constraints.maxWidth;
+                    Padding(
+                      padding:
+                          const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+                      child: Column(
+                        children: [
+                          Text(
+                            _ruleTitle,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: isDanger
+                                  ? const Color(0xFFFF2A75)
+                                  : const Color(0xFFFFB800),
+                              fontSize: 20,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            _ruleDescription,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              height: 1.25,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Expanded(
+                      child: Center(
+                        child: AspectRatio(
+                          aspectRatio: 1,
+                          child: LayoutBuilder(
+                            builder: (context, constraints) {
+                              final double size = constraints.maxWidth;
 
-                            return GestureDetector(
-                              behavior: HitTestBehavior.opaque,
-                              onTapUp: (details) =>
-                                  _throwTokenAt(details.localPosition, size),
-                              child: Stack(
-                                clipBehavior: Clip.none,
-                                children: [
-                                  Positioned.fill(
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        shape: BoxShape.circle,
-                                        color: Colors.black
-                                            .withValues(alpha: 0.35),
-                                        border: Border.all(
-                                          color:
-                                              s.primary.withValues(alpha: 0.38),
-                                          width: 2,
+                              return GestureDetector(
+                                behavior: HitTestBehavior.opaque,
+                                onTapUp: (details) =>
+                                    _throwTokenAt(details.localPosition, size),
+                                child: Stack(
+                                  clipBehavior: Clip.none,
+                                  children: [
+                                    Positioned.fill(
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          color: Colors.black
+                                              .withValues(alpha: 0.35),
+                                          border: Border.all(
+                                            color:
+                                                s.primary.withValues(alpha: 0.38),
+                                            width: 2,
+                                          ),
                                         ),
                                       ),
                                     ),
-                                  ),
-                                  if (remaining == 0)
-                                    Center(
-                                      child: Text(
-                                        'Toutes les cartes ont été tirées !\nTouche pour relancer 🔄',
-                                        textAlign: TextAlign.center,
-                                        style: TextStyle(
-                                          color: Colors.white
-                                              .withValues(alpha: 0.8),
-                                          fontSize: 14.5,
-                                          fontWeight: FontWeight.w700,
+                                    if (remaining == 0)
+                                      Center(
+                                        child: Text(
+                                          'Toutes les cartes ont été tirées !\nTouche pour relancer 🔄',
+                                          textAlign: TextAlign.center,
+                                          style: TextStyle(
+                                            color: Colors.white
+                                                .withValues(alpha: 0.8),
+                                            fontSize: 14.5,
+                                            fontWeight: FontWeight.w700,
+                                          ),
                                         ),
                                       ),
-                                    ),
-                                  for (final card in _cards)
-                                    if (!card.isPicked)
-                                      Builder(
-                                        builder: (_) {
-                                          final center =
-                                              _cardCenter(card, size);
-                                          final double rot = card.ring == 0
-                                              ? 0
-                                              : card.angle + pi / 2;
-                                          return Positioned(
-                                            left: center.dx - _cardW / 2,
-                                            top: center.dy - _cardH / 2,
-                                            child: Transform.rotate(
-                                              angle: rot,
-                                              child: Container(
-                                                width: _cardW,
-                                                height: _cardH,
-                                                decoration: BoxDecoration(
-                                                  gradient: LinearGradient(
-                                                    begin: Alignment.topLeft,
-                                                    end: Alignment.bottomRight,
-                                                    colors: [
-                                                      s.surface,
-                                                      const Color(0xFF0A0818),
+                                    for (final card in _cards)
+                                      if (!card.isPicked)
+                                        Builder(
+                                          builder: (_) {
+                                            final center =
+                                                _cardCenter(card, size);
+                                            final double rot = card.ring == 0
+                                                ? 0
+                                                : card.angle + pi / 2;
+                                            return Positioned(
+                                              left: center.dx - _cardW / 2,
+                                              top: center.dy - _cardH / 2,
+                                              child: Transform.rotate(
+                                                angle: rot,
+                                                child: Container(
+                                                  width: _cardW,
+                                                  height: _cardH,
+                                                  decoration: BoxDecoration(
+                                                    gradient: LinearGradient(
+                                                      begin: Alignment.topLeft,
+                                                      end: Alignment.bottomRight,
+                                                      colors: [
+                                                        s.surface,
+                                                        const Color(0xFF0A0818),
+                                                      ],
+                                                    ),
+                                                    borderRadius:
+                                                        BorderRadius.circular(7),
+                                                    border: Border.all(
+                                                      color: s.primary.withValues(
+                                                          alpha: 0.85),
+                                                      width: 1.3,
+                                                    ),
+                                                    boxShadow: const [
+                                                      BoxShadow(
+                                                        color: Colors.black54,
+                                                        blurRadius: 5,
+                                                        offset: Offset(1, 2),
+                                                      ),
                                                     ],
                                                   ),
-                                                  borderRadius:
-                                                      BorderRadius.circular(7),
-                                                  border: Border.all(
-                                                    color: s.primary.withValues(
-                                                        alpha: 0.85),
-                                                    width: 1.3,
+                                                  child: const Center(
+                                                    child: Text('🔮',
+                                                        style: TextStyle(
+                                                            fontSize: 15)),
                                                   ),
-                                                  boxShadow: const [
-                                                    BoxShadow(
-                                                      color: Colors.black54,
-                                                      blurRadius: 5,
-                                                      offset: Offset(1, 2),
-                                                    ),
-                                                  ],
                                                 ),
-                                                child: const Center(
-                                                  child: Text('🔮',
-                                                      style: TextStyle(
-                                                          fontSize: 15)),
-                                                ),
+                                              ),
+                                            );
+                                          },
+                                        ),
+                                    if (_tokenTargetPx != null &&
+                                        _tokenStartPx != null &&
+                                        _thrownByPlayer != null)
+                                      AnimatedBuilder(
+                                        animation: _tokenAnimController,
+                                        builder: (context, child) {
+                                          final t = _tokenAnimController.value;
+                                          final moveT =
+                                              Curves.easeOutCubic.transform(t);
+                                          final x = _tokenStartPx!.dx +
+                                              (_tokenTargetPx!.dx -
+                                                      _tokenStartPx!.dx) *
+                                                  moveT;
+                                          final y = _tokenStartPx!.dy +
+                                              (_tokenTargetPx!.dy -
+                                                      _tokenStartPx!.dy) *
+                                                  moveT;
+                                          final bounce = (1.0 - t) *
+                                              (sin(t * pi * 5).abs() * 0.55);
+                                          final scale = 1.0 + bounce;
+                                          final rotation = moveT * pi * 6;
+
+                                          return Positioned(
+                                            left: x - _tokenSize / 2,
+                                            top: y - _tokenSize / 2,
+                                            child: Transform.scale(
+                                              scale: scale,
+                                              child: Transform.rotate(
+                                                angle: rotation,
+                                                child: child,
                                               ),
                                             ),
                                           );
                                         },
-                                      ),
-                                  if (_tokenTargetPx != null &&
-                                      _tokenStartPx != null &&
-                                      _thrownByPlayer != null)
-                                    AnimatedBuilder(
-                                      animation: _tokenAnimController,
-                                      builder: (context, child) {
-                                        final t = _tokenAnimController.value;
-                                        final moveT =
-                                            Curves.easeOutCubic.transform(t);
-                                        final x = _tokenStartPx!.dx +
-                                            (_tokenTargetPx!.dx -
-                                                    _tokenStartPx!.dx) *
-                                                moveT;
-                                        final y = _tokenStartPx!.dy +
-                                            (_tokenTargetPx!.dy -
-                                                    _tokenStartPx!.dy) *
-                                                moveT;
-                                        final bounce = (1.0 - t) *
-                                            (sin(t * pi * 5).abs() * 0.55);
-                                        final scale = 1.0 + bounce;
-                                        final rotation = moveT * pi * 6;
-
-                                        return Positioned(
-                                          left: x - _tokenSize / 2,
-                                          top: y - _tokenSize / 2,
-                                          child: Transform.scale(
-                                            scale: scale,
-                                            child: Transform.rotate(
-                                              angle: rotation,
-                                              child: child,
-                                            ),
+                                        child: Container(
+                                          width: _tokenSize,
+                                          height: _tokenSize,
+                                          decoration: BoxDecoration(
+                                            shape: BoxShape.circle,
+                                            boxShadow: [
+                                              BoxShadow(
+                                                color: _isMissedShot &&
+                                                        !_isThrowing
+                                                    ? const Color(0xFFFF2A75)
+                                                        .withValues(alpha: 0.85)
+                                                    : Colors.black87,
+                                                blurRadius: 12,
+                                                offset: const Offset(0, 4),
+                                              ),
+                                            ],
                                           ),
-                                        );
-                                      },
-                                      child: Container(
-                                        width: _tokenSize,
-                                        height: _tokenSize,
-                                        decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          boxShadow: [
-                                            BoxShadow(
-                                              color: _isMissedShot &&
-                                                      !_isThrowing
-                                                  ? const Color(0xFFFF2A75)
-                                                      .withValues(alpha: 0.85)
-                                                  : Colors.black87,
-                                              blurRadius: 12,
-                                              offset: const Offset(0, 4),
-                                            ),
-                                          ],
-                                        ),
-                                        child: PlayerAvatar(
-                                          name: _thrownByPlayer!,
-                                          size: _tokenSize,
-                                          borderColor:
-                                              _isMissedShot && !_isThrowing
-                                                  ? const Color(0xFFFF2A75)
-                                                  : const Color(0xFFFACC15),
+                                          child: PlayerAvatar(
+                                            name: _thrownByPlayer!,
+                                            size: _tokenSize,
+                                            borderColor:
+                                                _isMissedShot && !_isThrowing
+                                                    ? const Color(0xFFFF2A75)
+                                                    : const Color(0xFFFACC15),
+                                          ),
                                         ),
                                       ),
-                                    ),
-                                ],
-                              ),
-                            );
-                          },
+                                  ],
+                                ),
+                              );
+                            },
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    _isThrowing
-                        ? 'Le jeton roule...'
-                        : 'Touche la zone du cercle où tu veux lancer ton jeton 🪙',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.65),
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
+                    const SizedBox(height: 6),
+                    Text(
+                      _isThrowing
+                          ? 'Le jeton roule...'
+                          : 'Touche la zone du cercle où tu veux lancer ton jeton 🪙',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: Colors.white.withValues(alpha: 0.65),
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
           if (_revealCard != null)
             Positioned.fill(
               child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
                 onTap: _confirmRevealAndApply,
                 child: Container(
                   color: Colors.black.withValues(alpha: 0.76),
@@ -1398,7 +1441,8 @@ class _CercleMauditGameBoardState extends State<CercleMauditGameBoard>
             ),
           if (_toastMessage != null)
             Positioned.fill(
-              child: IgnorePointer(
+              child: AbsorbPointer(
+                absorbing: true,
                 child: Container(
                   color: Colors.black.withValues(alpha: 0.45),
                   alignment: Alignment.center,
@@ -1431,73 +1475,75 @@ class _CercleMauditGameBoardState extends State<CercleMauditGameBoard>
                 ),
               ),
             ),
-          Positioned.fill(
-            child: IgnorePointer(
-              child: AnimatedOpacity(
-                opacity: _showTurnWatermark ? 1.0 : 0.0,
-                duration: const Duration(milliseconds: 280),
-                curve: Curves.easeOutCubic,
-                child: Container(
-                  color: Colors.black.withValues(alpha: 0.35),
-                  alignment: Alignment.center,
-                  child: AnimatedScale(
-                    scale: _showTurnWatermark ? 1.0 : 0.82,
-                    duration: const Duration(milliseconds: 300),
-                    curve: Curves.easeOutBack,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        PlayerAvatar(
-                          name: _turnWatermarkName.isEmpty
-                              ? _currentPlayer
-                              : _turnWatermarkName,
-                          size: 86,
-                          borderColor: s.primary,
-                        ),
-                        const SizedBox(height: 14),
-                        Text(
-                          'AU TOUR DE',
-                          style: TextStyle(
-                            color: s.primary.withValues(alpha: 0.9),
-                            fontSize: 16,
-                            fontWeight: FontWeight.w900,
-                            letterSpacing: 3.0,
-                            shadows: const [
-                              Shadow(color: Colors.black, blurRadius: 12),
-                            ],
+          if (_showTurnWatermark)
+            Positioned.fill(
+              child: AbsorbPointer(
+                absorbing: true,
+                child: AnimatedOpacity(
+                  opacity: _showTurnWatermark ? 1.0 : 0.0,
+                  duration: const Duration(milliseconds: 280),
+                  curve: Curves.easeOutCubic,
+                  child: Container(
+                    color: Colors.black.withValues(alpha: 0.35),
+                    alignment: Alignment.center,
+                    child: AnimatedScale(
+                      scale: _showTurnWatermark ? 1.0 : 0.82,
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeOutBack,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          PlayerAvatar(
+                            name: _turnWatermarkName.isEmpty
+                                ? _currentPlayer
+                                : _turnWatermarkName,
+                            size: 86,
+                            borderColor: s.primary,
                           ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          (_turnWatermarkName.isEmpty
-                                  ? _currentPlayer
-                                  : _turnWatermarkName)
-                              .toUpperCase(),
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.92),
-                            fontSize: 38,
-                            fontWeight: FontWeight.w900,
-                            letterSpacing: 1.5,
-                            shadows: [
-                              Shadow(
-                                color: s.primary.withValues(alpha: 0.8),
-                                blurRadius: 24,
-                              ),
-                              const Shadow(
-                                color: Colors.black,
-                                blurRadius: 14,
-                              ),
-                            ],
+                          const SizedBox(height: 14),
+                          Text(
+                            'AU TOUR DE',
+                            style: TextStyle(
+                              color: s.primary.withValues(alpha: 0.9),
+                              fontSize: 16,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 3.0,
+                              shadows: const [
+                                Shadow(color: Colors.black, blurRadius: 12),
+                              ],
+                            ),
                           ),
-                        ),
-                      ],
+                          const SizedBox(height: 4),
+                          Text(
+                            (_turnWatermarkName.isEmpty
+                                    ? _currentPlayer
+                                    : _turnWatermarkName)
+                                .toUpperCase(),
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: Colors.white.withValues(alpha: 0.92),
+                              fontSize: 38,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 1.5,
+                              shadows: [
+                                Shadow(
+                                  color: s.primary.withValues(alpha: 0.8),
+                                  blurRadius: 24,
+                                ),
+                                const Shadow(
+                                  color: Colors.black,
+                                  blurRadius: 14,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
               ),
             ),
-          ),
         ],
       ),
     );
@@ -1579,8 +1625,8 @@ class _CercleMauditGameBoardState extends State<CercleMauditGameBoard>
           ),
           Align(
             alignment: Alignment.bottomRight,
-            child: Transform.rotate(
-              angle: pi,
+            child: RotatedBox(
+              quarterTurns: 2,
               child: Text(
                 '${card.value} ${card.suit}',
                 style: TextStyle(

@@ -192,6 +192,7 @@ class _DefiOuLautreGameBoardState extends State<DefiOuLautreGameBoard> {
 
   List<DefiPair> _allPairs = [];
   bool _isLoading = true;
+  bool _navigatedToEnd = false;
 
   int _currentPlayerIndex = 0;
   int _roundsPlayed = 0;
@@ -200,11 +201,24 @@ class _DefiOuLautreGameBoardState extends State<DefiOuLautreGameBoard> {
   bool _isMysteryRevealed = false;
   bool _hasChosenChoice = false;
 
+  bool _showTurnWatermark = false;
+  String _turnWatermarkName = '';
+  Timer? _watermarkTimer;
+
+  String? _turnChangeBadge;
+  Timer? _turnBadgeTimer;
+
   String? _toastMessage;
+  Color _toastColor = const Color(0xFFFF2A75);
   Timer? _toastTimer;
 
   double _rotateX = 0.0;
   double _rotateY = 0.0;
+
+  bool get _isUiLocked => _toastMessage != null || _showTurnWatermark;
+
+  String get _currentPlayer =>
+      _players.isEmpty ? 'Joueur 1' : _players[_currentPlayerIndex % _players.length];
 
   @override
   void initState() {
@@ -215,12 +229,50 @@ class _DefiOuLautreGameBoardState extends State<DefiOuLautreGameBoard> {
       _sipsTracker[p] = 0;
     }
     _loadDefis();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _players.isNotEmpty) {
+        _triggerTurnWatermark(_currentPlayer);
+        _showTurnChangeBadge('🎭 Au tour de $_currentPlayer');
+      }
+    });
   }
 
   @override
   void dispose() {
     _toastTimer?.cancel();
+    _watermarkTimer?.cancel();
+    _turnBadgeTimer?.cancel();
     super.dispose();
+  }
+
+  void _syncMixSips() {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      mix.recordCurrentGameSips(Map<String, int>.from(_sipsTracker));
+    }
+  }
+
+  void _triggerTurnWatermark(String playerName) {
+    _watermarkTimer?.cancel();
+    if (!mounted) return;
+    setState(() {
+      _turnWatermarkName = playerName;
+      _showTurnWatermark = true;
+    });
+    _watermarkTimer = Timer(const Duration(milliseconds: 1400), () {
+      if (!mounted) return;
+      setState(() => _showTurnWatermark = false);
+    });
+  }
+
+  void _showTurnChangeBadge(String label) {
+    _turnBadgeTimer?.cancel();
+    if (!mounted) return;
+    setState(() => _turnChangeBadge = label);
+    _turnBadgeTimer = Timer(const Duration(seconds: 2), () {
+      if (!mounted) return;
+      setState(() => _turnChangeBadge = null);
+    });
   }
 
   Future<void> _loadDefis() async {
@@ -242,11 +294,14 @@ class _DefiOuLautreGameBoardState extends State<DefiOuLautreGameBoard> {
     }
 
     if (rawJson != null) {
-      final decoded = jsonDecode(rawJson) as Map<String, dynamic>;
-      final rawPairs = (decoded['paires'] as List? ?? []).whereType();
-      _allPairs = rawPairs
-          .map((e) => DefiPair.fromJson(Map<String, dynamic>.from(e)))
-          .toList();
+      final decoded = jsonDecode(rawJson);
+      if (decoded is Map) {
+        final map = Map<String, dynamic>.from(decoded);
+        final rawPairs = (map['paires'] as List? ?? []).whereType();
+        _allPairs = rawPairs
+            .map((e) => DefiPair.fromJson(Map<String, dynamic>.from(e)))
+            .toList();
+      }
     }
 
     if (_allPairs.isEmpty) _allPairs = List.from(_fallbackPairs);
@@ -285,12 +340,25 @@ class _DefiOuLautreGameBoardState extends State<DefiOuLautreGameBoard> {
   }
 
   void _finishGame() {
+    if (_navigatedToEnd || !mounted) return;
+    _navigatedToEnd = true;
     _toastTimer?.cancel();
+    _watermarkTimer?.cancel();
+    _turnBadgeTimer?.cancel();
+    _syncMixSips();
+
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      mix.finishCurrentGame(context);
+      return;
+    }
+
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
         builder: (context) => GameEndScreen(
           gameTitle: '🎭 Ce Défi ou L\'Autre ?',
+          gameKey: 'defi_ou_lautre',
           sipsTracker: Map.from(_sipsTracker),
           season: _season,
           onReplay: () {
@@ -316,13 +384,13 @@ class _DefiOuLautreGameBoardState extends State<DefiOuLautreGameBoard> {
         mix.mode == FiestaMixMode.fiveMinutes &&
         mix.gameEndTime != null &&
         DateTime.now().isAfter(mix.gameEndTime!)) {
-      _toastTimer?.cancel();
-      mix.finishCurrentGame(context);
+      _finishGame();
       return;
     }
 
     _roundsPlayed++;
     if (mix.isActive && mix.mode == FiestaMixMode.oneRoundPerPlayer) {
+      _syncMixSips();
       mix.registerTurn(context);
       if (!mounted || mix.currentTurn >= mix.players.length) return;
     }
@@ -334,10 +402,13 @@ class _DefiOuLautreGameBoardState extends State<DefiOuLautreGameBoard> {
     setState(() {
       _currentPlayerIndex = (_currentPlayerIndex + 1) % _players.length;
     });
+    _triggerTurnWatermark(_currentPlayer);
+    _showTurnChangeBadge('🎭 Au tour de $_currentPlayer');
     _pickNewPair();
   }
 
   void _acceptDefiA() {
+    if (_isUiLocked) return;
     setState(() {
       _hasChosenChoice = true;
       _isMysteryRevealed = false;
@@ -345,6 +416,7 @@ class _DefiOuLautreGameBoardState extends State<DefiOuLautreGameBoard> {
   }
 
   void _chooseMysteryDefiB() {
+    if (_isUiLocked) return;
     setState(() {
       _hasChosenChoice = true;
       _isMysteryRevealed = true;
@@ -352,13 +424,16 @@ class _DefiOuLautreGameBoardState extends State<DefiOuLautreGameBoard> {
   }
 
   void _onChallengeFail() {
-    final player = _players[_currentPlayerIndex];
+    if (_isUiLocked) return;
+    final player = _currentPlayer;
     final int penalty = _isMysteryRevealed ? _currentPair.sipsB : _currentPair.sipsA;
     _sipsTracker[player] = (_sipsTracker[player] ?? 0) + penalty;
+    _syncMixSips();
 
     _toastTimer?.cancel();
     setState(() {
       _toastMessage = "💥 $player prend $penalty gorgée(s) ! 🍺";
+      _toastColor = const Color(0xFFFF2A75);
     });
 
     _toastTimer = Timer(const Duration(seconds: 2), () {
@@ -369,7 +444,8 @@ class _DefiOuLautreGameBoardState extends State<DefiOuLautreGameBoard> {
   }
 
   void _onChallengeSuccess() {
-    final winner = _players[_currentPlayerIndex];
+    if (_isUiLocked) return;
+    final winner = _currentPlayer;
     final int sipsToGive = _isMysteryRevealed ? _currentPair.sipsB : _currentPair.sipsA;
     final Map<String, int> distribution = {for (var p in _players) p: 0};
     int remainingSips = sipsToGive;
@@ -603,6 +679,7 @@ class _DefiOuLautreGameBoardState extends State<DefiOuLautreGameBoard> {
                                           _sipsTracker[p] = (_sipsTracker[p] ?? 0) + sips;
                                         });
                                       });
+                                      _syncMixSips();
                                       Navigator.pop(context);
                                       _nextPlayer();
                                     },
@@ -740,15 +817,23 @@ class _DefiOuLautreGameBoardState extends State<DefiOuLautreGameBoard> {
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
             onPressed: () async {
-              String name = newPlayerCtrl.text.trim();
-              if (name.isNotEmpty && !_players.contains(name)) {
-                setState(() {
-                  _players.add(name);
-                  _sipsTracker[name] = 0;
-                });
-                await _DefiSavedPlayers.save(_players);
-                if (context.mounted) Navigator.pop(context);
+              final name = newPlayerCtrl.text.trim();
+              if (name.isEmpty) return;
+              if (_players.any((p) => p.toLowerCase() == name.toLowerCase())) return;
+
+              setState(() {
+                _players.add(name);
+                _sipsTracker[name] = 0;
+              });
+              await _DefiSavedPlayers.save(_players);
+
+              final mix = FiestaMixManager.instance;
+              if (mix.isActive && !mix.isCompleted) {
+                if (!mix.players.contains(name)) mix.players.add(name);
+                mix.totalSips.putIfAbsent(name, () => 0);
               }
+
+              if (context.mounted) Navigator.pop(context);
             },
             child: const Text('Ajouter', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
           ),
@@ -783,7 +868,7 @@ class _DefiOuLautreGameBoardState extends State<DefiOuLautreGameBoard> {
       );
     }
 
-    final currentPlayerName = _players[_currentPlayerIndex];
+    final currentPlayerName = _currentPlayer;
     final Color mainColor = _isMysteryRevealed ? const Color(0xFFA855F7) : const Color(0xFFFF5722);
     final String roundText = widget.maxRounds == null
         ? 'TOUR ${_roundsPlayed + 1} • ∞'
@@ -815,196 +900,220 @@ class _DefiOuLautreGameBoardState extends State<DefiOuLautreGameBoard> {
             ),
           ),
           SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-              child: Column(
-                children: [
-                  Row(
-                    children: [
-                      IconButton(
-                        onPressed: () => Navigator.pop(context),
-                        icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
-                        style: IconButton.styleFrom(
-                          backgroundColor: Colors.black.withValues(alpha: 0.4),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              '🎭 Défi ou L\'Autre',
-                              style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            Text(
-                              roundText,
-                              style: TextStyle(
-                                color: s.primary,
-                                fontSize: 10.5,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: 1.1,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      IconButton(icon: Icon(Icons.help_outline_rounded, color: s.primary), onPressed: _showRulesDialog),
-                      IconButton(icon: const Icon(Icons.person_add_alt_1_rounded, color: Color(0xFF10B981)), onPressed: _showAddPlayerDialog),
-                      IconButton(icon: const Icon(Icons.emoji_events_outlined, color: Color(0xFFFFB800)), onPressed: _showLeaderboardDialog),
-                      IconButton(
-                        icon: const Icon(Icons.stop_circle_outlined, color: Color(0xFFFF2A75)),
-                        tooltip: 'Arrêter la partie',
-                        onPressed: _finishGame,
-                      ),
-                    ],
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(top: 8, bottom: 12),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+            child: AbsorbPointer(
+              absorbing: _isUiLocked,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+                child: Column(
+                  children: [
+                    Row(
                       children: [
-                        PlayerAvatar(
-                          name: currentPlayerName,
-                          size: 46,
-                          borderColor: mainColor,
-                        ),
-                        const SizedBox(width: 12),
-                        Flexible(
-                          child: Text(
-                            currentPlayerName.toUpperCase(),
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 28,
-                              fontWeight: FontWeight.w900,
-                              letterSpacing: 1.5,
-                              shadows: [
-                                Shadow(color: mainColor.withValues(alpha: 0.9), blurRadius: 18),
-                                const Shadow(color: Colors.black, blurRadius: 8),
-                              ],
+                        IconButton(
+                          onPressed: _isUiLocked ? null : () => Navigator.pop(context),
+                          icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+                          style: IconButton.styleFrom(
+                            backgroundColor: Colors.black.withValues(alpha: 0.4),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                              side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
                             ),
-                            overflow: TextOverflow.ellipsis,
                           ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                '🎭 Défi ou L\'Autre',
+                                style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              Text(
+                                roundText,
+                                style: TextStyle(
+                                  color: s.primary,
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: 1.1,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        IconButton(icon: Icon(Icons.help_outline_rounded, color: s.primary), onPressed: _isUiLocked ? null : _showRulesDialog),
+                        IconButton(icon: const Icon(Icons.person_add_alt_1_rounded, color: Color(0xFF10B981)), onPressed: _isUiLocked ? null : _showAddPlayerDialog),
+                        IconButton(icon: const Icon(Icons.emoji_events_outlined, color: Color(0xFFFFB800)), onPressed: _isUiLocked ? null : _showLeaderboardDialog),
+                        IconButton(
+                          icon: const Icon(Icons.stop_circle_outlined, color: Color(0xFFFF2A75)),
+                          tooltip: 'Arrêter la partie',
+                          onPressed: _isUiLocked ? null : _finishGame,
                         ),
                       ],
                     ),
-                  ),
-                  Expanded(
-                    child: LayoutBuilder(
-                      builder: (context, constraints) {
-                        final size = Size(constraints.maxWidth, constraints.maxHeight);
-                        final tiltMatrix = Matrix4.identity()
-                          ..setEntry(3, 2, 0.0014)
-                          ..rotateX(_rotateX)
-                          ..rotateY(_rotateY);
-
-                        return MouseRegion(
-                          onHover: (e) => _updateTilt(e.localPosition, size),
-                          onExit: (_) => _resetTilt(),
-                          child: GestureDetector(
-                            onPanUpdate: (d) => _updateTilt(d.localPosition, size),
-                            onPanEnd: (_) => _resetTilt(),
-                            onTapCancel: _resetTilt,
-                            child: TweenAnimationBuilder<Matrix4>(
-                              duration: const Duration(milliseconds: 160),
-                              curve: Curves.easeOutCubic,
-                              tween: Matrix4Tween(begin: tiltMatrix, end: tiltMatrix),
-                              builder: (context, matrix, child) => Transform(
-                                alignment: Alignment.center,
-                                transform: matrix,
-                                child: child,
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8, bottom: 6),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          PlayerAvatar(
+                            name: currentPlayerName,
+                            size: 46,
+                            borderColor: mainColor,
+                          ),
+                          const SizedBox(width: 12),
+                          Flexible(
+                            child: Text(
+                              currentPlayerName.toUpperCase(),
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 28,
+                                fontWeight: FontWeight.w900,
+                                letterSpacing: 1.5,
+                                shadows: [
+                                  Shadow(color: mainColor.withValues(alpha: 0.9), blurRadius: 18),
+                                  const Shadow(color: Colors.black, blurRadius: 8),
+                                ],
                               ),
-                              child: AnimatedSwitcher(
-                                duration: const Duration(milliseconds: 420),
-                                transitionBuilder: (child, animation) {
-                                  final rotate = Tween(begin: pi / 2, end: 0.0).animate(
-                                    CurvedAnimation(parent: animation, curve: Curves.easeOutBack),
-                                  );
-                                  return AnimatedBuilder(
-                                    animation: rotate,
-                                    child: child,
-                                    builder: (context, child) {
-                                      return Transform(
-                                        alignment: Alignment.center,
-                                        transform: Matrix4.identity()
-                                          ..setEntry(3, 2, 0.0014)
-                                          ..rotateY(rotate.value),
-                                        child: child,
-                                      );
-                                    },
-                                  );
-                                },
-                                child: _buildCard3DFace(
-                                  key: ValueKey('$_roundsPlayed-$_isMysteryRevealed'),
-                                  mainColor: mainColor,
-                                  season: s,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    if (_turnChangeBadge != null) ...[
+                      Container(
+                        margin: const EdgeInsets.only(bottom: 8),
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
+                        decoration: BoxDecoration(
+                          color: mainColor.withValues(alpha: 0.22),
+                          borderRadius: BorderRadius.circular(999),
+                          border: Border.all(color: mainColor.withValues(alpha: 0.85), width: 1.4),
+                        ),
+                        child: Text(
+                          _turnChangeBadge!,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: 0.5,
+                          ),
+                        ),
+                      ),
+                    ],
+                    Expanded(
+                      child: LayoutBuilder(
+                        builder: (context, constraints) {
+                          final size = Size(constraints.maxWidth, constraints.maxHeight);
+                          final tiltMatrix = Matrix4.identity()
+                            ..setEntry(3, 2, 0.0014)
+                            ..rotateX(_rotateX)
+                            ..rotateY(_rotateY);
+
+                          return MouseRegion(
+                            onHover: (e) => _updateTilt(e.localPosition, size),
+                            onExit: (_) => _resetTilt(),
+                            child: GestureDetector(
+                              onPanUpdate: (d) => _updateTilt(d.localPosition, size),
+                              onPanEnd: (_) => _resetTilt(),
+                              onTapCancel: _resetTilt,
+                              child: TweenAnimationBuilder<Matrix4>(
+                                duration: const Duration(milliseconds: 160),
+                                curve: Curves.easeOutCubic,
+                                tween: Matrix4Tween(begin: tiltMatrix, end: tiltMatrix),
+                                builder: (context, matrix, child) => Transform(
+                                  alignment: Alignment.center,
+                                  transform: matrix,
+                                  child: child,
+                                ),
+                                child: AnimatedSwitcher(
+                                  duration: const Duration(milliseconds: 420),
+                                  transitionBuilder: (child, animation) {
+                                    final rotate = Tween(begin: pi / 2, end: 0.0).animate(
+                                      CurvedAnimation(parent: animation, curve: Curves.easeOutBack),
+                                    );
+                                    return AnimatedBuilder(
+                                      animation: rotate,
+                                      child: child,
+                                      builder: (context, child) {
+                                        return Transform(
+                                          alignment: Alignment.center,
+                                          transform: Matrix4.identity()
+                                            ..setEntry(3, 2, 0.0014)
+                                            ..rotateY(rotate.value),
+                                          child: child,
+                                        );
+                                      },
+                                    );
+                                  },
+                                  child: _buildCard3DFace(
+                                    key: ValueKey('$_roundsPlayed-$_isMysteryRevealed'),
+                                    mainColor: mainColor,
+                                    season: s,
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                        );
-                      },
+                          );
+                        },
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 18),
-                  if (!_hasChosenChoice) ...[
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _DefiButton3D(
-                            label: 'ACCEPTER 🔥',
-                            color: const Color(0xFFFF5722),
-                            textColor: Colors.white,
-                            onTap: _acceptDefiA,
+                    const SizedBox(height: 18),
+                    if (!_hasChosenChoice) ...[
+                      Row(
+                        children: [
+                          Expanded(
+                            child: _DefiButton3D(
+                              label: 'ACCEPTER 🔥',
+                              color: const Color(0xFFFF5722),
+                              textColor: Colors.white,
+                              onTap: _acceptDefiA,
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: _DefiButton3D(
-                            label: 'L\'AUTRE 🎭',
-                            color: const Color(0xFFA855F7),
-                            textColor: Colors.white,
-                            onTap: _chooseMysteryDefiB,
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: _DefiButton3D(
+                              label: 'L\'AUTRE 🎭',
+                              color: const Color(0xFFA855F7),
+                              textColor: Colors.white,
+                              onTap: _chooseMysteryDefiB,
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
-                  ] else ...[
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _DefiButton3D(
-                            label: 'REFUSÉ 💥',
-                            color: const Color(0xFFFF2A75),
-                            textColor: Colors.white,
-                            onTap: _onChallengeFail,
+                        ],
+                      ),
+                    ] else ...[
+                      Row(
+                        children: [
+                          Expanded(
+                            child: _DefiButton3D(
+                              label: 'REFUSÉ 💥',
+                              color: const Color(0xFFFF2A75),
+                              textColor: Colors.white,
+                              onTap: _onChallengeFail,
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: _DefiButton3D(
-                            label: 'RÉUSSI 🎉',
-                            color: const Color(0xFF10B981),
-                            textColor: Colors.black,
-                            onTap: _onChallengeSuccess,
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: _DefiButton3D(
+                              label: 'RÉUSSI 🎉',
+                              color: const Color(0xFF10B981),
+                              textColor: Colors.black,
+                              onTap: _onChallengeSuccess,
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
+                        ],
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
           ),
           if (_toastMessage != null)
             Positioned.fill(
-              child: IgnorePointer(
+              child: AbsorbPointer(
+                absorbing: true,
                 child: Container(
                   color: Colors.black.withValues(alpha: 0.45),
                   alignment: Alignment.center,
@@ -1012,11 +1121,11 @@ class _DefiOuLautreGameBoardState extends State<DefiOuLautreGameBoard> {
                     margin: const EdgeInsets.symmetric(horizontal: 28),
                     padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFF2A75),
+                      color: _toastColor,
                       borderRadius: BorderRadius.circular(24),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFFFF2A75).withValues(alpha: 0.6),
+                          color: _toastColor.withValues(alpha: 0.6),
                           blurRadius: 30,
                           spreadRadius: 2,
                         ),
@@ -1026,6 +1135,57 @@ class _DefiOuLautreGameBoardState extends State<DefiOuLautreGameBoard> {
                       _toastMessage!,
                       textAlign: TextAlign.center,
                       style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          if (_showTurnWatermark)
+            Positioned.fill(
+              child: AbsorbPointer(
+                absorbing: true,
+                child: AnimatedOpacity(
+                  opacity: _showTurnWatermark ? 1.0 : 0.0,
+                  duration: const Duration(milliseconds: 280),
+                  curve: Curves.easeOutCubic,
+                  child: Container(
+                    color: Colors.black.withValues(alpha: 0.42),
+                    alignment: Alignment.center,
+                    child: AnimatedScale(
+                      scale: _showTurnWatermark ? 1.0 : 0.82,
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeOutBack,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          PlayerAvatar(
+                            name: _turnWatermarkName.isEmpty ? currentPlayerName : _turnWatermarkName,
+                            size: 86,
+                            borderColor: s.primary,
+                          ),
+                          const SizedBox(height: 14),
+                          Text(
+                            'AU TOUR DE',
+                            style: TextStyle(
+                              color: s.primary.withValues(alpha: 0.9),
+                              fontSize: 16,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 3.0,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            (_turnWatermarkName.isEmpty ? currentPlayerName : _turnWatermarkName).toUpperCase(),
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 38,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 1.5,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),

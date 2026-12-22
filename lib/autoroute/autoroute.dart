@@ -221,12 +221,16 @@ class _AutorouteGameBoardState extends State<AutorouteGameBoard> {
   String _actionMessage = "Plus haut (+) ou Plus bas (-) ?";
   bool _isProcessing = false;
   bool _isPlayerIntro = true;
+  bool _navigatedToEnd = false;
 
   String? _toastMessage;
   Timer? _toastTimer;
   Timer? _introTimer;
 
   final List<String> _suits = ['♠️', '♥️', '♦️', '♣️'];
+
+  bool get _isUiLocked =>
+      _isProcessing || _isPlayerIntro || _toastMessage != null;
 
   @override
   void initState() {
@@ -253,6 +257,13 @@ class _AutorouteGameBoardState extends State<AutorouteGameBoard> {
     super.dispose();
   }
 
+  void _syncMixSips() {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      mix.recordCurrentGameSips(Map<String, int>.from(_sipsTracker));
+    }
+  }
+
   void _startIntroTimer() {
     _introTimer?.cancel();
     setState(() => _isPlayerIntro = true);
@@ -276,13 +287,24 @@ class _AutorouteGameBoardState extends State<AutorouteGameBoard> {
   }
 
   void _finishGame() {
+    if (_navigatedToEnd || !mounted) return;
+    _navigatedToEnd = true;
     _toastTimer?.cancel();
     _introTimer?.cancel();
+    _syncMixSips();
+
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      mix.finishCurrentGame(context);
+      return;
+    }
+
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
         builder: (context) => GameEndScreen(
           gameTitle: '🛣️ L\'Autoroute',
+          gameKey: 'autoroute',
           sipsTracker: Map.from(_sipsTracker),
           season: _season,
           onReplay: () {
@@ -308,12 +330,13 @@ class _AutorouteGameBoardState extends State<AutorouteGameBoard> {
         mix.mode == FiestaMixMode.fiveMinutes &&
         mix.gameEndTime != null &&
         DateTime.now().isAfter(mix.gameEndTime!)) {
-      mix.finishCurrentGame(context);
+      _finishGame();
       return;
     }
 
     _roundsPlayed++;
     if (mix.isActive && mix.mode == FiestaMixMode.oneRoundPerPlayer) {
+      _syncMixSips();
       mix.registerTurn(context);
       if (!mounted || mix.currentTurn >= mix.players.length) return;
     }
@@ -594,6 +617,7 @@ class _AutorouteGameBoardState extends State<AutorouteGameBoard> {
                                           _sipsTracker[p] = (_sipsTracker[p] ?? 0) + sips;
                                         });
                                       });
+                                      _syncMixSips();
                                       Navigator.pop(context);
                                       if (isFinalWin) {
                                         _nextPlayer();
@@ -742,15 +766,23 @@ class _AutorouteGameBoardState extends State<AutorouteGameBoard> {
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
             onPressed: () async {
-              String name = newPlayerCtrl.text.trim();
-              if (name.isNotEmpty && !_players.contains(name)) {
-                setState(() {
-                  _players.add(name);
-                  _sipsTracker[name] = 0;
-                });
-                await _AutorouteSavedPlayers.save(_players);
-                if (context.mounted) Navigator.pop(context);
+              final name = newPlayerCtrl.text.trim();
+              if (name.isEmpty) return;
+              if (_players.any((p) => p.toLowerCase() == name.toLowerCase())) return;
+
+              setState(() {
+                _players.add(name);
+                _sipsTracker[name] = 0;
+              });
+              await _AutorouteSavedPlayers.save(_players);
+
+              final mix = FiestaMixManager.instance;
+              if (mix.isActive && !mix.isCompleted) {
+                if (!mix.players.contains(name)) mix.players.add(name);
+                mix.totalSips.putIfAbsent(name, () => 0);
               }
+
+              if (context.mounted) Navigator.pop(context);
             },
             child: const Text('Ajouter', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
           ),
@@ -760,7 +792,7 @@ class _AutorouteGameBoardState extends State<AutorouteGameBoard> {
   }
 
   Future<void> _guess(bool isHigher) async {
-    if (_isProcessing) return;
+    if (_isUiLocked) return;
     setState(() => _isProcessing = true);
 
     final int nextIndex = _currentStep + 1;
@@ -780,6 +812,7 @@ class _AutorouteGameBoardState extends State<AutorouteGameBoard> {
 
     if (isCorrect) {
       final int sipsToGive = nextIndex;
+      setState(() => _isProcessing = false);
       _showDistributionDialog(
         winner: currentPlayer,
         totalSips: sipsToGive,
@@ -791,6 +824,7 @@ class _AutorouteGameBoardState extends State<AutorouteGameBoard> {
     } else {
       final int sips = nextIndex < 1 ? 1 : nextIndex;
       _sipsTracker[currentPlayer] = (_sipsTracker[currentPlayer] ?? 0) + sips;
+      _syncMixSips();
       _showToastAndNext("🚨 PERDU (${nextCard.rankText}${nextCard.suit}) !\n$currentPlayer prend $sips gorgée(s) 🍺");
     }
   }
@@ -829,194 +863,198 @@ class _AutorouteGameBoardState extends State<AutorouteGameBoard> {
             ),
           ),
           SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-              child: Column(
-                children: [
-                  Row(
-                    children: [
-                      IconButton(
-                        onPressed: () => Navigator.pop(context),
-                        icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
-                        style: IconButton.styleFrom(
-                          backgroundColor: Colors.black.withValues(alpha: 0.4),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
+            child: AbsorbPointer(
+              absorbing: _isUiLocked,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        IconButton(
+                          onPressed: _isUiLocked ? null : () => Navigator.pop(context),
+                          icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+                          style: IconButton.styleFrom(
+                            backgroundColor: Colors.black.withValues(alpha: 0.4),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                              side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                '🛣️ L\'Autoroute',
+                                style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              Text(
+                                '$roundText  •  ÉTAPE ${_currentStep + 1}/7',
+                                style: TextStyle(
+                                  color: s.primary,
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: 1.0,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        IconButton(icon: Icon(Icons.help_outline_rounded, color: s.primary), onPressed: _isUiLocked ? null : _showRulesDialog),
+                        IconButton(icon: const Icon(Icons.person_add_alt_1_rounded, color: Color(0xFF10B981)), onPressed: _isUiLocked ? null : _showAddPlayerDialog),
+                        IconButton(icon: const Icon(Icons.emoji_events_outlined, color: Color(0xFFFFB800)), onPressed: _isUiLocked ? null : _showLeaderboardDialog),
+                        IconButton(
+                          icon: const Icon(Icons.stop_circle_outlined, color: Color(0xFFFF2A75)),
+                          tooltip: 'Arrêter la partie',
+                          onPressed: _isUiLocked ? null : _finishGame,
+                        ),
+                      ],
+                    ),
+                    if (_isPlayerIntro) ...[
+                      Expanded(
+                        child: Center(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              PlayerAvatar(
+                                name: currentPlayerName,
+                                size: 112,
+                                borderColor: s.primary,
+                              ),
+                              const SizedBox(height: 20),
+                              Text(
+                                "C'EST AU TOUR DE",
+                                style: TextStyle(
+                                  color: s.primary,
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: 2.0,
+                                  shadows: const [Shadow(color: Colors.black, blurRadius: 10)],
+                                ),
+                              ),
+                              const SizedBox(height: 12),
+                              Text(
+                                currentPlayerName.toUpperCase(),
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 48,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: 1.8,
+                                  shadows: [
+                                    Shadow(color: s.primary.withValues(alpha: 0.9), blurRadius: 24),
+                                    const Shadow(color: Colors.black, blurRadius: 12),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                              Text(
+                                "Prêt à prendre l'autoroute ?",
+                                style: TextStyle(
+                                  color: Colors.white.withValues(alpha: 0.8),
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              '🛣️ L\'Autoroute',
-                              style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            Text(
-                              '$roundText  •  ÉTAPE ${_currentStep + 1}/7',
-                              style: TextStyle(
-                                color: s.primary,
-                                fontSize: 10.5,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: 1.0,
-                              ),
-                            ),
-                          ],
+                    ] else ...[
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4, bottom: 6),
+                        child: Text(
+                          currentPlayerName.toUpperCase(),
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 26,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: 1.5,
+                            shadows: [
+                              Shadow(color: s.primary.withValues(alpha: 0.9), blurRadius: 18),
+                              const Shadow(color: Colors.black, blurRadius: 8),
+                            ],
+                          ),
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ),
-                      IconButton(icon: Icon(Icons.help_outline_rounded, color: s.primary), onPressed: _showRulesDialog),
-                      IconButton(icon: const Icon(Icons.person_add_alt_1_rounded, color: Color(0xFF10B981)), onPressed: _showAddPlayerDialog),
-                      IconButton(icon: const Icon(Icons.emoji_events_outlined, color: Color(0xFFFFB800)), onPressed: _showLeaderboardDialog),
-                      IconButton(
-                        icon: const Icon(Icons.stop_circle_outlined, color: Color(0xFFFF2A75)),
-                        tooltip: 'Arrêter la partie',
-                        onPressed: _finishGame,
+                      Text(
+                        _actionMessage,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          color: Color(0xFFFFB800),
+                          fontSize: 15,
+                          fontWeight: FontWeight.w900,
+                          shadows: [Shadow(color: Colors.black, blurRadius: 8)],
+                        ),
+                      ),
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 8.0),
+                          child: Row(
+                            children: [
+                              SizedBox(
+                                width: 68,
+                                height: 132,
+                                child: _VerticalAction3D(
+                                  label: 'MOINS\n(-)',
+                                  icon: Icons.arrow_downward_rounded,
+                                  color: const Color(0xFFFF2A75),
+                                  textColor: Colors.white,
+                                  onTap: _isUiLocked ? null : () => _guess(false),
+                                ),
+                              ),
+                              Expanded(
+                                child: ListView.builder(
+                                  shrinkWrap: true,
+                                  physics: const BouncingScrollPhysics(),
+                                  itemCount: 7,
+                                  itemBuilder: (context, index) {
+                                    final bool isCurrent = index == _currentStep;
+                                    final PlayingCard card = _highwayCards[index];
+                                    return Padding(
+                                      padding: const EdgeInsets.symmetric(vertical: 3.5),
+                                      child: Center(
+                                        child: AuthenticHorizontalCardWidget(
+                                          card: card,
+                                          isCurrent: isCurrent,
+                                          accentColor: s.primary,
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ),
+                              SizedBox(
+                                width: 68,
+                                height: 132,
+                                child: _VerticalAction3D(
+                                  label: 'PLUS\n(+)',
+                                  icon: Icons.arrow_upward_rounded,
+                                  color: const Color(0xFF10B981),
+                                  textColor: Colors.black,
+                                  onTap: _isUiLocked ? null : () => _guess(true),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
                     ],
-                  ),
-                  if (_isPlayerIntro) ...[
-                    Expanded(
-                      child: Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            PlayerAvatar(
-                              name: currentPlayerName,
-                              size: 112,
-                              borderColor: s.primary,
-                            ),
-                            const SizedBox(height: 20),
-                            Text(
-                              "C'EST AU TOUR DE",
-                              style: TextStyle(
-                                color: s.primary,
-                                fontSize: 15,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: 2.0,
-                                shadows: const [Shadow(color: Colors.black, blurRadius: 10)],
-                              ),
-                            ),
-                            const SizedBox(height: 12),
-                            Text(
-                              currentPlayerName.toUpperCase(),
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 48,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: 1.8,
-                                shadows: [
-                                  Shadow(color: s.primary.withValues(alpha: 0.9), blurRadius: 24),
-                                  const Shadow(color: Colors.black, blurRadius: 12),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(height: 10),
-                            Text(
-                              "Prêt à prendre l'autoroute ?",
-                              style: TextStyle(
-                                color: Colors.white.withValues(alpha: 0.8),
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ] else ...[
-                    Padding(
-                      padding: const EdgeInsets.only(top: 4, bottom: 6),
-                      child: Text(
-                        currentPlayerName.toUpperCase(),
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 26,
-                          fontWeight: FontWeight.w900,
-                          letterSpacing: 1.5,
-                          shadows: [
-                            Shadow(color: s.primary.withValues(alpha: 0.9), blurRadius: 18),
-                            const Shadow(color: Colors.black, blurRadius: 8),
-                          ],
-                        ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    Text(
-                      _actionMessage,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: Color(0xFFFFB800),
-                        fontSize: 15,
-                        fontWeight: FontWeight.w900,
-                        shadows: [Shadow(color: Colors.black, blurRadius: 8)],
-                      ),
-                    ),
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 8.0),
-                        child: Row(
-                          children: [
-                            SizedBox(
-                              width: 68,
-                              height: 132,
-                              child: _VerticalAction3D(
-                                label: 'MOINS\n(-)',
-                                icon: Icons.arrow_downward_rounded,
-                                color: const Color(0xFFFF2A75),
-                                textColor: Colors.white,
-                                onTap: _isProcessing ? null : () => _guess(false),
-                              ),
-                            ),
-                            Expanded(
-                              child: ListView.builder(
-                                shrinkWrap: true,
-                                physics: const BouncingScrollPhysics(),
-                                itemCount: 7,
-                                itemBuilder: (context, index) {
-                                  final bool isCurrent = index == _currentStep;
-                                  final PlayingCard card = _highwayCards[index];
-                                  return Padding(
-                                    padding: const EdgeInsets.symmetric(vertical: 3.5),
-                                    child: Center(
-                                      child: AuthenticHorizontalCardWidget(
-                                        card: card,
-                                        isCurrent: isCurrent,
-                                        accentColor: s.primary,
-                                      ),
-                                    ),
-                                  );
-                                },
-                              ),
-                            ),
-                            SizedBox(
-                              width: 68,
-                              height: 132,
-                              child: _VerticalAction3D(
-                                label: 'PLUS\n(+)',
-                                icon: Icons.arrow_upward_rounded,
-                                color: const Color(0xFF10B981),
-                                textColor: Colors.black,
-                                onTap: _isProcessing ? null : () => _guess(true),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
                   ],
-                ],
+                ),
               ),
             ),
           ),
           if (_toastMessage != null)
             Positioned.fill(
-              child: IgnorePointer(
+              child: AbsorbPointer(
+                absorbing: true,
                 child: Container(
                   color: Colors.black.withValues(alpha: 0.48),
                   alignment: Alignment.center,

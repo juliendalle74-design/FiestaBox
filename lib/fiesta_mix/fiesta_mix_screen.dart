@@ -129,6 +129,7 @@ class _FiestaMixScreenState extends State<FiestaMixScreen> {
   bool _isGameRunning = false;
   bool _isCheckingMixQuota = false;
   Duration _remainingFreeCooldown = Duration.zero;
+  Map<String, int>? _frozenFinalSips;
 
   @override
   void initState() {
@@ -147,7 +148,7 @@ class _FiestaMixScreenState extends State<FiestaMixScreen> {
 
   @override
   void dispose() {
-    if (!_isGameRunning) {
+    if (!_isGameRunning && !_mix.isCompleted) {
       _mix.stopSession();
     }
     super.dispose();
@@ -193,7 +194,10 @@ class _FiestaMixScreenState extends State<FiestaMixScreen> {
   Future<void> _handleReplayMix() async {
     final allowed = await _checkAndConsumeFreeQuota();
     if (!allowed || !mounted) return;
-    setState(() => _sessionStarted = false);
+    setState(() {
+      _sessionStarted = false;
+      _frozenFinalSips = null;
+    });
     _openPlayerSetup(consumeQuotaOnStart: false);
   }
 
@@ -211,6 +215,7 @@ class _FiestaMixScreenState extends State<FiestaMixScreen> {
             }
             if (!context.mounted) return;
             Navigator.pop(context); // Ferme SelectPlayersScreen
+            _frozenFinalSips = null;
             _mix.startSession(
               players: players,
               games: widget.allGames
@@ -250,7 +255,12 @@ class _FiestaMixScreenState extends State<FiestaMixScreen> {
 
     _mix.cancelTimer();
     if (!mounted) return;
-    setState(() => _isGameRunning = false);
+    setState(() {
+      _isGameRunning = false;
+      if (_mix.isCompleted && _frozenFinalSips == null) {
+        _frozenFinalSips = Map<String, int>.from(_mix.summarySips);
+      }
+    });
   }
 
   void _nextGame() {
@@ -313,10 +323,11 @@ class _FiestaMixScreenState extends State<FiestaMixScreen> {
     final s = widget.season;
 
     if (_sessionStarted && _mix.isCompleted) {
+      _frozenFinalSips ??= Map<String, int>.from(_mix.summarySips);
       return GameEndScreen(
         gameTitle: '🎲 Fiesta Mix (${_mix.gamesCompleted}/${_mix.queue.length} jeux)',
         gameKey: 'fiesta_mix',
-        sipsTracker: Map<String, int>.from(_mix.totalSips),
+        sipsTracker: Map<String, int>.from(_frozenFinalSips!),
         season: s,
         isMixFinalSummary: true,
         onReplay: _handleReplayMix,

@@ -85,6 +85,8 @@ class DealerGameBoard extends StatefulWidget {
 }
 
 class _DealerGameBoardState extends State<DealerGameBoard> {
+  static const int _hitsToDethrone = 3;
+
   final math.Random _random = math.Random();
   late SeasonConfig _season;
   late List<String> _players;
@@ -96,7 +98,7 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
   int _dealerIndex = 0;
   int _guesserIndex = 1;
   int _cardsPlayed = 0;
-  int _dealerStreak = 0;
+  int _dealerHits = 0;
 
   int _attempt = 1;
   int? _firstGuess;
@@ -106,6 +108,14 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
   bool _roundOver = false;
   bool _cardRevealed = false;
   bool _dealerPeeking = false;
+  bool _navigatedToEnd = false;
+
+  bool _showTurnWatermark = false;
+  String _turnWatermarkName = '';
+  Timer? _watermarkTimer;
+
+  String? _turnChangeBadge;
+  Timer? _turnBadgeTimer;
 
   String? _toastMessage;
   Color _toastColor = const Color(0xFFFF2A75);
@@ -113,6 +123,8 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
 
   double _rotateX = 0.0;
   double _rotateY = 0.0;
+
+  bool get _isUiLocked => _toastMessage != null || _showTurnWatermark;
 
   String get _currentDealer => _players[_dealerIndex];
   String get _currentGuesser => _players[_guesserIndex];
@@ -130,6 +142,12 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
     _initDeck();
     _drawNextCard();
     _loadAvatars();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _players.isNotEmpty) {
+        _triggerTurnWatermark(_currentDealer);
+        _showTurnChangeBadge('👑 Dealer : $_currentDealer • 🎯 $_currentGuesser');
+      }
+    });
   }
 
   Future<void> _loadAvatars() async {
@@ -140,7 +158,39 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
   @override
   void dispose() {
     _toastTimer?.cancel();
+    _watermarkTimer?.cancel();
+    _turnBadgeTimer?.cancel();
     super.dispose();
+  }
+
+  void _syncMixSips() {
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      mix.recordCurrentGameSips(Map<String, int>.from(_sipsTracker));
+    }
+  }
+
+  void _triggerTurnWatermark(String playerName) {
+    _watermarkTimer?.cancel();
+    if (!mounted) return;
+    setState(() {
+      _turnWatermarkName = playerName;
+      _showTurnWatermark = true;
+    });
+    _watermarkTimer = Timer(const Duration(milliseconds: 1400), () {
+      if (!mounted) return;
+      setState(() => _showTurnWatermark = false);
+    });
+  }
+
+  void _showTurnChangeBadge(String label) {
+    _turnBadgeTimer?.cancel();
+    if (!mounted) return;
+    setState(() => _turnChangeBadge = label);
+    _turnBadgeTimer = Timer(const Duration(seconds: 2), () {
+      if (!mounted) return;
+      setState(() => _turnChangeBadge = null);
+    });
   }
 
   void _initDeck() {
@@ -156,6 +206,7 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
     setState(() {
       _toastMessage = msg;
       _toastColor = color;
+      _dealerPeeking = false;
     });
     _toastTimer = Timer(const Duration(seconds: 2), () {
       if (!mounted) return;
@@ -173,17 +224,19 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
   }
 
   void _drawNextCard() {
+    if (_isUiLocked) return;
+
     final mix = FiestaMixManager.instance;
     if (mix.isActive &&
         mix.mode == FiestaMixMode.fiveMinutes &&
         mix.gameEndTime != null &&
         DateTime.now().isAfter(mix.gameEndTime!)) {
-      _toastTimer?.cancel();
-      mix.finishCurrentGame(context);
+      _finishGame();
       return;
     }
 
     if (_cardsPlayed > 0 && mix.isActive && mix.mode == FiestaMixMode.oneRoundPerPlayer) {
+      _syncMixSips();
       mix.registerTurn(context);
       if (!mounted || mix.currentTurn >= mix.players.length) return;
     }
@@ -194,6 +247,7 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
     }
     if (_deck.isEmpty) _initDeck();
 
+    final previousDealer = _currentDealer;
     setState(() {
       _currentCard = _deck.removeLast();
       _attempt = 1;
@@ -205,15 +259,32 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
       _dealerPeeking = false;
       _statusMessage = '1er essai : $_currentGuesser devine la carte !';
     });
+
+    if (_cardsPlayed > 0 && previousDealer != _currentDealer) {
+      _triggerTurnWatermark(_currentDealer);
+    }
   }
 
   void _finishGame() {
+    if (_navigatedToEnd || !mounted) return;
+    _navigatedToEnd = true;
     _toastTimer?.cancel();
+    _watermarkTimer?.cancel();
+    _turnBadgeTimer?.cancel();
+    _syncMixSips();
+
+    final mix = FiestaMixManager.instance;
+    if (mix.isActive && !mix.isCompleted) {
+      mix.finishCurrentGame(context);
+      return;
+    }
+
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
         builder: (context) => GameEndScreen(
           gameTitle: '🃏 Le Dealer',
+          gameKey: 'dealer',
           sipsTracker: Map.from(_sipsTracker),
           season: _season,
           onReplay: () {
@@ -234,7 +305,7 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
   }
 
   void _makeGuess(int guess) {
-    if (_roundOver || _currentCard == null) return;
+    if (_isUiLocked || _roundOver || _currentCard == null) return;
     final target = _currentCard!.value;
 
     if (guess == target) {
@@ -243,6 +314,8 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
       final oldDealer = _currentDealer;
       final newDealer = _currentGuesser;
       final oldGuesserIndex = _guesserIndex;
+      final nextHits = _dealerHits + 1;
+      final dethroned = nextHits >= _hitsToDethrone;
 
       setState(() {
         _sipsTracker[oldDealer] = (_sipsTracker[oldDealer] ?? 0) + sips;
@@ -250,14 +323,35 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
         _dealerPeeking = false;
         _roundOver = true;
         _cardsPlayed++;
-        _dealerStreak = 0;
-        _hint = 'DÉTRÔNÉ ! 👑';
-        _statusMessage = '$oldDealer boit $sips gorgées !\n$newDealer devient le nouveau Dealer.';
 
-        _dealerIndex = oldGuesserIndex;
-        _guesserIndex = (_dealerIndex + 1) % _players.length;
+        if (dethroned) {
+          _dealerHits = 0;
+          _hint = 'DÉTRÔNÉ ! 👑';
+          _statusMessage =
+              '$oldDealer boit $sips gorgées (3/3) !\n$newDealer devient le nouveau Dealer.';
+          _dealerIndex = oldGuesserIndex;
+          _guesserIndex = (_dealerIndex + 1) % _players.length;
+        } else {
+          _dealerHits = nextHits;
+          _hint = 'TROUVÉ $_dealerHits/$_hitsToDethrone ! 🎯';
+          _nextGuesser();
+          _statusMessage =
+              '$oldDealer boit $sips gorgées ! Encore ${_hitsToDethrone - _dealerHits} trouvée(s) pour le détrôner.';
+        }
       });
-      _showToast('👑 $oldDealer boit $sips gorgées !', const Color(0xFF10B981));
+      _syncMixSips();
+      if (dethroned) {
+        _triggerTurnWatermark(newDealer);
+        _showTurnChangeBadge('👑 Nouveau Dealer : $newDealer');
+      } else {
+        _showTurnChangeBadge('🎯 Au tour de $_currentGuesser');
+      }
+      _showToast(
+        dethroned
+            ? '👑 $oldDealer détrôné & boit $sips gorgées !'
+            : '🎯 $oldDealer boit $sips gorgées ($nextHits/$_hitsToDethrone) !',
+        const Color(0xFF10B981),
+      );
       return;
     }
 
@@ -269,7 +363,8 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
         _isHigher = higher;
         _attempt = 2;
         _hint = higher ? 'C’EST PLUS ! ⬆️' : 'C’EST MOINS ! ⬇️';
-        _statusMessage = '$_currentGuesser, 2e essai (${higher ? ">" : "<"} ${_valueLabel(guess)})';
+        _statusMessage =
+            '$_currentGuesser, 2e essai (${higher ? ">" : "<"} ${_valueLabel(guess)})';
       });
       return;
     }
@@ -277,8 +372,6 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
     FiestaFeedback.vibrateError();
     final diff = (guess - target).abs();
     final loser = _currentGuesser;
-    final nextStreak = _dealerStreak + 1;
-    final dealerChanges = nextStreak >= 3;
 
     setState(() {
       _sipsTracker[loser] = (_sipsTracker[loser] ?? 0) + diff;
@@ -287,18 +380,12 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
       _roundOver = true;
       _cardsPlayed++;
       _hint = 'RATÉ !';
-
-      if (dealerChanges) {
-        _dealerStreak = 0;
-        _dealerIndex = (_dealerIndex + 1) % _players.length;
-        _guesserIndex = (_dealerIndex + 1) % _players.length;
-        _statusMessage = '$loser boit $diff ${diff <= 1 ? "gorgée" : "gorgées"} !\n3 défaites : $_currentDealer devient Dealer 🔄';
-      } else {
-        _dealerStreak = nextStreak;
-        _nextGuesser();
-        _statusMessage = '$loser boit $diff ${diff <= 1 ? "gorgée" : "gorgées"} 🍻';
-      }
+      _nextGuesser();
+      _statusMessage =
+          '$loser boit $diff ${diff <= 1 ? "gorgée" : "gorgées"} 🍻 • $_currentDealer garde la couronne ($_dealerHits/$_hitsToDethrone)';
     });
+    _syncMixSips();
+    _showTurnChangeBadge('🎯 Au tour de $_currentGuesser');
     _showToast('💥 $loser prend $diff gorgée(s) ! 🍺', const Color(0xFFFF2A75));
   }
 
@@ -331,19 +418,24 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
       builder: (context) => AlertDialog(
         backgroundColor: _season.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        title: Text('📜 Règles : Le Dealer', style: TextStyle(color: _season.primary, fontWeight: FontWeight.bold)),
+        title: Text('📜 Règles : Le Dealer',
+            style: TextStyle(color: _season.primary, fontWeight: FontWeight.bold)),
         content: const SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text('1. Maintiens le doigt sur la carte pour que le Dealer la voie en secret.', style: TextStyle(color: Colors.white70, height: 1.4)),
+              Text('1. Maintiens le doigt sur la carte pour que le Dealer la voie en secret.',
+                  style: TextStyle(color: Colors.white70, height: 1.4)),
               SizedBox(height: 8),
-              Text('2. Le joueur a 2 essais pour deviner la valeur. Après le 1er essai, le jeu indique PLUS ⬆️ ou MOINS ⬇️.', style: TextStyle(color: Colors.white70, height: 1.4)),
+              Text('2. Le joueur a 2 essais pour deviner la valeur. Après le 1er essai, le jeu indique PLUS ⬆️ ou MOINS ⬇️.',
+                  style: TextStyle(color: Colors.white70, height: 1.4)),
               SizedBox(height: 8),
-              Text('3. Trouvé au 1er essai ➔ Le Dealer boit 5 gorgées. Au 2e essai ➔ 3 gorgées. Le joueur le détrône et devient Dealer ! 👑', style: TextStyle(color: Color(0xFF10B981), height: 1.4, fontWeight: FontWeight.bold)),
+              Text('3. Trouvé au 1er essai ➔ Le Dealer boit 5 gorgées. Au 2e essai ➔ 3 gorgées. Au 3e trouvé (3/3), le joueur le détrône et devient Dealer ! 👑',
+                  style: TextStyle(color: Color(0xFF10B981), height: 1.4, fontWeight: FontWeight.bold)),
               SizedBox(height: 8),
-              Text('4. Raté ➔ Le joueur boit la différence entre son 2e essai et la vraie carte. Après 3 échecs d’affilée, le Dealer passe au joueur suivant.', style: TextStyle(color: Color(0xFFFF2A75), height: 1.4, fontWeight: FontWeight.bold)),
+              Text('4. Raté ➔ Le joueur boit la différence entre son 2e essai et la vraie carte. Le Dealer reste en place.',
+                  style: TextStyle(color: Color(0xFFFF2A75), height: 1.4, fontWeight: FontWeight.bold)),
             ],
           ),
         ),
@@ -365,7 +457,8 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
       builder: (context) => AlertDialog(
         backgroundColor: _season.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        title: const Text('🏆 Compteur de Gorgées', style: TextStyle(color: Color(0xFFFFB800), fontWeight: FontWeight.bold)),
+        title: const Text('🏆 Compteur de Gorgées',
+            style: TextStyle(color: Color(0xFFFFB800), fontWeight: FontWeight.bold)),
         content: SizedBox(
           width: double.maxFinite,
           child: ListView.builder(
@@ -429,7 +522,8 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
       builder: (context) => AlertDialog(
         backgroundColor: _season.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        title: const Text('👤 Ajouter un joueur', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        title: const Text('👤 Ajouter un joueur',
+            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         content: TextField(
           controller: newPlayerCtrl,
           autofocus: true,
@@ -452,16 +546,25 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
             ),
             onPressed: () async {
               final name = newPlayerCtrl.text.trim();
-              if (name.isNotEmpty && !_players.contains(name)) {
-                setState(() {
-                  _players.add(name);
-                  _sipsTracker[name] = 0;
-                });
-                await _DealerSavedPlayers.save(_players);
-                if (context.mounted) Navigator.pop(context);
+              if (name.isEmpty) return;
+              if (_players.any((p) => p.toLowerCase() == name.toLowerCase())) return;
+
+              setState(() {
+                _players.add(name);
+                _sipsTracker[name] = 0;
+              });
+              await _DealerSavedPlayers.save(_players);
+
+              final mix = FiestaMixManager.instance;
+              if (mix.isActive && !mix.isCompleted) {
+                if (!mix.players.contains(name)) mix.players.add(name);
+                mix.totalSips.putIfAbsent(name, () => 0);
               }
+
+              if (context.mounted) Navigator.pop(context);
             },
-            child: const Text('Ajouter', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
+            child: const Text('Ajouter',
+                style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -487,7 +590,7 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
   Widget _buildGuessButton(int value, SeasonConfig s) {
     const successColor = Color(0xFF10B981);
     final isFirst = _firstGuess == value;
-    final disabled = _isValueDisabled(value);
+    final disabled = _isUiLocked || _isValueDisabled(value);
     final isRevealedMatch = _roundOver && _currentCard?.value == value;
 
     return Expanded(
@@ -538,6 +641,7 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
     const successColor = Color(0xFF10B981);
 
     Color hintColor = primary;
+    if (_hint != null && _hint!.startsWith('TROUVÉ')) hintColor = successColor;
     if (_hint == 'DÉTRÔNÉ ! 👑') hintColor = successColor;
     if (_hint == 'RATÉ !') hintColor = dangerColor;
 
@@ -571,224 +675,255 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
             ),
           ),
           SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 18),
-              child: Column(
-                children: [
-                  Row(
-                    children: [
-                      IconButton(
-                        onPressed: () => Navigator.pop(context),
-                        icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
-                        style: IconButton.styleFrom(
-                          backgroundColor: Colors.black.withValues(alpha: 0.4),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
+            child: AbsorbPointer(
+              absorbing: _isUiLocked,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 18),
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        IconButton(
+                          onPressed: _isUiLocked ? null : () => Navigator.pop(context),
+                          icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+                          style: IconButton.styleFrom(
+                            backgroundColor: Colors.black.withValues(alpha: 0.4),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                              side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
+                            ),
                           ),
                         ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              '🃏 Le Dealer',
-                              style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            Text(
-                              roundText,
-                              style: TextStyle(
-                                color: s.primary,
-                                fontSize: 10.5,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: 1.1,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      IconButton(icon: Icon(Icons.help_outline_rounded, color: s.primary), onPressed: _showRulesDialog),
-                      IconButton(icon: const Icon(Icons.person_add_alt_1_rounded, color: Color(0xFF10B981)), onPressed: _showAddPlayerDialog),
-                      IconButton(icon: const Icon(Icons.emoji_events_outlined, color: Color(0xFFFFB800)), onPressed: _showLeaderboardDialog),
-                      IconButton(
-                        icon: const Icon(Icons.stop_circle_outlined, color: Color(0xFFFF2A75)),
-                        tooltip: 'Arrêter la partie',
-                        onPressed: _finishGame,
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _RoleBadge(
-                          role: '👑 Dealer',
-                          name: _currentDealer,
-                          sips: _sipsTracker[_currentDealer] ?? 0,
-                          color: primary,
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: _RoleBadge(
-                          role: '🎯 Joueur',
-                          name: _currentGuesser,
-                          sips: _sipsTracker[_currentGuesser] ?? 0,
-                          color: const Color(0xFFF59E0B),
-                        ),
-                      ),
-                    ],
-                  ),
-                  Expanded(
-                    child: LayoutBuilder(
-                      builder: (context, constraints) {
-                        final size = Size(constraints.maxWidth, constraints.maxHeight);
-                        final tiltMatrix = Matrix4.identity()
-                          ..setEntry(3, 2, 0.0014)
-                          ..rotateX(_rotateX)
-                          ..rotateY(_rotateY);
-
-                        return Center(
+                        const SizedBox(width: 10),
+                        Expanded(
                           child: Column(
-                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              MouseRegion(
-                                onHover: (e) => _updateTilt(e.localPosition, size),
-                                onExit: (_) => _resetTilt(),
-                                child: GestureDetector(
-                                  onPanUpdate: (d) => _updateTilt(d.localPosition, size),
-                                  onPanEnd: (_) => _resetTilt(),
-                                  onTapDown: (_) {
-                                    if (!_roundOver) {
-                                      FiestaFeedback.vibrateLight();
-                                      setState(() => _dealerPeeking = true);
-                                    }
-                                  },
-                                  onTapUp: (_) => setState(() => _dealerPeeking = false),
-                                  onTapCancel: () {
-                                    _resetTilt();
-                                    setState(() => _dealerPeeking = false);
-                                  },
-                                  child: TweenAnimationBuilder<Matrix4>(
-                                    duration: const Duration(milliseconds: 160),
-                                    curve: Curves.easeOutCubic,
-                                    tween: Matrix4Tween(begin: tiltMatrix, end: tiltMatrix),
-                                    builder: (context, matrix, child) => Transform(
-                                      alignment: Alignment.center,
-                                      transform: matrix,
-                                      child: child,
-                                    ),
-                                    child: AnimatedSwitcher(
-                                      duration: const Duration(milliseconds: 300),
-                                      transitionBuilder: (child, anim) {
-                                        final rotate = Tween(begin: math.pi / 2, end: 0.0).animate(
-                                          CurvedAnimation(parent: anim, curve: Curves.easeOutBack),
-                                        );
-                                        return AnimatedBuilder(
-                                          animation: rotate,
-                                          child: child,
-                                          builder: (context, child) {
-                                            return Transform(
-                                              alignment: Alignment.center,
-                                              transform: Matrix4.identity()
-                                                ..setEntry(3, 2, 0.0014)
-                                                ..rotateY(rotate.value),
-                                              child: child,
-                                            );
-                                          },
-                                        );
-                                      },
-                                      child: (_cardRevealed || _dealerPeeking) && _currentCard != null
-                                          ? _CardFront(
-                                              key: ValueKey(_cardRevealed ? 'front_final' : 'front_peek'),
-                                              card: _currentCard!,
-                                              borderColor: _cardRevealed ? hintColor : primary,
-                                            )
-                                          : _CardBack(
-                                              key: const ValueKey('back'),
-                                              dealerName: _currentDealer,
-                                              attempt: _attempt,
-                                              streak: _dealerStreak,
-                                              primary: primary,
-                                              surface: s.surface,
-                                            ),
-                                    ),
-                                  ),
-                                ),
+                              const Text(
+                                '🃏 Le Dealer',
+                                style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900),
+                                overflow: TextOverflow.ellipsis,
                               ),
-                              const SizedBox(height: 16),
-                              if (_hint != null)
-                                Container(
-                                  margin: const EdgeInsets.only(bottom: 8),
-                                  padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 7),
-                                  decoration: BoxDecoration(
-                                    color: hintColor.withValues(alpha: 0.2),
-                                    borderRadius: BorderRadius.circular(12),
-                                    border: Border.all(color: hintColor),
-                                  ),
-                                  child: Text(
-                                    _hint!,
-                                    style: TextStyle(
-                                      color: hintColor,
-                                      fontWeight: FontWeight.w900,
-                                      fontSize: 16,
-                                      letterSpacing: 1,
-                                    ),
-                                  ),
-                                ),
-                              Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 12),
-                                child: Text(
-                                  _statusMessage,
-                                  textAlign: TextAlign.center,
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.w700,
-                                    shadows: [Shadow(color: Colors.black87, blurRadius: 8)],
-                                  ),
+                              Text(
+                                roundText,
+                                style: TextStyle(
+                                  color: s.primary,
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: 1.1,
                                 ),
                               ),
                             ],
                           ),
-                        );
-                      },
-                    ),
-                  ),
-                  if (!_roundOver) ...[
-                    Row(
-                      children: [
-                        for (int v = 2; v <= 8; v++) _buildGuessButton(v, s),
+                        ),
+                        IconButton(
+                            icon: Icon(Icons.help_outline_rounded, color: s.primary),
+                            onPressed: _isUiLocked ? null : _showRulesDialog),
+                        IconButton(
+                            icon: const Icon(Icons.person_add_alt_1_rounded, color: Color(0xFF10B981)),
+                            onPressed: _isUiLocked ? null : _showAddPlayerDialog),
+                        IconButton(
+                            icon: const Icon(Icons.emoji_events_outlined, color: Color(0xFFFFB800)),
+                            onPressed: _isUiLocked ? null : _showLeaderboardDialog),
+                        IconButton(
+                          icon: const Icon(Icons.stop_circle_outlined, color: Color(0xFFFF2A75)),
+                          tooltip: 'Arrêter la partie',
+                          onPressed: _isUiLocked ? null : _finishGame,
+                        ),
                       ],
                     ),
                     const SizedBox(height: 8),
                     Row(
                       children: [
-                        const Spacer(flex: 1),
-                        for (int v = 9; v <= 14; v++)
-                          Expanded(flex: 2, child: _buildGuessButton(v, s)),
-                        const Spacer(flex: 1),
+                        Expanded(
+                          child: _RoleBadge(
+                            role: '👑 Dealer',
+                            name: _currentDealer,
+                            sips: _sipsTracker[_currentDealer] ?? 0,
+                            color: primary,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: _RoleBadge(
+                            role: '🎯 Joueur',
+                            name: _currentGuesser,
+                            sips: _sipsTracker[_currentGuesser] ?? 0,
+                            color: const Color(0xFFF59E0B),
+                          ),
+                        ),
                       ],
                     ),
-                  ] else
-                    _DealerButton3D(
-                      label: (widget.maxCards != null && _cardsPlayed >= widget.maxCards!)
-                          ? 'VOIR LE CLASSEMENT 🏆'
-                          : 'CARTE SUIVANTE 🃏',
-                      color: primary,
-                      textColor: Colors.black,
-                      onTap: _drawNextCard,
+                    if (_turnChangeBadge != null) ...[
+                      const SizedBox(height: 8),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
+                        decoration: BoxDecoration(
+                          color: primary.withValues(alpha: 0.22),
+                          borderRadius: BorderRadius.circular(999),
+                          border: Border.all(color: primary.withValues(alpha: 0.85), width: 1.4),
+                        ),
+                        child: Text(
+                          _turnChangeBadge!,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: 0.5,
+                          ),
+                        ),
+                      ),
+                    ],
+                    Expanded(
+                      child: LayoutBuilder(
+                        builder: (context, constraints) {
+                          final size = Size(constraints.maxWidth, constraints.maxHeight);
+                          final tiltMatrix = Matrix4.identity()
+                            ..setEntry(3, 2, 0.0014)
+                            ..rotateX(_rotateX)
+                            ..rotateY(_rotateY);
+
+                          return Center(
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                MouseRegion(
+                                  onHover: (e) => _updateTilt(e.localPosition, size),
+                                  onExit: (_) => _resetTilt(),
+                                  child: GestureDetector(
+                                    onPanUpdate: (d) => _updateTilt(d.localPosition, size),
+                                    onPanEnd: (_) => _resetTilt(),
+                                    onTapDown: (_) {
+                                      if (!_isUiLocked && !_roundOver) {
+                                        FiestaFeedback.vibrateLight();
+                                        setState(() => _dealerPeeking = true);
+                                      }
+                                    },
+                                    onTapUp: (_) => setState(() => _dealerPeeking = false),
+                                    onTapCancel: () {
+                                      _resetTilt();
+                                      setState(() => _dealerPeeking = false);
+                                    },
+                                    child: TweenAnimationBuilder<Matrix4>(
+                                      duration: const Duration(milliseconds: 160),
+                                      curve: Curves.easeOutCubic,
+                                      tween: Matrix4Tween(begin: tiltMatrix, end: tiltMatrix),
+                                      builder: (context, matrix, child) => Transform(
+                                        alignment: Alignment.center,
+                                        transform: matrix,
+                                        child: child,
+                                      ),
+                                      child: AnimatedSwitcher(
+                                        duration: const Duration(milliseconds: 300),
+                                        transitionBuilder: (child, anim) {
+                                          final rotate = Tween(begin: math.pi / 2, end: 0.0).animate(
+                                            CurvedAnimation(parent: anim, curve: Curves.easeOutBack),
+                                          );
+                                          return AnimatedBuilder(
+                                            animation: rotate,
+                                            child: child,
+                                            builder: (context, child) {
+                                              return Transform(
+                                                alignment: Alignment.center,
+                                                transform: Matrix4.identity()
+                                                  ..setEntry(3, 2, 0.0014)
+                                                  ..rotateY(rotate.value),
+                                                child: child,
+                                              );
+                                            },
+                                          );
+                                        },
+                                        child: (_cardRevealed || _dealerPeeking) && _currentCard != null
+                                            ? _CardFront(
+                                                key: ValueKey(_cardRevealed ? 'front_final' : 'front_peek'),
+                                                card: _currentCard!,
+                                                borderColor: _cardRevealed ? hintColor : primary,
+                                              )
+                                            : _CardBack(
+                                                key: const ValueKey('back'),
+                                                dealerName: _currentDealer,
+                                                attempt: _attempt,
+                                                hits: _dealerHits,
+                                                hitsTarget: _hitsToDethrone,
+                                                primary: primary,
+                                                surface: s.surface,
+                                              ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(height: 16),
+                                if (_hint != null)
+                                  Container(
+                                    margin: const EdgeInsets.only(bottom: 8),
+                                    padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 7),
+                                    decoration: BoxDecoration(
+                                      color: hintColor.withValues(alpha: 0.2),
+                                      borderRadius: BorderRadius.circular(12),
+                                      border: Border.all(color: hintColor),
+                                    ),
+                                    child: Text(
+                                      _hint!,
+                                      style: TextStyle(
+                                        color: hintColor,
+                                        fontWeight: FontWeight.w900,
+                                        fontSize: 16,
+                                        letterSpacing: 1,
+                                      ),
+                                    ),
+                                  ),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                                  child: Text(
+                                    _statusMessage,
+                                    textAlign: TextAlign.center,
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w700,
+                                      shadows: [Shadow(color: Colors.black87, blurRadius: 8)],
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          );
+                        },
+                      ),
                     ),
-                ],
+                    if (!_roundOver) ...[
+                      Row(
+                        children: [
+                          for (int v = 2; v <= 8; v++) _buildGuessButton(v, s),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          const Spacer(flex: 1),
+                          for (int v = 9; v <= 14; v++)
+                            Expanded(flex: 2, child: _buildGuessButton(v, s)),
+                          const Spacer(flex: 1),
+                        ],
+                      ),
+                    ] else
+                      _DealerButton3D(
+                        label: (widget.maxCards != null && _cardsPlayed >= widget.maxCards!)
+                            ? 'VOIR LE CLASSEMENT 🏆'
+                            : 'CARTE SUIVANTE 🃏',
+                        color: primary,
+                        textColor: Colors.black,
+                        onTap: _drawNextCard,
+                      ),
+                  ],
+                ),
               ),
             ),
           ),
           if (_toastMessage != null)
             Positioned.fill(
-              child: IgnorePointer(
+              child: AbsorbPointer(
+                absorbing: true,
                 child: Container(
                   color: Colors.black.withValues(alpha: 0.35),
                   alignment: Alignment.center,
@@ -810,6 +945,57 @@ class _DealerGameBoardState extends State<DealerGameBoard> {
                       _toastMessage!,
                       textAlign: TextAlign.center,
                       style: const TextStyle(color: Colors.white, fontSize: 21, fontWeight: FontWeight.w900),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          if (_showTurnWatermark)
+            Positioned.fill(
+              child: AbsorbPointer(
+                absorbing: true,
+                child: AnimatedOpacity(
+                  opacity: _showTurnWatermark ? 1.0 : 0.0,
+                  duration: const Duration(milliseconds: 280),
+                  curve: Curves.easeOutCubic,
+                  child: Container(
+                    color: Colors.black.withValues(alpha: 0.42),
+                    alignment: Alignment.center,
+                    child: AnimatedScale(
+                      scale: _showTurnWatermark ? 1.0 : 0.82,
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeOutBack,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          PlayerAvatar(
+                            name: _turnWatermarkName.isEmpty ? _currentDealer : _turnWatermarkName,
+                            size: 86,
+                            borderColor: s.primary,
+                          ),
+                          const SizedBox(height: 14),
+                          Text(
+                            'AU TOUR DE',
+                            style: TextStyle(
+                              color: s.primary.withValues(alpha: 0.9),
+                              fontSize: 16,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 3.0,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            (_turnWatermarkName.isEmpty ? _currentDealer : _turnWatermarkName).toUpperCase(),
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 38,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 1.5,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -962,7 +1148,8 @@ class _CardFront extends StatelessWidget {
                     left: 16,
                     child: Column(
                       children: [
-                        Text(card.label, style: TextStyle(fontSize: 30, fontWeight: FontWeight.w900, color: textColor)),
+                        Text(card.label,
+                            style: TextStyle(fontSize: 30, fontWeight: FontWeight.w900, color: textColor)),
                         Text(card.suit, style: TextStyle(fontSize: 24, color: textColor)),
                       ],
                     ),
@@ -971,7 +1158,8 @@ class _CardFront extends StatelessWidget {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text(card.label, style: TextStyle(fontSize: 92, fontWeight: FontWeight.w900, color: textColor)),
+                        Text(card.label,
+                            style: TextStyle(fontSize: 92, fontWeight: FontWeight.w900, color: textColor)),
                         Text(card.suit, style: TextStyle(fontSize: 68, color: textColor)),
                       ],
                     ),
@@ -983,7 +1171,8 @@ class _CardFront extends StatelessWidget {
                       angle: math.pi,
                       child: Column(
                         children: [
-                          Text(card.label, style: TextStyle(fontSize: 30, fontWeight: FontWeight.w900, color: textColor)),
+                          Text(card.label,
+                              style: TextStyle(fontSize: 30, fontWeight: FontWeight.w900, color: textColor)),
                           Text(card.suit, style: TextStyle(fontSize: 24, color: textColor)),
                         ],
                       ),
@@ -1002,7 +1191,8 @@ class _CardFront extends StatelessWidget {
 class _CardBack extends StatelessWidget {
   final String dealerName;
   final int attempt;
-  final int streak;
+  final int hits;
+  final int hitsTarget;
   final Color primary;
   final Color surface;
 
@@ -1010,7 +1200,8 @@ class _CardBack extends StatelessWidget {
     super.key,
     required this.dealerName,
     required this.attempt,
-    required this.streak,
+    required this.hits,
+    required this.hitsTarget,
     required this.primary,
     required this.surface,
   });
@@ -1113,15 +1304,23 @@ class _CardBack extends StatelessWidget {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
-                          'Essai $attempt / 2 • Échecs $streak/3',
-                          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 12),
+                          'Essai $attempt / 2 • Trouvé $hits/$hitsTarget',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w800,
+                            fontSize: 12,
+                          ),
                         ),
                       ),
                       const SizedBox(height: 12),
                       const Text(
                         '👁️ Maintiens\npour voir',
                         textAlign: TextAlign.center,
-                        style: TextStyle(color: Colors.white70, fontSize: 13, fontWeight: FontWeight.w600),
+                        style: TextStyle(
+                          color: Colors.white70,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ],
                   ),
@@ -1206,7 +1405,7 @@ class _DealerButton3DState extends State<_DealerButton3D> {
             ),
           ],
         ),
-      ),
+      ), 
     );
   }
 }
