@@ -34,6 +34,14 @@ async function sendDiscordLog({ title, description, color = 0x1ec45c }) {
   }).catch(() => {});
 }
 
+function toMillis(value) {
+  if (!value) return 0;
+  if (typeof value === 'number') return value;
+  if (typeof value.toMillis === 'function') return value.toMillis();
+  const parsed = Date.parse(String(value));
+  return Number.isNaN(parsed) ? 0 : parsed;
+}
+
 export default async function handler(req, res) {
   if (req.method === 'OPTIONS') {
     res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -78,25 +86,68 @@ export default async function handler(req, res) {
       }
 
       const data = codeSnap.data() || {};
-      if (data.used === true) {
+
+      if (data.active === false) {
+        return { status: 410, error: 'Ce code VIP est désactivé.' };
+      }
+
+      const expiresAtMs = toMillis(data.expiresAt);
+      if (expiresAtMs > 0 && Date.now() > expiresAtMs) {
+        return { status: 410, error: 'Ce code VIP a expiré.' };
+      }
+
+      const isMultiUse = data.multiUse === true;
+      const redemptionRef = codeRef.collection('redemptions').doc(decoded.uid);
+
+      if (isMultiUse) {
+        const redemptionSnap = await tx.get(redemptionRef);
+        if (redemptionSnap.exists) {
+          return { status: 409, error: 'Tu as déjà utilisé ce code VIP.' };
+        }
+      } else if (data.used === true) {
         return { status: 409, error: 'Ce code VIP a déjà été utilisé.' };
       }
 
       const days = typeof data.days === 'number' ? Math.trunc(data.days) : 0;
       const seconds = typeof data.seconds === 'number' ? Math.trunc(data.seconds) : 0;
 
+      // Cumule si l'utilisateur a déjà un VIP actif non expiré
+      const userSnap = await tx.get(userRef);
+      const userData = userSnap.exists ? (userSnap.data() || {}) : {};
+      const currentExpiryMs =
+        userData.isVip === true && typeof userData.vipExpiryMs === 'number'
+          ? userData.vipExpiryMs
+          : 0;
+      const baseTimeMs = Math.max(Date.now(), currentExpiryMs);
+
       let expiryMs = 0;
       if (seconds > 0) {
-        expiryMs = Date.now() + seconds * 1000;
+        expiryMs = baseTimeMs + seconds * 1000;
       } else if (days > 0) {
-        expiryMs = Date.now() + days * 24 * 60 * 60 * 1000;
+        expiryMs = baseTimeMs + days * 24 * 60 * 60 * 1000;
       }
 
-      tx.update(codeRef, {
-        used: true,
-        usedAt: admin.firestore.FieldValue.serverTimestamp(),
-        usedBy: decoded.uid,
-      });
+      if (isMultiUse) {
+        tx.set(redemptionRef, {
+          uid: decoded.uid,
+          email: decoded.email || null,
+          redeemedAt: admin.firestore.FieldValue.serverTimestamp(),
+        });
+        tx.set(
+          codeRef,
+          {
+            lastUsedAt: admin.firestore.FieldValue.serverTimestamp(),
+            redemptionCount: admin.firestore.FieldValue.increment(1),
+          },
+          { merge: true }
+        );
+      } else {
+        tx.update(codeRef, {
+          used: true,
+          usedAt: admin.firestore.FieldValue.serverTimestamp(),
+          usedBy: decoded.uid,
+        });
+      }
 
       tx.set(
         userRef,
@@ -109,7 +160,7 @@ export default async function handler(req, res) {
         { merge: true }
       );
 
-      return { status: 200, days, seconds, expiryMs };
+      return { status: 200, days, seconds, expiryMs, isMultiUse };
     });
 
     if (result.status !== 200) {
@@ -126,7 +177,7 @@ export default async function handler(req, res) {
     await sendDiscordLog({
       title: '🔑 Code VIP activé',
       description:
-        `Code : \`${code}\`\n` +
+        `Code : \`${code}\`${result.isMultiUse ? ' *(multi-comptes)*' : ''}\n` +
         `Durée : **${durationLabel}**\n` +
         `Utilisateur : \`${decoded.email || decoded.uid}\``,
     });
