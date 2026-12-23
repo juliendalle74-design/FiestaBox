@@ -36,6 +36,55 @@ function generateCode(prefix = "FIESTA") {
   return `${prefix}-${part.slice(0, 3)}-${part.slice(3)}`;
 }
 
+function getDiscordWebhook({ days, maxUses }) {
+  const uses = Number(maxUses) || 1;
+  if (uses > 1 && process.env.DISCORD_WEBHOOK_VIP_MULTI) {
+    return { bucket: "MULTI", url: process.env.DISCORD_WEBHOOK_VIP_MULTI };
+  }
+
+  const byDays = {
+    1: ["J1", process.env.DISCORD_WEBHOOK_VIP_J1],
+    2: ["J2", process.env.DISCORD_WEBHOOK_VIP_J2],
+    3: ["J3", process.env.DISCORD_WEBHOOK_VIP_J3],
+    7: ["J7", process.env.DISCORD_WEBHOOK_VIP_J7],
+    30: ["J30", process.env.DISCORD_WEBHOOK_VIP_J30],
+    365: ["J365", process.env.DISCORD_WEBHOOK_VIP_J365],
+  };
+
+  const match = byDays[Number(days)];
+  if (match?.[1]) {
+    return { bucket: match[0], url: match[1] };
+  }
+
+  if (process.env.DISCORD_VIP_LOGS_WEBHOOK) {
+    return { bucket: `J${Number(days) || 0}`, url: process.env.DISCORD_WEBHOOK_VIP_LOGS_WEBHOOK };
+  }
+
+  return null;
+}
+
+async function sendDiscordGeneratedCode({ code, days, seconds, maxUses, prefix }) {
+  const target = getDiscordWebhook({ days, maxUses });
+  if (!target?.url) return;
+
+  const uses = Number(maxUses) || 1;
+  const durationLabel =
+    Number(seconds) > 0
+      ? `${Number(seconds)}s (test)`
+      : Number(days) <= 0
+        ? "À vie"
+        : `${Number(days)}j`;
+
+  const suffix = uses > 1 ? ` *(max ${uses} usages)*` : "";
+  const content = `🆕 **Nouveau code VIP (${target.bucket} · ${durationLabel} · ${prefix}) :** \`${code}\`${suffix}`;
+
+  await fetch(target.url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ content }),
+  }).catch(() => {});
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
@@ -57,8 +106,13 @@ export default async function handler(req, res) {
       prefix = "FIESTA",
     } = req.body ?? {};
 
+    const cleanPrefix = String(prefix).trim().toUpperCase() || "FIESTA";
+    const numDays = Number(days) || 0;
+    const numSeconds = Number(seconds) || 0;
+    const numMaxUses = Number(maxUses) || 1;
+
     for (let attempt = 0; attempt < 5; attempt++) {
-      const code = generateCode(String(prefix).toUpperCase());
+      const code = generateCode(cleanPrefix);
       const ref = db.collection("vip_codes").doc(code);
 
       try {
@@ -70,13 +124,21 @@ export default async function handler(req, res) {
           tx.set(ref, {
             code,
             active: true,
-            days: Number(days) || 0,
-            seconds: Number(seconds) || 0,
-            maxUses: Number(maxUses) || 1,
+            days: numDays,
+            seconds: numSeconds,
+            maxUses: numMaxUses,
             usedCount: 0,
             redeemedBy: [],
             createdAt: admin.firestore.FieldValue.serverTimestamp(),
           });
+        });
+
+        await sendDiscordGeneratedCode({
+          code,
+          days: numDays,
+          seconds: numSeconds,
+          maxUses: numMaxUses,
+          prefix: cleanPrefix,
         });
 
         return res.status(200).json({ code });
