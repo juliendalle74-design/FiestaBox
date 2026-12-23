@@ -57,3 +57,5 @@ key.properties
 node_modules/
 .vercel/
 .vercel
+
+flutter/
