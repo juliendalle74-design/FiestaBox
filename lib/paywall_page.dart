@@ -31,6 +31,7 @@ class PaywallPage extends StatefulWidget {
   final bool? trialEligibleOverride;
   final Future<bool> Function(SubscriptionPlanId plan)? onPurchasePlan;
   final Future<bool> Function(String code)? onRedeemCode;
+  final Future<bool> Function()? onEnsureSignedIn;
   final VoidCallback? onSuccessUnlock;
   final Future<bool> Function()? onRestorePurchases;
 
@@ -42,6 +43,7 @@ class PaywallPage extends StatefulWidget {
     this.trialEligibleOverride,
     this.onPurchasePlan,
     this.onRedeemCode,
+    this.onEnsureSignedIn,
     this.onSuccessUnlock,
     this.onRestorePurchases,
   });
@@ -210,6 +212,13 @@ class _PaywallPageState extends State<PaywallPage> {
 
   Future<void> _showCodeDialog() async {
     if (widget.onRedeemCode == null) return;
+
+    // Si l'utilisateur n'est pas encore connecté sur le Web, on ouvre la popup de connexion d'abord
+    if (widget.onEnsureSignedIn != null) {
+      final ready = await widget.onEnsureSignedIn!();
+      if (!ready || !mounted) return;
+    }
+
     final ctrl = TextEditingController();
     final s = widget.season;
 

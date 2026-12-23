@@ -225,6 +225,98 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     });
   }
 
+  Future<bool> _ensureSignedInForVipCode() async {
+    if (_vipService.isSignedIn) return true;
+
+    final emailCtrl = TextEditingController();
+    final passCtrl = TextEditingController();
+    final s = _season;
+
+    final result = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: s.surface,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: const Text(
+          '🔐 Sauvegarder ton VIP',
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800),
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text(
+              'Connecte-toi (ou crée un compte) pour lier ton code VIP et le retrouver sur tous tes appareils.',
+              style: TextStyle(color: Colors.white70, fontSize: 13),
+            ),
+            const SizedBox(height: 14),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton.icon(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.white,
+                  foregroundColor: Colors.black,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                ),
+                onPressed: () async {
+                  final ok = await _vipService.signInWithGoogle();
+                  if (ctx.mounted) Navigator.pop(ctx, ok);
+                },
+                icon: const Icon(Icons.login_rounded, size: 18),
+                label: const Text(
+                  'Continuer avec Google',
+                  style: TextStyle(fontWeight: FontWeight.w800),
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: emailCtrl,
+              keyboardType: TextInputType.emailAddress,
+              style: const TextStyle(color: Colors.white),
+              decoration: const InputDecoration(
+                hintText: 'Email',
+                hintStyle: TextStyle(color: Colors.white38),
+              ),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              controller: passCtrl,
+              obscureText: true,
+              style: const TextStyle(color: Colors.white),
+              decoration: const InputDecoration(
+                hintText: 'Mot de passe (6 car. min.)',
+                hintStyle: TextStyle(color: Colors.white38),
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Annuler', style: TextStyle(color: Colors.white54)),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: s.primary,
+              foregroundColor: Colors.black,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            ),
+            onPressed: () async {
+              final ok = await _vipService.signInOrCreateWithEmail(
+                emailCtrl.text,
+                passCtrl.text,
+              );
+              if (ctx.mounted) Navigator.pop(ctx, ok);
+            },
+            child: const Text('Valider', style: TextStyle(fontWeight: FontWeight.w900)),
+          ),
+        ],
+      ),
+    );
+
+    return result == true;
+  }
+
   void _openPaywall() {
     Navigator.push(
       context,
@@ -242,6 +334,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
           },
           onRestorePurchases: _vipService.restorePurchases,
           onRedeemCode: _vipService.redeemVipCode,
+          onEnsureSignedIn: kIsWeb ? _ensureSignedInForVipCode : null,
           onSuccessUnlock: () {
             _setPremiumStatus(true);
             Navigator.pop(context);

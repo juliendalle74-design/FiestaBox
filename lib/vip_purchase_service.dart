@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -22,11 +23,15 @@ class VipPurchaseService {
 
   final InAppPurchase _iap = InAppPurchase.instance;
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  final FirebaseAuth _auth = FirebaseAuth.instance;
   StreamSubscription<List<PurchaseDetails>>? _subscription;
   Timer? _expiryTimer;
 
   void Function(bool isVip)? onVipStatusChanged;
   void Function(String message)? onMessage;
+
+  User? get currentUser => _auth.currentUser;
+  bool get isSignedIn => _auth.currentUser != null;
 
   Future<void> initialize({
     required void Function(bool isVip) onVipStatusChanged,
@@ -35,8 +40,12 @@ class VipPurchaseService {
     this.onVipStatusChanged = onVipStatusChanged;
     this.onMessage = onMessage;
 
-    // Vérifie si un VIP temporaire (code promo) a expiré et relance le timer
-    await checkExpiration();
+    // Si l'utilisateur est déjà connecté sur Firebase, on synchronise son statut VIP depuis le serveur
+    if (isSignedIn) {
+      await syncVipFromServer();
+    } else {
+      await checkExpiration();
+    }
 
     if (kIsWeb) return;
 
@@ -48,6 +57,88 @@ class VipPurchaseService {
       _onPurchaseUpdate,
       onError: (_) => onMessage?.call('Erreur lors de la vérification du compte.'),
     );
+  }
+
+  /// Connexion Google (sur le Web, ouvre une popup native sans package supplémentaire)
+  Future<bool> signInWithGoogle() async {
+    try {
+      if (kIsWeb) {
+        final provider = GoogleAuthProvider();
+        await _auth.signInWithPopup(provider);
+      } else {
+        onMessage?.call('Utilise la connexion par email sur mobile.');
+        return false;
+      }
+      await syncVipFromServer();
+      return _auth.currentUser != null;
+    } catch (_) {
+      onMessage?.call('Connexion Google annulée ou échouée.');
+      return false;
+    }
+  }
+
+  /// Connexion ou création de compte par Email / Mot de passe
+  Future<bool> signInOrCreateWithEmail(String email, String password) async {
+    final cleanEmail = email.trim();
+    if (cleanEmail.isEmpty || password.length < 6) {
+      onMessage?.call('Email valide et mot de passe (6 car. min.) requis.');
+      return false;
+    }
+    try {
+      await _auth.signInWithEmailAndPassword(email: cleanEmail, password: password);
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'user-not-found' || e.code == 'invalid-credential') {
+        try {
+          await _auth.createUserWithEmailAndPassword(email: cleanEmail, password: password);
+        } on FirebaseAuthException catch (e2) {
+          onMessage?.call(e2.message ?? 'Impossible de créer le compte.');
+          return false;
+        }
+      } else {
+        onMessage?.call(e.message ?? 'Erreur de connexion.');
+        return false;
+      }
+    }
+    await syncVipFromServer();
+    return _auth.currentUser != null;
+  }
+
+  Future<void> signOut() async {
+    await _auth.signOut();
+    await _saveVip(false, expiryMs: 0);
+    onVipStatusChanged?.call(false);
+  }
+
+  /// Lit le statut VIP depuis Firestore pour le compte connecté
+  Future<bool> syncVipFromServer() async {
+    final user = _auth.currentUser;
+    if (user == null) return false;
+
+    try {
+      final snap = await _firestore.collection('users').doc(user.uid).get();
+      if (!snap.exists) {
+        await _saveVip(false, expiryMs: 0);
+        onVipStatusChanged?.call(false);
+        return false;
+      }
+
+      final data = snap.data() ?? <String, dynamic>{};
+      final bool isVip = data['isVip'] == true;
+      final rawExpiry = data['vipExpiryMs'];
+      final int expiryMs = rawExpiry is num ? rawExpiry.toInt() : 0;
+
+      if (!isVip || (expiryMs > 0 && DateTime.now().millisecondsSinceEpoch >= expiryMs)) {
+        await _saveVip(false, expiryMs: 0);
+        onVipStatusChanged?.call(false);
+        return false;
+      }
+
+      await _saveVip(true, expiryMs: expiryMs);
+      onVipStatusChanged?.call(true);
+      return true;
+    } catch (_) {
+      return checkExpiration();
+    }
   }
 
   /// Programme le retrait automatique du VIP en direct à la date exacte d'expiration.
@@ -134,12 +225,18 @@ class VipPurchaseService {
     return prefs.getBool(_kPremiumKey) ?? false;
   }
 
-  /// Valide un code VIP à usage unique via Firebase Firestore.
+  /// Valide un code VIP à usage unique via Firebase Firestore et le lie au compte connecté.
   /// Dans Firestore -> collection "vip_codes" -> document ID = CODE en MAJUSCULES :
   ///   - days (number)    : 1, 7, 30, ou 0 pour à vie
   ///   - seconds (number) : optionnel, pour les tests (ex: 30)
   ///   - used (bool)      : false
   Future<bool> redeemVipCode(String rawCode) async {
+    final user = _auth.currentUser;
+    if (user == null) {
+      onMessage?.call('Connecte-toi d’abord pour sauvegarder ton code VIP.');
+      return false;
+    }
+
     final code = rawCode.trim().toUpperCase();
     if (code.isEmpty) {
       onMessage?.call('Entre un code VIP valide.');
@@ -166,26 +263,39 @@ class VipPurchaseService {
       final int days = rawDays is num ? rawDays.toInt() : 0;
       final int seconds = rawSeconds is num ? rawSeconds.toInt() : 0;
 
-      // Marque le code comme utilisé
+      int expiryMs = 0;
+      if (seconds > 0) {
+        expiryMs = DateTime.now()
+            .add(Duration(seconds: seconds))
+            .millisecondsSinceEpoch;
+      } else if (days > 0) {
+        expiryMs = DateTime.now()
+            .add(Duration(days: days))
+            .millisecondsSinceEpoch;
+      }
+
+      // 1. Marque le code comme utilisé par ce compte
       await docRef.update({
         'used': true,
         'usedAt': FieldValue.serverTimestamp(),
+        'usedBy': user.uid,
       });
 
+      // 2. Sauvegarde le VIP sur le compte Firebase (récupérable sur tous les appareils)
+      await _firestore.collection('users').doc(user.uid).set({
+        'isVip': true,
+        'vipExpiryMs': expiryMs,
+        'email': user.email,
+        'updatedAt': FieldValue.serverTimestamp(),
+      }, SetOptions(merge: true));
+
+      await _saveVip(true, expiryMs: expiryMs);
+
       if (seconds > 0) {
-        final expiry = DateTime.now()
-            .add(Duration(seconds: seconds))
-            .millisecondsSinceEpoch;
-        await _saveVip(true, expiryMs: expiry);
         onMessage?.call('Code activé : VIP valable $seconds secondes (test) ✨');
       } else if (days <= 0) {
-        await _saveVip(true, expiryMs: 0); // À vie
-        onMessage?.call('Code activé : VIP à vie débloqué ✨');
+        onMessage?.call('Code activé : VIP à vie lié à ton compte ✨');
       } else {
-        final expiry = DateTime.now()
-            .add(Duration(days: days))
-            .millisecondsSinceEpoch;
-        await _saveVip(true, expiryMs: expiry);
         onMessage?.call(
           'Code activé : VIP valable $days jour${days > 1 ? 's' : ''} ✨',
         );
