@@ -1,4 +1,7 @@
+import 'dart:async';
 import 'dart:math' as math;
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
@@ -99,6 +102,9 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   final VipPurchaseService _vipService = VipPurchaseService();
   SeasonConfig get _season => SeasonManager.getCurrentSeason();
 
+  StreamSubscription<User?>? _authSub;
+  String? _lastAuthUid;
+
   BannerAd? _bannerAd;
   bool _isBannerLoaded = false;
   InterstitialAd? _interstitialAd;
@@ -125,6 +131,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         );
       },
     );
+    _authSub = FirebaseAuth.instance.authStateChanges().listen(_handleAuthChanged);
     if (!kIsWeb) {
       _loadAds();
     }
@@ -134,13 +141,48 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     )..repeat();
   }
 
+  Future<void> _handleAuthChanged(User? user) async {
+    if (!mounted) return;
+
+    if (user == null) {
+      _lastAuthUid = null;
+      await _setPremiumStatus(false);
+      return;
+    }
+
+    if (_lastAuthUid != null && _lastAuthUid != user.uid) {
+      await _setPremiumStatus(false);
+    }
+    _lastAuthUid = user.uid;
+
+    try {
+      final snap = await FirebaseFirestore.instance
+          .collection('users')
+          .doc(user.uid)
+          .get();
+      if (!mounted) return;
+
+      final data = snap.data();
+      final bool isVipFlag = data?['isVip'] == true;
+      final int expiryMs = (data?['vipExpiryMs'] as num?)?.toInt() ?? 0;
+      final bool hasActiveVip =
+          isVipFlag && (expiryMs == 0 || expiryMs > DateTime.now().millisecondsSinceEpoch);
+
+      await _setPremiumStatus(hasActiveVip);
+    } catch (_) {
+      // Garde l'état local si Firestore est temporairement indisponible.
+    }
+  }
+
   Future<void> _loadPremiumStatus() async {
     final prefs = await SharedPreferences.getInstance();
     await GameStatsService.loadAll();
     await GameConfigService.loadAll();
+    final currentUser = FirebaseAuth.instance.currentUser;
+    _lastAuthUid = currentUser?.uid;
     if (mounted) {
       setState(() {
-        _isPremium = prefs.getBool('is_premium') ?? false;
+        _isPremium = currentUser != null && (prefs.getBool('is_premium') ?? false);
       });
     }
   }
@@ -153,7 +195,10 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         _isPremium = value;
         if (_isPremium) {
           _bannerAd?.dispose();
+          _bannerAd = null;
           _isBannerLoaded = false;
+        } else if (!kIsWeb && _bannerAd == null) {
+          _loadAds();
         }
       });
     }
@@ -161,6 +206,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
 
   void _loadAds() {
     if (_isPremium || kIsWeb) return;
+    _bannerAd?.dispose();
     _bannerAd = BannerAd(
       adUnitId: AdHelper.bannerAdUnitId,
       request: const AdRequest(),
@@ -169,7 +215,13 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         onAdLoaded: (ad) {
           if (mounted) setState(() => _isBannerLoaded = true);
         },
-        onAdFailedToLoad: (ad, err) => ad.dispose(),
+        onAdFailedToLoad: (ad, err) {
+          ad.dispose();
+          if (mounted) {
+            _bannerAd = null;
+            _isBannerLoaded = false;
+          }
+        },
       ),
     )..load();
 
@@ -199,6 +251,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
 
   @override
   void dispose() {
+    _authSub?.cancel();
     _vipService.dispose();
     _ambientController.dispose();
     _bannerAd?.dispose();
@@ -382,6 +435,14 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         ),
       ),
     );
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      firstNameCtrl.dispose();
+      lastNameCtrl.dispose();
+      emailCtrl.dispose();
+      passCtrl.dispose();
+      confirmPassCtrl.dispose();
+    });
 
     return result == true;
   }
