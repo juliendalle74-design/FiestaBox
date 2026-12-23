@@ -3,12 +3,23 @@ import admin from 'firebase-admin';
 function getAdminApp() {
   if (admin.apps.length > 0) return admin.app();
 
-  const rawJson = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
+  let rawJson = (process.env.FIREBASE_SERVICE_ACCOUNT_JSON || '').trim();
   if (!rawJson) {
     throw new Error('Missing FIREBASE_SERVICE_ACCOUNT_JSON');
   }
 
+  if (
+    (rawJson.startsWith("'") && rawJson.endsWith("'")) ||
+    (rawJson.startsWith('"') && rawJson.endsWith('"'))
+  ) {
+    rawJson = rawJson.slice(1, -1);
+  }
+
   const serviceAccount = JSON.parse(rawJson);
+  if (typeof serviceAccount.private_key === 'string') {
+    serviceAccount.private_key = serviceAccount.private_key.replace(/\\n/g, '\n');
+  }
+
   return admin.initializeApp({
     credential: admin.credential.cert(serviceAccount),
   });
@@ -189,6 +200,10 @@ export default async function handler(req, res) {
       expiryMs: result.expiryMs,
     });
   } catch (err) {
-    return res.status(500).json({ error: 'Redeem failed' });
+    console.error('redeem-vip 500:', err?.code || '', err?.message || err);
+    return res.status(500).json({
+      error: 'Redeem failed',
+      detail: err?.message || String(err),
+    });
   }
 }
