@@ -1,7 +1,9 @@
-import admin from 'firebase-admin';
+import { cert, getApp, getApps, initializeApp } from 'firebase-admin/app';
+import { getAuth } from 'firebase-admin/auth';
+import { FieldValue, getFirestore } from 'firebase-admin/firestore';
 
 function getAdminApp() {
-  if (admin.apps.length > 0) return admin.app();
+  if (getApps().length > 0) return getApp();
 
   let rawJson = (process.env.FIREBASE_SERVICE_ACCOUNT_JSON || '').trim();
   if (!rawJson) {
@@ -20,8 +22,8 @@ function getAdminApp() {
     serviceAccount.private_key = serviceAccount.private_key.replace(/\\n/g, '\n');
   }
 
-  return admin.initializeApp({
-    credential: admin.credential.cert(serviceAccount),
+  return initializeApp({
+    credential: cert(serviceAccount),
   });
 }
 
@@ -73,8 +75,8 @@ export default async function handler(req, res) {
 
   try {
     const app = getAdminApp();
-    const auth = admin.auth(app);
-    const db = admin.firestore(app);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
 
     const decoded = await auth.verifyIdToken(idToken);
     if (!decoded.email_verified) {
@@ -142,20 +144,20 @@ export default async function handler(req, res) {
         tx.set(redemptionRef, {
           uid: decoded.uid,
           email: decoded.email || null,
-          redeemedAt: admin.firestore.FieldValue.serverTimestamp(),
+          redeemedAt: FieldValue.serverTimestamp(),
         });
         tx.set(
           codeRef,
           {
-            lastUsedAt: admin.firestore.FieldValue.serverTimestamp(),
-            redemptionCount: admin.firestore.FieldValue.increment(1),
+            lastUsedAt: FieldValue.serverTimestamp(),
+            redemptionCount: FieldValue.increment(1),
           },
           { merge: true }
         );
       } else {
         tx.update(codeRef, {
           used: true,
-          usedAt: admin.firestore.FieldValue.serverTimestamp(),
+          usedAt: FieldValue.serverTimestamp(),
           usedBy: decoded.uid,
         });
       }
@@ -166,7 +168,7 @@ export default async function handler(req, res) {
           isVip: true,
           vipExpiryMs: expiryMs,
           email: decoded.email || null,
-          updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+          updatedAt: FieldValue.serverTimestamp(),
         },
         { merge: true }
       );
@@ -200,7 +202,7 @@ export default async function handler(req, res) {
       expiryMs: result.expiryMs,
     });
   } catch (err) {
-    console.error('redeem-vip 500:', err?.code || '', err?.message || err);
+    console.error('redeem-vip 500:', err?.code || '', err?.stack || err?.message || err);
     return res.status(500).json({
       error: 'Redeem failed',
       detail: err?.message || String(err),
