@@ -1,9 +1,25 @@
-import { cert, getApp, getApps, initializeApp } from 'firebase-admin/app';
-import { getAuth } from 'firebase-admin/auth';
-import { FieldValue, getFirestore } from 'firebase-admin/firestore';
+let adminAppMod;
+let adminAuthMod;
+let adminFirestoreMod;
 
-function getAdminApp() {
-  if (getApps().length > 0) return getApp();
+async function getAdminModules() {
+  if (!adminAppMod) {
+    [adminAppMod, adminAuthMod, adminFirestoreMod] = await Promise.all([
+      import('firebase-admin/app'),
+      import('firebase-admin/auth'),
+      import('firebase-admin/firestore'),
+    ]);
+  }
+  return {
+    appMod: adminAppMod,
+    authMod: adminAuthMod,
+    firestoreMod: adminFirestoreMod,
+  };
+}
+
+async function getAdminApp() {
+  const { appMod } = await getAdminModules();
+  if (appMod.getApps().length > 0) return appMod.getApp();
 
   let rawJson = (process.env.FIREBASE_SERVICE_ACCOUNT_JSON || '').trim();
   if (!rawJson) {
@@ -22,8 +38,8 @@ function getAdminApp() {
     serviceAccount.private_key = serviceAccount.private_key.replace(/\\n/g, '\n');
   }
 
-  return initializeApp({
-    credential: cert(serviceAccount),
+  return appMod.initializeApp({
+    credential: appMod.cert(serviceAccount),
   });
 }
 
@@ -74,9 +90,11 @@ export default async function handler(req, res) {
   const idToken = authHeader.slice('Bearer '.length).trim();
 
   try {
-    const app = getAdminApp();
-    const auth = getAuth(app);
-    const db = getFirestore(app);
+    const { authMod, firestoreMod } = await getAdminModules();
+    const app = await getAdminApp();
+    const auth = authMod.getAuth(app);
+    const db = firestoreMod.getFirestore(app);
+    const { FieldValue } = firestoreMod;
 
     const decoded = await auth.verifyIdToken(idToken);
     if (!decoded.email_verified) {
