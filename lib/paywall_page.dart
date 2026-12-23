@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'season_theme.dart';
 
-enum SubscriptionPlanId { weekly, monthly, yearly }
+enum SubscriptionPlanId { weekly, monthly, yearly, lifetime }
 
 class SubscriptionPlanOption {
   final SubscriptionPlanId id;
@@ -30,6 +30,7 @@ class PaywallPage extends StatefulWidget {
   final Uri? privacyUrl;
   final bool? trialEligibleOverride;
   final Future<bool> Function(SubscriptionPlanId plan)? onPurchasePlan;
+  final Future<bool> Function(String code)? onRedeemCode;
   final VoidCallback? onSuccessUnlock;
   final Future<bool> Function()? onRestorePurchases;
 
@@ -40,6 +41,7 @@ class PaywallPage extends StatefulWidget {
     this.privacyUrl,
     this.trialEligibleOverride,
     this.onPurchasePlan,
+    this.onRedeemCode,
     this.onSuccessUnlock,
     this.onRestorePurchases,
   });
@@ -50,6 +52,10 @@ class PaywallPage extends StatefulWidget {
 
 class _PaywallPageState extends State<PaywallPage> {
   static const String _trialUsedPrefKey = 'fiesta_vip_trial_used_v1';
+
+  // Tes coordonnées de contact (Web uniquement) :
+  static const String _contactEmail = 'party.festif@gmail.com';
+  static const String _discordInviteUrl = 'https://discord.gg/TAUkw8a5JR';
 
   int _selectedPlanIndex = 2; // Annuel par défaut
   bool _isSubmitting = false;
@@ -78,6 +84,14 @@ class _PaywallPageState extends State<PaywallPage> {
       periodLabel: '/ an',
       badge: 'MEILLEURE OFFRE',
       subtitle: 'Soit 1,66 € / mois • Économise ~72 %',
+    ),
+    SubscriptionPlanOption(
+      id: SubscriptionPlanId.lifetime,
+      title: 'À vie',
+      price: '39,99 €',
+      periodLabel: 'paiement unique',
+      badge: 'SANS ABO',
+      subtitle: 'Payé une fois • Accès illimité pour toujours',
     ),
   ];
 
@@ -115,6 +129,20 @@ class _PaywallPageState extends State<PaywallPage> {
     await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 
+  Future<void> _openEmailForPlan(SubscriptionPlanOption plan) async {
+    final subject = Uri.encodeComponent('Code VIP FiestaBox - Offre ${plan.title}');
+    final body = Uri.encodeComponent(
+      'Salut !\n\n'
+      'Je voudrais obtenir un code VIP FiestaBox :\n'
+      '- Offre : ${plan.title} (${plan.price})\n'
+      '- Mon pseudo / prénom : \n\n'
+      'Merci !',
+    );
+    await _openExternalLink(
+      Uri.parse('mailto:$_contactEmail?subject=$subject&body=$body'),
+    );
+  }
+
   void _showFeedback(String message) {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
@@ -129,15 +157,21 @@ class _PaywallPageState extends State<PaywallPage> {
     if (_isSubmitting) return;
     final plan = _plans[_selectedPlanIndex];
 
+    // Sur Web (Vercel), redirige directement vers Discord
+    if (kIsWeb) {
+      await _openExternalLink(Uri.parse(_discordInviteUrl));
+      return;
+    }
+
     setState(() => _isSubmitting = true);
     try {
       final unlocked = widget.onPurchasePlan != null
           ? await widget.onPurchasePlan!(plan.id)
-          : true;
+          : false;
 
       if (!mounted) return;
       if (unlocked) {
-        if (_canShowFreeTrial) {
+        if (_canShowFreeTrial && plan.id != SubscriptionPlanId.lifetime) {
           await _markTrialUsedLocally();
         }
         widget.onSuccessUnlock?.call();
@@ -174,11 +208,66 @@ class _PaywallPageState extends State<PaywallPage> {
     }
   }
 
+  Future<void> _showCodeDialog() async {
+    if (widget.onRedeemCode == null) return;
+    final ctrl = TextEditingController();
+    final s = widget.season;
+
+    await showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: s.surface,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: const Text(
+          '🔑 Entrer un code VIP',
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800),
+        ),
+        content: TextField(
+          controller: ctrl,
+          autofocus: true,
+          textCapitalization: TextCapitalization.characters,
+          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
+          decoration: const InputDecoration(
+            hintText: 'Ex: FIESTA-2026',
+            hintStyle: TextStyle(color: Colors.white38),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Annuler', style: TextStyle(color: Colors.white54)),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: s.primary,
+              foregroundColor: Colors.black,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            ),
+            onPressed: () async {
+              final code = ctrl.text.trim();
+              if (code.isEmpty) return;
+              Navigator.pop(ctx);
+              setState(() => _isSubmitting = true);
+              final ok = await widget.onRedeemCode!(code);
+              if (!mounted) return;
+              setState(() => _isSubmitting = false);
+              if (ok) {
+                widget.onSuccessUnlock?.call();
+              }
+            },
+            child: const Text('Valider', style: TextStyle(fontWeight: FontWeight.w900)),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = widget.season;
     final selectedPlan = _plans[_selectedPlanIndex];
-    final showTrial = _canShowFreeTrial;
+    final isLifetime = selectedPlan.id == SubscriptionPlanId.lifetime;
+    final showTrial = _canShowFreeTrial && !isLifetime;
 
     return Scaffold(
       backgroundColor: s.background,
@@ -251,9 +340,11 @@ class _PaywallPageState extends State<PaywallPage> {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    showTrial
-                        ? 'Offre découverte (1 seule fois par compte), puis ${selectedPlan.price} ${selectedPlan.periodLabel}.'
-                        : 'Débloque tout le catalogue sans publicité • ${selectedPlan.price} ${selectedPlan.periodLabel}.',
+                    isLifetime
+                        ? 'Paiement unique de ${selectedPlan.price} • Accès VIP illimité pour toujours.'
+                        : (showTrial
+                            ? 'Offre découverte (1 seule fois par compte), puis ${selectedPlan.price} ${selectedPlan.periodLabel}.'
+                            : 'Débloque tout le catalogue sans publicité • ${selectedPlan.price} ${selectedPlan.periodLabel}.'),
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.78),
@@ -271,14 +362,14 @@ class _PaywallPageState extends State<PaywallPage> {
                       border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
                     ),
                     child: const Column(
-  children: [
-    _BenefitRow(text: 'Tous les jeux & variantes débloqués'),
-    SizedBox(height: 7),
-    _BenefitRow(text: 'Fiesta Mix en illimité (fin de la limite gratuite)'),
-    SizedBox(height: 7),
-    _BenefitRow(text: 'Packs VIP permanents (hors saisons) & 0 publicité'),
-  ],
-),
+                      children: [
+                        _BenefitRow(text: 'Tous les jeux & variantes débloqués'),
+                        SizedBox(height: 7),
+                        _BenefitRow(text: 'Fiesta Mix en illimité (fin de la limite gratuite)'),
+                        SizedBox(height: 7),
+                        _BenefitRow(text: 'Packs VIP permanents (hors saisons) & 0 publicité'),
+                      ],
+                    ),
                   ),
                   const SizedBox(height: 18),
                   ...List.generate(_plans.length, (index) {
@@ -414,9 +505,13 @@ class _PaywallPageState extends State<PaywallPage> {
                               ),
                             )
                           : Text(
-                              showTrial
-                                  ? 'Commencer l’essai gratuit de 3 jours'
-                                  : 'S’abonner • ${selectedPlan.price} ${selectedPlan.periodLabel}',
+                              kIsWeb
+                                  ? 'Demander un code VIP • ${selectedPlan.price}'
+                                  : (isLifetime
+                                      ? 'Débloquer à vie • ${selectedPlan.price}'
+                                      : (showTrial
+                                          ? 'Commencer l’essai gratuit de 3 jours'
+                                          : 'S’abonner • ${selectedPlan.price} ${selectedPlan.periodLabel}')),
                               textAlign: TextAlign.center,
                               style: const TextStyle(
                                 fontSize: 15,
@@ -425,11 +520,86 @@ class _PaywallPageState extends State<PaywallPage> {
                             ),
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 6),
+                  // Bouton code VIP visible uniquement sur Web (Vercel) pour éviter tout refus App Store / Google Play
+                  if (kIsWeb && widget.onRedeemCode != null)
+                    TextButton.icon(
+                      onPressed: _isSubmitting ? null : _showCodeDialog,
+                      icon: Icon(Icons.vpn_key_rounded, color: s.accentText, size: 16),
+                      label: Text(
+                        'J’ai un code VIP',
+                        style: TextStyle(
+                          color: s.accentText,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  // Boutons Email et Discord sur Web (Vercel) uniquement
+                  if (kIsWeb) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      'Besoin d’un code VIP ? Contacte-moi :',
+                      style: TextStyle(
+                        color: Colors.white.withValues(alpha: 0.65),
+                        fontSize: 12,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        OutlinedButton.icon(
+                          style: OutlinedButton.styleFrom(
+                            side: BorderSide(color: Colors.white.withValues(alpha: 0.25)),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          onPressed: () => _openEmailForPlan(selectedPlan),
+                          icon: const Icon(
+                            Icons.mail_rounded,
+                            size: 16,
+                            color: Color(0xFFEA4335),
+                          ),
+                          label: const Text(
+                            'Email',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        OutlinedButton.icon(
+                          style: OutlinedButton.styleFrom(
+                            side: BorderSide(color: Colors.white.withValues(alpha: 0.25)),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          onPressed: () => _openExternalLink(Uri.parse(_discordInviteUrl)),
+                          icon: const Icon(
+                            Icons.forum_rounded,
+                            size: 16,
+                            color: Color(0xFF5865F2),
+                          ),
+                          label: const Text(
+                            'Discord',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                  ],
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      if (widget.onRestorePurchases != null)
+                      if (widget.onRestorePurchases != null && !kIsWeb)
                         TextButton(
                           onPressed: _isSubmitting ? null : _handleRestore,
                           child: const Text(
@@ -441,33 +611,36 @@ class _PaywallPageState extends State<PaywallPage> {
                             ),
                           ),
                         ),
-                      if (widget.onRestorePurchases != null)
+                      if (widget.onRestorePurchases != null && !kIsWeb)
                         Text(
                           '•',
                           style: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
                         ),
-                      TextButton(
-                        onPressed: () async {
-                          final uri = Uri.parse(
-                            defaultTargetPlatform == TargetPlatform.iOS
-                                ? 'https://apps.apple.com/account/subscriptions'
-                                : 'https://play.google.com/store/account/subscriptions',
-                          );
-                          await _openExternalLink(uri);
-                        },
-                        child: Text(
-                          'Gérer l’abonnement',
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.78),
-                            fontSize: 12.5,
-                            decoration: TextDecoration.underline,
+                      if (!kIsWeb)
+                        TextButton(
+                          onPressed: () async {
+                            final uri = Uri.parse(
+                              defaultTargetPlatform == TargetPlatform.iOS
+                                  ? 'https://apps.apple.com/account/subscriptions'
+                                  : 'https://play.google.com/store/account/subscriptions',
+                            );
+                            await _openExternalLink(uri);
+                          },
+                          child: Text(
+                            'Gérer l’abonnement',
+                            style: TextStyle(
+                              color: Colors.white.withValues(alpha: 0.78),
+                              fontSize: 12.5,
+                              decoration: TextDecoration.underline,
+                            ),
                           ),
                         ),
-                      ),
                     ],
                   ),
                   Text(
-                    'L’abonnement se renouvelle automatiquement sauf annulation au moins 24 h avant la fin de la période en cours.',
+                    isLifetime
+                        ? 'Achat unique sans renouvellement automatique.'
+                        : 'L’abonnement se renouvelle automatiquement sauf annulation au moins 24 h avant la fin de la période en cours.',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.52),

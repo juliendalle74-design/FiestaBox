@@ -51,7 +51,8 @@ class SeasonCard {
     return SeasonCard(
       id: json['id']?.toString() ?? '',
       type: (json['type']?.toString() ?? 'DÉFI').toUpperCase(),
-      text: json['text']?.toString() ?? '',
+      text: (json['text']?.toString() ?? '')
+          .replaceFirst(RegExp(r'^J-\d+\s*[:\-–—]\s*', caseSensitive: false), ''),
       sips: json['sips'] is int ? json['sips'] : 2,
       options: json['options'] is List
           ? (json['options'] as List).map((e) => e.toString()).toList()
@@ -227,7 +228,7 @@ class _SeasonEventSetupScreenState extends State<SeasonEventSetupScreen> {
                                     children: [
                                       _MetaPill(label: '👥 2+ joueurs', color: s.primary),
                                       _MetaPill(
-                                        label: _isVipPack ? '👑 Pack VIP' : '🎯 20 défis / jour',
+                                        label: _isVipPack ? '👑 Pack VIP' : '🎯 +20 défis / jour',
                                         color: const Color(0xFF10B981),
                                       ),
                                       _MetaPill(
@@ -266,7 +267,7 @@ class _SeasonEventSetupScreenState extends State<SeasonEventSetupScreen> {
                                   Text(
                                     _isVipPack
                                         ? '• Thème permanent accessible à tout moment sans compte à rebours.'
-                                        : '• 20 défis renouvelés chaque jour selon le compte à rebours de la saison.',
+                                        : '• +20 nouveaux défis ajoutés et cumulés chaque jour jusqu\'au Jour J.',
                                     style: const TextStyle(color: Color(0xFF6EE7B7), fontSize: 14.5, fontWeight: FontWeight.w700, height: 1.45),
                                   ),
                                   const SizedBox(height: 8),
@@ -404,7 +405,6 @@ class SeasonEventGameBoard extends StatefulWidget {
 class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
   static const String _defaultJsonUrl =
       'https://raw.githubusercontent.com/juliendalle74-design/FiestaBox/refs/heads/main/data/saisons.json';
-  static const int _maxChallengesPerDay = 20;
 
   String get _activeJsonUrl => widget.jsonUrl ?? _defaultJsonUrl;
   bool get _isVipPack => widget.season.badgeText == 'PACK VIP';
@@ -519,6 +519,18 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
         .replaceAll(RegExp(r'^_|_$'), '');
   }
 
+  String _normalizeText(String text) {
+    return text
+        .toLowerCase()
+        .replaceAll(RegExp(r'[éèêë]'), 'e')
+        .replaceAll(RegExp(r'[àâä]'), 'a')
+        .replaceAll(RegExp(r'[îï]'), 'i')
+        .replaceAll(RegExp(r'[ôö]'), 'o')
+        .replaceAll(RegExp(r'[ùûü]'), 'u')
+        .replaceAll('ç', 'c')
+        .replaceAll(RegExp(r'[^a-z0-9]'), '');
+  }
+
   String get _storageKey {
     final slug = _seasonKey(widget.season.name);
     if (_isVipPack) return 'vip_$slug';
@@ -534,24 +546,47 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
         .toList();
   }
 
+  void _addUniqueCards(
+    List<SeasonCard> target,
+    List<SeasonCard> candidates,
+    Set<String> seenIds,
+    Set<String> seenTexts,
+  ) {
+    for (final card in candidates) {
+      final normText = _normalizeText(card.text);
+      if (card.id.isNotEmpty && seenIds.contains(card.id)) continue;
+      if (normText.isNotEmpty && seenTexts.contains(normText)) continue;
+      target.add(card);
+      if (card.id.isNotEmpty) seenIds.add(card.id);
+      if (normText.isNotEmpty) seenTexts.add(normText);
+    }
+  }
+
   List<SeasonCard> _extractCardsForSeason(Map<String, dynamic> decoded, String key) {
     final entry = decoded[key] ?? decoded['default'];
 
     if (entry is List) {
-      return _parseCardList(entry);
+      final merged = <SeasonCard>[];
+      _addUniqueCards(merged, _parseCardList(entry), <String>{}, <String>{});
+      return merged;
     }
 
     if (entry is Map) {
       final map = Map<String, dynamic>.from(entry);
       final pool = _parseCardList(map['pool']);
+      final merged = <SeasonCard>[];
+      final seenIds = <String>{};
+      final seenTexts = <String>{};
 
       if (_isVipPack) {
-        if (pool.isNotEmpty) return pool;
+        if (pool.isNotEmpty) {
+          _addUniqueCards(merged, pool, seenIds, seenTexts);
+          return merged;
+        }
         final byDayRaw = map['by_day'];
         if (byDayRaw is Map) {
-          final merged = <SeasonCard>[];
           for (final v in byDayRaw.values) {
-            merged.addAll(_parseCardList(v));
+            _addUniqueCards(merged, _parseCardList(v), seenIds, seenTexts);
           }
           if (merged.isNotEmpty) return merged;
         }
@@ -561,19 +596,20 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
       final byDayRaw = map['by_day'];
       final byDay = byDayRaw is Map ? Map<String, dynamic>.from(byDayRaw) : const <String, dynamic>{};
 
-      final dayCards = _parseCardList(byDay['$_daysRemaining']).take(_maxChallengesPerDay).toList();
-      if (dayCards.length >= _maxChallengesPerDay) {
-        return dayCards;
+      // Cumule tous les défis déjà débloqués (jours précédents >= _daysRemaining) sans doublons
+      final unlockedDays = byDay.keys
+          .map((k) => int.tryParse(k.toString()))
+          .whereType<int>()
+          .where((day) => day >= _daysRemaining)
+          .toList()
+        ..sort((a, b) => b.compareTo(a)); // Du plus ancien (J-10) au plus récent (aujourd'hui)
+
+      for (final day in unlockedDays) {
+        _addUniqueCards(merged, _parseCardList(byDay['$day']), seenIds, seenTexts);
       }
 
-      final merged = <SeasonCard>[...dayCards];
-      final seenIds = merged.map((c) => c.id).where((id) => id.isNotEmpty).toSet();
-      for (final card in pool) {
-        if (merged.length >= _maxChallengesPerDay) break;
-        if (card.id.isNotEmpty && seenIds.contains(card.id)) continue;
-        merged.add(card);
-        if (card.id.isNotEmpty) seenIds.add(card.id);
-      }
+      // Ajoute aussi le pool sans doublons
+      _addUniqueCards(merged, pool, seenIds, seenTexts);
 
       if (merged.isNotEmpty) return merged;
     }
@@ -619,9 +655,7 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
         SeasonCard(
           id: 'fb_1',
           type: 'DÉFI',
-          text: _isVipPack
-              ? 'Fais un toast spécial ${widget.season.name} et distribue 2 gorgées !'
-              : 'J-$_daysRemaining : Fais un toast spécial ${widget.season.name} et distribue 2 gorgées !',
+          text: 'Fais un toast spécial ${widget.season.name} et distribue 2 gorgées !',
           sips: 2,
         ),
         SeasonCard(
@@ -1062,7 +1096,7 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
               Text(
                 _isVipPack
                     ? "1. À chaque tour, une carte du pack VIP s'affiche (DÉFI, QUIZ, RÈGLE ou VOTE)."
-                    : "1. À chaque tour, une carte spéciale s'affiche (DÉFI, QUIZ, RÈGLE ou VOTE) — 20 défis/jour.",
+                    : "1. À chaque tour, une carte spéciale s'affiche (DÉFI, QUIZ, RÈGLE ou VOTE) — +20 nouveaux défis cumulés chaque jour.",
                 style: const TextStyle(color: Colors.white70, height: 1.4),
               ),
               const SizedBox(height: 8),

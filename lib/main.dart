@@ -110,22 +110,22 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   void initState() {
     super.initState();
     _loadPremiumStatus();
+    _vipService.initialize(
+      onVipStatusChanged: (isVip) {
+        if (mounted) _setPremiumStatus(isVip);
+      },
+      onMessage: (msg) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(msg, style: const TextStyle(fontWeight: FontWeight.w700)),
+            backgroundColor: _season.primary,
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+      },
+    );
     if (!kIsWeb) {
-      _vipService.initialize(
-        onVipStatusChanged: (isVip) {
-          if (mounted) _setPremiumStatus(isVip);
-        },
-        onMessage: (msg) {
-          if (!mounted) return;
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(msg, style: const TextStyle(fontWeight: FontWeight.w700)),
-              backgroundColor: _season.primary,
-              behavior: SnackBarBehavior.floating,
-            ),
-          );
-        },
-      );
       _loadAds();
     }
     _ambientController = AnimationController(
@@ -231,6 +231,17 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
       MaterialPageRoute(
         builder: (_) => PaywallPage(
           season: _season,
+          onPurchasePlan: (plan) {
+            final productId = switch (plan) {
+              SubscriptionPlanId.weekly => VipPurchaseService.kWeeklyId,
+              SubscriptionPlanId.monthly => VipPurchaseService.kMonthlyId,
+              SubscriptionPlanId.yearly => VipPurchaseService.kYearlyId,
+              SubscriptionPlanId.lifetime => VipPurchaseService.kLifetimeId,
+            };
+            return _vipService.buyByProductId(productId);
+          },
+          onRestorePurchases: _vipService.restorePurchases,
+          onRedeemCode: _vipService.redeemVipCode,
           onSuccessUnlock: () {
             _setPremiumStatus(true);
             Navigator.pop(context);
@@ -637,7 +648,16 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                         InkWell(
                           onTap: () {
                             if (_isPremium) {
-                              _setPremiumStatus(false);
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: const Text(
+                                    'Ton accès FiestaBox VIP est déjà actif ✨',
+                                    style: TextStyle(fontWeight: FontWeight.w700),
+                                  ),
+                                  backgroundColor: _season.primary,
+                                  behavior: SnackBarBehavior.floating,
+                                ),
+                              );
                             } else {
                               _openPaywall();
                             }
