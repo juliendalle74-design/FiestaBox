@@ -1,0 +1,10 @@
+build/
+.dart_tool/
+android/
+ios/
+macos/
+linux/
+windows/
+web/
+.git/
+node_modules/

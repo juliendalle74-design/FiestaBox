@@ -56,3 +56,4 @@ key.properties
 # Node / Vercel
 node_modules/
 .vercel/
+.vercel
