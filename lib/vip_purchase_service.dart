@@ -40,6 +40,9 @@ class VipPurchaseService {
     this.onVipStatusChanged = onVipStatusChanged;
     this.onMessage = onMessage;
 
+    // Force les e-mails Firebase Auth (vérification, reset mot de passe) en français
+    await _auth.setLanguageCode('fr');
+
     if (isSignedIn) {
       await syncVipFromServer();
     } else {
@@ -94,6 +97,7 @@ class VipPurchaseService {
         await user.reload();
         final refreshed = _auth.currentUser;
         if (refreshed != null && !refreshed.emailVerified) {
+          await _auth.setLanguageCode('fr');
           await refreshed.sendEmailVerification();
           onMessage?.call(
             'Email non vérifié. Un nouveau lien vient d’être envoyé à $cleanEmail 📩',
@@ -160,6 +164,7 @@ class VipPurchaseService {
           'createdAt': FieldValue.serverTimestamp(),
           'updatedAt': FieldValue.serverTimestamp(),
         }, SetOptions(merge: true));
+        await _auth.setLanguageCode('fr');
         await user.sendEmailVerification();
       }
       onMessage?.call(
