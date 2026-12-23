@@ -222,8 +222,7 @@ export default async function handler(req, res) {
   } catch (err) {
     console.error('redeem-vip 500:', err?.code || '', err?.stack || err?.message || err);
     return res.status(500).json({
-      error: 'Redeem failed',
-      detail: err?.message || String(err),
+      error: 'Une erreur est survenue, veuillez réessayer.',
     });
   }
 }
