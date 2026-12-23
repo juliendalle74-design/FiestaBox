@@ -213,11 +213,13 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         builder: (_) => SettingsPage(
           season: _season,
           isPremium: _isPremium,
+          vipService: _vipService,
           onRequirePremium: () {
             Navigator.pop(context); // Ferme les paramètres
             _openPaywall(); // Ouvre le Paywall
           },
           onRestoreSuccess: () => _setPremiumStatus(true),
+          onVipChanged: (isVip) => _setPremiumStatus(isVip),
         ),
       ),
     ).then((_) {
@@ -228,89 +230,156 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   Future<bool> _ensureSignedInForVipCode() async {
     if (_vipService.isSignedIn) return true;
 
+    final firstNameCtrl = TextEditingController();
+    final lastNameCtrl = TextEditingController();
     final emailCtrl = TextEditingController();
     final passCtrl = TextEditingController();
+    final confirmPassCtrl = TextEditingController();
+    bool isRegisterMode = false;
     final s = _season;
 
     final result = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: s.surface,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: const Text(
-          '🔐 Sauvegarder ton VIP',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800),
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Text(
-              'Connecte-toi (ou crée un compte) pour lier ton code VIP et le retrouver sur tous tes appareils.',
-              style: TextStyle(color: Colors.white70, fontSize: 13),
-            ),
-            const SizedBox(height: 14),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.white,
-                  foregroundColor: Colors.black,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialogState) => AlertDialog(
+          backgroundColor: s.surface,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          title: Text(
+            isRegisterMode ? '📝 Créer un compte' : '🔐 Connexion FiestaBox',
+            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800),
+          ),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  isRegisterMode
+                      ? 'Inscris-toi pour lier ton VIP à ton compte et le retrouver sur tous tes appareils.'
+                      : 'Connecte-toi pour lier ou récupérer ton code VIP.',
+                  style: const TextStyle(color: Colors.white70, fontSize: 13),
                 ),
-                onPressed: () async {
-                  final ok = await _vipService.signInWithGoogle();
-                  if (ctx.mounted) Navigator.pop(ctx, ok);
-                },
-                icon: const Icon(Icons.login_rounded, size: 18),
-                label: const Text(
-                  'Continuer avec Google',
-                  style: TextStyle(fontWeight: FontWeight.w800),
+                const SizedBox(height: 14),
+                if (!isRegisterMode) ...[
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton.icon(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: Colors.black,
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                      ),
+                      onPressed: () async {
+                        final ok = await _vipService.signInWithGoogle();
+                        if (ctx.mounted) Navigator.pop(ctx, ok);
+                      },
+                      icon: const Icon(Icons.login_rounded, size: 18),
+                      label: const Text(
+                        'Continuer avec Google',
+                        style: TextStyle(fontWeight: FontWeight.w800),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                ],
+                if (isRegisterMode) ...[
+                  TextField(
+                    controller: firstNameCtrl,
+                    textCapitalization: TextCapitalization.words,
+                    style: const TextStyle(color: Colors.white),
+                    decoration: const InputDecoration(
+                      hintText: 'Prénom',
+                      hintStyle: TextStyle(color: Colors.white38),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  TextField(
+                    controller: lastNameCtrl,
+                    textCapitalization: TextCapitalization.words,
+                    style: const TextStyle(color: Colors.white),
+                    decoration: const InputDecoration(
+                      hintText: 'Nom',
+                      hintStyle: TextStyle(color: Colors.white38),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                ],
+                TextField(
+                  controller: emailCtrl,
+                  keyboardType: TextInputType.emailAddress,
+                  style: const TextStyle(color: Colors.white),
+                  decoration: const InputDecoration(
+                    hintText: 'Email',
+                    hintStyle: TextStyle(color: Colors.white38),
+                  ),
                 ),
-              ),
+                const SizedBox(height: 8),
+                TextField(
+                  controller: passCtrl,
+                  obscureText: true,
+                  style: const TextStyle(color: Colors.white),
+                  decoration: const InputDecoration(
+                    hintText: 'Mot de passe (6 car. min.)',
+                    hintStyle: TextStyle(color: Colors.white38),
+                  ),
+                ),
+                if (isRegisterMode) ...[
+                  const SizedBox(height: 8),
+                  TextField(
+                    controller: confirmPassCtrl,
+                    obscureText: true,
+                    style: const TextStyle(color: Colors.white),
+                    decoration: const InputDecoration(
+                      hintText: 'Confirmer le mot de passe',
+                      hintStyle: TextStyle(color: Colors.white38),
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 8),
+                TextButton(
+                  onPressed: () => setDialogState(() => isRegisterMode = !isRegisterMode),
+                  child: Text(
+                    isRegisterMode
+                        ? 'Déjà un compte ? Se connecter'
+                        : 'Pas encore de compte ? S’inscrire',
+                    style: TextStyle(color: s.accentText, fontSize: 12.5, fontWeight: FontWeight.w700),
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: emailCtrl,
-              keyboardType: TextInputType.emailAddress,
-              style: const TextStyle(color: Colors.white),
-              decoration: const InputDecoration(
-                hintText: 'Email',
-                hintStyle: TextStyle(color: Colors.white38),
-              ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Annuler', style: TextStyle(color: Colors.white54)),
             ),
-            const SizedBox(height: 8),
-            TextField(
-              controller: passCtrl,
-              obscureText: true,
-              style: const TextStyle(color: Colors.white),
-              decoration: const InputDecoration(
-                hintText: 'Mot de passe (6 car. min.)',
-                hintStyle: TextStyle(color: Colors.white38),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: s.primary,
+                foregroundColor: Colors.black,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              ),
+              onPressed: () async {
+                final bool ok = isRegisterMode
+                    ? await _vipService.registerWithEmail(
+                        firstName: firstNameCtrl.text,
+                        lastName: lastNameCtrl.text,
+                        email: emailCtrl.text,
+                        password: passCtrl.text,
+                        confirmPassword: confirmPassCtrl.text,
+                      )
+                    : await _vipService.signInWithEmail(
+                        emailCtrl.text,
+                        passCtrl.text,
+                      );
+                if (ctx.mounted) Navigator.pop(ctx, ok);
+              },
+              child: Text(
+                isRegisterMode ? 'S’inscrire' : 'Connexion',
+                style: const TextStyle(fontWeight: FontWeight.w900),
               ),
             ),
           ],
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Annuler', style: TextStyle(color: Colors.white54)),
-          ),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: s.primary,
-              foregroundColor: Colors.black,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-            ),
-            onPressed: () async {
-              final ok = await _vipService.signInOrCreateWithEmail(
-                emailCtrl.text,
-                passCtrl.text,
-              );
-              if (ctx.mounted) Navigator.pop(ctx, ok);
-            },
-            child: const Text('Valider', style: TextStyle(fontWeight: FontWeight.w900)),
-          ),
-        ],
       ),
     );
 

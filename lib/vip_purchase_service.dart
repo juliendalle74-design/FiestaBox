@@ -40,7 +40,6 @@ class VipPurchaseService {
     this.onVipStatusChanged = onVipStatusChanged;
     this.onMessage = onMessage;
 
-    // Si l'utilisateur est déjà connecté sur Firebase, on synchronise son statut VIP depuis le serveur
     if (isSignedIn) {
       await syncVipFromServer();
     } else {
@@ -77,30 +76,107 @@ class VipPurchaseService {
     }
   }
 
-  /// Connexion ou création de compte par Email / Mot de passe
-  Future<bool> signInOrCreateWithEmail(String email, String password) async {
+  /// Connexion avec Email + Mot de passe (vérifie que l'adresse e-mail est confirmée)
+  Future<bool> signInWithEmail(String email, String password) async {
     final cleanEmail = email.trim();
-    if (cleanEmail.isEmpty || password.length < 6) {
-      onMessage?.call('Email valide et mot de passe (6 car. min.) requis.');
+    if (cleanEmail.isEmpty || password.isEmpty) {
+      onMessage?.call('Entre ton email et ton mot de passe.');
       return false;
     }
+
     try {
-      await _auth.signInWithEmailAndPassword(email: cleanEmail, password: password);
-    } on FirebaseAuthException catch (e) {
-      if (e.code == 'user-not-found' || e.code == 'invalid-credential') {
-        try {
-          await _auth.createUserWithEmailAndPassword(email: cleanEmail, password: password);
-        } on FirebaseAuthException catch (e2) {
-          onMessage?.call(e2.message ?? 'Impossible de créer le compte.');
+      final cred = await _auth.signInWithEmailAndPassword(
+        email: cleanEmail,
+        password: password,
+      );
+      final user = cred.user;
+      if (user != null) {
+        await user.reload();
+        final refreshed = _auth.currentUser;
+        if (refreshed != null && !refreshed.emailVerified) {
+          await refreshed.sendEmailVerification();
+          onMessage?.call(
+            'Email non vérifié. Un nouveau lien vient d’être envoyé à $cleanEmail 📩',
+          );
           return false;
         }
+      }
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'user-not-found' || e.code == 'wrong-password' || e.code == 'invalid-credential') {
+        onMessage?.call('Email ou mot de passe incorrect.');
       } else {
         onMessage?.call(e.message ?? 'Erreur de connexion.');
-        return false;
       }
+      return false;
     }
+
     await syncVipFromServer();
     return _auth.currentUser != null;
+  }
+
+  /// Inscription avec Nom, Prénom, Email et double mot de passe + envoi du mail de vérification
+  Future<bool> registerWithEmail({
+    required String firstName,
+    required String lastName,
+    required String email,
+    required String password,
+    required String confirmPassword,
+  }) async {
+    final cleanFirst = firstName.trim();
+    final cleanLast = lastName.trim();
+    final cleanEmail = email.trim();
+
+    if (cleanFirst.isEmpty || cleanLast.isEmpty) {
+      onMessage?.call('Merci de renseigner ton prénom et ton nom.');
+      return false;
+    }
+    if (cleanEmail.isEmpty || !cleanEmail.contains('@')) {
+      onMessage?.call('Entre une adresse email valide.');
+      return false;
+    }
+    if (password.length < 6) {
+      onMessage?.call('Le mot de passe doit contenir au moins 6 caractères.');
+      return false;
+    }
+    if (password != confirmPassword) {
+      onMessage?.call('Les deux mots de passe ne correspondent pas.');
+      return false;
+    }
+
+    try {
+      final cred = await _auth.createUserWithEmailAndPassword(
+        email: cleanEmail,
+        password: password,
+      );
+      final user = cred.user;
+      if (user != null) {
+        await user.updateDisplayName('$cleanFirst $cleanLast');
+        await _firestore.collection('users').doc(user.uid).set({
+          'firstName': cleanFirst,
+          'lastName': cleanLast,
+          'email': cleanEmail,
+          'isVip': false,
+          'vipExpiryMs': 0,
+          'createdAt': FieldValue.serverTimestamp(),
+          'updatedAt': FieldValue.serverTimestamp(),
+        }, SetOptions(merge: true));
+        await user.sendEmailVerification();
+      }
+      onMessage?.call(
+        'Compte créé ! Vérifie ta boîte mail (et tes spams) pour confirmer $cleanEmail avant de te connecter 📩',
+      );
+      return false; // On attend que l'e-mail soit vérifié
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'email-already-in-use') {
+        onMessage?.call('Cette adresse email est déjà utilisée. Connecte-toi.');
+      } else {
+        onMessage?.call(e.message ?? 'Impossible de créer le compte.');
+      }
+      return false;
+    } catch (e) {
+      onMessage?.call('Erreur : $e');
+      return false;
+    }
   }
 
   Future<void> signOut() async {
@@ -141,7 +217,6 @@ class VipPurchaseService {
     }
   }
 
-  /// Programme le retrait automatique du VIP en direct à la date exacte d'expiration.
   void _scheduleExpiryTimer(int expiryMs) {
     _expiryTimer?.cancel();
     if (expiryMs <= 0) return;
@@ -152,7 +227,6 @@ class VipPurchaseService {
       return;
     }
 
-    // Limite de sécurité pour éviter un dépassement sur des durées très longues (ex: 30 jours)
     const int maxDelayMs = 2147483647;
     if (remainingMs <= maxDelayMs) {
       _expiryTimer = Timer(Duration(milliseconds: remainingMs), () {
@@ -161,9 +235,6 @@ class VipPurchaseService {
     }
   }
 
-  /// Vérifie la date d'expiration enregistrée localement.
-  /// - expiryMs == 0 ou absent => à vie (ne retire jamais le VIP)
-  /// - expiryMs > 0 et dépassé => retire automatiquement le VIP
   Future<bool> checkExpiration() async {
     final prefs = await SharedPreferences.getInstance();
     final isPremium = prefs.getBool(_kPremiumKey) ?? false;
@@ -225,15 +296,20 @@ class VipPurchaseService {
     return prefs.getBool(_kPremiumKey) ?? false;
   }
 
-  /// Valide un code VIP à usage unique via Firebase Firestore et le lie au compte connecté.
-  /// Dans Firestore -> collection "vip_codes" -> document ID = CODE en MAJUSCULES :
-  ///   - days (number)    : 1, 7, 30, ou 0 pour à vie
-  ///   - seconds (number) : optionnel, pour les tests (ex: 30)
-  ///   - used (bool)      : false
+  /// Valide un code VIP à usage unique via Firebase Firestore et le lie au compte vérifié.
   Future<bool> redeemVipCode(String rawCode) async {
     final user = _auth.currentUser;
     if (user == null) {
       onMessage?.call('Connecte-toi d’abord pour sauvegarder ton code VIP.');
+      return false;
+    }
+
+    await user.reload();
+    final refreshedUser = _auth.currentUser;
+    if (refreshedUser == null || !refreshedUser.emailVerified) {
+      onMessage?.call(
+        'Vérifie d’abord ton adresse email via le lien reçu dans ta boîte mail 📩',
+      );
       return false;
     }
 
@@ -278,14 +354,14 @@ class VipPurchaseService {
       await docRef.update({
         'used': true,
         'usedAt': FieldValue.serverTimestamp(),
-        'usedBy': user.uid,
+        'usedBy': refreshedUser.uid,
       });
 
-      // 2. Sauvegarde le VIP sur le compte Firebase (récupérable sur tous les appareils)
-      await _firestore.collection('users').doc(user.uid).set({
+      // 2. Sauvegarde le VIP sur le compte Firebase
+      await _firestore.collection('users').doc(refreshedUser.uid).set({
         'isVip': true,
         'vipExpiryMs': expiryMs,
-        'email': user.email,
+        'email': refreshedUser.email,
         'updatedAt': FieldValue.serverTimestamp(),
       }, SetOptions(merge: true));
 
@@ -303,8 +379,8 @@ class VipPurchaseService {
 
       onVipStatusChanged?.call(true);
       return true;
-    } catch (_) {
-      onMessage?.call('Erreur lors de la vérification du code.');
+    } catch (e) {
+      onMessage?.call('Erreur : $e');
       return false;
     }
   }
