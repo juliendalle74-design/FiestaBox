@@ -2,7 +2,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'auth_page.dart';
 import 'season_theme.dart';
+import 'vip_purchase_service.dart';
 
 enum SubscriptionPlanId { weekly, monthly, yearly, lifetime }
 
@@ -26,6 +28,7 @@ class SubscriptionPlanOption {
 
 class PaywallPage extends StatefulWidget {
   final SeasonConfig season;
+  final VipPurchaseService? vipService;
   final Uri? termsUrl;
   final Uri? privacyUrl;
   final bool? trialEligibleOverride;
@@ -38,6 +41,7 @@ class PaywallPage extends StatefulWidget {
   const PaywallPage({
     super.key,
     required this.season,
+    this.vipService,
     this.termsUrl,
     this.privacyUrl,
     this.trialEligibleOverride,
@@ -59,9 +63,14 @@ class _PaywallPageState extends State<PaywallPage> {
   static const String _contactEmail = 'party.festif@gmail.com';
   static const String _discordInviteUrl = 'https://discord.gg/TAUkw8a5JR';
 
+  static const Color _authButtonColor = Color(0xFF7C3AED);
+
+  final TextEditingController _codeCtrl = TextEditingController();
+
   int _selectedPlanIndex = 2; // Annuel par défaut
   bool _isSubmitting = false;
   bool _trialAlreadyUsedLocal = false;
+  bool _showInlineCodeInput = false;
 
   static const List<SubscriptionPlanOption> _plans = [
     SubscriptionPlanOption(
@@ -97,6 +106,8 @@ class _PaywallPageState extends State<PaywallPage> {
     ),
   ];
 
+  bool get _isSignedIn => widget.vipService?.isSignedIn ?? false;
+
   bool get _canShowFreeTrial {
     if (widget.trialEligibleOverride != null) {
       return widget.trialEligibleOverride!;
@@ -108,6 +119,12 @@ class _PaywallPageState extends State<PaywallPage> {
   void initState() {
     super.initState();
     _loadTrialState();
+  }
+
+  @override
+  void dispose() {
+    _codeCtrl.dispose();
+    super.dispose();
   }
 
   Future<void> _loadTrialState() async {
@@ -210,65 +227,61 @@ class _PaywallPageState extends State<PaywallPage> {
     }
   }
 
-  Future<void> _showCodeDialog() async {
-    if (widget.onRedeemCode == null) return;
+  Future<void> _handleAuthOrCodeAction() async {
+    if (widget.onRedeemCode == null || _isSubmitting) return;
 
-    // Si l'utilisateur n'est pas encore connecté sur le Web, on ouvre la popup de connexion d'abord
-    if (widget.onEnsureSignedIn != null) {
-      final ready = await widget.onEnsureSignedIn!();
-      if (!ready || !mounted) return;
+    if (!_isSignedIn) {
+      final service = widget.vipService;
+      if (service != null) {
+        final ok = await Navigator.push<bool>(
+          context,
+          MaterialPageRoute(
+            builder: (_) => AuthPage(
+              season: widget.season,
+              vipService: service,
+            ),
+          ),
+        );
+        if (!mounted) return;
+        if (ok == true && service.isSignedIn) {
+          setState(() => _showInlineCodeInput = true);
+        }
+        return;
+      }
+
+      if (widget.onEnsureSignedIn != null) {
+        final ok = await widget.onEnsureSignedIn!();
+        if (!mounted) return;
+        if (ok) {
+          setState(() => _showInlineCodeInput = true);
+        }
+        return;
+      }
+
+      _showFeedback('Service de connexion indisponible.');
+      return;
     }
 
-    final ctrl = TextEditingController();
-    final s = widget.season;
+    setState(() => _showInlineCodeInput = !_showInlineCodeInput);
+  }
 
-    await showDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: s.surface,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: const Text(
-          '🔑 Entrer un code VIP',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800),
-        ),
-        content: TextField(
-          controller: ctrl,
-          autofocus: true,
-          textCapitalization: TextCapitalization.characters,
-          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
-          decoration: const InputDecoration(
-            hintText: 'Ex: FIESTA-2026',
-            hintStyle: TextStyle(color: Colors.white38),
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('Annuler', style: TextStyle(color: Colors.white54)),
-          ),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: s.primary,
-              foregroundColor: Colors.black,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-            ),
-            onPressed: () async {
-              final code = ctrl.text.trim();
-              if (code.isEmpty) return;
-              Navigator.pop(ctx);
-              setState(() => _isSubmitting = true);
-              final ok = await widget.onRedeemCode!(code);
-              if (!mounted) return;
-              setState(() => _isSubmitting = false);
-              if (ok) {
-                widget.onSuccessUnlock?.call();
-              }
-            },
-            child: const Text('Valider', style: TextStyle(fontWeight: FontWeight.w900)),
-          ),
-        ],
-      ),
-    );
+  Future<void> _submitInlineCode() async {
+    if (widget.onRedeemCode == null || _isSubmitting) return;
+    final code = _codeCtrl.text.trim();
+    if (code.isEmpty) return;
+
+    setState(() => _isSubmitting = true);
+    try {
+      final ok = await widget.onRedeemCode!(code);
+      if (!mounted) return;
+      if (ok) {
+        _codeCtrl.clear();
+        setState(() => _showInlineCodeInput = false);
+        widget.onSuccessUnlock?.call();
+      }
+    } finally {
+      if (mounted) setState(() => _isSubmitting = false);
+    }
   }
 
   @override
@@ -529,21 +542,101 @@ class _PaywallPageState extends State<PaywallPage> {
                             ),
                     ),
                   ),
-                  const SizedBox(height: 6),
-                  // Bouton code VIP visible uniquement sur Web (Vercel) pour éviter tout refus App Store / Google Play
-                  if (kIsWeb && widget.onRedeemCode != null)
-                    TextButton.icon(
-                      onPressed: _isSubmitting ? null : _showCodeDialog,
-                      icon: Icon(Icons.vpn_key_rounded, color: s.accentText, size: 16),
-                      label: Text(
-                        'J’ai un code VIP',
-                        style: TextStyle(
-                          color: s.accentText,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w800,
+                  // Web : même format de bouton que "Demander un code VIP", en autre couleur
+                  if (kIsWeb && widget.onRedeemCode != null) ...[
+                    const SizedBox(height: 10),
+                    SizedBox(
+                      width: double.infinity,
+                      height: 56,
+                      child: ElevatedButton.icon(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: _isSignedIn ? s.surface : _authButtonColor,
+                          foregroundColor: Colors.white,
+                          side: _isSignedIn
+                              ? BorderSide(color: s.primary.withValues(alpha: 0.7), width: 1.4)
+                              : BorderSide.none,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                        ),
+                        onPressed: _isSubmitting ? null : _handleAuthOrCodeAction,
+                        icon: Icon(
+                          _isSignedIn ? Icons.vpn_key_rounded : Icons.login_rounded,
+                          size: 20,
+                        ),
+                        label: Text(
+                          _isSignedIn ? 'J’ai un code VIP' : 'Connexion',
+                          style: const TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w900,
+                          ),
                         ),
                       ),
                     ),
+                    if (_isSignedIn && _showInlineCodeInput) ...[
+                      const SizedBox(height: 10),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: TextField(
+                              controller: _codeCtrl,
+                              textCapitalization: TextCapitalization.characters,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w700,
+                                fontSize: 14,
+                              ),
+                              decoration: InputDecoration(
+                                hintText: 'Écrivez-le ici',
+                                hintStyle: const TextStyle(color: Colors.white38),
+                                filled: true,
+                                fillColor: s.surface.withValues(alpha: 0.9),
+                                contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: 14,
+                                  vertical: 12,
+                                ),
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                  borderSide: BorderSide(
+                                    color: Colors.white.withValues(alpha: 0.25),
+                                  ),
+                                ),
+                                enabledBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                  borderSide: BorderSide(
+                                    color: Colors.white.withValues(alpha: 0.25),
+                                  ),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                  borderSide: BorderSide(color: s.primary, width: 1.5),
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          SizedBox(
+                            height: 48,
+                            child: ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: s.primary,
+                                foregroundColor: Colors.black,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                              ),
+                              onPressed: _isSubmitting ? null : _submitInlineCode,
+                              child: const Text(
+                                'Valider',
+                                style: TextStyle(fontWeight: FontWeight.w900),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ],
+                  const SizedBox(height: 12),
                   // Boutons Email et Discord sur Web (Vercel) uniquement
                   if (kIsWeb) ...[
                     const SizedBox(height: 4),

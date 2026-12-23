@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'auth_page.dart';
 import 'fiesta_feedback.dart';
 import 'season_theme.dart';
 import 'vip_purchase_service.dart';
@@ -70,156 +71,14 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
-  Future<void> _showSignInDialog() async {
-    final firstNameCtrl = TextEditingController();
-    final lastNameCtrl = TextEditingController();
-    final emailCtrl = TextEditingController();
-    final passCtrl = TextEditingController();
-    final confirmPassCtrl = TextEditingController();
-    bool isRegisterMode = false;
-    final s = widget.season;
-
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setDialogState) => AlertDialog(
-          backgroundColor: s.surface,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          title: Text(
-            isRegisterMode ? '📝 Créer un compte' : '🔐 Connexion FiestaBox',
-            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800),
-          ),
-          content: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  isRegisterMode
-                      ? 'Inscris-toi pour lier ton VIP à ton compte et le retrouver sur tous tes appareils.'
-                      : 'Connecte-toi pour récupérer ton statut VIP sur cet appareil.',
-                  style: const TextStyle(color: Colors.white70, fontSize: 13),
-                ),
-                if (kIsWeb && !isRegisterMode) ...[
-                  const SizedBox(height: 14),
-                  SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton.icon(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.white,
-                        foregroundColor: Colors.black,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                      ),
-                      onPressed: () async {
-                        final success = await widget.vipService.signInWithGoogle();
-                        if (ctx.mounted) Navigator.pop(ctx, success);
-                      },
-                      icon: const Icon(Icons.login_rounded, size: 18),
-                      label: const Text(
-                        'Continuer avec Google',
-                        style: TextStyle(fontWeight: FontWeight.w800),
-                      ),
-                    ),
-                  ),
-                ],
-                if (isRegisterMode) ...[
-                  const SizedBox(height: 12),
-                  TextField(
-                    controller: firstNameCtrl,
-                    textCapitalization: TextCapitalization.words,
-                    style: const TextStyle(color: Colors.white),
-                    decoration: const InputDecoration(
-                      hintText: 'Prénom',
-                      hintStyle: TextStyle(color: Colors.white38),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  TextField(
-                    controller: lastNameCtrl,
-                    textCapitalization: TextCapitalization.words,
-                    style: const TextStyle(color: Colors.white),
-                    decoration: const InputDecoration(
-                      hintText: 'Nom',
-                      hintStyle: TextStyle(color: Colors.white38),
-                    ),
-                  ),
-                ],
-                const SizedBox(height: 12),
-                TextField(
-                  controller: emailCtrl,
-                  keyboardType: TextInputType.emailAddress,
-                  style: const TextStyle(color: Colors.white),
-                  decoration: const InputDecoration(
-                    hintText: 'Email',
-                    hintStyle: TextStyle(color: Colors.white38),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                TextField(
-                  controller: passCtrl,
-                  obscureText: true,
-                  style: const TextStyle(color: Colors.white),
-                  decoration: const InputDecoration(
-                    hintText: 'Mot de passe (6 car. min.)',
-                    hintStyle: TextStyle(color: Colors.white38),
-                  ),
-                ),
-                if (isRegisterMode) ...[
-                  const SizedBox(height: 8),
-                  TextField(
-                    controller: confirmPassCtrl,
-                    obscureText: true,
-                    style: const TextStyle(color: Colors.white),
-                    decoration: const InputDecoration(
-                      hintText: 'Confirmer le mot de passe',
-                      hintStyle: TextStyle(color: Colors.white38),
-                    ),
-                  ),
-                ],
-                const SizedBox(height: 8),
-                TextButton(
-                  onPressed: () => setDialogState(() => isRegisterMode = !isRegisterMode),
-                  child: Text(
-                    isRegisterMode
-                        ? 'Déjà un compte ? Se connecter'
-                        : 'Pas encore de compte ? S’inscrire',
-                    style: TextStyle(color: s.accentText, fontSize: 12.5, fontWeight: FontWeight.w700),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Annuler', style: TextStyle(color: Colors.white54)),
-            ),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: s.primary,
-                foregroundColor: Colors.black,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-              ),
-              onPressed: () async {
-                final bool success = isRegisterMode
-                    ? await widget.vipService.registerWithEmail(
-                        firstName: firstNameCtrl.text,
-                        lastName: lastNameCtrl.text,
-                        email: emailCtrl.text,
-                        password: passCtrl.text,
-                        confirmPassword: confirmPassCtrl.text,
-                      )
-                    : await widget.vipService.signInWithEmail(
-                        emailCtrl.text,
-                        passCtrl.text,
-                      );
-                if (ctx.mounted) Navigator.pop(ctx, success);
-              },
-              child: Text(
-                isRegisterMode ? 'S’inscrire' : 'Connexion',
-                style: const TextStyle(fontWeight: FontWeight.w900),
-              ),
-            ),
-          ],
+  Future<void> _openAuthPage({bool initialRegister = false}) async {
+    final ok = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => AuthPage(
+          season: widget.season,
+          vipService: widget.vipService,
+          initialRegister: initialRegister,
         ),
       ),
     );
@@ -255,7 +114,7 @@ class _SettingsPageState extends State<SettingsPage> {
     try {
       if (kIsWeb) {
         if (!widget.vipService.isSignedIn) {
-          await _showSignInDialog();
+          await _openAuthPage();
         } else {
           final isVip = await widget.vipService.syncVipFromServer();
           if (mounted) {
@@ -516,7 +375,7 @@ class _SettingsPageState extends State<SettingsPage> {
                       color: const Color(0xFFA78BFA),
                       title: 'Se connecter / Récupérer mon VIP',
                       subtitle: 'Lie ton compte pour synchroniser ton accès',
-                      onTap: _showSignInDialog,
+                      onTap: () => _openAuthPage(),
                     )
                   else ...[
                     _actionTile(
