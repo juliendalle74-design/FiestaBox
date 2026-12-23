@@ -1,7 +1,9 @@
 import 'dart:async';
+import 'dart:convert';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:http/http.dart' as http;
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -20,6 +22,13 @@ class VipPurchaseService {
 
   static const String _kPremiumKey = 'is_premium';
   static const String _kPremiumExpiryKey = 'vip_expiry_ms';
+
+  // Optionnel : sur Web, si vide, on utilise automatiquement l'origine du site (/api/log-vip).
+  // Sur mobile/desktop, passe --dart-define=VIP_LOG_ENDPOINT=https://ton-domaine.vercel.app/api/log-vip
+  static const String _kVipLogEndpoint = String.fromEnvironment(
+    'VIP_LOG_ENDPOINT',
+    defaultValue: '',
+  );
 
   final InAppPurchase _iap = InAppPurchase.instance;
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
@@ -106,7 +115,9 @@ class VipPurchaseService {
         }
       }
     } on FirebaseAuthException catch (e) {
-      if (e.code == 'user-not-found' || e.code == 'wrong-password' || e.code == 'invalid-credential') {
+      if (e.code == 'user-not-found' ||
+          e.code == 'wrong-password' ||
+          e.code == 'invalid-credential') {
         onMessage?.call('Email ou mot de passe incorrect.');
       } else {
         onMessage?.call(e.message ?? 'Erreur de connexion.');
@@ -208,7 +219,8 @@ class VipPurchaseService {
       final rawExpiry = data['vipExpiryMs'];
       final int expiryMs = rawExpiry is num ? rawExpiry.toInt() : 0;
 
-      if (!isVip || (expiryMs > 0 && DateTime.now().millisecondsSinceEpoch >= expiryMs)) {
+      if (!isVip ||
+          (expiryMs > 0 && DateTime.now().millisecondsSinceEpoch >= expiryMs)) {
         await _saveVip(false, expiryMs: 0);
         onVipStatusChanged?.call(false);
         return false;
@@ -301,6 +313,46 @@ class VipPurchaseService {
     return prefs.getBool(_kPremiumKey) ?? false;
   }
 
+  Uri? _resolveLogEndpoint() {
+    final configured = _kVipLogEndpoint.trim();
+    if (configured.isNotEmpty) {
+      return Uri.tryParse(configured);
+    }
+    if (kIsWeb) {
+      return Uri.base.resolve('/api/log-vip');
+    }
+    return null;
+  }
+
+  Future<void> _sendDiscordLog({
+    required String title,
+    required String description,
+    int color = 0x1EC45C,
+  }) async {
+    final endpoint = _resolveLogEndpoint();
+    if (endpoint == null) return;
+
+    try {
+      final user = _auth.currentUser;
+      final idToken = user != null ? await user.getIdToken() : null;
+
+      await http.post(
+        endpoint,
+        headers: {
+          'Content-Type': 'application/json',
+          if (idToken != null) 'Authorization': 'Bearer $idToken',
+        },
+        body: jsonEncode({
+          'title': title,
+          'description': description,
+          'color': color,
+        }),
+      );
+    } catch (_) {
+      // On n'empêche jamais l'activation VIP si le log échoue
+    }
+  }
+
   /// Valide un code VIP à usage unique via Firebase Firestore et le lie au compte vérifié.
   Future<bool> redeemVipCode(String rawCode) async {
     final user = _auth.currentUser;
@@ -383,6 +435,21 @@ class VipPurchaseService {
       }
 
       onVipStatusChanged?.call(true);
+
+      final durationLabel = seconds > 0
+          ? '$seconds s (test)'
+          : (days <= 0 ? 'À vie' : '$days jour${days > 1 ? 's' : ''}');
+
+      unawaited(
+        _sendDiscordLog(
+          title: '🔑 Code VIP activé',
+          description:
+              'Code : `$code`\n'
+              'Durée : **$durationLabel**\n'
+              'Utilisateur : `${refreshedUser.email ?? refreshedUser.uid}`',
+        ),
+      );
+
       return true;
     } catch (e) {
       onMessage?.call('Erreur : $e');
