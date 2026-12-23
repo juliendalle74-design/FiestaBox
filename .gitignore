@@ -49,3 +49,10 @@ app.*.map.json
 *.jks
 *.keystore
 key.properties
+*firebase-adminsdk*.json
+.env*
+!.env.example
+
+# Node / Vercel
+node_modules/
+.vercel/
