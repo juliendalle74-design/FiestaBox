@@ -1,10 +1,8 @@
-build/
-.dart_tool/
+.git/
+.vercel/
+flutter/
 android/
 ios/
 macos/
 linux/
 windows/
-web/
-.git/
-node_modules/
