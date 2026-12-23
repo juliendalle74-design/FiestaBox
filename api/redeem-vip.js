@@ -102,7 +102,10 @@ export default async function handler(req, res) {
     }
 
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
-    const code = String(body.code || '').trim().toUpperCase();
+    const code = String(body.code || '')
+      .trim()
+      .replace(/^"+|"+$/g, '')
+      .toUpperCase();
     if (!code) {
       return res.status(400).json({ error: 'Missing code' });
     }
@@ -127,7 +130,9 @@ export default async function handler(req, res) {
         return { status: 410, error: 'Ce code VIP a expiré.' };
       }
 
-      const isMultiUse = data.multiUse === true;
+      const maxUses = typeof data.maxUses === 'number' && data.maxUses > 0 ? Math.trunc(data.maxUses) : 1;
+      const usedCount = typeof data.usedCount === 'number' && data.usedCount >= 0 ? Math.trunc(data.usedCount) : 0;
+      const isMultiUse = data.multiUse === true || maxUses > 1;
       const redemptionRef = codeRef.collection('redemptions').doc(decoded.uid);
 
       if (isMultiUse) {
@@ -135,7 +140,10 @@ export default async function handler(req, res) {
         if (redemptionSnap.exists) {
           return { status: 409, error: 'Tu as déjà utilisé ce code VIP.' };
         }
-      } else if (data.used === true) {
+        if (usedCount >= maxUses || data.used === true) {
+          return { status: 409, error: 'Ce code VIP a déjà atteint sa limite.' };
+        }
+      } else if (data.used === true || usedCount >= maxUses) {
         return { status: 409, error: 'Ce code VIP a déjà été utilisé.' };
       }
 
@@ -146,7 +154,9 @@ export default async function handler(req, res) {
       const userSnap = await tx.get(userRef);
       const userData = userSnap.exists ? (userSnap.data() || {}) : {};
       const currentExpiryMs =
-        userData.isVip === true && typeof userData.vipExpiryMs === 'number'
+        userData.isVip === true &&
+        typeof userData.vipExpiryMs === 'number' &&
+        userData.vipExpiryMs > Date.now()
           ? userData.vipExpiryMs
           : 0;
       const baseTimeMs = Math.max(Date.now(), currentExpiryMs);
@@ -158,6 +168,8 @@ export default async function handler(req, res) {
         expiryMs = baseTimeMs + days * 24 * 60 * 60 * 1000;
       }
 
+      const nextUsedCount = usedCount + 1;
+
       if (isMultiUse) {
         tx.set(redemptionRef, {
           uid: decoded.uid,
@@ -167,14 +179,18 @@ export default async function handler(req, res) {
         tx.set(
           codeRef,
           {
-            lastUsedAt: FieldValue.serverTimestamp(),
+            usedCount: nextUsedCount,
             redemptionCount: FieldValue.increment(1),
+            lastUsedAt: FieldValue.serverTimestamp(),
+            lastUsedBy: decoded.uid,
+            ...(nextUsedCount >= maxUses ? { used: true, usedAt: FieldValue.serverTimestamp() } : {}),
           },
           { merge: true }
         );
       } else {
         tx.update(codeRef, {
           used: true,
+          usedCount: nextUsedCount,
           usedAt: FieldValue.serverTimestamp(),
           usedBy: decoded.uid,
         });
