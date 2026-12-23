@@ -23,7 +23,7 @@ class VipPurchaseService {
   static const String _kPremiumKey = 'is_premium';
   static const String _kPremiumExpiryKey = 'vip_expiry_ms';
 
-  // Optionnel : sur Web, si vide, on utilise automatiquement l'origine du site (/api/log-vip).
+  // Optionnel : sur Web, si vide, on utilise automatiquement l'origine du site (/api/...).
   // Sur mobile/desktop, passe --dart-define=VIP_LOG_ENDPOINT=https://ton-domaine.vercel.app/api/log-vip
   static const String _kVipLogEndpoint = String.fromEnvironment(
     'VIP_LOG_ENDPOINT',
@@ -166,15 +166,20 @@ class VipPurchaseService {
       final user = cred.user;
       if (user != null) {
         await user.updateDisplayName('$cleanFirst $cleanLast');
-        await _firestore.collection('users').doc(user.uid).set({
-          'firstName': cleanFirst,
-          'lastName': cleanLast,
-          'email': cleanEmail,
-          'isVip': false,
-          'vipExpiryMs': 0,
-          'createdAt': FieldValue.serverTimestamp(),
-          'updatedAt': FieldValue.serverTimestamp(),
-        }, SetOptions(merge: true));
+        try {
+          await _firestore.collection('users').doc(user.uid).set({
+            'firstName': cleanFirst,
+            'lastName': cleanLast,
+            'email': cleanEmail,
+            'isVip': false,
+            'vipExpiryMs': 0,
+            'createdAt': FieldValue.serverTimestamp(),
+            'updatedAt': FieldValue.serverTimestamp(),
+          }, SetOptions(merge: true));
+        } catch (_) {
+          // Si les règles Firestore interdisent l'écriture directe sur users,
+          // le profil sera créé/mis à jour côté serveur lors de l'activation VIP.
+        }
         await _auth.setLanguageCode('fr');
         await user.sendEmailVerification();
       }
@@ -313,13 +318,14 @@ class VipPurchaseService {
     return prefs.getBool(_kPremiumKey) ?? false;
   }
 
-  Uri? _resolveLogEndpoint() {
+  Uri? _resolveApiEndpoint(String path) {
     final configured = _kVipLogEndpoint.trim();
     if (configured.isNotEmpty) {
-      return Uri.tryParse(configured);
+      final base = Uri.tryParse(configured);
+      if (base != null) return base.replace(path: path);
     }
     if (kIsWeb) {
-      return Uri.base.resolve('/api/log-vip');
+      return Uri.base.resolve(path);
     }
     return null;
   }
@@ -329,7 +335,7 @@ class VipPurchaseService {
     required String description,
     int color = 0x1EC45C,
   }) async {
-    final endpoint = _resolveLogEndpoint();
+    final endpoint = _resolveApiEndpoint('/api/log-vip');
     if (endpoint == null) return;
 
     try {
@@ -353,7 +359,7 @@ class VipPurchaseService {
     }
   }
 
-  /// Valide un code VIP à usage unique via Firebase Firestore et le lie au compte vérifié.
+  /// Valide un code VIP côté serveur via /api/redeem-vip (Firebase Admin).
   Future<bool> redeemVipCode(String rawCode) async {
     final user = _auth.currentUser;
     if (user == null) {
@@ -376,53 +382,40 @@ class VipPurchaseService {
       return false;
     }
 
+    final endpoint = _resolveApiEndpoint('/api/redeem-vip');
+    if (endpoint == null) {
+      onMessage?.call('Endpoint d’activation indisponible.');
+      return false;
+    }
+
     try {
-      final docRef = _firestore.collection('vip_codes').doc(code);
-      final snap = await docRef.get();
+      final idToken = await refreshedUser.getIdToken(true);
+      final response = await http.post(
+        endpoint,
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $idToken',
+        },
+        body: jsonEncode({'code': code}),
+      );
 
-      if (!snap.exists) {
-        onMessage?.call('Code VIP introuvable.');
+      final Map<String, dynamic> payload = response.body.isNotEmpty
+          ? (jsonDecode(response.body) as Map<String, dynamic>)
+          : <String, dynamic>{};
+
+      if (response.statusCode != 200) {
+        onMessage?.call(
+          payload['error']?.toString() ?? 'Impossible d’activer ce code VIP.',
+        );
         return false;
       }
 
-      final Map<String, dynamic> data = snap.data() ?? <String, dynamic>{};
-      if (data['used'] == true) {
-        onMessage?.call('Ce code VIP a déjà été utilisé.');
-        return false;
-      }
-
-      final rawDays = data['days'];
-      final rawSeconds = data['seconds'];
-      final int days = rawDays is num ? rawDays.toInt() : 0;
-      final int seconds = rawSeconds is num ? rawSeconds.toInt() : 0;
-
-      int expiryMs = 0;
-      if (seconds > 0) {
-        expiryMs = DateTime.now()
-            .add(Duration(seconds: seconds))
-            .millisecondsSinceEpoch;
-      } else if (days > 0) {
-        expiryMs = DateTime.now()
-            .add(Duration(days: days))
-            .millisecondsSinceEpoch;
-      }
-
-      // 1. Marque le code comme utilisé par ce compte
-      await docRef.update({
-        'used': true,
-        'usedAt': FieldValue.serverTimestamp(),
-        'usedBy': refreshedUser.uid,
-      });
-
-      // 2. Sauvegarde le VIP sur le compte Firebase
-      await _firestore.collection('users').doc(refreshedUser.uid).set({
-        'isVip': true,
-        'vipExpiryMs': expiryMs,
-        'email': refreshedUser.email,
-        'updatedAt': FieldValue.serverTimestamp(),
-      }, SetOptions(merge: true));
+      final int seconds = (payload['seconds'] as num?)?.toInt() ?? 0;
+      final int days = (payload['days'] as num?)?.toInt() ?? 0;
+      final int expiryMs = (payload['expiryMs'] as num?)?.toInt() ?? 0;
 
       await _saveVip(true, expiryMs: expiryMs);
+      onVipStatusChanged?.call(true);
 
       if (seconds > 0) {
         onMessage?.call('Code activé : VIP valable $seconds secondes (test) ✨');
@@ -433,22 +426,6 @@ class VipPurchaseService {
           'Code activé : VIP valable $days jour${days > 1 ? 's' : ''} ✨',
         );
       }
-
-      onVipStatusChanged?.call(true);
-
-      final durationLabel = seconds > 0
-          ? '$seconds s (test)'
-          : (days <= 0 ? 'À vie' : '$days jour${days > 1 ? 's' : ''}');
-
-      unawaited(
-        _sendDiscordLog(
-          title: '🔑 Code VIP activé',
-          description:
-              'Code : `$code`\n'
-              'Durée : **$durationLabel**\n'
-              'Utilisateur : `${refreshedUser.email ?? refreshedUser.uid}`',
-        ),
-      );
 
       return true;
     } catch (e) {
