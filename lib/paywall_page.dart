@@ -61,7 +61,7 @@ class _PaywallPageState extends State<PaywallPage> {
 
   // Tes coordonnées de contact (Web uniquement) :
   static const String _contactEmail = 'party.festif@gmail.com';
-  static const String _discordInviteUrl = 'https://discord.gg/TAUkw8a5JR';
+  static const String _discordInviteUrl = 'https://discord.gg/NuBtSFVZpV';
 
   static const Color _authButtonColor = Color(0xFF7C3AED);
 
