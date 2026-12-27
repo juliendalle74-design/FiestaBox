@@ -99,29 +99,8 @@
       ]
     },
     {
-      "id": "act_15",
-      "text": "Reste sans dire le mot « oui » ni « non » jusqu’à dans 2 tours",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_16",
-      "text": "Reste sans dire le mot « oui » ni « non » jusqu’à la fin de la manche",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
       "id": "act_17",
       "text": "Envoie un message vocal disant « Tu te souviens du truc d’hier ? » à la dernière personne à qui tu as écrit",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_18",
-      "text": "Regarde le joueur à ta droite dans les yeux sans cligner des yeux pendant 20 secondes",
       "tags": [
         "classique"
       ]
@@ -134,22 +113,8 @@
       ]
     },
     {
-      "id": "act_20",
-      "text": "Fais 10 pompes en 45 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
       "id": "act_21",
       "text": "Fais 10 squats en 45 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_22",
-      "text": "Raconte une blague nulle sans rire ; si tu ris, tu bois 2 gorgées",
       "tags": [
         "classique"
       ]
@@ -162,29 +127,8 @@
       ]
     },
     {
-      "id": "act_24",
-      "text": "Fais 5 squats en 45 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
       "id": "act_25",
       "text": "Fais un discours de remerciement comme aux Oscars pour avoir survécu à la semaine",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_26",
-      "text": "Décris le joueur à ta droite en utilisant uniquement 3 adjectifs bizarres",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_27",
-      "text": "Envoie un message vocal disant « J’ai besoin de ton avis urgent sur un truc bizarre » à un membre du groupe",
       "tags": [
         "classique"
       ]
@@ -204,43 +148,8 @@
       ]
     },
     {
-      "id": "act_30",
-      "text": "Parle avec un accent robot jusqu’à ton prochain tour",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_31",
-      "text": "Fais un compliment très exagéré à le joueur à ta droite",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_32",
-      "text": "Échange ton verre ou ta place avec le joueur à ta gauche pour dans 3 tours",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
       "id": "act_33",
       "text": "Parle avec un accent robot jusqu’à dans 3 tours",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_34",
-      "text": "Parle avec un accent italien jusqu’à dans 2 tours",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_35",
-      "text": "Tiens en équilibre sur un pied pendant 45 secondes",
       "tags": [
         "classique"
       ]
@@ -253,50 +162,8 @@
       ]
     },
     {
-      "id": "act_37",
-      "text": "Décris le joueur à ta gauche en utilisant uniquement 3 adjectifs bizarres",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
       "id": "act_38",
       "text": "Imite le joueur en face de toi pendant 2 tours",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_39",
-      "text": "Raconte une blague nulle sans rire ; si tu ris, tu bois 3 gorgées",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_40",
-      "text": "Fais un compliment très exagéré à la personne la plus jeune",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_41",
-      "text": "Regarde le joueur à ta droite dans les yeux sans cligner des yeux pendant 45 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_42",
-      "text": "Échange ton verre ou ta place avec le joueur à ta droite pour ton prochain tour",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_43",
-      "text": "Imite la personne la plus jeune pendant 1 minute",
       "tags": [
         "classique"
       ]
@@ -309,85 +176,8 @@
       ]
     },
     {
-      "id": "act_45",
-      "text": "Envoie un message vocal disant « Je pense que je vais adopter un lama » à le 3e contact de ton téléphone",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_46",
-      "text": "Fais un compliment très exagéré à le joueur en face de toi",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_47",
-      "text": "Échange ton verre ou ta place avec la personne la plus jeune pour ton prochain tour",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_48",
-      "text": "Tiens en équilibre sur un pied pendant 30 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_49",
-      "text": "Décris la personne la plus jeune en utilisant uniquement 3 adjectifs bizarres",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_50",
-      "text": "Fais 5 tours sur toi-même en 15 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
       "id": "act_51",
       "text": "Échange ton verre ou ta place avec la personne la plus grande pour la fin de la manche",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_52",
-      "text": "Tiens en équilibre sur un pied pendant 15 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_53",
-      "text": "Échange ton verre ou ta place avec le joueur à ta gauche pour ton prochain tour",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_54",
-      "text": "Reste sans dire le mot « oui » ni « non » jusqu’à dans 3 tours",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_55",
-      "text": "Fais 12 pompes en 15 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_56",
-      "text": "Laisse ton voisin le plus bruyant choisir une chanson que tu dois chanter pendant 15 secondes",
       "tags": [
         "classique"
       ]
@@ -400,134 +190,8 @@
       ]
     },
     {
-      "id": "act_58",
-      "text": "Imite la personne la plus grande pendant 1 minute",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_59",
-      "text": "Laisse la personne la plus grande choisir une chanson que tu dois chanter pendant 20 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
       "id": "act_60",
       "text": "Envoie un message vocal disant « J’ai rêvé de toi cette nuit » à un membre du groupe",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_61",
-      "text": "Échange ton verre ou ta place avec la personne la plus jeune pour dans 3 tours",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_62",
-      "text": "Regarde ton voisin le plus bruyant dans les yeux sans cligner des yeux pendant 30 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_63",
-      "text": "Laisse la personne la plus grande choisir une chanson que tu dois chanter pendant 15 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_64",
-      "text": "Parle avec un accent anglais jusqu’à dans 2 tours",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_65",
-      "text": "Laisse le joueur à ta gauche choisir une chanson que tu dois chanter pendant 30 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_66",
-      "text": "Laisse la personne la plus jeune choisir une chanson que tu dois chanter pendant 15 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_67",
-      "text": "Danse sans musique pendant 45 secondes devant tout le monde",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_68",
-      "text": "Danse sans musique pendant 20 secondes devant tout le monde",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_69",
-      "text": "Regarde ton voisin le plus bruyant dans les yeux sans cligner des yeux pendant 15 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_70",
-      "text": "Parle avec un accent italien jusqu’à dans 3 tours",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_71",
-      "text": "Fais 5 squats en 20 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_72",
-      "text": "Laisse ton voisin le plus bruyant choisir une chanson que tu dois chanter pendant 30 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_73",
-      "text": "Échange ton verre ou ta place avec le joueur à ta gauche pour la fin de la manche",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_74",
-      "text": "Fais un compliment très exagéré à la personne la plus grande",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_75",
-      "text": "Échange ton verre ou ta place avec le joueur en face de toi pour dans 2 tours",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_76",
-      "text": "Laisse la personne la plus grande choisir une chanson que tu dois chanter pendant 45 secondes",
       "tags": [
         "classique"
       ]
@@ -540,50 +204,8 @@
       ]
     },
     {
-      "id": "act_78",
-      "text": "Regarde le joueur à ta gauche dans les yeux sans cligner des yeux pendant 15 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
       "id": "act_79",
       "text": "Envoie un message vocal disant « Tu te souviens du truc d’hier ? » à un membre du groupe",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_80",
-      "text": "Imite la personne la plus jeune pendant 2 tours",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_81",
-      "text": "Regarde le joueur en face de toi dans les yeux sans cligner des yeux pendant 30 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_82",
-      "text": "Parle avec un accent italien jusqu’à la fin de la manche",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_83",
-      "text": "Envoie un message vocal disant « Je pense que je vais adopter un lama » à la dernière personne à qui tu as écrit",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_84",
-      "text": "Fais un compliment très exagéré à ton voisin le plus bruyant",
       "tags": [
         "classique"
       ]
@@ -596,99 +218,8 @@
       ]
     },
     {
-      "id": "act_86",
-      "text": "Regarde le joueur à ta droite dans les yeux sans cligner des yeux pendant 30 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_87",
-      "text": "Laisse le joueur à ta gauche choisir une chanson que tu dois chanter pendant 15 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_88",
-      "text": "Regarde ton voisin le plus bruyant dans les yeux sans cligner des yeux pendant 45 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
       "id": "act_89",
       "text": "Fais 5 sauts sur place en 15 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_90",
-      "text": "Imite le joueur à ta gauche pendant 1 minute",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_91",
-      "text": "Parle avec un accent anglais jusqu’à ton prochain tour",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_92",
-      "text": "Regarde le joueur à ta gauche dans les yeux sans cligner des yeux pendant 30 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_93",
-      "text": "Échange ton verre ou ta place avec le joueur à ta droite pour dans 2 tours",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_94",
-      "text": "Fais 12 squats en 20 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_95",
-      "text": "Fais 10 sauts sur place en 20 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_96",
-      "text": "Imite ton voisin le plus bruyant pendant la prochaine manche",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_97",
-      "text": "Décris la personne la plus grande en utilisant uniquement 3 adjectifs bizarres",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_98",
-      "text": "Laisse le joueur à ta droite choisir une chanson que tu dois chanter pendant 15 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_99",
-      "text": "Regarde la personne la plus jeune dans les yeux sans cligner des yeux pendant 15 secondes",
       "tags": [
         "classique"
       ]
@@ -701,197 +232,8 @@
       ]
     },
     {
-      "id": "act_101",
-      "text": "Échange ton verre ou ta place avec le joueur en face de toi pour la fin de la manche",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_102",
-      "text": "Échange ton verre ou ta place avec la personne la plus jeune pour la fin de la manche",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_103",
-      "text": "Regarde le joueur en face de toi dans les yeux sans cligner des yeux pendant 45 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_104",
-      "text": "Imite le joueur en face de toi pendant la prochaine manche",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_105",
-      "text": "Fais 5 sauts sur place en 45 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_106",
-      "text": "Fais 15 squats en 20 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_107",
-      "text": "Parle avec un accent robot jusqu’à dans 2 tours",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
       "id": "act_108",
       "text": "Envoie un message vocal disant « J’ai rêvé de toi cette nuit » à la dernière personne à qui tu as écrit",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_109",
-      "text": "Imite le joueur en face de toi pendant 30 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_110",
-      "text": "Fais 12 sauts sur place en 30 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_111",
-      "text": "Fais 5 squats en 30 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_112",
-      "text": "Regarde la personne la plus grande dans les yeux sans cligner des yeux pendant 20 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_113",
-      "text": "Imite le joueur à ta gauche pendant la prochaine manche",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_114",
-      "text": "Laisse le joueur en face de toi choisir une chanson que tu dois chanter pendant 20 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_115",
-      "text": "Fais 12 tours sur toi-même en 20 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_116",
-      "text": "Échange ton verre ou ta place avec le joueur en face de toi pour ton prochain tour",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_117",
-      "text": "Imite le joueur à ta gauche pendant 3 tours",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_118",
-      "text": "Échange ton verre ou ta place avec le joueur à ta droite pour dans 3 tours",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_119",
-      "text": "Laisse le joueur à ta droite choisir une chanson que tu dois chanter pendant 20 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_120",
-      "text": "Danse sans musique pendant 15 secondes devant tout le monde",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_121",
-      "text": "Fais 12 sauts sur place en 15 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_122",
-      "text": "Regarde la personne la plus grande dans les yeux sans cligner des yeux pendant 45 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_123",
-      "text": "Laisse le joueur à ta droite choisir une chanson que tu dois chanter pendant 45 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_124",
-      "text": "Laisse le joueur à ta gauche choisir une chanson que tu dois chanter pendant 45 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_125",
-      "text": "Fais 12 pompes en 30 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_126",
-      "text": "Imite le joueur à ta gauche pendant 2 tours",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_127",
-      "text": "Laisse le joueur en face de toi choisir une chanson que tu dois chanter pendant 15 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_128",
-      "text": "Laisse le joueur en face de toi choisir une chanson que tu dois chanter pendant 45 secondes",
       "tags": [
         "classique"
       ]
@@ -911,41 +253,6 @@
       ]
     },
     {
-      "id": "act_131",
-      "text": "Fais 10 sauts sur place en 30 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_132",
-      "text": "Fais 5 tours sur toi-même en 45 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_133",
-      "text": "Regarde le joueur en face de toi dans les yeux sans cligner des yeux pendant 15 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_134",
-      "text": "Laisse la personne la plus jeune choisir une chanson que tu dois chanter pendant 30 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_135",
-      "text": "Parle avec un accent québécois jusqu’à ton prochain tour",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
       "id": "act_136",
       "text": "Imite ton voisin le plus bruyant pendant 3 tours",
       "tags": [
@@ -953,204 +260,8 @@
       ]
     },
     {
-      "id": "act_137",
-      "text": "Envoie un message vocal disant « J’ai besoin de ton avis urgent sur un truc bizarre » à le 3e contact de ton téléphone",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_138",
-      "text": "Fais 5 pompes en 45 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_139",
-      "text": "Décris ton voisin le plus bruyant en utilisant uniquement 3 adjectifs bizarres",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_140",
-      "text": "Regarde la personne la plus grande dans les yeux sans cligner des yeux pendant 30 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_141",
-      "text": "Échange ton verre ou ta place avec la personne la plus grande pour ton prochain tour",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_142",
-      "text": "Fais 12 squats en 45 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_143",
-      "text": "Échange ton verre ou ta place avec ton voisin le plus bruyant pour dans 3 tours",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_144",
-      "text": "Fais 12 sauts sur place en 45 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_145",
-      "text": "Parle avec un accent anglais jusqu’à dans 3 tours",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_146",
-      "text": "Imite la personne la plus jeune pendant la prochaine manche",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_147",
-      "text": "Fais 5 sauts sur place en 20 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
       "id": "act_148",
       "text": "Parle avec un accent commentateur sportif jusqu’à dans 2 tours",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_149",
-      "text": "Laisse le joueur en face de toi choisir une chanson que tu dois chanter pendant 30 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_150",
-      "text": "Laisse le joueur à ta gauche choisir une chanson que tu dois chanter pendant 20 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_151",
-      "text": "Laisse la personne la plus jeune choisir une chanson que tu dois chanter pendant 45 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_152",
-      "text": "Imite le joueur en face de toi pendant 1 minute",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_153",
-      "text": "Fais 12 tours sur toi-même en 45 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_154",
-      "text": "Regarde le joueur à ta droite dans les yeux sans cligner des yeux pendant 15 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_155",
-      "text": "Regarde le joueur en face de toi dans les yeux sans cligner des yeux pendant 20 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_156",
-      "text": "Parle avec un accent belge jusqu’à la fin de la manche",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_157",
-      "text": "Regarde le joueur à ta gauche dans les yeux sans cligner des yeux pendant 20 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_158",
-      "text": "Parle avec un accent robot jusqu’à la fin de la manche",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_159",
-      "text": "Fais 5 tours sur toi-même en 20 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_160",
-      "text": "Fais 10 squats en 15 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_161",
-      "text": "Échange ton verre ou ta place avec la personne la plus jeune pour dans 2 tours",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_162",
-      "text": "Parle avec un accent québécois jusqu’à dans 2 tours",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_163",
-      "text": "Laisse le joueur à ta droite choisir une chanson que tu dois chanter pendant 30 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_164",
-      "text": "Laisse la personne la plus grande choisir une chanson que tu dois chanter pendant 30 secondes",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_165",
-      "text": "Fais 12 tours sur toi-même en 30 secondes",
       "tags": [
         "classique"
       ]
@@ -1195,120 +306,8 @@
       ]
     },
     {
-      "id": "act_171",
-      "text": "Imite le joueur à ta droite pendant 20 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_172",
-      "text": "Fais un compliment ultra exagéré à la personne en face de toi.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_173",
-      "text": "Fais un compliment ultra exagéré à la personne la plus jeune.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_174",
-      "text": "Échange ta place avec ton voisin pendant 3 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_175",
-      "text": "Imite le joueur à ta gauche pendant 20 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_176",
-      "text": "Imite le joueur à ta droite pendant 30 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_177",
-      "text": "Chante le refrain d’une chanson choisie par la personne en face de toi pendant 15 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_178",
-      "text": "Danse sans musique devant tout le monde pendant 1 minute.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_179",
-      "text": "Imite le joueur à ta droite pendant 45 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_180",
-      "text": "Fais un compliment ultra exagéré à ton voisin.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_181",
-      "text": "Danse sans musique devant tout le monde pendant 30 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_182",
-      "text": "Fais un compliment ultra exagéré à le joueur à ta droite.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_183",
-      "text": "Imite le joueur à ta droite pendant 15 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_184",
-      "text": "Imite le joueur à ta gauche pendant 15 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
       "id": "act_185",
       "text": "Parle avec un accent italien pendant 20 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_186",
-      "text": "Chante le refrain d’une chanson choisie par la personne la plus grande pendant 15 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_187",
-      "text": "Danse sans musique devant tout le monde pendant 2 tours.",
       "tags": [
         "classique"
       ]
@@ -1321,85 +320,8 @@
       ]
     },
     {
-      "id": "act_189",
-      "text": "Chante le refrain d’une chanson choisie par la personne la plus jeune pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_190",
-      "text": "Fais un compliment ultra exagéré à le joueur à ta gauche.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_191",
-      "text": "Échange ta place avec ton voisin pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_192",
-      "text": "Échange ta place avec la personne en face de toi pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_193",
-      "text": "Danse sans musique devant tout le monde pendant 20 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_194",
-      "text": "Imite la personne la plus grande pendant 15 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_195",
-      "text": "Fais 18 pompes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
       "id": "act_196",
       "text": "Échange ta place avec la personne la plus grande pendant la manche.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_197",
-      "text": "Imite ton voisin pendant 20 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_198",
-      "text": "Chante le refrain d’une chanson choisie par la personne la plus grande pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_199",
-      "text": "Fais 19 squats.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_200",
-      "text": "Parle avec un accent belge pendant 45 secondes.",
       "tags": [
         "classique"
       ]
@@ -1412,71 +334,8 @@
       ]
     },
     {
-      "id": "act_202",
-      "text": "Chante le refrain d’une chanson choisie par le joueur à ta droite pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_203",
-      "text": "Fais 16 tours sur toi-même.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_204",
-      "text": "Imite la personne la plus jeune pendant 20 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_205",
-      "text": "Chante le refrain d’une chanson choisie par la personne la plus jeune pendant 20 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
       "id": "act_206",
       "text": "Regarde la personne la plus jeune dans les yeux sans rire pendant 45 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_207",
-      "text": "Imite la personne la plus grande pendant 1 minute.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_208",
-      "text": "Fais 9 squats.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_209",
-      "text": "Fais un compliment ultra exagéré à la personne la plus grande.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_210",
-      "text": "Fais 7 pompes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_211",
-      "text": "Fais 14 pompes.",
       "tags": [
         "classique"
       ]
@@ -1489,274 +348,8 @@
       ]
     },
     {
-      "id": "act_213",
-      "text": "Échange ta place avec la personne la plus jeune pendant la manche.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_214",
-      "text": "Mime un serveur en panique pendant 15 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_215",
-      "text": "Mime un robot en panne pendant 20 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_216",
-      "text": "Fais 14 squats.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_217",
-      "text": "Chante le refrain d’une chanson choisie par le joueur à ta droite pendant 15 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_218",
-      "text": "Imite la personne la plus jeune pendant 45 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_219",
-      "text": "Mime un robot en panne pendant 30 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_220",
-      "text": "Parle avec un accent italien pendant 1 minute.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_221",
-      "text": "Parle avec un accent belge pendant 1 minute.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_222",
-      "text": "Parle avec un accent italien pendant 30 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_223",
-      "text": "Regarde la personne en face de toi dans les yeux sans rire pendant 1 minute.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_224",
-      "text": "Regarde le joueur à ta gauche dans les yeux sans rire pendant 30 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_225",
-      "text": "Fais 5 pompes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_226",
-      "text": "Parle avec un accent robot pendant 1 minute.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_227",
-      "text": "Regarde la personne en face de toi dans les yeux sans rire pendant 20 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_228",
-      "text": "Regarde le joueur à ta gauche dans les yeux sans rire pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_229",
-      "text": "Fais 12 tours sur toi-même.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_230",
-      "text": "Chante le refrain d’une chanson choisie par la personne la plus jeune pendant 30 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_231",
-      "text": "Regarde ton voisin dans les yeux sans rire pendant 45 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_232",
-      "text": "Danse sans musique devant tout le monde pendant 45 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_233",
-      "text": "Échange ta place avec la personne la plus jeune pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_234",
-      "text": "Imite ton voisin pendant 30 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_235",
-      "text": "Fais 10 tours sur toi-même.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_236",
-      "text": "Parle avec un accent commentateur sportif pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_237",
-      "text": "Danse sans musique devant tout le monde pendant 15 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_238",
-      "text": "Imite ton voisin pendant 1 minute.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_239",
-      "text": "Parle avec un accent belge pendant 15 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
       "id": "act_240",
       "text": "Parle avec un accent anglais pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_241",
-      "text": "Fais 5 sauts sur place.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_242",
-      "text": "Regarde la personne la plus grande dans les yeux sans rire pendant 20 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_243",
-      "text": "Regarde la personne la plus jeune dans les yeux sans rire pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_244",
-      "text": "Parle avec un accent anglais pendant 30 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_245",
-      "text": "Regarde le joueur à ta droite dans les yeux sans rire pendant 45 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_246",
-      "text": "Chante le refrain d’une chanson choisie par la personne la plus grande pendant 1 minute.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_247",
-      "text": "Parle avec un accent robot pendant 45 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_248",
-      "text": "Parle avec un accent anglais pendant 20 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_249",
-      "text": "Parle avec un accent pirate pendant 20 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_250",
-      "text": "Regarde ton voisin dans les yeux sans rire pendant 15 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_251",
-      "text": "Regarde le joueur à ta droite dans les yeux sans rire pendant 20 secondes.",
       "tags": [
         "classique"
       ]
@@ -1769,1310 +362,8 @@
       ]
     },
     {
-      "id": "act_253",
-      "text": "Regarde ton voisin dans les yeux sans rire pendant 20 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_254",
-      "text": "Chante le refrain d’une chanson choisie par la personne la plus grande pendant 45 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_255",
-      "text": "Parle avec un accent québécois pendant 1 minute.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_256",
-      "text": "Échange ta place avec la personne la plus grande pendant 3 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_257",
-      "text": "Imite la personne en face de toi pendant 1 minute.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_258",
-      "text": "Imite le joueur à ta droite pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_259",
-      "text": "Mime un pingouin pendant 15 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_260",
-      "text": "Fais 16 sauts sur place.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_261",
-      "text": "Échange ta place avec le joueur à ta gauche pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_262",
-      "text": "Fais 15 sauts sur place.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_263",
-      "text": "Mime un serveur en panique pendant 20 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_264",
-      "text": "Fais 17 squats.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_265",
-      "text": "Échange ta place avec la personne en face de toi pendant 3 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_266",
-      "text": "Chante le refrain d’une chanson choisie par ton voisin pendant 20 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_267",
-      "text": "Mime un serveur en panique pendant 30 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_268",
-      "text": "Échange ta place avec le joueur à ta gauche pendant la manche.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_269",
-      "text": "Chante le refrain d’une chanson choisie par le joueur à ta droite pendant 20 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_270",
-      "text": "Échange ta place avec le joueur à ta gauche pendant 3 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_271",
-      "text": "Fais 9 pompes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_272",
-      "text": "Imite la personne en face de toi pendant 15 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_273",
-      "text": "Chante le refrain d’une chanson choisie par le joueur à ta droite pendant 30 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_274",
-      "text": "Chante le refrain d’une chanson choisie par la personne en face de toi pendant 30 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_275",
-      "text": "Échange ta place avec le joueur à ta droite pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_276",
-      "text": "Fais 9 sauts sur place.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_277",
-      "text": "Imite le joueur à ta droite pendant 1 minute.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_278",
-      "text": "Chante le refrain d’une chanson choisie par la personne en face de toi pendant 45 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_279",
-      "text": "Mime un zombie pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_280",
-      "text": "Parle avec un accent pirate pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_281",
-      "text": "Imite la personne en face de toi pendant 45 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_282",
-      "text": "Regarde la personne la plus grande dans les yeux sans rire pendant 15 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_283",
-      "text": "Regarde la personne la plus jeune dans les yeux sans rire pendant 20 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_284",
-      "text": "Fais 18 sauts sur place.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_285",
-      "text": "Chante le refrain d’une chanson choisie par la personne la plus jeune pendant 15 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_286",
-      "text": "Imite ton voisin pendant 15 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_287",
-      "text": "Parle avec un accent pirate pendant 30 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_288",
-      "text": "Regarde le joueur à ta droite dans les yeux sans rire pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_289",
-      "text": "Fais 17 tours sur toi-même.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_290",
-      "text": "Échange ta place avec la personne en face de toi pendant la manche.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_291",
-      "text": "Mime un pingouin pendant 20 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_292",
-      "text": "Parle avec un accent commentateur sportif pendant 30 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_293",
-      "text": "Fais 6 squats.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_294",
-      "text": "Mime un robot en panne pendant 1 minute.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_295",
-      "text": "Parle avec un accent pirate pendant 45 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_296",
-      "text": "Mime un zombie pendant 30 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_297",
-      "text": "Chante le refrain d’une chanson choisie par ton voisin pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_298",
-      "text": "Fais 11 sauts sur place.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_299",
-      "text": "Fais 12 squats.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_300",
-      "text": "Regarde le joueur à ta gauche dans les yeux sans rire pendant 20 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_301",
-      "text": "Regarde la personne en face de toi dans les yeux sans rire pendant 45 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_302",
-      "text": "Mime un zombie pendant 15 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
       "id": "act_303",
       "text": "Mime un astronaute pendant 15 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_304",
-      "text": "Fais 13 pompes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_305",
-      "text": "Fais 8 tours sur toi-même.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_306",
-      "text": "Fais 10 pompes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_307",
-      "text": "Fais 19 tours sur toi-même.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_308",
-      "text": "Chante le refrain d’une chanson choisie par ton voisin pendant 15 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_309",
-      "text": "Fais 11 squats.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_310",
-      "text": "Chante le refrain d’une chanson choisie par le joueur à ta gauche pendant 30 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_311",
-      "text": "Fais 10 squats.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_312",
-      "text": "Fais 18 tours sur toi-même.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_313",
-      "text": "Chante le refrain d’une chanson choisie par la personne en face de toi pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_314",
-      "text": "Chante le refrain d’une chanson choisie par ton voisin pendant 45 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_315",
-      "text": "Parle avec un accent belge pendant 30 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_316",
-      "text": "Fais 9 tours sur toi-même.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_317",
-      "text": "Regarde la personne la plus jeune dans les yeux sans rire pendant 1 minute.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_318",
-      "text": "Regarde le joueur à ta droite dans les yeux sans rire pendant 1 minute.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_319",
-      "text": "Chante le refrain d’une chanson choisie par le joueur à ta gauche pendant 15 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_320",
-      "text": "Échange ta place avec la personne la plus grande pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_321",
-      "text": "Parle avec un accent commentateur sportif pendant 45 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_322",
-      "text": "Fais 7 sauts sur place.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_323",
-      "text": "Imite la personne la plus jeune pendant 30 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_324",
-      "text": "Chante le refrain d’une chanson choisie par la personne en face de toi pendant 1 minute.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_325",
-      "text": "Fais 5 tours sur toi-même.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_326",
-      "text": "Fais 6 sauts sur place.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_327",
-      "text": "Imite ton voisin pendant 45 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_328",
-      "text": "Échange ta place avec ton voisin pendant la manche.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_329",
-      "text": "Parle avec un accent robot pendant 20 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_330",
-      "text": "Mime un serveur en panique pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_331",
-      "text": "Parle avec un accent belge pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_332",
-      "text": "Chante le refrain d’une chanson choisie par le joueur à ta droite pendant 45 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_333",
-      "text": "Parle avec un accent québécois pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_334",
-      "text": "Échange ta place avec le joueur à ta droite pendant 3 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_335",
-      "text": "Échange ta place avec le joueur à ta droite pendant la manche.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_336",
-      "text": "Mime un astronaute pendant 1 minute.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_337",
-      "text": "Regarde la personne en face de toi dans les yeux sans rire pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_338",
-      "text": "Fais 11 tours sur toi-même.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_339",
-      "text": "Regarde le joueur à ta gauche dans les yeux sans rire pendant 45 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_340",
-      "text": "Chante le refrain d’une chanson choisie par ton voisin pendant 30 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_341",
-      "text": "Mime un astronaute pendant 45 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_342",
-      "text": "Imite le joueur à ta gauche pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_343",
-      "text": "Mime un pingouin pendant 1 minute.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_344",
-      "text": "Imite la personne la plus jeune pendant 1 minute.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_345",
-      "text": "Fais 12 sauts sur place.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_346",
-      "text": "Mime un zombie pendant 1 minute.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_347",
-      "text": "Imite le joueur à ta gauche pendant 30 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_348",
-      "text": "Chante le refrain d’une chanson choisie par la personne en face de toi pendant 20 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_349",
-      "text": "Parle avec un accent québécois pendant 20 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_350",
-      "text": "Parle avec un accent italien pendant 15 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_351",
-      "text": "Imite la personne la plus grande pendant 20 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_352",
-      "text": "Parle avec un accent commentateur sportif pendant 20 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_353",
-      "text": "Parle avec un accent anglais pendant 1 minute.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_354",
-      "text": "Parle avec un accent commentateur sportif pendant 1 minute.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_355",
-      "text": "Regarde le joueur à ta gauche dans les yeux sans rire pendant 15 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_356",
-      "text": "Mime un astronaute pendant 30 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_357",
-      "text": "Mime un pingouin pendant 30 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_358",
-      "text": "Mime un astronaute pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_359",
-      "text": "Imite la personne en face de toi pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_360",
-      "text": "Regarde la personne la plus grande dans les yeux sans rire pendant 1 minute.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_361",
-      "text": "Imite le joueur à ta gauche pendant 1 minute.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_362",
-      "text": "Regarde la personne en face de toi dans les yeux sans rire pendant 15 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_363",
-      "text": "Chante le refrain d’une chanson choisie par le joueur à ta droite pendant 1 minute.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_364",
-      "text": "Fais 13 tours sur toi-même.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_365",
-      "text": "Imite ton voisin pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_366",
-      "text": "Échange ta place avec la personne la plus jeune pendant 3 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_367",
-      "text": "Regarde le joueur à ta gauche dans les yeux sans rire pendant 1 minute.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_368",
-      "text": "Mime un pingouin pendant 45 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_369",
-      "text": "Parle avec un accent robot pendant 30 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_370",
-      "text": "Fais 16 pompes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_371",
-      "text": "Regarde la personne la plus jeune dans les yeux sans rire pendant 15 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_372",
-      "text": "Parle avec un accent pirate pendant 15 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_373",
-      "text": "Parle avec un accent robot pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_374",
-      "text": "Regarde le joueur à ta droite dans les yeux sans rire pendant 30 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_375",
-      "text": "Imite le joueur à ta gauche pendant 45 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_376",
-      "text": "Fais 8 pompes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_377",
-      "text": "Fais 17 pompes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_378",
-      "text": "Fais 14 sauts sur place.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_379",
-      "text": "Fais 8 sauts sur place.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_380",
-      "text": "Parle avec un accent italien pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_381",
-      "text": "Fais 18 squats.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_382",
-      "text": "Regarde la personne la plus jeune dans les yeux sans rire pendant 30 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_383",
-      "text": "Fais 12 pompes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_384",
-      "text": "Chante le refrain d’une chanson choisie par le joueur à ta gauche pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_385",
-      "text": "Parle avec un accent commentateur sportif pendant 15 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_386",
-      "text": "Parle avec un accent italien pendant 45 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_387",
-      "text": "Parle avec un accent québécois pendant 45 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_388",
-      "text": "Fais 13 squats.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_389",
-      "text": "Regarde la personne en face de toi dans les yeux sans rire pendant 30 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_390",
-      "text": "Fais 15 pompes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_391",
-      "text": "Fais 15 tours sur toi-même.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_392",
-      "text": "Regarde la personne la plus grande dans les yeux sans rire pendant 45 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_393",
-      "text": "Mime un astronaute pendant 20 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_394",
-      "text": "Fais 14 tours sur toi-même.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_395",
-      "text": "Imite la personne la plus jeune pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_396",
-      "text": "Imite la personne la plus jeune pendant 15 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_397",
-      "text": "Chante le refrain d’une chanson choisie par le joueur à ta gauche pendant 1 minute.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_398",
-      "text": "Fais 19 sauts sur place.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_399",
-      "text": "Parle avec un accent pirate pendant 1 minute.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_400",
-      "text": "Parle avec un accent québécois pendant 15 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_401",
-      "text": "Chante le refrain d’une chanson choisie par ton voisin pendant 1 minute.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_402",
-      "text": "Chante le refrain d’une chanson choisie par la personne la plus jeune pendant 1 minute.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_403",
-      "text": "Mime un robot en panne pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_404",
-      "text": "Parle avec un accent robot pendant 15 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_405",
-      "text": "Imite la personne la plus grande pendant 30 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_406",
-      "text": "Chante le refrain d’une chanson choisie par le joueur à ta gauche pendant 20 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_407",
-      "text": "Fais 15 squats.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_408",
-      "text": "Regarde ton voisin dans les yeux sans rire pendant 30 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_409",
-      "text": "Fais 11 pompes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_410",
-      "text": "Parle avec un accent anglais pendant 15 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_411",
-      "text": "Parle avec un accent anglais pendant 45 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_412",
-      "text": "Regarde la personne la plus grande dans les yeux sans rire pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_413",
-      "text": "Fais 6 pompes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_414",
-      "text": "Parle avec un accent québécois pendant 30 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_415",
-      "text": "Regarde le joueur à ta droite dans les yeux sans rire pendant 15 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_416",
-      "text": "Imite la personne en face de toi pendant 20 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_417",
-      "text": "Fais 5 squats.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_418",
-      "text": "Imite la personne en face de toi pendant 30 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_419",
-      "text": "Regarde la personne la plus grande dans les yeux sans rire pendant 30 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_420",
-      "text": "Chante le refrain d’une chanson choisie par la personne la plus grande pendant 30 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_421",
-      "text": "Parle avec un accent belge pendant 20 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_422",
-      "text": "Fais 17 sauts sur place.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_423",
-      "text": "Mime un robot en panne pendant 45 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_424",
-      "text": "Mime un serveur en panique pendant 45 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_425",
-      "text": "Fais 6 tours sur toi-même.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_426",
-      "text": "Regarde ton voisin dans les yeux sans rire pendant 1 minute.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_427",
-      "text": "Mime un zombie pendant 20 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_428",
-      "text": "Chante le refrain d’une chanson choisie par la personne la plus jeune pendant 45 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_429",
-      "text": "Imite la personne la plus grande pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_430",
-      "text": "Chante le refrain d’une chanson choisie par la personne la plus grande pendant 20 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_431",
-      "text": "Regarde ton voisin dans les yeux sans rire pendant 2 tours.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_432",
-      "text": "Fais 16 squats.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_433",
-      "text": "Fais 10 sauts sur place.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_434",
-      "text": "Fais 13 sauts sur place.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_435",
-      "text": "Fais 8 squats.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_436",
-      "text": "Imite la personne la plus grande pendant 45 secondes.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_437",
-      "text": "Fais 7 squats.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_438",
-      "text": "Fais 7 tours sur toi-même.",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "act_439",
-      "text": "Fais 19 pompes.",
       "tags": [
         "classique"
       ]
@@ -3166,11 +457,6 @@
       "id": "act_1797952963003_17",
       "text": "Mettez tout le monde en relation avec la dernière chanson que vous avez écoutée.",
       "sips": 3
-    },
-    {
-      "id": "act_1797952963003_18",
-      "text": "Parlez avec un accent russe pendant les 3 prochains tours",
-      "sips": 5
     },
     {
       "id": "act_1797952963003_19",
@@ -3293,11 +579,6 @@
       "sips": 3
     },
     {
-      "id": "act_1797952963003_43",
-      "text": "Chantez une berceuse en VC.",
-      "sips": 3
-    },
-    {
       "id": "act_1797952963003_44",
       "text": "Montrez à tout le monde ici vos 10 dernières recherches Google.",
       "sips": 2
@@ -3323,74 +604,9 @@
       "sips": 3
     },
     {
-      "id": "act_1797952963003_49",
-      "text": "Fais un compliment sincère à le joueur à ta gauche en le regardant dans les yeux pendant 15 secondes.",
-      "sips": 3
-    },
-    {
-      "id": "act_1797961622808_0",
-      "text": "Send a picture of your pet.",
-      "sips": 3
-    },
-    {
-      "id": "act_1797961622808_1",
-      "text": "Send a meme you've made",
-      "sips": 2
-    },
-    {
-      "id": "act_1797961622808_2",
-      "text": "Text your best friend \"something crazy just happened\" and don't respond",
-      "sips": 3
-    },
-    {
-      "id": "act_1797961622808_3",
-      "text": "Send a photo of your desk",
-      "sips": 3
-    },
-    {
-      "id": "act_1797961622808_4",
-      "text": "Show everyone your frequently used emoji list.",
-      "sips": 2
-    },
-    {
       "id": "act_1797961622808_5",
       "text": "Eat a packet of hot sauce.",
       "sips": 3
-    },
-    {
-      "id": "act_1797961622808_6",
-      "text": "Describe the object closest to you until the group guesses the object.",
-      "sips": 5
-    },
-    {
-      "id": "act_1797961622808_7",
-      "text": "Tell the group about your worst experience on a date.",
-      "sips": 3
-    },
-    {
-      "id": "act_1797961622808_8",
-      "text": "Switch to Discord light mode for the rest of the day",
-      "sips": 2
-    },
-    {
-      "id": "act_1797961622808_9",
-      "text": "Do whatever someone else wants for the rest of the day.",
-      "sips": 3
-    },
-    {
-      "id": "act_1797961622808_10",
-      "text": "Text the third person in your message history 'last night was great' with a heart.",
-      "sips": 3
-    },
-    {
-      "id": "act_1797961622808_11",
-      "text": "Change your Discord PFP to whatever the group decides.",
-      "sips": 5
-    },
-    {
-      "id": "act_1797961622808_12",
-      "text": "Send a song you're embarrassed to listen to",
-      "sips": 2
     },
     {
       "id": "act_1797961622808_13",
@@ -3418,34 +634,9 @@
       "sips": 3
     },
     {
-      "id": "act_1797961622808_18",
-      "text": "Let the group look through your phone for 30 seconds.",
-      "sips": 3
-    },
-    {
-      "id": "act_1797961622808_19",
-      "text": "Show everyone the funniest meme in your camera roll.",
-      "sips": 3
-    },
-    {
       "id": "act_1797961622808_20",
       "text": "Sit on one person's lap for two minutes.",
       "sips": 5
-    },
-    {
-      "id": "act_1797961622808_21",
-      "text": "Send a sentence without the words: but, a, the, or",
-      "sips": 3
-    },
-    {
-      "id": "act_1797961622808_22",
-      "text": "Kiss the person to your left, either on the hand or cheek.",
-      "sips": 3
-    },
-    {
-      "id": "act_1797961622808_23",
-      "text": "Close your eyes and send a blind message to a random person",
-      "sips": 4
     },
     {
       "id": "act_1797961622808_24",
@@ -3453,59 +644,9 @@
       "sips": 3
     },
     {
-      "id": "act_1797961622808_25",
-      "text": "Prank call your crush",
-      "sips": 2
-    },
-    {
-      "id": "act_1797961622808_26",
-      "text": "Have everyone here list something they like about you",
-      "sips": 3
-    },
-    {
-      "id": "act_1797961622808_27",
-      "text": "Imitate a behaviour of who you like.",
-      "sips": 3
-    },
-    {
-      "id": "act_1797961622808_28",
-      "text": "Name one thing you would change about each person here.",
-      "sips": 3
-    },
-    {
-      "id": "act_1797961622808_29",
-      "text": "Send a Snapchat to your ex.",
-      "sips": 4
-    },
-    {
       "id": "act_1797961622808_30",
       "text": "Pretend to be another player for the next round",
       "sips": 3
-    },
-    {
-      "id": "act_1797961622808_31",
-      "text": "Prank call your best friend",
-      "sips": 3
-    },
-    {
-      "id": "act_1797961622808_32",
-      "text": "Tell your crush that you don't love them.",
-      "sips": 2
-    },
-    {
-      "id": "act_1797961622808_33",
-      "text": "Send the pleading emoji to the 2nd person in your DMs",
-      "sips": 4
-    },
-    {
-      "id": "act_1797961622808_34",
-      "text": "Screen share your search history from today.",
-      "sips": 3
-    },
-    {
-      "id": "act_1797961622808_35",
-      "text": "Send your favorite joke",
-      "sips": 4
     },
     {
       "id": "act_1797961622808_36",
@@ -3513,18 +654,8 @@
       "sips": 5
     },
     {
-      "id": "act_1797961622808_37",
-      "text": "Tell the last person you texted that you're pregnant/got someone pregnant.",
-      "sips": 4
-    },
-    {
       "id": "act_1797961622808_38",
       "text": "Pretend to date someone for a day.",
-      "sips": 3
-    },
-    {
-      "id": "act_1797961622808_39",
-      "text": "Send a photo of where you are",
       "sips": 3
     },
     {
@@ -3533,38 +664,8 @@
       "sips": 3
     },
     {
-      "id": "act_1797961622808_41",
-      "text": "Show everyone the last YouTube video you watched.",
-      "sips": 3
-    },
-    {
-      "id": "act_1797961622808_42",
-      "text": "Tell your best friend that you're a furry",
-      "sips": 2
-    },
-    {
       "id": "act_1797961622808_43",
       "text": "Yell a swear word really loudly",
-      "sips": 3
-    },
-    {
-      "id": "act_1797961622808_44",
-      "text": "Play the last song you listened to. No lying!",
-      "sips": 2
-    },
-    {
-      "id": "act_1797961622808_45",
-      "text": "Let someone go through your Amazon purchase history and read it out to the group.",
-      "sips": 4
-    },
-    {
-      "id": "act_1797961622808_46",
-      "text": "Let someone go through your YouTube history and read it out to the group.",
-      "sips": 3
-    },
-    {
-      "id": "act_1797961622808_47",
-      "text": "Take a shot of lemon juice, and take one more every time someone picks dare.",
       "sips": 3
     },
     {
@@ -3576,6 +677,686 @@
       "id": "act_1797961622808_49",
       "text": "Échange ta place avec le joueur à ta droite et garde sa posture pendant 15 secondes.",
       "sips": 5
+    },
+    {
+      "id": "act_1798397965735_0",
+      "text": "Envoyez un message disant « Je t'aime » aux 6 dernières personnes avec qui vous avez échangé des messages privés.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798397965735_1",
+      "text": "Demandez à la première personne dans vos messages privés de vous épouser.",
+      "sips": 5
+    },
+    {
+      "id": "act_1798397965735_2",
+      "text": "Récite l'alphabet à l'envers.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798397965735_3",
+      "text": "Envoyez un SMS à votre meilleur(e) ami(e) : « J'ai un peu le béguin pour toi. Tu veux qu'on sorte ? »Et ne répondez à aucun de ses messages.",
+      "sips": 2
+    },
+    {
+      "id": "act_1798397965735_4",
+      "text": "Envoyez une photo de votre bureau",
+      "sips": 2
+    },
+    {
+      "id": "act_1798397965735_5",
+      "text": "Invitez toute personne choisie par le groupe à participer à l'appel.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798397965735_6",
+      "text": "Faites semblant de pleurer pour le groupe.",
+      "sips": 5
+    },
+    {
+      "id": "act_1798397965735_7",
+      "text": "Bloquez la cinquième personne dans vos messages privés.",
+      "sips": 5
+    },
+    {
+      "id": "act_1798397965735_8",
+      "text": "Partagez votre historique de recherche d’aujourd’hui sur votre écran.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798397965735_9",
+      "text": "Montrez au groupe vos dernières recherches sur YouTube",
+      "sips": 3
+    },
+    {
+      "id": "act_1798397965735_10",
+      "text": "Levez-vous et tournez sur vous-même trois fois.",
+      "sips": 4
+    },
+    {
+      "id": "act_1798397965735_11",
+      "text": "Tout le monde ici fait une pause goûter - Équipe ToD Bot.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798397965735_12",
+      "text": "Montrez l'intérieur de votre placard au groupe.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798397965735_13",
+      "text": "Envoyez un SMS à votre meilleur(e) ami(e) : « Il vient de se passer quelque chose de dingue » et ne répondez pas",
+      "sips": 3
+    },
+    {
+      "id": "act_1798397965735_14",
+      "text": "Écrire au marqueur un message embarrassant sur n'importe quelle partie du corps couverte par des vêtements.",
+      "sips": 2
+    },
+    {
+      "id": "act_1798397965735_15",
+      "text": "Embrasser une personne de votre sexe.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798397965735_16",
+      "text": "Publiez la photo de votre animal de compagnie préféré",
+      "sips": 3
+    },
+    {
+      "id": "act_1798397965735_17",
+      "text": "Tenez la main du joueur à votre droite pendant 3 minutes.",
+      "sips": 4
+    },
+    {
+      "id": "act_1798397965735_18",
+      "text": "Citez autant de pays que possible",
+      "sips": 3
+    },
+    {
+      "id": "act_1798397965735_19",
+      "text": "Partagez la photo la plus récente de votre téléphone avec le groupe.",
+      "sips": 4
+    },
+    {
+      "id": "act_1798397965735_20",
+      "text": "Citez trois choses que vous aimez chez la personne qui vous plaît.",
+      "sips": 2
+    },
+    {
+      "id": "act_1798397965735_21",
+      "text": "Envoyez l’une de vos playlists préférées !",
+      "sips": 3
+    },
+    {
+      "id": "act_1798397965735_22",
+      "text": "Montrez à tout le monde le mème le plus drôle de votre galerie photos.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798397965735_23",
+      "text": "Envoyez un SMS à la personne qui vous plaît en lui expliquant l'intrigue de votre film préféré dans les moindres détails.",
+      "sips": 4
+    },
+    {
+      "id": "act_1798397965735_24",
+      "text": "Faites une blague téléphonique à votre meilleur ami",
+      "sips": 5
+    },
+    {
+      "id": "act_1798397965735_25",
+      "text": "Allez tous boire un verre d’eau - L’équipe du bot ToD",
+      "sips": 5
+    },
+    {
+      "id": "act_1798397965735_26",
+      "text": "Envoyez une photo de l'article le plus proche de votre téléphone.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798397965735_27",
+      "text": "Dites à votre meilleur(e) ami(e) que vous serez toujours là pour lui/elle, quoi qu'il arrive :)",
+      "sips": 2
+    },
+    {
+      "id": "act_1798397965735_28",
+      "text": "Parlez d'une voix très grave pour le prochain tour",
+      "sips": 5
+    },
+    {
+      "id": "act_1798397965735_29",
+      "text": "Révélez le dernier secret que quelqu'un vous a confié.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798397965735_30",
+      "text": "Envoyez à la cinquième personne de votre historique de messages 20 secondes de spam au clavier.",
+      "sips": 2
+    },
+    {
+      "id": "act_1798397965735_31",
+      "text": "Mettez de la glace dans vos vêtements et attendez qu'elle fonde.",
+      "sips": 4
+    },
+    {
+      "id": "act_1798397965735_32",
+      "text": "Réglez la langue de votre téléphone portable sur l'espagnol pendant les 10 prochaines minutes",
+      "sips": 2
+    },
+    {
+      "id": "act_1798397965735_33",
+      "text": "Faites semblant de sortir avec quelqu'un pendant une journée.",
+      "sips": 2
+    },
+    {
+      "id": "act_1798397965735_34",
+      "text": "Écrivez un poème d'amour à la première personne de la liste hors ligne",
+      "sips": 3
+    },
+    {
+      "id": "act_1798397965735_35",
+      "text": "Laissez le groupe décider de votre statut pendant 7 jours.",
+      "sips": 5
+    },
+    {
+      "id": "act_1798397965735_36",
+      "text": "Embrassez quelqu'un pendant 1 minute.",
+      "sips": 2
+    },
+    {
+      "id": "act_1798397965735_37",
+      "text": "Montrez à tout le monde quelque chose que vous avez écrit/dessiné quand vous étiez plus jeune.",
+      "sips": 4
+    },
+    {
+      "id": "act_1798397965735_38",
+      "text": "Faites-vous couper les cheveux.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798397965735_39",
+      "text": "Reniflez tous ceux qui jouent.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798397965735_40",
+      "text": "Asseyez-vous sur les genoux de la personne que vous aimez pendant 5 minutes.",
+      "sips": 5
+    },
+    {
+      "id": "act_1798397965735_41",
+      "text": "Envoyez un message à quelqu'un à qui vous n'avez pas parlé depuis un an",
+      "sips": 3
+    },
+    {
+      "id": "act_1798397965735_42",
+      "text": "Appelez une personne au hasard et dites tout avec un accent britannique",
+      "sips": 5
+    },
+    {
+      "id": "act_1798397965735_43",
+      "text": "Appelez la personne qui vous plaît et chantez-lui une sérénade.",
+      "sips": 5
+    },
+    {
+      "id": "act_1798399194886_0",
+      "text": "Essayez de ne pas cligner des yeux aussi longtemps que possible",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_1",
+      "text": "Composez un poème en utilisant les mots orange et élan.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_2",
+      "text": "Dressez la liste de tout ce qui se trouve dans votre portefeuille",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_3",
+      "text": "Changez le fond d'écran de votre téléphone pour celui choisi par le groupe pendant 7 jours.",
+      "sips": 5
+    },
+    {
+      "id": "act_1798399194886_4",
+      "text": "Partagez l'une de vos playlists",
+      "sips": 2
+    },
+    {
+      "id": "act_1798399194886_5",
+      "text": "Donnez votre téléphone déverrouillé à vos amis pendant 30 secondes",
+      "sips": 2
+    },
+    {
+      "id": "act_1798399194886_6",
+      "text": "Demandez à quelqu'un du groupe de poser une question à laquelle vous devez répondre",
+      "sips": 4
+    },
+    {
+      "id": "act_1798399194886_7",
+      "text": "Envoyez à votre meilleur(e) ami(e) « Je te déteste » et ne répondez à aucun de ses messages.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_8",
+      "text": "Envoyez un SMS à vos parents en leur disant « Il vient de se passer quelque chose d'incroyable » et partagez ce qu'ils répondent",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_9",
+      "text": "Désignez la personne la moins bien habillée de la pièce.",
+      "sips": 5
+    },
+    {
+      "id": "act_1798399194886_10",
+      "text": "Envoyez un Snapchat à votre ex.",
+      "sips": 5
+    },
+    {
+      "id": "act_1798399194886_11",
+      "text": "Asseyez-vous sur les genoux d'une personne pendant deux minutes.",
+      "sips": 5
+    },
+    {
+      "id": "act_1798399194886_12",
+      "text": "Criez à pleins poumons ce que le chat veut.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_13",
+      "text": "Règle une alarme pour demain matin à 4 heures.",
+      "sips": 5
+    },
+    {
+      "id": "act_1798399194886_14",
+      "text": "Parlez avec un accent pendant les 10 prochaines minutes.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_15",
+      "text": "Mangez un sachet de sauce piquante.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_16",
+      "text": "Appelez l'un de vos parents et dites-lui qu'il est puni pendant une semaine",
+      "sips": 2
+    },
+    {
+      "id": "act_1798399194886_17",
+      "text": "Ne parlez qu'en emojis pendant les 5 prochaines minutes",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_18",
+      "text": "Faites semblant d'être un autre joueur pour le prochain tour",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_19",
+      "text": "Faites une roulade.",
+      "sips": 5
+    },
+    {
+      "id": "act_1798399194886_20",
+      "text": "Donnez une gifle à la dernière personne qui a parlé en dehors de vous.",
+      "sips": 2
+    },
+    {
+      "id": "act_1798399194886_21",
+      "text": "Faites une imitation de votre célébrité préférée",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_22",
+      "text": "Composez un rap et chantez-le pendant 30 secondes",
+      "sips": 5
+    },
+    {
+      "id": "act_1798399194886_23",
+      "text": "Faites une imitation de votre professeur le plus agaçant",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_24",
+      "text": "Décrivez l'objet le plus proche de vous jusqu'à ce que le groupe devine de quel objet il s'agit.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_25",
+      "text": "Dire à votre crush que vous le détestez.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_26",
+      "text": "Ayez une photo de profil assortie avec la personne que vous aimez pendant 3 jours.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_27",
+      "text": "Afficher le dernier message direct que vous avez envoyé sans contexte",
+      "sips": 4
+    },
+    {
+      "id": "act_1798399194886_28",
+      "text": "Dites aux autres joueurs quelque chose qu'ils ne savent pas sur vous",
+      "sips": 2
+    },
+    {
+      "id": "act_1798399194886_29",
+      "text": "Évaluez tout le monde ici de 1 à 10 en termes de personnalité.",
+      "sips": 2
+    },
+    {
+      "id": "act_1798399194886_30",
+      "text": "Embrassez la personne que vous considérez comme votre meilleur(e) ami(e).",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_31",
+      "text": "Tapez sans voyelles pendant la minute suivante",
+      "sips": 2
+    },
+    {
+      "id": "act_1798399194886_32",
+      "text": "Dessinez un visage autour de votre nombril.",
+      "sips": 5
+    },
+    {
+      "id": "act_1798399194886_33",
+      "text": "Montrez au groupe une photo d'une personne que vous trouvez très attirante.",
+      "sips": 2
+    },
+    {
+      "id": "act_1798399194886_34",
+      "text": "Faites une capture d'écran de vos chansons les plus écoutées et montrez-la au groupe.",
+      "sips": 4
+    },
+    {
+      "id": "act_1798399194886_35",
+      "text": "Plongez votre visage dans un bol d’eau glacée pendant 30 secondes.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_36",
+      "text": "Partagez le fond d'écran de votre téléphone",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_37",
+      "text": "Décrivez chaque personne présente dans la pièce en trois mots.",
+      "sips": 5
+    },
+    {
+      "id": "act_1798399194886_38",
+      "text": "Asseyez-vous sur les genoux de la personne à votre gauche pendant 3 tours.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_39",
+      "text": "Appelez vos parents et parlez-leur de la météo avec un accent britannique",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_40",
+      "text": "Envoyez votre mème préféré",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_41",
+      "text": "Demandez à votre père de vous raconter une blague de papa et envoyez-la",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_42",
+      "text": "Citez autant de types de voitures que possible",
+      "sips": 2
+    },
+    {
+      "id": "act_1798399194886_43",
+      "text": "Envoyez une phrase sans les mots : mais, un, le, ou",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_44",
+      "text": "Jurez aussi fort que vous le pouvez pendant 20 secondes.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_45",
+      "text": "Demandez à quelqu'un de consulter votre historique YouTube et de le lire au groupe.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_46",
+      "text": "Montrez à tout le monde ici votre temps d'écran.",
+      "sips": 2
+    },
+    {
+      "id": "act_1798399194886_47",
+      "text": "Changez votre statut en « Je suis un furry, assumez-le uwu »",
+      "sips": 2
+    },
+    {
+      "id": "act_1798399194886_48",
+      "text": "Chanter une chanson choisie par le groupe, dans un appel vidéo.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_49",
+      "text": "Chantez une chanson pour le groupe.",
+      "sips": 4
+    },
+    {
+      "id": "act_1798399194886_50",
+      "text": "Montrez à tout le monde votre liste d'emojis fréquemment utilisés.",
+      "sips": 2
+    },
+    {
+      "id": "act_1798399194886_51",
+      "text": "Montrez à tout le monde une photo embarrassante de vous quand vous étiez enfant.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_52",
+      "text": "Envoyez une photo bizarre de vous.",
+      "sips": 5
+    },
+    {
+      "id": "act_1798399194886_53",
+      "text": "Envoyez une photo de votre animal de compagnie en train de faire quelque chose de ridicule/mignon",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_54",
+      "text": "Lèche le mur.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_55",
+      "text": "Attachez vos lacets ensemble et essayez de marcher jusqu'à la porte et de revenir",
+      "sips": 4
+    },
+    {
+      "id": "act_1798399194886_56",
+      "text": "Faites la liste des objets qui se trouvent sur votre bureau",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_57",
+      "text": "Notez tout le monde ici de 1 à 10 en termes d'apparence.",
+      "sips": 5
+    },
+    {
+      "id": "act_1798399194886_58",
+      "text": "Canular téléphonique à McDonald's",
+      "sips": 2
+    },
+    {
+      "id": "act_1798399194886_59",
+      "text": "Affichez tout le contenu de votre portefeuille",
+      "sips": 4
+    },
+    {
+      "id": "act_1798399194886_60",
+      "text": "Envoyez un ping fantôme à la personne que vous aimez.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_61",
+      "text": "Envoyez un SMS à votre ex et demandez-lui : « Comment ça va ? ».",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_62",
+      "text": "Tout ce que vous dites pendant les 5 prochains tours doit rimer.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_63",
+      "text": "Dites « UWU » aussi longtemps que possible",
+      "sips": 5
+    },
+    {
+      "id": "act_1798399194886_64",
+      "text": "Envoyez une photo de votre peluche préférée.",
+      "sips": 4
+    },
+    {
+      "id": "act_1798399194886_65",
+      "text": "Fredonnez une chanson de votre choix, ne vous arrêtez pas tant que quelqu'un n'a pas deviné correctement la chanson",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_66",
+      "text": "Laissez vos amis publier quelque chose sur vos réseaux sociaux",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_67",
+      "text": "Représentez chaque personne par le ou les émojis qui, selon vous, lui correspondent le mieux.",
+      "sips": 2
+    },
+    {
+      "id": "act_1798399194886_68",
+      "text": "Envoyez une photo de l'endroit où vous vous trouvez",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_69",
+      "text": "Formez des binômes avec toutes les personnes présentes.",
+      "sips": 4
+    },
+    {
+      "id": "act_1798399194886_70",
+      "text": "Buvez un shot de jus de citron, et buvez-en un autre chaque fois que quelqu'un choisit « action ».",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_71",
+      "text": "Décrivez le dernier rêve que vous avez fait.",
+      "sips": 2
+    },
+    {
+      "id": "act_1798399194886_72",
+      "text": "Envoyez l’emoji suppliant à la deuxième personne dans vos messages privés",
+      "sips": 4
+    },
+    {
+      "id": "act_1798399194886_73",
+      "text": "Pendant la minute qui suit, tapez uniquement avec le côté gauche de votre clavier",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_74",
+      "text": "Demander à un ami le numéro de téléphone de sa mère",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_75",
+      "text": "Changez votre pseudo/nom d'utilisateur pour ce que le groupe souhaite.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_76",
+      "text": "Joue la dernière chanson que tu as écoutée. Pas de mensonge !",
+      "sips": 4
+    },
+    {
+      "id": "act_1798399194886_77",
+      "text": "Ne touchez pas à votre téléphone pendant une heure après la fin du match.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_78",
+      "text": "Montrez à tout le monde ici les 5 derniers messages échangés avec la dernière personne à qui vous avez envoyé un message/qui vous a envoyé un message.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_79",
+      "text": "Tournez sur vous-même pendant 30 secondes",
+      "sips": 4
+    },
+    {
+      "id": "act_1798399194886_80",
+      "text": "Pendant la minute qui vient, agissez comme un animal",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_81",
+      "text": "Faites tourner un hula hoop imaginaire autour de votre taille pendant 1 minute.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_82",
+      "text": "Laissez le groupe choisir votre tenue pour demain.",
+      "sips": 5
+    },
+    {
+      "id": "act_1798399194886_83",
+      "text": "Envoyez un SMS à la personne qui vous plaît pour lui dire à quel point vous l'aimez, mais ne lui répondez pas après cela.",
+      "sips": 5
+    },
+    {
+      "id": "act_1798399194886_84",
+      "text": "Dites à la 3e personne dans vos messages privés que vous l'aimez",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_85",
+      "text": "Faites de votre mieux pour imiter la personne qui pose la question ou quelqu'un du groupe.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_86",
+      "text": "Envoyez à votre partenaire un faux message de rupture.",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_87",
+      "text": "Frappe-toi le visage.",
+      "sips": 2
+    },
+    {
+      "id": "act_1798399194886_88",
+      "text": "Envoyez votre historique de visionnage YouTube",
+      "sips": 3
+    },
+    {
+      "id": "act_1798399194886_89",
+      "text": "Faites du breakdance pour le groupe.",
+      "sips": 4
+    },
+    {
+      "id": "act_1798399194886_90",
+      "text": "Embrassez la personne à votre gauche, soit sur la main, soit sur la joue.",
+      "sips": 4
+    },
+    {
+      "id": "act_1798399194886_91",
+      "text": "Un morceau de papier",
+      "sips": 3
     }
   ],
   "verites": [
@@ -3610,13 +1391,6 @@
     {
       "id": "ver_5",
       "text": "Quelle est la pire excuse que tu aies inventée pour éviter quelqu’un ?",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "ver_6",
-      "text": "Quel est le plus gros mensonge que tu aies dit à ton boss / prof ?",
       "tags": [
         "classique"
       ]
@@ -3657,13 +1431,6 @@
       ]
     },
     {
-      "id": "ver_12",
-      "text": "Quelle est la chose la plus bizarre que tu aies cherchée sur internet ce mois-ci ?",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
       "id": "ver_13",
       "text": "Qui ici aurait le plus de chances de finir en garde à vue par erreur ?",
       "tags": [
@@ -3673,13 +1440,6 @@
     {
       "id": "ver_14",
       "text": "Quel est ton pire rendez-vous ou souvenir en soirée ?",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "ver_15",
-      "text": "Quelle est la chose la plus embarrassante que tu aies faite ce mois-ci ?",
       "tags": [
         "classique"
       ]
@@ -3708,13 +1468,6 @@
     {
       "id": "ver_19",
       "text": "As-tu déjà regretté un message envoyé trop tard ?",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "ver_20",
-      "text": "Quel est ton pire rendez-vous ou souvenir ce mois-ci ?",
       "tags": [
         "classique"
       ]
@@ -3755,36 +1508,8 @@
       ]
     },
     {
-      "id": "ver_26",
-      "text": "Quel est ton pire rendez-vous ou souvenir au lycée ?",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
       "id": "ver_27",
       "text": "Qui ici aurait le plus de chances de devenir célèbre malgré lui ?",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "ver_28",
-      "text": "Quel est le plus gros mensonge que tu aies dit à un inconnu ?",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "ver_29",
-      "text": "Quelle est la chose la plus bizarre que tu aies cherchée sur internet l’année dernière ?",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "ver_30",
-      "text": "Quel est le plus gros mensonge que tu aies dit à un ami proche ?",
       "tags": [
         "classique"
       ]
@@ -3804,22 +1529,8 @@
       ]
     },
     {
-      "id": "ver_33",
-      "text": "Quel est ton pire rendez-vous ou souvenir en vacances ?",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
       "id": "ver_34",
       "text": "Quelle est la pire excuse que tu aies inventée pour ne pas répondre à un message ?",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "ver_35",
-      "text": "Quelle est la chose la plus bizarre que tu aies cherchée sur internet cette semaine ?",
       "tags": [
         "classique"
       ]
@@ -3832,34 +1543,6 @@
       ]
     },
     {
-      "id": "ver_37",
-      "text": "Quelle est la chose la plus embarrassante que tu aies faite en soirée ?",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "ver_38",
-      "text": "Quelle est la chose la plus bizarre que tu aies cherchée sur internet en soirée ?",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "ver_39",
-      "text": "Quel est le plus gros mensonge que tu aies dit à tes parents ?",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "ver_40",
-      "text": "Quelle est la chose la plus embarrassante que tu aies faite en vacances ?",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
       "id": "ver_41",
       "text": "Quelle est la chose la plus embarrassante que tu aies faite cette semaine ?",
       "tags": [
@@ -3867,50 +1550,8 @@
       ]
     },
     {
-      "id": "ver_42",
-      "text": "Quelle est la chose la plus bizarre que tu aies cherchée sur internet au lycée ?",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "ver_43",
-      "text": "Quel est le plus gros mensonge que tu aies dit à un ami ?",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "ver_44",
-      "text": "Quelle est la chose la plus gênante que tu aies faite au lycée ?",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "ver_45",
-      "text": "Qui autour de la table aurait le plus de chances de se perdre en ville ?",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "ver_46",
-      "text": "Quelle est la chose la plus gênante que tu aies faite cette semaine ?",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
       "id": "ver_47",
       "text": "As-tu déjà fait semblant de écouter quelqu’un ?",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "ver_48",
-      "text": "As-tu déjà fait semblant de être malade ?",
       "tags": [
         "classique"
       ]
@@ -3951,27 +1592,6 @@
       ]
     },
     {
-      "id": "ver_54",
-      "text": "Qui autour de la table aurait le plus de chances de survivre sur une île déserte ?",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "ver_55",
-      "text": "Quelle est la pire excuse que tu aies inventée pour annuler une soirée ?",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "ver_56",
-      "text": "Quelle est la chose la plus gênante que tu aies faite en soirée ?",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
       "id": "ver_57",
       "text": "Quel est ton plus grand regret de cette année ?",
       "tags": [
@@ -3979,36 +1599,8 @@
       ]
     },
     {
-      "id": "ver_58",
-      "text": "Quelle est la chose la plus gênante que tu aies faite en vacances ?",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "ver_59",
-      "text": "Quel est le plus gros mensonge que tu aies dit à ton boss ?",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
       "id": "ver_60",
       "text": "Qui autour de la table aurait le plus de chances de devenir célèbre ?",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "ver_61",
-      "text": "Quel est le plus gros mensonge que tu aies dit à quelqu’un ici ?",
-      "tags": [
-        "classique"
-      ]
-    },
-    {
-      "id": "ver_62",
-      "text": "Quel est le plus gros mensonge que tu aies dit à ton ex ?",
       "tags": [
         "classique"
       ]
@@ -4042,11 +1634,6 @@
       "id": "ver_1797952963003_5",
       "text": "Quelle vidéo avez-vous réalisée qui vous embarrasse le plus ?",
       "sips": 2
-    },
-    {
-      "id": "ver_1797952963003_6",
-      "text": "Qui aimez-vous le plus sur ce serveur ?",
-      "sips": 3
     },
     {
       "id": "ver_1797952963003_7",
@@ -4127,11 +1714,6 @@
       "id": "ver_1797952963003_22",
       "text": "Si on vous donnait 10 000 $, quelles sont les 3 choses que vous achèteriez ?",
       "sips": 3
-    },
-    {
-      "id": "ver_1797952963003_23",
-      "text": "Quelle est votre personne préférée sur ce serveur ?",
-      "sips": 4
     },
     {
       "id": "ver_1797952963003_24",
@@ -4244,11 +1826,6 @@
       "sips": 3
     },
     {
-      "id": "ver_1797952963003_46",
-      "text": "Qu’est-ce que vous aimez le plus au sujet de <g id=\"106\"/> ?",
-      "sips": 3
-    },
-    {
       "id": "ver_1797952963003_47",
       "text": "Avez-vous déjà menti dans ce chat de groupe ? Et si oui, sur quoi ?",
       "sips": 2
@@ -4264,219 +1841,9 @@
       "sips": 3
     },
     {
-      "id": "ver_1797961622808_0",
-      "text": "How many chances do you give a person before you write them off?",
-      "sips": 4
-    },
-    {
-      "id": "ver_1797961622808_1",
-      "text": "Who do you simp for?",
-      "sips": 3
-    },
-    {
-      "id": "ver_1797961622808_2",
-      "text": "What animal are you most scared of?",
-      "sips": 2
-    },
-    {
-      "id": "ver_1797961622808_3",
-      "text": "What is the worst dream that you have had?",
-      "sips": 5
-    },
-    {
-      "id": "ver_1797961622808_4",
-      "text": "If you could accomplish three things in life what would they be?",
-      "sips": 3
-    },
-    {
-      "id": "ver_1797961622808_5",
-      "text": "How do you feel about social media?",
-      "sips": 4
-    },
-    {
-      "id": "ver_1797961622808_6",
-      "text": "When is the last time you cried?",
-      "sips": 4
-    },
-    {
-      "id": "ver_1797961622808_7",
-      "text": "If you woke up one day to find out that you had become invisible, what is the first thing that you would do?",
-      "sips": 3
-    },
-    {
-      "id": "ver_1797961622808_8",
-      "text": "Did you ever try to fake your report card grades?",
-      "sips": 5
-    },
-    {
-      "id": "ver_1797961622808_9",
-      "text": "If you had the choice to live on your own right now, would you do it?",
-      "sips": 3
-    },
-    {
-      "id": "ver_1797961622808_10",
-      "text": "Have you ever broken a bone?",
-      "sips": 4
-    },
-    {
-      "id": "ver_1797961622808_11",
-      "text": "Have you ever let someone else get punished for something you did?",
-      "sips": 3
-    },
-    {
-      "id": "ver_1797961622808_12",
-      "text": "Would you ever get a tattoo?",
-      "sips": 4
-    },
-    {
-      "id": "ver_1797961622808_13",
-      "text": "Who are 5 famous people that you would like to have dinner with? They can either be dead or alive.",
-      "sips": 2
-    },
-    {
-      "id": "ver_1797961622808_14",
-      "text": "Do you brush your teeth twice a day?",
-      "sips": 4
-    },
-    {
-      "id": "ver_1797961622808_15",
-      "text": "Do you sneak snacks when nobody’s looking?",
-      "sips": 2
-    },
-    {
-      "id": "ver_1797961622808_16",
-      "text": "What is your secret talent if you have one?",
-      "sips": 3
-    },
-    {
-      "id": "ver_1797961622808_17",
-      "text": "What's the stupidest thing you've ever done?",
-      "sips": 3
-    },
-    {
-      "id": "ver_1797961622808_18",
-      "text": "What's something that you believe that most other people don't?",
-      "sips": 4
-    },
-    {
-      "id": "ver_1797961622808_19",
-      "text": "If you could only save one of your parents from certain death, which would you pick?",
-      "sips": 4
-    },
-    {
-      "id": "ver_1797961622808_20",
-      "text": "Who's your idol?",
-      "sips": 4
-    },
-    {
-      "id": "ver_1797961622808_21",
-      "text": "What song currently speaks to you the most?",
-      "sips": 3
-    },
-    {
-      "id": "ver_1797961622808_22",
-      "text": "When was the last time you exercised?",
-      "sips": 3
-    },
-    {
-      "id": "ver_1797961622808_23",
-      "text": "What's something that is common today that humans will be embarrassed about doing in 50 years?",
-      "sips": 3
-    },
-    {
-      "id": "ver_1797961622808_24",
-      "text": "What's the first letter of your crush's name?",
-      "sips": 3
-    },
-    {
-      "id": "ver_1797961622808_25",
-      "text": "What's a food you vow never to eat?",
-      "sips": 4
-    },
-    {
-      "id": "ver_1797961622808_26",
-      "text": "What is the last letter in the name of your crush?",
-      "sips": 4
-    },
-    {
-      "id": "ver_1797961622808_27",
-      "text": "Have you ever practiced kissing on something/someone?",
-      "sips": 5
-    },
-    {
       "id": "ver_1797961622808_28",
       "text": "Are you often hard on yourself?",
       "sips": 5
-    },
-    {
-      "id": "ver_1797961622808_29",
-      "text": "Are you currently where you want to be in life?",
-      "sips": 4
-    },
-    {
-      "id": "ver_1797961622808_30",
-      "text": "Who in your opinion is the lamest celebrity?",
-      "sips": 3
-    },
-    {
-      "id": "ver_1797961622808_31",
-      "text": "Have you ever laughed at a totally inappropriate moment?",
-      "sips": 5
-    },
-    {
-      "id": "ver_1797961622808_32",
-      "text": "What's the biggest wager you've ever made?",
-      "sips": 3
-    },
-    {
-      "id": "ver_1797961622808_33",
-      "text": "Who here would you trust all your memories with?",
-      "sips": 5
-    },
-    {
-      "id": "ver_1797961622808_34",
-      "text": "Do you think you're attractive?",
-      "sips": 2
-    },
-    {
-      "id": "ver_1797961622808_35",
-      "text": "Have you ever considered cheating?",
-      "sips": 5
-    },
-    {
-      "id": "ver_1797961622808_36",
-      "text": "If you had the choice to go back in time or into the future, which would you choose?",
-      "sips": 3
-    },
-    {
-      "id": "ver_1797961622808_37",
-      "text": "What makes you happy?",
-      "sips": 4
-    },
-    {
-      "id": "ver_1797961622808_38",
-      "text": "What one thing are you always losing track of?",
-      "sips": 5
-    },
-    {
-      "id": "ver_1797961622808_39",
-      "text": "What's the best part about having/not having siblings?",
-      "sips": 3
-    },
-    {
-      "id": "ver_1797961622808_40",
-      "text": "Have you ever been tempted to cheat on someone?",
-      "sips": 2
-    },
-    {
-      "id": "ver_1797961622808_41",
-      "text": "What animal most resembles your personality?",
-      "sips": 3
-    },
-    {
-      "id": "ver_1797961622808_42",
-      "text": "If you had to choose, who would you pick to exchange your girlfriend/boyfriend with?",
-      "sips": 3
     },
     {
       "id": "ver_1797961622808_43",
@@ -4484,34 +1851,289 @@
       "sips": 4
     },
     {
-      "id": "ver_1797961622808_44",
-      "text": "If you were allowed to marry more than one person, would you?",
-      "sips": 2
-    },
-    {
-      "id": "ver_1797961622808_45",
-      "text": "What smell always brings back some type of memory?",
+      "id": "ver_1798397965735_0",
+      "text": "Quelle est la dernière personne pour laquelle vous avez eu un crush ?",
       "sips": 3
     },
     {
-      "id": "ver_1797961622808_46",
-      "text": "Did you ever stay in a relationship because of money?",
-      "sips": 3
+      "id": "ver_1798397965735_1",
+      "text": "Quelle combinaison alimentaire insolite aimez-vous ?",
+      "sips": 4
     },
     {
-      "id": "ver_1797961622808_47",
-      "text": "If you could live anywhere in the world, where would it be?",
-      "sips": 3
-    },
-    {
-      "id": "ver_1797961622808_48",
-      "text": "If you could know one thing from the past, what would it be?",
+      "id": "ver_1798397965735_2",
+      "text": "Peux-tu t'imaginer un jour épouser le gamin le plus flippant de ton école ?",
       "sips": 5
     },
     {
-      "id": "ver_1797961622808_49",
-      "text": "Have you hidden test results?",
+      "id": "ver_1798397965735_3",
+      "text": "Quelle combinaison d'aliments mangez-vous qui fait grimacer les autres ?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1798397965735_4",
+      "text": "Préférez-vous iOS/Apple ou Android ?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1798397965735_5",
+      "text": "Quelle est la chose la plus folle que tu aies jamais faite à l'insu de tes parents ?",
+      "sips": 5
+    },
+    {
+      "id": "ver_1798397965735_6",
+      "text": "Quelle est la chose la plus étrange que vous ayez jamais trouvée ?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1798397965735_7",
+      "text": "Qu’est-ce qui n’existe pas, mais qui devrait exister ?",
+      "sips": 5
+    },
+    {
+      "id": "ver_1798397965735_8",
+      "text": "Quel est le cadeau de vos rêves pour la Saint-Valentin ?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1798397965735_9",
+      "text": "Quelle est la chose la plus douteuse que vous ayez vue/entendue ?",
+      "sips": 5
+    },
+    {
+      "id": "ver_1798397965735_10",
+      "text": "Racontez une anecdote embarrassante vous concernant.",
+      "sips": 4
+    },
+    {
+      "id": "ver_1798397965735_11",
+      "text": "Avez-vous déjà été puni(e) ?",
+      "sips": 5
+    },
+    {
+      "id": "ver_1798397965735_12",
+      "text": "Avez-vous déjà menti sur votre âge ?",
       "sips": 2
+    },
+    {
+      "id": "ver_1798397965735_13",
+      "text": "Avez-vous déjà dit à voix haute quelque chose que vous pensiez, sans vous rendre compte que vous l'aviez dit à voix haute ? Qu'est-ce que c'était ?",
+      "sips": 2
+    },
+    {
+      "id": "ver_1798397965735_14",
+      "text": "Avez-vous déjà volé quelque chose ?",
+      "sips": 2
+    },
+    {
+      "id": "ver_1798397965735_15",
+      "text": "c'est quand votre anniversaire?/quelle est ta date de naissance?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1798397965735_16",
+      "text": "Est-ce que tu te grattes le nez ?",
+      "sips": 2
+    },
+    {
+      "id": "ver_1798397965735_17",
+      "text": "Quelle est la chose qui vous est vraiment arrivée, mais à laquelle personne ne croirait s'il n'avait pas été là ?",
+      "sips": 4
+    },
+    {
+      "id": "ver_1798397965735_18",
+      "text": "Quel est le plus long laps de temps pendant lequel vous avez laissé de la nourriture par terre avant de la manger ?",
+      "sips": 5
+    },
+    {
+      "id": "ver_1798397965735_19",
+      "text": "Qui est ton meilleur ami ?",
+      "sips": 2
+    },
+    {
+      "id": "ver_1798397965735_20",
+      "text": "Quel type d'animal de compagnie aimeriez-vous avoir ?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1798397965735_21",
+      "text": "Quel défi aimeriez-vous voir votre meilleur(e) ami(e) relever ?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1798397965735_22",
+      "text": "Avez-vous déjà pris de l'argent à votre colocataire ?",
+      "sips": 5
+    },
+    {
+      "id": "ver_1798397965735_23",
+      "text": "Avez-vous des loisirs secrets ?",
+      "sips": 2
+    },
+    {
+      "id": "ver_1798397965735_24",
+      "text": "Roblox ou Minecraft ?",
+      "sips": 4
+    },
+    {
+      "id": "ver_1798397965735_25",
+      "text": "Vous aimez les films d'horreur ?",
+      "sips": 4
+    },
+    {
+      "id": "ver_1798397965735_26",
+      "text": "Qu'est-ce que tu ne veux surtout pas que tes parents découvrent ?",
+      "sips": 5
+    },
+    {
+      "id": "ver_1798397965735_27",
+      "text": "Quel a été votre secret ?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1798397965735_28",
+      "text": "quel est votre professeur préféré ?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1798397965735_29",
+      "text": "Quelle est la seule chose que tu sembles constamment perdre ?",
+      "sips": 2
+    },
+    {
+      "id": "ver_1798397965735_30",
+      "text": "Si vous pouviez vous réveiller demain en ayant acquis une qualité ou une capacité, quelle serait-elle ?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1798397965735_31",
+      "text": "Quel genre de pyjama portez-vous ?",
+      "sips": 2
+    },
+    {
+      "id": "ver_1798397965735_32",
+      "text": "Avez-vous déjà reproché à un animal de compagnie quelque chose que vous avez fait ?",
+      "sips": 2
+    },
+    {
+      "id": "ver_1798397965735_33",
+      "text": "Vous grignotez des en-cas quand personne ne regarde ?",
+      "sips": 2
+    },
+    {
+      "id": "ver_1798397965735_34",
+      "text": "Vous considérez-vous comme quelqu’un qui sait garder des secrets ?",
+      "sips": 5
+    },
+    {
+      "id": "ver_1798397965735_35",
+      "text": "Quelle chanson vous donne la chair de poule ?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1798397965735_36",
+      "text": "Avez-vous déjà été amoureux·se de l'un·e de vos ami·e·s proches ?",
+      "sips": 4
+    },
+    {
+      "id": "ver_1798397965735_37",
+      "text": "Si vous aviez la possibilité de passer une nuit avec une personne, qui choisiriez-vous ?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1798397965735_38",
+      "text": "Avez-vous déjà accusé quelqu'un d'autre d'avoir pété après avoir pété vous-même ?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1798397965735_39",
+      "text": "Où est-ce que tu as envie d'être maintenant",
+      "sips": 3
+    },
+    {
+      "id": "ver_1798397965735_40",
+      "text": "Y a-t-il quelque chose que vous ne semblez jamais vous lasser de faire ?",
+      "sips": 5
+    },
+    {
+      "id": "ver_1798397965735_41",
+      "text": "Qu'est-ce qui vous a causé le plus de problèmes à la maison ?",
+      "sips": 5
+    },
+    {
+      "id": "ver_1798397965735_42",
+      "text": "Quel est votre souvenir le plus précieux ?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1798397965735_43",
+      "text": "Croyez-vous à des superstitions ? Si oui, lesquelles ?",
+      "sips": 4
+    },
+    {
+      "id": "ver_1798397965735_44",
+      "text": "Si vous ne pouviez écouter qu'une seule chanson pour le reste de votre vie, laquelle choisiriez-vous ?",
+      "sips": 2
+    },
+    {
+      "id": "ver_1798397965735_45",
+      "text": "Que penses-tu de tes amis IRL ?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1798399194886_0",
+      "text": "Si vous gagniez soudainement au loto, à quoi dépenseriez-vous l'argent ?",
+      "sips": 5
+    },
+    {
+      "id": "ver_1798399194886_1",
+      "text": "à quand remonte la dernière fois que vous étiez?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1798399194886_2",
+      "text": "À quelle fréquence mentez-vous aux autres ?",
+      "sips": 2
+    },
+    {
+      "id": "ver_1798399194886_3",
+      "text": "Avez-vous déjà rencontré une célébrité ?",
+      "sips": 4
+    },
+    {
+      "id": "ver_1798399194886_4",
+      "text": "Si tu pouvais voyager n’importe où dans le monde, où irais-tu ?",
+      "sips": 2
+    },
+    {
+      "id": "ver_1798399194886_5",
+      "text": "Si vous deviez avoir un emploi d'une sorte ou d'une autre, mais que vous n'aviez pas besoin de l'argent qu'il rapporte pour survivre, quel emploi choisiriez-vous ?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1798399194886_6",
+      "text": "Quelle est la pire personne que vous ayez jamais rencontrée ?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1798399194886_7",
+      "text": "Est-ce que quelqu'un vous a déjà surpris(e) en allant aux toilettes ?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1798399194886_8",
+      "text": "Avez-vous déjà harcelé quelqu'un ? Si oui, qui était-ce ?",
+      "sips": 3
+    },
+    {
+      "id": "ver_1798399194886_9",
+      "text": "Vous est-il déjà arrivé de vous faire surprendre en train de mater quelqu’un ?",
+      "sips": 4
+    },
+    {
+      "id": "ver_1798399194886_10",
+      "text": "Quel est votre Heros de litterature de jeunesse preferé?",
+      "sips": 5
     }
   ]
 }
