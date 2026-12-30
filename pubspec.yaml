@@ -52,3 +52,4 @@ flutter:
     - assets/data/blind_test/config.json
     - data/
     - shorebird.yaml
+    - data/saisons/

@@ -30,6 +30,10 @@ dart run tool/generate_tu_preferes.dart
 dart run tool/generate_undercover_defis.dart
 dart run tool/generate_undercover_paires.dart
 
+#genrer pour les saions 
+dart run tool/generate_saisons_json.dart
+dart run tool/generate_saisons_json.dart data/saisons nouvel_an
+
 # 3. Outils globaux & nettoyage
 dart run tool/boost_all_games.dart roulette
 dart run tool/clean_english.dart

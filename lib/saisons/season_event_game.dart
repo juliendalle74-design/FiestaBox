@@ -403,10 +403,15 @@ class SeasonEventGameBoard extends StatefulWidget {
 }
 
 class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
-  static const String _defaultJsonUrl =
-      'https://raw.githubusercontent.com/juliendalle74-design/FiestaBox/refs/heads/main/data/saisons.json';
+  static const String _baseSaisonsUrl =
+      'https://raw.githubusercontent.com/juliendalle74-design/FiestaBox/refs/heads/main/data/saisons';
 
-  String get _activeJsonUrl => widget.jsonUrl ?? _defaultJsonUrl;
+  String get _activeJsonUrl {
+    if (widget.jsonUrl != null) return widget.jsonUrl!;
+    final key = SeasonManager.jsonKeyForSeason(widget.season.season);
+    return '$_baseSaisonsUrl/$key.json';
+  }
+
   bool get _isVipPack => widget.season.badgeText == 'PACK VIP';
 
   final Random _rng = Random();
@@ -642,9 +647,16 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
           final primaryKey = _isVipPack
               ? slug
               : SeasonManager.jsonKeyForSeason(widget.season.season);
-          _cards = _extractCardsForSeason(map, primaryKey);
-          if (_cards.isEmpty && !_isVipPack) {
-            _cards = _extractCardsForSeason(map, slug);
+
+          // Si le fichier est directement la saison (contient by_day ou pool)
+          if (map.containsKey('by_day') || map.containsKey('pool')) {
+            _cards = _extractCardsForSeason({primaryKey: map}, primaryKey);
+          } else {
+            // Compatibilité avec l'ancien format saisons.json / packs_vip.json
+            _cards = _extractCardsForSeason(map, primaryKey);
+            if (_cards.isEmpty && !_isVipPack) {
+              _cards = _extractCardsForSeason(map, slug);
+            }
           }
         }
       } catch (_) {}
