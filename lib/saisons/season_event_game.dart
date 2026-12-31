@@ -445,6 +445,8 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
   bool _showMiniGame = false;
   // Multiplicateur ×2 déclenché par un JACKPOT (3 symboles identiques) au Casino
   bool _isJackpotDouble = false;
+  // Note sur 5 tirée par le mini-jeu Campus (devient l'enjeu de gorgées de la manche)
+  int? _campusGradeSips;
 
   // État QCM / VRAI_FAUX
   int? _selectedOptionIndex;
@@ -764,6 +766,7 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
         _timerRemainingSeconds = dur;
         _showMiniGame = _isVipPack;
         _isJackpotDouble = false;
+        _campusGradeSips = null;
       });
     }
   }
@@ -785,7 +788,11 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
       case 'annees_2000':
         return Y2KDiscMiniGame(key: key, onResult: _onPenaltyResult);
       case 'campus':
-        return CampusGradeMiniGame(key: key, onResult: _onPenaltyResult);
+        return CampusGradeMiniGame(
+          key: key,
+          onResult: _onPenaltyResult,
+          onGrade: (note) => setState(() => _campusGradeSips = note),
+        );
       case 'voyage':
         return VoyagePassportMiniGame(key: key, onResult: _onPenaltyResult);
       case 'apocalypse':
@@ -793,6 +800,11 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
       default:
         return const SizedBox.shrink();
     }
+  }
+
+  int get _activeSips {
+    final int baseSips = _campusGradeSips ?? (_currentCard?.sips ?? 2);
+    return baseSips * (_isJackpotDouble ? 2 : 1);
   }
 
   void _startCountdownTimer() {
@@ -907,7 +919,7 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
   void _onDuelResult(bool currentPlayerWon) {
     if (_isUiLocked || _currentCard == null) return;
     final loser = currentPlayerWon ? (_duelOpponent ?? _currentPlayer) : _currentPlayer;
-    final penalty = _currentCard!.sips * (_isJackpotDouble ? 2 : 1);
+    final penalty = _activeSips;
     _sipsTracker[loser] = (_sipsTracker[loser] ?? 0) + penalty;
     _syncMixSips();
 
@@ -994,7 +1006,7 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
     if (_isUiLocked) return;
     _mechanicTimer?.cancel();
     final player = _currentPlayer;
-    final penalty = (_currentCard?.sips ?? 2) * (_isJackpotDouble ? 2 : 1);
+    final penalty = _activeSips;
     _sipsTracker[player] = (_sipsTracker[player] ?? 0) + penalty;
     _syncMixSips();
 
@@ -1012,7 +1024,7 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
     if (_isUiLocked) return;
     _mechanicTimer?.cancel();
     final winner = _currentPlayer;
-    final int sipsToGive = (_currentCard?.sips ?? 2) * (_isJackpotDouble ? 2 : 1);
+    final int sipsToGive = _activeSips;
     final Map<String, int> distribution = {for (var p in _players) p: 0};
     int remainingSips = sipsToGive;
     const Color accent = Color(0xFF10B981);
@@ -1362,17 +1374,17 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
       case 'campus':
         return const [
           Text(
-            "1. Interro surprise : tape pour découvrir ta note sur 20 avant la question.",
+            "1. Interro surprise : tape pour découvrir ta note sur 5.",
             style: TextStyle(color: Colors.white70, height: 1.4),
           ),
           SizedBox(height: 6),
           Text(
-            "2. Réponds correctement à l'affirmation par VRAI ou FAUX.",
+            "2. Ta note devient l'enjeu de la manche sur l'affirmation VRAI / FAUX.",
             style: TextStyle(color: Color(0xFF7DD3FC), height: 1.4, fontWeight: FontWeight.bold),
           ),
           SizedBox(height: 8),
           Text(
-            "• Bonne réponse ➔ Tu distribues 🎉\n• Mauvaise réponse ➔ Tu bois 💥",
+            "• Bonne réponse ➔ Tu distribues ce nombre de gorgées 🎉\n• Mauvaise réponse ➔ Tu les bois 💥",
             style: TextStyle(color: Colors.white70, height: 1.45),
           ),
         ];
@@ -2044,7 +2056,7 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
           );
         }
         return _SeasonButton3D(
-          label: '💥 BOOM ! LE PERDANT BOIT ${card.sips * (_isJackpotDouble ? 2 : 1)}',
+          label: '💥 BOOM ! LE PERDANT BOIT $_activeSips',
           color: const Color(0xFFFF2A75),
           textColor: Colors.white,
           onTap: _onCardRefused,
@@ -2124,7 +2136,7 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
     const double depth = 8.0;
     final bool hideMimeText = card.type == 'MIME' && !_isSecretRevealed;
     final bool showTimerBar = (card.type == 'CHRONO' || card.type == 'MIME') && (_isTimerRunning || _isTimerFinished);
-    final int displayedSips = card.sips * (_isJackpotDouble ? 2 : 1);
+    final int displayedSips = _activeSips;
 
     return Stack(
       children: [
@@ -2297,7 +2309,9 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
                   child: Text(
                     _isJackpotDouble
                         ? '🔥 JACKPOT ×2 ! Enjeu : $displayedSips gorgée(s)'
-                        : '🍺 Enjeu : $displayedSips gorgée(s)',
+                        : (_campusGradeSips != null
+                            ? '📝 Note $_campusGradeSips/5 • Enjeu : $displayedSips gorgée(s)'
+                            : '🍺 Enjeu : $displayedSips gorgée(s)'),
                     style: TextStyle(
                       color: _isJackpotDouble ? const Color(0xFFFCA5A5) : const Color(0xFFFFB800),
                       fontSize: 13,
