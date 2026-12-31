@@ -28,7 +28,7 @@ class _VoyagePassportMiniGameState extends State<VoyagePassportMiniGame> {
       _stamped = true;
       _stamp = _stamps[_rng.nextInt(_stamps.length)];
     });
-    Future.delayed(const Duration(milliseconds: 1100), () {
+    Future.delayed(const Duration(milliseconds: 1000), () {
       if (mounted) widget.onResult(true);
     });
   }
@@ -37,49 +37,79 @@ class _VoyagePassportMiniGameState extends State<VoyagePassportMiniGame> {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: _applyStamp,
-      child: Container(
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          color: const Color(0xFF071F21),
-          borderRadius: BorderRadius.circular(24),
-          border: Border.all(
-            color: const Color(0xFF14B8A6).withValues(alpha: 0.7),
-            width: 1.8,
+      behavior: HitTestBehavior.opaque,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            _stamped ? 'ESCALE VALIDÉE !' : 'TAMPONNE TON PASSEPORT !',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: _stamped
+                  ? const Color(0xFF5EEAD4)
+                  : const Color(0xFF14B8A6),
+              fontSize: 26,
+              fontWeight: FontWeight.w900,
+              letterSpacing: 1.4,
+              shadows: const [
+                Shadow(color: Colors.black, blurRadius: 16, offset: Offset(0, 3)),
+              ],
+            ),
           ),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Text('🛂', style: TextStyle(fontSize: 64)),
-            const SizedBox(height: 10),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: const Color(0xFF2DD4BF), width: 2),
-              ),
-              child: Text(
-                _stamped ? (_stamp ?? 'VALIDÉ') : 'TAMPONNER LE PASSEPORT',
-                style: const TextStyle(
-                  color: Color(0xFF5EEAD4),
-                  fontSize: 16,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 1.2,
+          const SizedBox(height: 24),
+          AnimatedScale(
+            scale: _stamped ? 1.15 : 1.0,
+            duration: const Duration(milliseconds: 220),
+            curve: Curves.easeOutBack,
+            child: AnimatedRotation(
+              turns: _stamped ? -0.04 : 0.0,
+              duration: const Duration(milliseconds: 220),
+              curve: Curves.easeOutBack,
+              child: const Text('🛂', style: TextStyle(fontSize: 155)),
+            ),
+          ),
+          const SizedBox(height: 24),
+          if (_stamped && _stamp != null)
+            Transform.rotate(
+              angle: -0.08,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+                decoration: BoxDecoration(
+                  color: Colors.black.withValues(alpha: 0.55),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: const Color(0xFF2DD4BF), width: 2.5),
+                ),
+                child: Text(
+                  _stamp!,
+                  style: const TextStyle(
+                    color: Color(0xFF5EEAD4),
+                    fontSize: 19,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 1.4,
+                  ),
                 ),
               ),
             ),
-            const SizedBox(height: 10),
-            Text(
+          const SizedBox(height: 18),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+            decoration: BoxDecoration(
+              color: Colors.black.withValues(alpha: 0.45),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: Colors.white24),
+            ),
+            child: Text(
               _stamped
-                  ? 'Bon voyage ! Place à la question.'
-                  : 'Appuie pour valider ton escale.',
-              style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.72),
-                fontSize: 13,
+                  ? 'Bon voyage ! Place à la question...'
+                  : 'Appuie sur le passeport pour valider ton escale',
+              style: const TextStyle(
+                color: Colors.white70,
+                fontSize: 12.5,
+                fontWeight: FontWeight.w800,
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

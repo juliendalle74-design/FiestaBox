@@ -2264,13 +2264,50 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
                     ),
                   ),
                 ],
+                if (card.hasImage && !hideMimeText) ...[
+                  const SizedBox(height: 14),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: Container(
+                      constraints: const BoxConstraints(maxHeight: 165),
+                      width: double.infinity,
+                      color: Colors.black.withValues(alpha: 0.35),
+                      child: Image.network(
+                        card.image!,
+                        fit: BoxFit.cover,
+                        loadingBuilder: (context, child, progress) {
+                          if (progress == null) return child;
+                          return const SizedBox(
+                            height: 140,
+                            child: Center(
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2.5,
+                                color: Color(0xFF5EEAD4),
+                              ),
+                            ),
+                          );
+                        },
+                        errorBuilder: (_, _, _) => const SizedBox(
+                          height: 100,
+                          child: Center(
+                            child: Icon(
+                              Icons.public_rounded,
+                              color: Colors.white38,
+                              size: 42,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 22),
                 Text(
                   hideMimeText ? '🙈 Mot secret caché !\nNe montre pas l\'écran aux autres.' : card.text,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: hideMimeText ? Colors.white60 : Colors.white,
-                    fontSize: 22,
+                    fontSize: card.hasImage ? 18 : 22,
                     fontWeight: FontWeight.w900,
                     height: 1.35,
                     shadows: const [Shadow(color: Colors.black87, blurRadius: 12)],

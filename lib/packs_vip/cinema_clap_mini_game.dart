@@ -1,4 +1,3 @@
-import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -11,19 +10,8 @@ class CinemaClapMiniGame extends StatefulWidget {
 }
 
 class _CinemaClapMiniGameState extends State<CinemaClapMiniGame> {
-  final _rng = Random();
-  static const _styles = [
-    '🎬 AU RALENTI !',
-    '🎭 VERSION DRAMATIQUE !',
-    '🤫 SANS BOUGER LES PIEDS !',
-    '🤣 VERSION COMÉDIE !',
-    '🕺 EN DANSANT !',
-    '🎥 PLAN SERRÉ (VISAGE) !',
-  ];
-
   bool _clapped = false;
   bool _flash = false;
-  String? _selectedStyle;
 
   void _clap() {
     if (_clapped) return;
@@ -32,14 +20,13 @@ class _CinemaClapMiniGameState extends State<CinemaClapMiniGame> {
     setState(() {
       _clapped = true;
       _flash = true;
-      _selectedStyle = _styles[_rng.nextInt(_styles.length)];
     });
 
     Future.delayed(const Duration(milliseconds: 140), () {
       if (mounted) setState(() => _flash = false);
     });
 
-    Future.delayed(const Duration(milliseconds: 1300), () {
+    Future.delayed(const Duration(milliseconds: 900), () {
       if (mounted) widget.onResult(true);
     });
   }
@@ -83,29 +70,6 @@ class _CinemaClapMiniGameState extends State<CinemaClapMiniGame> {
                 ),
               ),
               const SizedBox(height: 28),
-              if (_clapped && _selectedStyle != null)
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                  decoration: BoxDecoration(
-                    color: Colors.black.withValues(alpha: 0.65),
-                    borderRadius: BorderRadius.circular(18),
-                    border: Border.all(
-                      color: const Color(0xFFF43F5E),
-                      width: 1.8,
-                    ),
-                  ),
-                  child: Text(
-                    _selectedStyle!,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 20,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 1.0,
-                    ),
-                  ),
-                ),
-              const SizedBox(height: 18),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
                 decoration: BoxDecoration(
@@ -116,7 +80,7 @@ class _CinemaClapMiniGameState extends State<CinemaClapMiniGame> {
                 child: Text(
                   _clapped
                       ? 'Silence sur le plateau... place au mime !'
-                      : 'Tape sur le clap pour découvrir ta contrainte',
+                      : 'Tape sur le clap pour lancer la scène !',
                   style: const TextStyle(
                     color: Colors.white70,
                     fontSize: 12.5,
