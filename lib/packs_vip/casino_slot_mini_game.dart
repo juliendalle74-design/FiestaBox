@@ -29,14 +29,10 @@ class _CasinoSlotMiniGameState extends State<CasinoSlotMiniGame> {
     'assets/images/packs/slot_bar.png',
   ];
 
-  // Un ScrollController par rouleau pour un défilement continu et un arrêt décalé
   late final List<ScrollController> _controllers;
-  // Index du symbole de départ pour chaque rouleau (au milieu)
   final List<int> _targetSymbols = [0, 1, 2];
 
-  // Nombre virtuel d'éléments pour pouvoir défiler longtemps
   static const int _virtualItemCount = 200;
-  // Position de départ au milieu de la liste virtuelle
   static const int _startIndex = 30;
 
   bool _spinning = false;
@@ -61,23 +57,47 @@ class _CasinoSlotMiniGameState extends State<CasinoSlotMiniGame> {
     if (_spinning || _done) return;
     HapticFeedback.mediumImpact();
 
-    // Tire 3 symboles cibles (pour la ligne du milieu)
-    final results = List.generate(3, (_) => _rng.nextInt(_symbolAssets.length));
+    // Probabilités équilibrées : 15% JACKPOT, 55% PAIRE, 30% PERDU
+    final roll = _rng.nextDouble();
+    final List<int> results;
+    if (roll < 0.15) {
+      final s = _rng.nextInt(_symbolAssets.length);
+      results = [s, s, s];
+    } else if (roll < 0.70) {
+      final pairSym = _rng.nextInt(_symbolAssets.length);
+      int otherSym;
+      do {
+        otherSym = _rng.nextInt(_symbolAssets.length);
+      } while (otherSym == pairSym);
+      results = [pairSym, pairSym, otherSym]..shuffle(_rng);
+    } else {
+      final pool = List<int>.generate(_symbolAssets.length, (i) => i)..shuffle(_rng);
+      results = pool.take(3).toList();
+    }
+
+    // Suspens sur le 3e rouleau si les 2 premiers sont identiques (ou 25% du temps au hasard)
+    final bool hasSuspense =
+        (results[0] == results[1]) || (_rng.nextDouble() < 0.25);
 
     setState(() {
       _spinning = true;
       _status = 'Les jeux sont faits...';
     });
 
-    // Chaque rouleau fait plusieurs tours complets et s'arrête l'un après l'autre
+    // Chaque rouleau s'arrête l'un après l'autre, sans rebond
     for (int i = 0; i < 3; i++) {
       final controller = _controllers[i];
       if (!controller.hasClients) continue;
 
       final currentOffset = controller.offset;
       final currentIndex = (currentOffset / itemHeight).round();
-      // 18 + i*10 symboles à défiler pour un arrêt décalé (gauche -> centre -> droite)
-      int nextIndex = currentIndex + 18 + (i * 10);
+
+      int extraSpins = 18 + (i * 9);
+      if (i == 2 && hasSuspense) {
+        extraSpins += 12 + _rng.nextInt(6);
+      }
+      int nextIndex = currentIndex + extraSpins;
+
       // Ajuste pour que le symbole du MILIEU (index + 1 + i*2) corresponde exactement au résultat
       final desiredMiddleSymbol = results[i];
       final currentMiddleSymbol = (nextIndex + 1 + i * 2) % _symbolAssets.length;
@@ -85,25 +105,34 @@ class _CasinoSlotMiniGameState extends State<CasinoSlotMiniGame> {
       nextIndex += diff;
 
       // Sécurité si on approche de la fin de la liste virtuelle
-      if (nextIndex > _virtualItemCount - 10) {
+      if (nextIndex > _virtualItemCount - 15) {
         nextIndex = _startIndex + diff;
         controller.jumpTo(0);
       }
 
       final targetOffset = nextIndex * itemHeight;
-      final durationMs = 1500 + (i * 650); // 1.5s, 2.15s, 2.8s
+
+      // Arrêt net (easeOutCubic) ou ralentissement long de suspens (easeOutExpo)
+      final int durationMs;
+      final Curve stopCurve;
+      if (i == 2 && hasSuspense) {
+        durationMs = 3100 + _rng.nextInt(600);
+        stopCurve = Curves.easeOutExpo;
+      } else {
+        durationMs = 1150 + (i * 550) + _rng.nextInt(150);
+        stopCurve = Curves.easeOutCubic;
+      }
 
       controller
           .animateTo(
             targetOffset,
             duration: Duration(milliseconds: durationMs),
-            curve: Curves.easeOutBack, // Léger rebond mécanique réaliste
+            curve: stopCurve,
           )
           .then((_) {
         if (!mounted) return;
         HapticFeedback.lightImpact();
 
-        // Quand le 3e et dernier rouleau s'arrête
         if (i == 2) {
           final isJackpot = results[0] == results[1] && results[1] == results[2];
           final isPair = results[0] == results[1] ||
@@ -161,18 +190,16 @@ class _CasinoSlotMiniGameState extends State<CasinoSlotMiniGame> {
         Expanded(
           child: Center(
             child: AspectRatio(
-              aspectRatio: 768 / 1024, // Ratio exact 3:4 de ta machine
+              aspectRatio: 768 / 1024,
               child: LayoutBuilder(
                 builder: (context, constraints) {
                   final w = constraints.maxWidth;
                   final h = constraints.maxHeight;
 
-                  // Zone des 3 fenêtres blanches calées sur machine_slot_768x1024
                   final reelTop = h * 0.235;
                   final reelHeight = h * 0.455;
                   final reelLeft = w * 0.132;
                   final reelWidth = w * 0.736;
-                  // EXACTEMENT 3 symboles visibles par fenêtre
                   final itemHeight = reelHeight / 3.0;
 
                   return GestureDetector(
@@ -181,7 +208,6 @@ class _CasinoSlotMiniGameState extends State<CasinoSlotMiniGame> {
                     child: Stack(
                       fit: StackFit.expand,
                       children: [
-                        // 1. Fond de la machine à sous
                         Image.asset(
                           _machineAsset,
                           fit: BoxFit.contain,
@@ -193,8 +219,6 @@ class _CasinoSlotMiniGameState extends State<CasinoSlotMiniGame> {
                             ),
                           ),
                         ),
-
-                        // 2. Les 3 rouleaux verticaux (3 symboles visibles chacun)
                         Positioned(
                           top: reelTop,
                           left: reelLeft,
@@ -213,7 +237,6 @@ class _CasinoSlotMiniGameState extends State<CasinoSlotMiniGame> {
                                     borderRadius: BorderRadius.circular(8),
                                     child: Stack(
                                       children: [
-                                        // Défilement vertical infini simulé
                                         IgnorePointer(
                                           child: ListView.builder(
                                             controller: _controllers[reelIndex],
@@ -221,7 +244,6 @@ class _CasinoSlotMiniGameState extends State<CasinoSlotMiniGame> {
                                             itemExtent: itemHeight,
                                             itemCount: _virtualItemCount,
                                             itemBuilder: (context, idx) {
-                                              // Décale le motif par rouleau pour qu'ils ne soient pas identiques au repos
                                               final symIndex = (idx + reelIndex * 2) % _symbolAssets.length;
                                               return Padding(
                                                 padding: EdgeInsets.symmetric(
@@ -236,8 +258,6 @@ class _CasinoSlotMiniGameState extends State<CasinoSlotMiniGame> {
                                             },
                                           ),
                                         ),
-
-                                        // Ombre cylindrique en haut et en bas (effet 3D)
                                         Positioned.fill(
                                           child: IgnorePointer(
                                             child: DecoratedBox(
@@ -265,8 +285,6 @@ class _CasinoSlotMiniGameState extends State<CasinoSlotMiniGame> {
                             }),
                           ),
                         ),
-
-                        // 3. Ligne de gain horizontale discrète au centre
                         Positioned(
                           top: reelTop + (reelHeight / 2) - 1,
                           left: reelLeft,

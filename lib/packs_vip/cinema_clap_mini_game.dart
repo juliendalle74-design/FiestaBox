@@ -22,16 +22,24 @@ class _CinemaClapMiniGameState extends State<CinemaClapMiniGame> {
   ];
 
   bool _clapped = false;
+  bool _flash = false;
   String? _selectedStyle;
 
   void _clap() {
     if (_clapped) return;
     HapticFeedback.heavyImpact();
+
     setState(() {
       _clapped = true;
+      _flash = true;
       _selectedStyle = _styles[_rng.nextInt(_styles.length)];
     });
-    Future.delayed(const Duration(milliseconds: 1200), () {
+
+    Future.delayed(const Duration(milliseconds: 140), () {
+      if (mounted) setState(() => _flash = false);
+    });
+
+    Future.delayed(const Duration(milliseconds: 1300), () {
       if (mounted) widget.onResult(true);
     });
   }
@@ -40,49 +48,92 @@ class _CinemaClapMiniGameState extends State<CinemaClapMiniGame> {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: _clap,
-      child: Container(
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          color: const Color(0xFF1A0D12),
-          borderRadius: BorderRadius.circular(24),
-          border: Border.all(
-            color: const Color(0xFFF43F5E).withValues(alpha: 0.7),
-            width: 1.8,
+      behavior: HitTestBehavior.opaque,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                _clapped ? 'ACTION !' : 'MOTEUR... ÇA TOURNE !',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: _clapped
+                      ? const Color(0xFFFDA4AF)
+                      : const Color(0xFFF43F5E),
+                  fontSize: 28,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: 1.5,
+                  shadows: const [
+                    Shadow(color: Colors.black, blurRadius: 16, offset: Offset(0, 3)),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 24),
+              AnimatedScale(
+                scale: _clapped ? 1.15 : 1.0,
+                duration: const Duration(milliseconds: 220),
+                curve: Curves.easeOutBack,
+                child: AnimatedRotation(
+                  turns: _clapped ? 0.0 : -0.06,
+                  duration: const Duration(milliseconds: 220),
+                  curve: Curves.easeOutBack,
+                  child: const Text('🎬', style: TextStyle(fontSize: 150)),
+                ),
+              ),
+              const SizedBox(height: 28),
+              if (_clapped && _selectedStyle != null)
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withValues(alpha: 0.65),
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(
+                      color: const Color(0xFFF43F5E),
+                      width: 1.8,
+                    ),
+                  ),
+                  child: Text(
+                    _selectedStyle!,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: 1.0,
+                    ),
+                  ),
+                ),
+              const SizedBox(height: 18),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+                decoration: BoxDecoration(
+                  color: Colors.black.withValues(alpha: 0.45),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: Colors.white24),
+                ),
+                child: Text(
+                  _clapped
+                      ? 'Silence sur le plateau... place au mime !'
+                      : 'Tape sur le clap pour découvrir ta contrainte',
+                  style: const TextStyle(
+                    color: Colors.white70,
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+            ],
           ),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            AnimatedRotation(
-              turns: _clapped ? 0.0 : -0.05,
-              duration: const Duration(milliseconds: 220),
-              curve: Curves.easeOutBack,
-              child: const Text('🎬', style: TextStyle(fontSize: 72)),
+          IgnorePointer(
+            child: AnimatedOpacity(
+              opacity: _flash ? 0.55 : 0.0,
+              duration: const Duration(milliseconds: 120),
+              child: Container(color: Colors.white),
             ),
-            const SizedBox(height: 12),
-            Text(
-              _clapped ? (_selectedStyle ?? 'ACTION !') : 'TAPE POUR CLAQUER !',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: _clapped ? const Color(0xFFFDA4AF) : Colors.white,
-                fontSize: 21,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 1.1,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              _clapped
-                  ? 'Silence sur le plateau... place au mime !'
-                  : 'Découvre la contrainte de ton mime avant de jouer.',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.72),
-                fontSize: 13,
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
