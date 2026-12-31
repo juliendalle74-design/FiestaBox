@@ -19,13 +19,14 @@ class _ApocalypseRadarMiniGameState extends State<ApocalypseRadarMiniGame> {
   void _scan() {
     if (_scanned) return;
     HapticFeedback.heavyImpact();
-    final isDanger = _rng.nextBool();
+    // 20% de chance de tomber sur une horde (perdu = boit direct)
+    final isDanger = _rng.nextDouble() < 0.20;
     setState(() {
       _scanned = true;
       _danger = isDanger;
     });
     Future.delayed(const Duration(milliseconds: 1100), () {
-      if (mounted) widget.onResult(true);
+      if (mounted) widget.onResult(!_danger);
     });
   }
 
@@ -33,52 +34,62 @@ class _ApocalypseRadarMiniGameState extends State<ApocalypseRadarMiniGame> {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: _scan,
-      child: Container(
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          color: const Color(0xFF1C0C0C),
-          borderRadius: BorderRadius.circular(24),
-          border: Border.all(
-            color: const Color(0xFFEF4444).withValues(alpha: 0.7),
-            width: 1.8,
+      behavior: HitTestBehavior.opaque,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            _scanned
+                ? (_danger ? 'ALERTE : HORDE DÉTECTÉE !' : 'ZONE SÛRE !')
+                : 'SCANNER LA ZONE',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: _scanned
+                  ? (_danger
+                      ? const Color(0xFFF87171)
+                      : const Color(0xFF4ADE80))
+                  : const Color(0xFFEF4444),
+              fontSize: 26,
+              fontWeight: FontWeight.w900,
+              letterSpacing: 1.4,
+              shadows: const [
+                Shadow(color: Colors.black, blurRadius: 16, offset: Offset(0, 3)),
+              ],
+            ),
           ),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
+          const SizedBox(height: 24),
+          AnimatedScale(
+            scale: _scanned ? 1.15 : 1.0,
+            duration: const Duration(milliseconds: 220),
+            curve: Curves.easeOutBack,
+            child: Text(
               _scanned ? (_danger ? '🧟' : '🩺') : '📡',
-              style: const TextStyle(fontSize: 66),
+              style: const TextStyle(fontSize: 150),
             ),
-            const SizedBox(height: 10),
-            Text(
+          ),
+          const SizedBox(height: 28),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+            decoration: BoxDecoration(
+              color: Colors.black.withValues(alpha: 0.45),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: Colors.white24),
+            ),
+            child: Text(
               _scanned
-                  ? (_danger ? 'ALERTE : HORDE DÉTECTÉE !' : 'ZONE SÛRE !')
-                  : 'SCANNER LA ZONE',
+                  ? (_danger
+                      ? 'Mordu ! Tu bois la pénalité direct 💥'
+                      : 'La bombe va s’allumer : tiens-toi prêt !')
+                  : 'Appuie sur le radar pour vérifier la zone',
               textAlign: TextAlign.center,
-              style: TextStyle(
-                color: _scanned
-                    ? (_danger
-                        ? const Color(0xFFF87171)
-                        : const Color(0xFF4ADE80))
-                    : Colors.white,
-                fontSize: 19,
-                fontWeight: FontWeight.w900,
+              style: const TextStyle(
+                color: Colors.white70,
+                fontSize: 12.5,
+                fontWeight: FontWeight.w800,
               ),
             ),
-            const SizedBox(height: 8),
-            Text(
-              _scanned
-                  ? 'La bombe va s’allumer : tiens-toi prêt !'
-                  : 'Appuie pour vérifier si la zone est infestée.',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.72),
-                fontSize: 13,
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

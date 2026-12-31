@@ -595,10 +595,10 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
     for (final card in candidates) {
       final normText = _normalizeText(card.text);
       if (card.id.isNotEmpty && seenIds.contains(card.id)) continue;
-      if (normText.isNotEmpty && seenTexts.contains(normText)) continue;
+      if (!card.hasImage && normText.isNotEmpty && seenTexts.contains(normText)) continue;
       target.add(card);
       if (card.id.isNotEmpty) seenIds.add(card.id);
-      if (normText.isNotEmpty) seenTexts.add(normText);
+      if (!card.hasImage && normText.isNotEmpty) seenTexts.add(normText);
     }
   }
 
@@ -737,7 +737,22 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
       available = List.from(_cards);
     }
 
-    final picked = available[_rng.nextInt(available.length)];
+    final isVoyage = _seasonKey(widget.season.name) == 'voyage';
+    SeasonCard picked;
+    if (isVoyage) {
+      final flags = available.where((c) => c.id.startsWith('voy_flag_')).toList();
+      final others = available.where((c) => !c.id.startsWith('voy_flag_')).toList();
+
+      if (flags.isNotEmpty && others.isNotEmpty) {
+        final pickFlag = _rng.nextDouble() < 0.20; // 20% de drapeaux
+        final pool = pickFlag ? flags : others;
+        picked = pool[_rng.nextInt(pool.length)];
+      } else {
+        picked = available[_rng.nextInt(available.length)];
+      }
+    } else {
+      picked = available[_rng.nextInt(available.length)];
+    }
     if (picked.id.isNotEmpty) {
       seen.add(picked.id);
       await prefs.setStringList(seenKey, seen);
@@ -856,6 +871,7 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
           _isTimerRunning = false;
           _isTimerFinished = true;
         });
+        _showBombVictimPicker();
       } else {
         HapticFeedback.lightImpact();
         setState(() => _timerRemainingSeconds--);
@@ -1017,6 +1033,104 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
       if (!mounted) return;
       setState(() => _toastMessage = null);
       _nextPlayer();
+    });
+  }
+  void _showBombVictimPicker() {
+    if (_isUiLocked || _currentCard == null) return;
+    final int penalty = _activeSips;
+    _isDistributionOpen = true;
+
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: widget.season.surface,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        title: const Text(
+          '💥 BOOM ! Qui avait la bombe ?',
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            color: Color(0xFFFF2A75),
+            fontWeight: FontWeight.w900,
+          ),
+        ),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'La victime boit $penalty gorgée(s) !',
+                style: const TextStyle(color: Colors.white70, fontSize: 13.5),
+              ),
+              const SizedBox(height: 12),
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxHeight: MediaQuery.of(context).size.height * 0.42,
+                ),
+                child: ListView.builder(
+                  shrinkWrap: true,
+                  itemCount: _players.length,
+                  itemBuilder: (context, index) {
+                    final player = _players[index];
+                    return Container(
+                      margin: const EdgeInsets.symmetric(vertical: 4),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.06),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.12),
+                        ),
+                      ),
+                      child: ListTile(
+                        leading: PlayerAvatar(
+                          name: player,
+                          size: 36,
+                          borderColor: const Color(0xFFFF2A75),
+                        ),
+                        title: Text(
+                          player,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        trailing: Text(
+                          '+$penalty 🍺',
+                          style: const TextStyle(
+                            color: Color(0xFFFACC15),
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                        onTap: () {
+                          _sipsTracker[player] =
+                              (_sipsTracker[player] ?? 0) + penalty;
+                          _syncMixSips();
+                          Navigator.pop(ctx);
+                          _isDistributionOpen = false;
+
+                          _showToast(
+                            '💥 $player prend $penalty gorgée(s) ! 🍺',
+                            color: const Color(0xFFFF2A75),
+                          );
+                          _toastTimer?.cancel();
+                          _toastTimer = Timer(const Duration(seconds: 2), () {
+                            if (!mounted) return;
+                            setState(() => _toastMessage = null);
+                            _nextPlayer();
+                          });
+                        },
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ).then((_) {
+      _isDistributionOpen = false;
     });
   }
 
@@ -2056,10 +2170,10 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
           );
         }
         return _SeasonButton3D(
-          label: '💥 BOOM ! LE PERDANT BOIT $_activeSips',
+          label: '💥 BOOM ! QUI AVAIT LA BOMBE ?',
           color: const Color(0xFFFF2A75),
           textColor: Colors.white,
-          onTap: _onCardRefused,
+          onTap: _showBombVictimPicker,
         );
 
       default:
