@@ -10,6 +10,13 @@ import '../season_theme.dart';
 import '../game_end_screen.dart';
 import '../player_avatar.dart';
 import '../select_players_screen.dart';
+import '../packs_vip/cinema_clap_mini_game.dart';
+import '../packs_vip/casino_slot_mini_game.dart';
+import '../packs_vip/pirate_chest_mini_game.dart';
+import '../packs_vip/y2k_disc_mini_game.dart';
+import '../packs_vip/campus_grade_mini_game.dart';
+import '../packs_vip/voyage_passport_mini_game.dart';
+import '../packs_vip/apocalypse_radar_mini_game.dart';
 
 // ==========================================
 // 0. UTILITAIRES PARTAGÉS (JOUEURS)
@@ -58,7 +65,8 @@ class SeasonCard {
       id: json['id']?.toString() ?? '',
       type: (json['type']?.toString() ?? 'DÉFI').toUpperCase(),
       text: (json['text']?.toString() ?? '')
-          .replaceFirst(RegExp(r'^J-\d+\s*[:\-–—]\s*', caseSensitive: false), ''),
+          .replaceFirst(RegExp(r'^J-\d+\s*[:\-–—]\s*', caseSensitive: false), '')
+          .replaceAll(RegExp(r'\s*\(Round\s*\d+\)\s*$', caseSensitive: false), ''),
       sips: json['sips'] is int ? json['sips'] : 2,
       options: json['options'] is List
           ? (json['options'] as List).map((e) => e.toString()).toList()
@@ -408,10 +416,6 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
 
   bool get _isVipPack => widget.season.badgeText == 'PACK VIP';
 
-  bool get _isFootballPack =>
-      widget.season.season == AppSeason.football ||
-      _seasonKey(widget.season.name) == 'football';
-
   String get _activeJsonUrl {
     if (widget.jsonUrl != null) return widget.jsonUrl!;
     if (_isVipPack) {
@@ -436,7 +440,7 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
   int _roundsPlayed = 0;
   SeasonCard? _currentCard;
 
-  // Mini-jeu déclencheur (Tir au but pour Football)
+  // Mini-jeu déclencheur pour tous les Packs VIP
   bool _showMiniGame = false;
 
   // État QCM / VRAI_FAUX
@@ -755,8 +759,31 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
         _isTimerFinished = false;
         _timerTotalSeconds = dur;
         _timerRemainingSeconds = dur;
-        _showMiniGame = _isFootballPack;
+        _showMiniGame = _isVipPack;
       });
+    }
+  }
+
+  Widget _buildVipMiniGame(String slug, Key key) {
+    switch (slug) {
+      case 'football':
+        return _PenaltyMiniGame(key: key, onResult: _onPenaltyResult);
+      case 'cinema':
+        return CinemaClapMiniGame(key: key, onResult: _onPenaltyResult);
+      case 'casino':
+        return CasinoSlotMiniGame(key: key, onResult: _onPenaltyResult);
+      case 'pirate':
+        return PirateChestMiniGame(key: key, onResult: _onPenaltyResult);
+      case 'annees_2000':
+        return Y2KDiscMiniGame(key: key, onResult: _onPenaltyResult);
+      case 'campus':
+        return CampusGradeMiniGame(key: key, onResult: _onPenaltyResult);
+      case 'voyage':
+        return VoyagePassportMiniGame(key: key, onResult: _onPenaltyResult);
+      case 'apocalypse':
+        return ApocalypseRadarMiniGame(key: key, onResult: _onPenaltyResult);
+      default:
+        return const SizedBox.shrink();
     }
   }
 
@@ -816,9 +843,9 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
     });
   }
 
-  void _onPenaltyResult(bool isGoal) {
+  void _onPenaltyResult(bool isSuccess) {
     if (!mounted) return;
-    if (isGoal) {
+    if (isSuccess) {
       setState(() => _showMiniGame = false);
     } else {
       _onCardRefused();
@@ -1558,11 +1585,11 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
                       ),
                     ),
                     Expanded(
-                      child: _showMiniGame && _isFootballPack
+                      child: _showMiniGame && _isVipPack
                           ? Center(
-                              child: _PenaltyMiniGame(
-                                key: ValueKey('penalty_${_roundsPlayed}_$_currentPlayerIndex'),
-                                onResult: _onPenaltyResult,
+                              child: _buildVipMiniGame(
+                                _seasonKey(s.name),
+                                ValueKey('vip_mini_${_roundsPlayed}_$_currentPlayerIndex'),
                               ),
                             )
                           : LayoutBuilder(
@@ -2030,6 +2057,48 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
                 if (card.type == 'BOMBE' && _isTimerFinished) ...[
                   const SizedBox(height: 14),
                   const Text('💥 BOOM ! 💥', style: TextStyle(fontSize: 32, fontWeight: FontWeight.w900, color: Color(0xFFEF4444))),
+                ],
+                if (card.type == 'DUEL' && _duelOpponent != null) ...[
+                  const SizedBox(height: 16),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withValues(alpha: 0.55),
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(color: color.withValues(alpha: 0.75), width: 1.4),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Flexible(
+                          child: Text(
+                            _currentPlayer.toUpperCase(),
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: Color(0xFF10B981),
+                              fontSize: 18,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                        ),
+                        const Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 12),
+                          child: Text('⚔️', style: TextStyle(fontSize: 20)),
+                        ),
+                        Flexible(
+                          child: Text(
+                            _duelOpponent!.toUpperCase(),
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: color,
+                              fontSize: 18,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ],
                 const SizedBox(height: 22),
                 Text(
