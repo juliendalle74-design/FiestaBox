@@ -17,6 +17,7 @@ import '../packs_vip/y2k_disc_mini_game.dart';
 import '../packs_vip/campus_grade_mini_game.dart';
 import '../packs_vip/voyage_passport_mini_game.dart';
 import '../packs_vip/apocalypse_radar_mini_game.dart';
+import '../packs_vip/penalty_mini_game.dart';
 
 // ==========================================
 // 0. UTILITAIRES PARTAGÉS (JOUEURS)
@@ -442,6 +443,8 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
 
   // Mini-jeu déclencheur pour tous les Packs VIP
   bool _showMiniGame = false;
+  // Multiplicateur ×2 déclenché par un JACKPOT (3 symboles identiques) au Casino
+  bool _isJackpotDouble = false;
 
   // État QCM / VRAI_FAUX
   int? _selectedOptionIndex;
@@ -760,6 +763,7 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
         _timerTotalSeconds = dur;
         _timerRemainingSeconds = dur;
         _showMiniGame = _isVipPack;
+        _isJackpotDouble = false;
       });
     }
   }
@@ -767,11 +771,15 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
   Widget _buildVipMiniGame(String slug, Key key) {
     switch (slug) {
       case 'football':
-        return _PenaltyMiniGame(key: key, onResult: _onPenaltyResult);
+        return PenaltyMiniGame(key: key, onResult: _onPenaltyResult);
       case 'cinema':
         return CinemaClapMiniGame(key: key, onResult: _onPenaltyResult);
       case 'casino':
-        return CasinoSlotMiniGame(key: key, onResult: _onPenaltyResult);
+        return CasinoSlotMiniGame(
+          key: key,
+          onResult: _onPenaltyResult,
+          onJackpot: () => setState(() => _isJackpotDouble = true),
+        );
       case 'pirate':
         return PirateChestMiniGame(key: key, onResult: _onPenaltyResult);
       case 'annees_2000':
@@ -899,7 +907,7 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
   void _onDuelResult(bool currentPlayerWon) {
     if (_isUiLocked || _currentCard == null) return;
     final loser = currentPlayerWon ? (_duelOpponent ?? _currentPlayer) : _currentPlayer;
-    final penalty = _currentCard!.sips;
+    final penalty = _currentCard!.sips * (_isJackpotDouble ? 2 : 1);
     _sipsTracker[loser] = (_sipsTracker[loser] ?? 0) + penalty;
     _syncMixSips();
 
@@ -986,7 +994,7 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
     if (_isUiLocked) return;
     _mechanicTimer?.cancel();
     final player = _currentPlayer;
-    final penalty = _currentCard?.sips ?? 2;
+    final penalty = (_currentCard?.sips ?? 2) * (_isJackpotDouble ? 2 : 1);
     _sipsTracker[player] = (_sipsTracker[player] ?? 0) + penalty;
     _syncMixSips();
 
@@ -1004,7 +1012,7 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
     if (_isUiLocked) return;
     _mechanicTimer?.cancel();
     final winner = _currentPlayer;
-    final int sipsToGive = _currentCard?.sips ?? 2;
+    final int sipsToGive = (_currentCard?.sips ?? 2) * (_isJackpotDouble ? 2 : 1);
     final Map<String, int> distribution = {for (var p in _players) p: 0};
     int remainingSips = sipsToGive;
     const Color accent = Color(0xFF10B981);
@@ -1071,9 +1079,9 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
                               children: [
                                 const Text('🎉', style: TextStyle(fontSize: 44)),
                                 const SizedBox(height: 6),
-                                const Text(
-                                  'RÉUSSI !',
-                                  style: TextStyle(
+                                Text(
+                                  _isJackpotDouble ? 'JACKPOT ×2 !' : 'RÉUSSI !',
+                                  style: const TextStyle(
                                     color: accent,
                                     fontSize: 24,
                                     fontWeight: FontWeight.w900,
@@ -1264,6 +1272,164 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
     });
   }
 
+  List<Widget> _buildPackRules() {
+    switch (_seasonKey(widget.season.name)) {
+      case 'football':
+        return const [
+          Text(
+            "1. Tir au but : choisis 1 des 5 anneaux rouges dans la cage.",
+            style: TextStyle(color: Colors.white70, height: 1.4),
+          ),
+          SizedBox(height: 6),
+          Text(
+            "• BUT ! ➔ Tu débloques la carte du tour.\n• ARRÊTÉ ! ➔ Tu bois la pénalité direct 💥",
+            style: TextStyle(color: Color(0xFF4ADE80), height: 1.45, fontWeight: FontWeight.bold),
+          ),
+          SizedBox(height: 8),
+          Text(
+            "2. Réponds juste / réussis la carte pour distribuer les gorgées, sinon bois la pénalité.",
+            style: TextStyle(color: Colors.white70, height: 1.4),
+          ),
+        ];
+      case 'pirate':
+        return const [
+          Text(
+            "1. À l'abordage : choisis 1 des 3 coffres au trésor.",
+            style: TextStyle(color: Colors.white70, height: 1.4),
+          ),
+          SizedBox(height: 6),
+          Text(
+            "• Coffre d'OR (2/3) ➔ Place au Duel !\n• Coffre PIÈGE (1/3) ➔ Tu bois direct 💥",
+            style: TextStyle(color: Color(0xFFFDE047), height: 1.45, fontWeight: FontWeight.bold),
+          ),
+          SizedBox(height: 8),
+          Text(
+            "2. En Duel, le perdant désigné par la table boit les gorgées indiquées.",
+            style: TextStyle(color: Colors.white70, height: 1.4),
+          ),
+        ];
+      case 'casino':
+        return const [
+          Text(
+            "1. Appuie sur la machine à sous pour lancer les 3 rouleaux :",
+            style: TextStyle(color: Colors.white70, height: 1.4),
+          ),
+          SizedBox(height: 6),
+          Text(
+            "• 3 identiques (JACKPOT) ➔ Tu joues le Bluff avec les gorgées ×2 ! 🔥\n• 2 identiques (PAIRE) ➔ Tu débloques la carte Bluff.\n• 3 différents ➔ Tu bois la pénalité direct 💥",
+            style: TextStyle(color: Color(0xFFFCD34D), height: 1.45, fontWeight: FontWeight.bold),
+          ),
+          SizedBox(height: 8),
+          Text(
+            "2. Sur la carte Bluff, cache l'écran pour lire ta consigne secrète (Dis la vérité ou Mens !).",
+            style: TextStyle(color: Colors.white70, height: 1.45),
+          ),
+        ];
+      case 'cinema':
+        return const [
+          Text(
+            "1. Tape sur le clap de cinéma pour découvrir la contrainte de ton mime.",
+            style: TextStyle(color: Colors.white70, height: 1.4),
+          ),
+          SizedBox(height: 6),
+          Text(
+            "2. Cache l'écran pour voir le film secret, puis lance le chrono de 15s.",
+            style: TextStyle(color: Color(0xFFFDA4AF), height: 1.4, fontWeight: FontWeight.bold),
+          ),
+          SizedBox(height: 8),
+          Text(
+            "• Deviné à temps ➔ Tu distribues 🎉\n• Raté / Temps écoulé ➔ Tu bois 💥",
+            style: TextStyle(color: Colors.white70, height: 1.45),
+          ),
+        ];
+      case 'annees_2000':
+        return const [
+          Text(
+            "1. Tape pour arrêter le CD rétro et charger le défi nostalgie.",
+            style: TextStyle(color: Colors.white70, height: 1.4),
+          ),
+          SizedBox(height: 6),
+          Text(
+            "2. Lance le chrono et donne toutes les réponses demandées avant la fin du temps !",
+            style: TextStyle(color: Color(0xFFF9A8D4), height: 1.4, fontWeight: FontWeight.bold),
+          ),
+          SizedBox(height: 8),
+          Text(
+            "• Réussi ➔ Tu distribues 🎉\n• Perdu ➔ Tu bois la pénalité 💥",
+            style: TextStyle(color: Colors.white70, height: 1.45),
+          ),
+        ];
+      case 'campus':
+        return const [
+          Text(
+            "1. Interro surprise : tape pour découvrir ta note sur 20 avant la question.",
+            style: TextStyle(color: Colors.white70, height: 1.4),
+          ),
+          SizedBox(height: 6),
+          Text(
+            "2. Réponds correctement à l'affirmation par VRAI ou FAUX.",
+            style: TextStyle(color: Color(0xFF7DD3FC), height: 1.4, fontWeight: FontWeight.bold),
+          ),
+          SizedBox(height: 8),
+          Text(
+            "• Bonne réponse ➔ Tu distribues 🎉\n• Mauvaise réponse ➔ Tu bois 💥",
+            style: TextStyle(color: Colors.white70, height: 1.45),
+          ),
+        ];
+      case 'voyage':
+        return const [
+          Text(
+            "1. Tape pour tamponner ton passeport et découvrir ton escale.",
+            style: TextStyle(color: Colors.white70, height: 1.4),
+          ),
+          SizedBox(height: 6),
+          Text(
+            "2. Réponds au Quiz QCM (capitales, pays, monuments, continents).",
+            style: TextStyle(color: Color(0xFF5EEAD4), height: 1.4, fontWeight: FontWeight.bold),
+          ),
+          SizedBox(height: 8),
+          Text(
+            "• Bonne réponse ➔ Tu distribues 🎉\n• Mauvaise réponse ➔ Tu bois 💥",
+            style: TextStyle(color: Colors.white70, height: 1.45),
+          ),
+        ];
+      case 'apocalypse':
+        return const [
+          Text(
+            "1. Scanne la zone avec le radar avant que la bombe ne s'allume.",
+            style: TextStyle(color: Colors.white70, height: 1.4),
+          ),
+          SizedBox(height: 6),
+          Text(
+            "2. Allume la mèche, donne une réponse sur le thème et passe vite le téléphone !",
+            style: TextStyle(color: Color(0xFFF87171), height: 1.4, fontWeight: FontWeight.bold),
+          ),
+          SizedBox(height: 8),
+          Text(
+            "• Celui qui a le téléphone quand ça fait BOOM 💥 boit la pénalité !",
+            style: TextStyle(color: Colors.white70, height: 1.45),
+          ),
+        ];
+      default:
+        return const [
+          Text(
+            "1. Suis la mécanique de la carte affichée (QCM, Mime, Bluff, Duel, Chrono, Vrai/Faux ou Bombe).",
+            style: TextStyle(color: Colors.white70, height: 1.4),
+          ),
+          SizedBox(height: 8),
+          Text(
+            "2. Réussi / Bonne réponse ➔ Le joueur distribue le nombre de gorgées indiquées ! 🎉",
+            style: TextStyle(color: Color(0xFF10B981), height: 1.4, fontWeight: FontWeight.bold),
+          ),
+          SizedBox(height: 8),
+          Text(
+            "3. Refusé / Mauvaise réponse / Boom ➔ Il boit lui-même la pénalité ! 💥",
+            style: TextStyle(color: Color(0xFFFF2A75), height: 1.4, fontWeight: FontWeight.bold),
+          ),
+        ];
+    }
+  }
+
   void _showRulesDialog() {
     showDialog(
       context: context,
@@ -1278,22 +1444,7 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
-            children: const [
-              Text(
-                "1. Suis la mécanique de la carte affichée (QCM, Mime, Bluff, Duel, Chrono, Vrai/Faux ou Bombe).",
-                style: TextStyle(color: Colors.white70, height: 1.4),
-              ),
-              SizedBox(height: 8),
-              Text(
-                "2. Réussi / Bonne réponse ➔ Le joueur distribue le nombre de gorgées indiquées ! 🎉",
-                style: TextStyle(color: Color(0xFF10B981), height: 1.4, fontWeight: FontWeight.bold),
-              ),
-              SizedBox(height: 8),
-              Text(
-                "3. Refusé / Mauvaise réponse / Boom ➔ Il boit lui-même la pénalité ! 💥",
-                style: TextStyle(color: Color(0xFFFF2A75), height: 1.4, fontWeight: FontWeight.bold),
-              ),
-            ],
+            children: _buildPackRules(),
           ),
         ),
         actions: [
@@ -1893,7 +2044,7 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
           );
         }
         return _SeasonButton3D(
-          label: '💥 BOOM ! LE PERDANT BOIT ${card.sips}',
+          label: '💥 BOOM ! LE PERDANT BOIT ${card.sips * (_isJackpotDouble ? 2 : 1)}',
           color: const Color(0xFFFF2A75),
           textColor: Colors.white,
           onTap: _onCardRefused,
@@ -1973,6 +2124,7 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
     const double depth = 8.0;
     final bool hideMimeText = card.type == 'MIME' && !_isSecretRevealed;
     final bool showTimerBar = (card.type == 'CHRONO' || card.type == 'MIME') && (_isTimerRunning || _isTimerFinished);
+    final int displayedSips = card.sips * (_isJackpotDouble ? 2 : 1);
 
     return Stack(
       children: [
@@ -2137,12 +2289,17 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
                   decoration: BoxDecoration(
                     color: Colors.black.withValues(alpha: 0.65),
                     borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: const Color(0xFFFFB800), width: 1.2),
+                    border: Border.all(
+                      color: _isJackpotDouble ? const Color(0xFFEF4444) : const Color(0xFFFFB800),
+                      width: 1.2,
+                    ),
                   ),
                   child: Text(
-                    '🍺 Enjeu : ${card.sips} gorgée(s)',
-                    style: const TextStyle(
-                      color: Color(0xFFFFB800),
+                    _isJackpotDouble
+                        ? '🔥 JACKPOT ×2 ! Enjeu : $displayedSips gorgée(s)'
+                        : '🍺 Enjeu : $displayedSips gorgée(s)',
+                    style: TextStyle(
+                      color: _isJackpotDouble ? const Color(0xFFFCA5A5) : const Color(0xFFFFB800),
                       fontSize: 13,
                       fontWeight: FontWeight.w900,
                     ),
@@ -2158,206 +2315,7 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
 }
 
 // ==========================================
-// 4. MINI-JEU : TIR AU BUT (PACK FOOTBALL)
-// ==========================================
-class _PenaltyMiniGame extends StatefulWidget {
-  final ValueChanged<bool> onResult;
-
-  const _PenaltyMiniGame({
-    super.key,
-    required this.onResult,
-  });
-
-  @override
-  State<_PenaltyMiniGame> createState() => _PenaltyMiniGameState();
-}
-
-class _PenaltyMiniGameState extends State<_PenaltyMiniGame> {
-  final _random = Random();
-  bool _hasShot = false;
-  int? _chosenZone;
-  int? _keeperZone;
-  bool? _isGoal;
-
-  void _shoot(int zone) {
-    if (_hasShot) return;
-
-    HapticFeedback.mediumImpact();
-    final keeper = _random.nextInt(3);
-    final goal = zone != keeper;
-
-    setState(() {
-      _hasShot = true;
-      _chosenZone = zone;
-      _keeperZone = keeper;
-      _isGoal = goal;
-    });
-
-    Future.delayed(const Duration(milliseconds: 1100), () {
-      if (!mounted) return;
-      if (goal) {
-        HapticFeedback.heavyImpact();
-      } else {
-        HapticFeedback.vibrate();
-      }
-      widget.onResult(goal);
-    });
-  }
-
-  double _zoneToAlignmentX(int? zone) {
-    switch (zone) {
-      case 0:
-        return -0.72;
-      case 2:
-        return 0.72;
-      case 1:
-      default:
-        return 0.0;
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: const Color(0xFF071F12),
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(
-          color: const Color(0xFF22C55E).withValues(alpha: 0.6),
-          width: 1.5,
-        ),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            _isGoal == null
-                ? '⚽ CHOISIS OÙ TIRER !'
-                : (_isGoal! ? '🥅 BUUUUUT !' : '🧤 ARRÊTÉ !'),
-            style: TextStyle(
-              color: _isGoal == null
-                  ? Colors.white
-                  : (_isGoal! ? const Color(0xFF4ADE80) : const Color(0xFFF87171)),
-              fontSize: 20,
-              fontWeight: FontWeight.w900,
-              letterSpacing: 1.1,
-            ),
-          ),
-          const SizedBox(height: 16),
-          AspectRatio(
-            aspectRatio: 16 / 9,
-            child: Container(
-              decoration: BoxDecoration(
-                color: const Color(0xFF14532D),
-                borderRadius: BorderRadius.circular(14),
-                border: const Border(
-                  top: BorderSide(color: Colors.white, width: 6),
-                  left: BorderSide(color: Colors.white, width: 6),
-                  right: BorderSide(color: Colors.white, width: 6),
-                ),
-              ),
-              child: Stack(
-                children: [
-                  Positioned.fill(
-                    child: CustomPaint(painter: _NetPainter()),
-                  ),
-                  Row(
-                    children: List.generate(3, (index) {
-                      final isSelected = _chosenZone == index;
-                      return Expanded(
-                        child: GestureDetector(
-                          onTap: () => _shoot(index),
-                          child: Container(
-                            margin: const EdgeInsets.all(6),
-                            decoration: BoxDecoration(
-                              color: isSelected
-                                  ? (_isGoal == true
-                                      ? Colors.green.withValues(alpha: 0.25)
-                                      : Colors.red.withValues(alpha: 0.25))
-                                  : Colors.white.withValues(alpha: _hasShot ? 0.0 : 0.06),
-                              borderRadius: BorderRadius.circular(10),
-                              border: Border.all(
-                                color: Colors.white.withValues(alpha: _hasShot ? 0.0 : 0.2),
-                              ),
-                            ),
-                            child: Center(
-                              child: !_hasShot
-                                  ? const Icon(
-                                      Icons.my_location_rounded,
-                                      color: Colors.white54,
-                                      size: 28,
-                                    )
-                                  : const SizedBox.shrink(),
-                            ),
-                          ),
-                        ),
-                      );
-                    }),
-                  ),
-                  AnimatedAlign(
-                    duration: const Duration(milliseconds: 350),
-                    curve: Curves.easeOutCubic,
-                    alignment: Alignment(_zoneToAlignmentX(_keeperZone), 0.35),
-                    child: const Text('🧤', style: TextStyle(fontSize: 44)),
-                  ),
-                  AnimatedAlign(
-                    duration: const Duration(milliseconds: 320),
-                    curve: Curves.easeOutQuart,
-                    alignment: _hasShot
-                        ? Alignment(_zoneToAlignmentX(_chosenZone), -0.15)
-                        : const Alignment(0.0, 0.95),
-                    child: AnimatedScale(
-                      duration: const Duration(milliseconds: 320),
-                      scale: _hasShot ? 0.72 : 1.0,
-                      child: const Text('⚽', style: TextStyle(fontSize: 34)),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            _isGoal == null
-                ? 'Appuie à gauche, au centre ou à droite.'
-                : (_isGoal!
-                    ? 'Le gardien a plongé du mauvais côté : place au défi !'
-                    : 'Le gardien l’a stoppé ! Tu prends le gage.'),
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.78),
-              fontSize: 13,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _NetPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.14)
-      ..strokeWidth = 1;
-
-    const step = 20.0;
-    for (double x = step; x < size.width; x += step) {
-      canvas.drawLine(Offset(x, 0), Offset(x, size.height), paint);
-    }
-    for (double y = step; y < size.height; y += step) {
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
-// ==========================================
-// 5. BOUTON 3D STYLE FIESTABOX
+// 4. BOUTON 3D STYLE FIESTABOX
 // ==========================================
 class _SeasonButton3D extends StatefulWidget {
   final String label;

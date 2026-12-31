@@ -15,6 +15,10 @@ class _PirateChestMiniGameState extends State<PirateChestMiniGame> {
   int? _picked;
   int? _trapIndex;
 
+  static const String _closedAsset = 'assets/images/packs/chest_closed.png';
+  static const String _goldAsset = 'assets/images/packs/chest_gold.png';
+  static const String _trapAsset = 'assets/images/packs/chest_trap.png';
+
   void _openChest(int index) {
     if (_picked != null) return;
     HapticFeedback.mediumImpact();
@@ -26,7 +30,7 @@ class _PirateChestMiniGameState extends State<PirateChestMiniGame> {
       _trapIndex = trap;
     });
 
-    Future.delayed(const Duration(milliseconds: 1100), () {
+    Future.delayed(const Duration(milliseconds: 1200), () {
       if (!mounted) return;
       if (success) {
         HapticFeedback.heavyImpact();
@@ -41,137 +45,124 @@ class _PirateChestMiniGameState extends State<PirateChestMiniGame> {
   Widget build(BuildContext context) {
     final bool isTrap = _picked != null && _picked == _trapIndex;
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          // Titre flottant directement sur le décor Pirate
-          Text(
-            _picked == null
-                ? 'À L\'ABORDAGE !'
-                : (isTrap ? '💀 PIÉGÉ !' : '💰 TRÉSOR !'),
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: _picked == null
-                  ? const Color(0xFFFDE047)
-                  : (isTrap ? const Color(0xFFF87171) : const Color(0xFF4ADE80)),
-              fontSize: 30,
-              fontWeight: FontWeight.w900,
-              letterSpacing: 1.5,
-              shadows: const [
-                Shadow(color: Colors.black, blurRadius: 16, offset: Offset(0, 3)),
-              ],
+    return SingleChildScrollView(
+      physics: const BouncingScrollPhysics(),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              _picked == null
+                  ? 'À L\'ABORDAGE !'
+                  : (isTrap ? '💀 PIÉGÉ !' : '💰 TRÉSOR !'),
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: _picked == null
+                    ? const Color(0xFFFDE047)
+                    : (isTrap
+                        ? const Color(0xFFF87171)
+                        : const Color(0xFF4ADE80)),
+                fontSize: 28,
+                fontWeight: FontWeight.w900,
+                letterSpacing: 1.5,
+                shadows: const [
+                  Shadow(
+                    color: Colors.black,
+                    blurRadius: 16,
+                    offset: Offset(0, 3),
+                  ),
+                ],
+              ),
             ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            _picked == null
-                ? 'Choisis un coffre pour lancer le duel'
-                : (isTrap
-                    ? 'Mauvais coffre ! Tu bois la pénalité.'
-                    : 'Bravo ! Place au duel.'),
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.92),
-              fontSize: 15,
-              fontWeight: FontWeight.w700,
-              shadows: const [Shadow(color: Colors.black, blurRadius: 10)],
+            const SizedBox(height: 6),
+            Text(
+              _picked == null
+                  ? 'Choisis un coffre pour lancer le duel'
+                  : (isTrap
+                      ? 'Mauvais coffre ! Tu bois la pénalité.'
+                      : 'Bravo ! Place au duel.'),
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: Colors.white.withValues(alpha: 0.92),
+                fontSize: 14.5,
+                fontWeight: FontWeight.w700,
+                shadows: const [Shadow(color: Colors.black, blurRadius: 10)],
+              ),
             ),
-          ),
-          const SizedBox(height: 32),
+            const SizedBox(height: 18),
 
-          // 3 gros coffres sans boîte noire derrière
-          Row(
-            children: List.generate(3, (i) {
-              final bool isThisPicked = _picked == i;
-              final bool isRevealed = _picked != null;
-              String emoji = '🧰';
-              Color glowColor = const Color(0xFFEAB308);
+            // 3 gros coffres seuls, en vertical, sans fond ni label
+            Column(
+              children: List.generate(3, (i) {
+                final bool isThisPicked = _picked == i;
+                final bool isRevealed = _picked != null;
+                final bool isThisTrap = i == _trapIndex;
 
-              if (isRevealed) {
-                if (i == _trapIndex) {
-                  emoji = '💣';
-                  glowColor = const Color(0xFFEF4444);
-                } else {
-                  emoji = '💎';
-                  glowColor = const Color(0xFF22C55E);
+                String asset = _closedAsset;
+                Color glowColor = const Color(0xFFEAB308);
+
+                if (isRevealed) {
+                  if (isThisTrap) {
+                    asset = _trapAsset;
+                    glowColor = const Color(0xFFEF4444);
+                  } else {
+                    asset = _goldAsset;
+                    glowColor = const Color(0xFF22C55E);
+                  }
                 }
-              }
 
-              return Expanded(
-                child: GestureDetector(
+                return GestureDetector(
                   onTap: () => _openChest(i),
+                  behavior: HitTestBehavior.opaque,
                   child: AnimatedScale(
-                    duration: const Duration(milliseconds: 220),
+                    duration: const Duration(milliseconds: 240),
+                    curve: Curves.easeOutBack,
                     scale: isThisPicked ? 1.12 : (isRevealed ? 0.9 : 1.0),
-                    child: Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 6),
-                      padding: const EdgeInsets.symmetric(vertical: 22),
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            glowColor.withValues(alpha: isThisPicked ? 0.45 : 0.22),
-                            Colors.black.withValues(alpha: 0.55),
-                          ],
-                        ),
-                        borderRadius: BorderRadius.circular(22),
-                        border: Border.all(
-                          color: glowColor.withValues(alpha: isThisPicked ? 1.0 : 0.65),
-                          width: isThisPicked ? 2.6 : 1.6,
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: glowColor.withValues(alpha: isThisPicked ? 0.55 : 0.25),
-                            blurRadius: isThisPicked ? 24 : 12,
-                          ),
-                        ],
-                      ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(emoji, style: const TextStyle(fontSize: 46)),
-                          const SizedBox(height: 8),
-                          Text(
-                            isRevealed
-                                ? (i == _trapIndex ? 'PIÈGE' : 'OR')
-                                : 'COFFRE ${i + 1}',
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 11,
-                              fontWeight: FontWeight.w900,
-                              letterSpacing: 1.0,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 6),
+                      child: SizedBox(
+                        height: 145,
+                        width: 175,
+                        child: AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 250),
+                          child: Image.asset(
+                            asset,
+                            key: ValueKey(asset + i.toString()),
+                            fit: BoxFit.contain,
+                            errorBuilder: (_, _, _) => Icon(
+                              Icons.inventory_2_rounded,
+                              size: 86,
+                              color: glowColor,
                             ),
                           ),
-                        ],
+                        ),
                       ),
                     ),
                   ),
-                ),
-              );
-            }),
-          ),
-
-          const SizedBox(height: 24),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-            decoration: BoxDecoration(
-              color: Colors.black.withValues(alpha: 0.45),
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: Colors.white24),
+                );
+              }),
             ),
-            child: const Text(
-              '2 coffres = DUEL   •   1 coffre = PIÈGE',
-              style: TextStyle(
-                color: Colors.white70,
-                fontSize: 12,
-                fontWeight: FontWeight.w800,
+
+            const SizedBox(height: 14),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+              decoration: BoxDecoration(
+                color: Colors.black.withValues(alpha: 0.45),
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: Colors.white24),
+              ),
+              child: const Text(
+                '2 coffres = DUEL   •   1 coffre = PIÈGE',
+                style: TextStyle(
+                  color: Colors.white70,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w800,
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
