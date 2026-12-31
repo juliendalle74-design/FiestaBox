@@ -1,7 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
-import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../fiesta_mix/fiesta_mix_manager.dart';
@@ -27,12 +28,14 @@ class _SeasonSavedPlayers {
 // ==========================================
 class SeasonCard {
   final String id;
-  final String type; // DÉFI, QUIZ, RÈGLE, VOTE
+  final String type; // DÉFI, QUIZ, RÈGLE, VOTE, MIME, BLUFF, DUEL, CHRONO, VRAI_FAUX, BOMBE
   final String text;
   final int sips;
   final List<String>? options; // Propositions pour les Quiz QCM
-  final int? answer; // Index de la bonne réponse (0 à 3)
-  final String? image; // URL d'image optionnelle (Cinéma, etc.)
+  final int? answer; // Index de la bonne réponse (0 à 3) pour QCM
+  final bool? boolAnswer; // Réponse booléenne pour VRAI_FAUX / BLUFF
+  final int? duration; // Durée en secondes pour CHRONO / MIME
+  final String? image; // URL d'image optionnelle
 
   SeasonCard({
     required this.id,
@@ -41,6 +44,8 @@ class SeasonCard {
     required this.sips,
     this.options,
     this.answer,
+    this.boolAnswer,
+    this.duration,
     this.image,
   });
 
@@ -48,6 +53,7 @@ class SeasonCard {
   bool get hasImage => image != null && image!.isNotEmpty;
 
   factory SeasonCard.fromJson(Map<String, dynamic> json) {
+    final rawAnswer = json['answer'];
     return SeasonCard(
       id: json['id']?.toString() ?? '',
       type: (json['type']?.toString() ?? 'DÉFI').toUpperCase(),
@@ -57,7 +63,9 @@ class SeasonCard {
       options: json['options'] is List
           ? (json['options'] as List).map((e) => e.toString()).toList()
           : null,
-      answer: json['answer'] is int ? json['answer'] : null,
+      answer: rawAnswer is int ? rawAnswer : null,
+      boolAnswer: rawAnswer is bool ? rawAnswer : null,
+      duration: json['duration'] is int ? json['duration'] : null,
       image: json['image']?.toString(),
     );
   }
@@ -68,7 +76,7 @@ class SeasonCard {
 // ==========================================
 class SeasonEventSetupScreen extends StatefulWidget {
   final SeasonConfig season;
-  final String? jsonUrl; // Optionnel : permet de charger data/packs_vip.json
+  final String? jsonUrl;
 
   const SeasonEventSetupScreen({
     super.key,
@@ -266,24 +274,14 @@ class _SeasonEventSetupScreenState extends State<SeasonEventSetupScreen> {
                                   const SizedBox(height: 12),
                                   Text(
                                     _isVipPack
-                                        ? '• Thème permanent accessible à tout moment sans compte à rebours.'
+                                        ? '• Chaque pack VIP possède sa propre mécanique interactive (Tir au but, Mime, Bluff, Duel, Chrono, Vrai/Faux, Bombe).'
                                         : '• +20 nouveaux défis ajoutés et cumulés chaque jour jusqu\'au Jour J.',
                                     style: const TextStyle(color: Color(0xFF6EE7B7), fontSize: 14.5, fontWeight: FontWeight.w700, height: 1.45),
                                   ),
                                   const SizedBox(height: 8),
                                   const Text(
-                                    '• DÉFI & QUIZ : réussis pour distribuer les gorgées, sinon bois la pénalité.',
+                                    '• Réussis l\'épreuve pour distribuer les gorgées, sinon bois la pénalité.',
                                     style: TextStyle(color: Colors.white, fontSize: 14.5, fontWeight: FontWeight.w600, height: 1.45),
-                                  ),
-                                  const SizedBox(height: 8),
-                                  const Text(
-                                    '• VOTE : désignez le joueur concerné à voix haute, puis répartissez les gorgées.',
-                                    style: TextStyle(color: Color(0xFFFFB800), fontSize: 14.5, fontWeight: FontWeight.w700, height: 1.45),
-                                  ),
-                                  const SizedBox(height: 8),
-                                  const Text(
-                                    '• RÈGLE : s\'applique à toute la table jusqu\'au prochain tour.',
-                                    style: TextStyle(color: Colors.white70, fontSize: 14, fontWeight: FontWeight.w600, height: 1.45),
                                   ),
                                 ],
                               ),
@@ -382,12 +380,12 @@ class _MetaPill extends StatelessWidget {
 }
 
 // ==========================================
-// 3. ÉCRAN PRINCIPAL DU JEU (DESIGN 3D + QCM)
+// 3. ÉCRAN PRINCIPAL DU JEU (DESIGN 3D + 8 MÉCANIQUES)
 // ==========================================
 class SeasonEventGameBoard extends StatefulWidget {
   final List<String> initialPlayers;
   final SeasonConfig season;
-  final int? maxRounds; // null = Illimité
+  final int? maxRounds;
   final String? jsonUrl;
 
   const SeasonEventGameBoard({
@@ -405,14 +403,24 @@ class SeasonEventGameBoard extends StatefulWidget {
 class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
   static const String _baseSaisonsUrl =
       'https://raw.githubusercontent.com/juliendalle74-design/FiestaBox/refs/heads/main/data/saisons';
+  static const String _baseVipPacksUrl =
+      'https://raw.githubusercontent.com/juliendalle74-design/FiestaBox/refs/heads/main/data/packs_vip';
+
+  bool get _isVipPack => widget.season.badgeText == 'PACK VIP';
+
+  bool get _isFootballPack =>
+      widget.season.season == AppSeason.football ||
+      _seasonKey(widget.season.name) == 'football';
 
   String get _activeJsonUrl {
     if (widget.jsonUrl != null) return widget.jsonUrl!;
+    if (_isVipPack) {
+      final slug = _seasonKey(widget.season.name);
+      return '$_baseVipPacksUrl/$slug.json';
+    }
     final key = SeasonManager.jsonKeyForSeason(widget.season.season);
     return '$_baseSaisonsUrl/$key.json';
   }
-
-  bool get _isVipPack => widget.season.badgeText == 'PACK VIP';
 
   final Random _rng = Random();
   late List<String> _players;
@@ -428,10 +436,27 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
   int _roundsPlayed = 0;
   SeasonCard? _currentCard;
 
-  // État pour les Quiz QCM
+  // Mini-jeu déclencheur (Tir au but pour Football)
+  bool _showMiniGame = false;
+
+  // État QCM / VRAI_FAUX
   int? _selectedOptionIndex;
+  bool? _selectedBoolAnswer;
   bool _isCheckingQcm = false;
   Timer? _qcmTimer;
+
+  // État MIME / BLUFF (révélation secrète)
+  bool _isSecretRevealed = false;
+
+  // État DUEL
+  String? _duelOpponent;
+
+  // État CHRONO / BOMBE
+  bool _isTimerRunning = false;
+  bool _isTimerFinished = false;
+  int _timerTotalSeconds = 5;
+  int _timerRemainingSeconds = 5;
+  Timer? _mechanicTimer;
 
   // Filigrane "AU TOUR DE X"
   bool _showTurnWatermark = false;
@@ -475,6 +500,7 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
     _toastTimer?.cancel();
     _qcmTimer?.cancel();
     _watermarkTimer?.cancel();
+    _mechanicTimer?.cancel();
     super.dispose();
   }
 
@@ -601,19 +627,17 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
       final byDayRaw = map['by_day'];
       final byDay = byDayRaw is Map ? Map<String, dynamic>.from(byDayRaw) : const <String, dynamic>{};
 
-      // Cumule tous les défis déjà débloqués (jours précédents >= _daysRemaining) sans doublons
       final unlockedDays = byDay.keys
           .map((k) => int.tryParse(k.toString()))
           .whereType<int>()
           .where((day) => day >= _daysRemaining)
           .toList()
-        ..sort((a, b) => b.compareTo(a)); // Du plus ancien (J-10) au plus récent (aujourd'hui)
+        ..sort((a, b) => b.compareTo(a));
 
       for (final day in unlockedDays) {
         _addUniqueCards(merged, _parseCardList(byDay['$day']), seenIds, seenTexts);
       }
 
-      // Ajoute aussi le pool sans doublons
       _addUniqueCards(merged, pool, seenIds, seenTexts);
 
       if (merged.isNotEmpty) return merged;
@@ -648,11 +672,9 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
               ? slug
               : SeasonManager.jsonKeyForSeason(widget.season.season);
 
-          // Si le fichier est directement la saison (contient by_day ou pool)
           if (map.containsKey('by_day') || map.containsKey('pool')) {
             _cards = _extractCardsForSeason({primaryKey: map}, primaryKey);
           } else {
-            // Compatibilité avec l'ancien format saisons.json / packs_vip.json
             _cards = _extractCardsForSeason(map, primaryKey);
             if (_cards.isEmpty && !_isVipPack) {
               _cards = _extractCardsForSeason(map, slug);
@@ -692,6 +714,7 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
   }
 
   Future<void> _pickNextCard() async {
+    _mechanicTimer?.cancel();
     final prefs = await SharedPreferences.getInstance();
     final seenKey = _isVipPack
         ? 'seen_season_$_storageKey'
@@ -711,12 +734,94 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
       await prefs.setStringList(seenKey, seen);
     }
 
+    String? opponent;
+    if (picked.type == 'DUEL' && _players.length >= 2) {
+      final others = _players.where((p) => p != _currentPlayer).toList();
+      opponent = others[_rng.nextInt(others.length)];
+    }
+
+    final defaultDur = picked.type == 'MIME' ? 15 : 5;
+    final dur = picked.duration ?? defaultDur;
+
     if (mounted) {
       setState(() {
         _currentCard = picked;
         _selectedOptionIndex = null;
+        _selectedBoolAnswer = null;
         _isCheckingQcm = false;
+        _isSecretRevealed = false;
+        _duelOpponent = opponent;
+        _isTimerRunning = false;
+        _isTimerFinished = false;
+        _timerTotalSeconds = dur;
+        _timerRemainingSeconds = dur;
+        _showMiniGame = _isFootballPack;
       });
+    }
+  }
+
+  void _startCountdownTimer() {
+    if (_isTimerRunning || _isTimerFinished) return;
+    HapticFeedback.selectionClick();
+    setState(() {
+      _isTimerRunning = true;
+      _timerRemainingSeconds = _timerTotalSeconds;
+    });
+    _mechanicTimer?.cancel();
+    _mechanicTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (!mounted) {
+        timer.cancel();
+        return;
+      }
+      if (_timerRemainingSeconds <= 1) {
+        timer.cancel();
+        HapticFeedback.heavyImpact();
+        setState(() {
+          _timerRemainingSeconds = 0;
+          _isTimerRunning = false;
+          _isTimerFinished = true;
+        });
+      } else {
+        setState(() => _timerRemainingSeconds--);
+      }
+    });
+  }
+
+  void _startBombTimer() {
+    if (_isTimerRunning || _isTimerFinished) return;
+    final secretDuration = 6 + _rng.nextInt(11); // Entre 6 et 16s
+    HapticFeedback.mediumImpact();
+    setState(() {
+      _isTimerRunning = true;
+      _timerRemainingSeconds = secretDuration;
+    });
+    _mechanicTimer?.cancel();
+    _mechanicTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (!mounted) {
+        timer.cancel();
+        return;
+      }
+      if (_timerRemainingSeconds <= 1) {
+        timer.cancel();
+        HapticFeedback.vibrate();
+        setState(() {
+          _timerRemainingSeconds = 0;
+          _isTimerRunning = false;
+          _isTimerFinished = true;
+        });
+      } else {
+        HapticFeedback.lightImpact();
+        setState(() => _timerRemainingSeconds--);
+      }
+    });
+  }
+
+  void _onPenaltyResult(bool isGoal) {
+    if (!mounted) return;
+    if (isGoal) {
+      setState(() => _showMiniGame = false);
+    } else {
+      _onCardRefused();
     }
   }
 
@@ -742,12 +847,52 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
     });
   }
 
+  void _onBoolOptionSelected(bool value) {
+    if (_isUiLocked || _currentCard == null) return;
+    final expected = _currentCard!.boolAnswer ?? true;
+    final isCorrect = value == expected;
+
+    setState(() {
+      _selectedBoolAnswer = value;
+      _isCheckingQcm = true;
+    });
+
+    _qcmTimer?.cancel();
+    _qcmTimer = Timer(const Duration(milliseconds: 900), () {
+      if (!mounted) return;
+      setState(() => _isCheckingQcm = false);
+      if (isCorrect) {
+        _onCardSuccess();
+      } else {
+        _onCardRefused();
+      }
+    });
+  }
+
+  void _onDuelResult(bool currentPlayerWon) {
+    if (_isUiLocked || _currentCard == null) return;
+    final loser = currentPlayerWon ? (_duelOpponent ?? _currentPlayer) : _currentPlayer;
+    final penalty = _currentCard!.sips;
+    _sipsTracker[loser] = (_sipsTracker[loser] ?? 0) + penalty;
+    _syncMixSips();
+
+    _showToast("⚔️ $loser perd le duel et prend $penalty gorgée(s) ! 🍺");
+
+    _toastTimer?.cancel();
+    _toastTimer = Timer(const Duration(seconds: 2), () {
+      if (!mounted) return;
+      setState(() => _toastMessage = null);
+      _nextPlayer();
+    });
+  }
+
   void _finishGame() {
     if (_navigatedToEnd || !mounted) return;
     _navigatedToEnd = true;
     _toastTimer?.cancel();
     _qcmTimer?.cancel();
     _watermarkTimer?.cancel();
+    _mechanicTimer?.cancel();
     _syncMixSips();
 
     final mix = FiestaMixManager.instance;
@@ -812,6 +957,7 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
 
   void _onCardRefused() {
     if (_isUiLocked) return;
+    _mechanicTimer?.cancel();
     final player = _currentPlayer;
     final penalty = _currentCard?.sips ?? 2;
     _sipsTracker[player] = (_sipsTracker[player] ?? 0) + penalty;
@@ -829,6 +975,7 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
 
   void _onCardSuccess() {
     if (_isUiLocked) return;
+    _mechanicTimer?.cancel();
     final winner = _currentPlayer;
     final int sipsToGive = _currentCard?.sips ?? 2;
     final Map<String, int> distribution = {for (var p in _players) p: 0};
@@ -1104,21 +1251,19 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
-            children: [
+            children: const [
               Text(
-                _isVipPack
-                    ? "1. À chaque tour, une carte du pack VIP s'affiche (DÉFI, QUIZ, RÈGLE ou VOTE)."
-                    : "1. À chaque tour, une carte spéciale s'affiche (DÉFI, QUIZ, RÈGLE ou VOTE) — +20 nouveaux défis cumulés chaque jour.",
-                style: const TextStyle(color: Colors.white70, height: 1.4),
+                "1. Suis la mécanique de la carte affichée (QCM, Mime, Bluff, Duel, Chrono, Vrai/Faux ou Bombe).",
+                style: TextStyle(color: Colors.white70, height: 1.4),
               ),
-              const SizedBox(height: 8),
-              const Text(
+              SizedBox(height: 8),
+              Text(
                 "2. Réussi / Bonne réponse ➔ Le joueur distribue le nombre de gorgées indiquées ! 🎉",
                 style: TextStyle(color: Color(0xFF10B981), height: 1.4, fontWeight: FontWeight.bold),
               ),
-              const SizedBox(height: 8),
-              const Text(
-                "3. Refusé / Mauvaise réponse ➔ Il boit lui-même la pénalité ! 💥",
+              SizedBox(height: 8),
+              Text(
+                "3. Refusé / Mauvaise réponse / Boom ➔ Il boit lui-même la pénalité ! 💥",
                 style: TextStyle(color: Color(0xFFFF2A75), height: 1.4, fontWeight: FontWeight.bold),
               ),
             ],
@@ -1251,6 +1396,18 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
         return const Color(0xFFA855F7);
       case 'VOTE':
         return const Color(0xFFFFB800);
+      case 'MIME':
+        return const Color(0xFFF43F5E);
+      case 'BLUFF':
+        return const Color(0xFFF59E0B);
+      case 'DUEL':
+        return const Color(0xFFEAB308);
+      case 'CHRONO':
+        return const Color(0xFFEC4899);
+      case 'VRAI_FAUX':
+        return const Color(0xFF38BDF8);
+      case 'BOMBE':
+        return const Color(0xFFEF4444);
       default:
         return widget.season.primary;
     }
@@ -1380,13 +1537,15 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
                           const SizedBox(width: 12),
                           Flexible(
                             child: Text(
-                              player.toUpperCase(),
+                              card.type == 'DUEL' && _duelOpponent != null
+                                  ? '${player.toUpperCase()} VS ${_duelOpponent!.toUpperCase()}'
+                                  : player.toUpperCase(),
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 color: Colors.white,
-                                fontSize: 28,
+                                fontSize: card.type == 'DUEL' ? 22 : 28,
                                 fontWeight: FontWeight.w900,
-                                letterSpacing: 1.5,
+                                letterSpacing: 1.3,
                                 shadows: [
                                   Shadow(color: color.withValues(alpha: 0.9), blurRadius: 18),
                                   const Shadow(color: Colors.black, blurRadius: 8),
@@ -1399,62 +1558,46 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
                       ),
                     ),
                     Expanded(
-                      child: LayoutBuilder(
-                        builder: (context, constraints) {
-                          final size = Size(constraints.maxWidth, constraints.maxHeight);
-                          final tiltMatrix = Matrix4.identity()
-                            ..setEntry(3, 2, 0.0014)
-                            ..rotateX(_rotateX)
-                            ..rotateY(_rotateY);
-
-                          return MouseRegion(
-                            onHover: (e) => _updateTilt(e.localPosition, size),
-                            onExit: (_) => _resetTilt(),
-                            child: GestureDetector(
-                              onPanUpdate: (d) => _updateTilt(d.localPosition, size),
-                              onPanEnd: (_) => _resetTilt(),
-                              onTapCancel: _resetTilt,
-                              child: TweenAnimationBuilder<Matrix4>(
-                                duration: const Duration(milliseconds: 160),
-                                curve: Curves.easeOutCubic,
-                                tween: Matrix4Tween(begin: tiltMatrix, end: tiltMatrix),
-                                builder: (context, matrix, child) => Transform(
-                                  alignment: Alignment.center,
-                                  transform: matrix,
-                                  child: child,
-                                ),
-                                child: _buildCard3D(card, color, s),
+                      child: _showMiniGame && _isFootballPack
+                          ? Center(
+                              child: _PenaltyMiniGame(
+                                key: ValueKey('penalty_${_roundsPlayed}_$_currentPlayerIndex'),
+                                onResult: _onPenaltyResult,
                               ),
+                            )
+                          : LayoutBuilder(
+                              builder: (context, constraints) {
+                                final size = Size(constraints.maxWidth, constraints.maxHeight);
+                                final tiltMatrix = Matrix4.identity()
+                                  ..setEntry(3, 2, 0.0014)
+                                  ..rotateX(_rotateX)
+                                  ..rotateY(_rotateY);
+
+                                return MouseRegion(
+                                  onHover: (e) => _updateTilt(e.localPosition, size),
+                                  onExit: (_) => _resetTilt(),
+                                  child: GestureDetector(
+                                    onPanUpdate: (d) => _updateTilt(d.localPosition, size),
+                                    onPanEnd: (_) => _resetTilt(),
+                                    onTapCancel: _resetTilt,
+                                    child: TweenAnimationBuilder<Matrix4>(
+                                      duration: const Duration(milliseconds: 160),
+                                      curve: Curves.easeOutCubic,
+                                      tween: Matrix4Tween(begin: tiltMatrix, end: tiltMatrix),
+                                      builder: (context, matrix, child) => Transform(
+                                        alignment: Alignment.center,
+                                        transform: matrix,
+                                        child: child,
+                                      ),
+                                      child: _buildCard3D(card, color, s),
+                                    ),
+                                  ),
+                                );
+                              },
                             ),
-                          );
-                        },
-                      ),
                     ),
                     const SizedBox(height: 16),
-                    if (card.isQcm)
-                      _buildQcmOptions(card)
-                    else
-                      Row(
-                        children: [
-                          Expanded(
-                            child: _SeasonButton3D(
-                              label: 'REFUSÉ 💥',
-                              color: const Color(0xFFFF2A75),
-                              textColor: Colors.white,
-                              onTap: _onCardRefused,
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: _SeasonButton3D(
-                              label: 'RÉUSSI 🎉',
-                              color: const Color(0xFF10B981),
-                              textColor: Colors.black,
-                              onTap: _onCardSuccess,
-                            ),
-                          ),
-                        ],
-                      ),
+                    if (!_showMiniGame) _buildActionControls(card, color),
                   ],
                 ),
               ),
@@ -1546,6 +1689,214 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
     );
   }
 
+  Widget _buildActionControls(SeasonCard card, Color color) {
+    if (card.isQcm) return _buildQcmOptions(card);
+
+    switch (card.type) {
+      case 'VRAI_FAUX':
+        final expected = card.boolAnswer ?? true;
+        Color trueColor = const Color(0xFF10B981);
+        Color falseColor = const Color(0xFFFF2A75);
+        if (_isCheckingQcm) {
+          trueColor = expected ? const Color(0xFF10B981) : (_selectedBoolAnswer == true ? const Color(0xFFFF2A75) : Colors.grey.shade800);
+          falseColor = !expected ? const Color(0xFF10B981) : (_selectedBoolAnswer == false ? const Color(0xFFFF2A75) : Colors.grey.shade800);
+        }
+        return Row(
+          children: [
+            Expanded(
+              child: _SeasonButton3D(
+                label: 'VRAI ✅',
+                color: trueColor,
+                textColor: Colors.black,
+                onTap: () => _onBoolOptionSelected(true),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: _SeasonButton3D(
+                label: 'FAUX ❌',
+                color: falseColor,
+                textColor: Colors.white,
+                onTap: () => _onBoolOptionSelected(false),
+              ),
+            ),
+          ],
+        );
+
+      case 'DUEL':
+        final opp = _duelOpponent ?? 'Adversaire';
+        return Row(
+          children: [
+            Expanded(
+              child: _SeasonButton3D(
+                label: '$_currentPlayer GAGNE 🏆',
+                color: const Color(0xFF10B981),
+                textColor: Colors.black,
+                onTap: () => _onDuelResult(true),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: _SeasonButton3D(
+                label: '$opp GAGNE ⚔️',
+                color: color,
+                textColor: Colors.black,
+                onTap: () => _onDuelResult(false),
+              ),
+            ),
+          ],
+        );
+
+      case 'MIME':
+        if (!_isSecretRevealed) {
+          return _SeasonButton3D(
+            label: '👀 VOIR LE FILM (CACHE L\'ÉCRAN)',
+            color: color,
+            textColor: Colors.white,
+            onTap: () => setState(() => _isSecretRevealed = true),
+          );
+        }
+        if (!_isTimerRunning && !_isTimerFinished) {
+          return _SeasonButton3D(
+            label: '⏱️ LANCER LE CHRONO (${_timerTotalSeconds}s)',
+            color: color,
+            textColor: Colors.white,
+            onTap: _startCountdownTimer,
+          );
+        }
+        return Row(
+          children: [
+            Expanded(
+              child: _SeasonButton3D(
+                label: 'RATÉ 💥',
+                color: const Color(0xFFFF2A75),
+                textColor: Colors.white,
+                onTap: _onCardRefused,
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: _SeasonButton3D(
+                label: 'DEVINÉ 🎉',
+                color: const Color(0xFF10B981),
+                textColor: Colors.black,
+                onTap: _onCardSuccess,
+              ),
+            ),
+          ],
+        );
+
+      case 'BLUFF':
+        if (!_isSecretRevealed) {
+          return _SeasonButton3D(
+            label: '🤫 VOIR MA RÉPONSE SECRÈTE',
+            color: color,
+            textColor: Colors.black,
+            onTap: () => setState(() => _isSecretRevealed = true),
+          );
+        }
+        return Row(
+          children: [
+            Expanded(
+              child: _SeasonButton3D(
+                label: 'DÉMASQUÉ 💥',
+                color: const Color(0xFFFF2A75),
+                textColor: Colors.white,
+                onTap: _onCardRefused,
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: _SeasonButton3D(
+                label: 'BLUFF RÉUSSI 🃏',
+                color: const Color(0xFF10B981),
+                textColor: Colors.black,
+                onTap: _onCardSuccess,
+              ),
+            ),
+          ],
+        );
+
+      case 'CHRONO':
+        if (!_isTimerRunning && !_isTimerFinished) {
+          return _SeasonButton3D(
+            label: '⏱️ LANCER (${_timerTotalSeconds}s)',
+            color: color,
+            textColor: Colors.white,
+            onTap: _startCountdownTimer,
+          );
+        }
+        return Row(
+          children: [
+            Expanded(
+              child: _SeasonButton3D(
+                label: 'PERDU 💥',
+                color: const Color(0xFFFF2A75),
+                textColor: Colors.white,
+                onTap: _onCardRefused,
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: _SeasonButton3D(
+                label: 'RÉUSSI 🎉',
+                color: const Color(0xFF10B981),
+                textColor: Colors.black,
+                onTap: _onCardSuccess,
+              ),
+            ),
+          ],
+        );
+
+      case 'BOMBE':
+        if (!_isTimerRunning && !_isTimerFinished) {
+          return _SeasonButton3D(
+            label: '💣 ALLUMER LA MÈCHE',
+            color: color,
+            textColor: Colors.white,
+            onTap: _startBombTimer,
+          );
+        }
+        if (_isTimerRunning) {
+          return _SeasonButton3D(
+            label: '🔥 PASSE LE TÉLÉPHONE ! (TIC-TAC...)',
+            color: Colors.orange.shade800,
+            textColor: Colors.white,
+            onTap: () => HapticFeedback.lightImpact(),
+          );
+        }
+        return _SeasonButton3D(
+          label: '💥 BOOM ! LE PERDANT BOIT ${card.sips}',
+          color: const Color(0xFFFF2A75),
+          textColor: Colors.white,
+          onTap: _onCardRefused,
+        );
+
+      default:
+        return Row(
+          children: [
+            Expanded(
+              child: _SeasonButton3D(
+                label: 'REFUSÉ 💥',
+                color: const Color(0xFFFF2A75),
+                textColor: Colors.white,
+                onTap: _onCardRefused,
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: _SeasonButton3D(
+                label: 'RÉUSSI 🎉',
+                color: const Color(0xFF10B981),
+                textColor: Colors.black,
+                onTap: _onCardSuccess,
+              ),
+            ),
+          ],
+        );
+    }
+  }
+
   Widget _buildQcmOptions(SeasonCard card) {
     final options = card.options!;
     return Column(
@@ -1593,6 +1944,9 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
 
   Widget _buildCard3D(SeasonCard card, Color color, SeasonConfig season) {
     const double depth = 8.0;
+    final bool hideMimeText = card.type == 'MIME' && !_isSecretRevealed;
+    final bool showTimerBar = (card.type == 'CHRONO' || card.type == 'MIME') && (_isTimerRunning || _isTimerFinished);
+
     return Stack(
       children: [
         Positioned(
@@ -1641,7 +1995,7 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
-                    card.isQcm ? 'QUIZ QCM' : card.type,
+                    card.isQcm ? 'QUIZ QCM' : card.type.replaceAll('_', ' / '),
                     style: const TextStyle(
                       color: Colors.black,
                       fontWeight: FontWeight.w900,
@@ -1650,18 +2004,64 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
                     ),
                   ),
                 ),
+                if (showTimerBar) ...[
+                  const SizedBox(height: 16),
+                  Text(
+                    _isTimerFinished ? '⏰ TEMPS ÉCOULÉ !' : '⏱️ $_timerRemainingSeconds s',
+                    style: TextStyle(
+                      color: _isTimerFinished ? const Color(0xFFFF2A75) : Colors.white,
+                      fontSize: 24,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: LinearProgressIndicator(
+                      value: _timerTotalSeconds > 0 ? _timerRemainingSeconds / _timerTotalSeconds : 0,
+                      minHeight: 8,
+                      backgroundColor: Colors.white12,
+                      valueColor: AlwaysStoppedAnimation<Color>(
+                        _isTimerFinished ? const Color(0xFFFF2A75) : color,
+                      ),
+                    ),
+                  ),
+                ],
+                if (card.type == 'BOMBE' && _isTimerFinished) ...[
+                  const SizedBox(height: 14),
+                  const Text('💥 BOOM ! 💥', style: TextStyle(fontSize: 32, fontWeight: FontWeight.w900, color: Color(0xFFEF4444))),
+                ],
                 const SizedBox(height: 22),
                 Text(
-                  card.text,
+                  hideMimeText ? '🙈 Mot secret caché !\nNe montre pas l\'écran aux autres.' : card.text,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 23,
+                  style: TextStyle(
+                    color: hideMimeText ? Colors.white60 : Colors.white,
+                    fontSize: 22,
                     fontWeight: FontWeight.w900,
                     height: 1.35,
-                    shadows: [Shadow(color: Colors.black87, blurRadius: 12)],
+                    shadows: const [Shadow(color: Colors.black87, blurRadius: 12)],
                   ),
                 ),
+                if (card.type == 'BLUFF' && _isSecretRevealed) ...[
+                  const SizedBox(height: 16),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: (card.boolAnswer ?? true)
+                          ? const Color(0xFF10B981).withValues(alpha: 0.25)
+                          : const Color(0xFFFF2A75).withValues(alpha: 0.25),
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(
+                        color: (card.boolAnswer ?? true) ? const Color(0xFF10B981) : const Color(0xFFFF2A75),
+                      ),
+                    ),
+                    child: Text(
+                      (card.boolAnswer ?? true) ? 'SECRET : DIS LA VÉRITÉ ✅' : 'SECRET : MENS ! 🤥',
+                      style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 13),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 22),
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
@@ -1689,7 +2089,206 @@ class _SeasonEventGameBoardState extends State<SeasonEventGameBoard> {
 }
 
 // ==========================================
-// BOUTON 3D STYLE FIESTABOX
+// 4. MINI-JEU : TIR AU BUT (PACK FOOTBALL)
+// ==========================================
+class _PenaltyMiniGame extends StatefulWidget {
+  final ValueChanged<bool> onResult;
+
+  const _PenaltyMiniGame({
+    super.key,
+    required this.onResult,
+  });
+
+  @override
+  State<_PenaltyMiniGame> createState() => _PenaltyMiniGameState();
+}
+
+class _PenaltyMiniGameState extends State<_PenaltyMiniGame> {
+  final _random = Random();
+  bool _hasShot = false;
+  int? _chosenZone;
+  int? _keeperZone;
+  bool? _isGoal;
+
+  void _shoot(int zone) {
+    if (_hasShot) return;
+
+    HapticFeedback.mediumImpact();
+    final keeper = _random.nextInt(3);
+    final goal = zone != keeper;
+
+    setState(() {
+      _hasShot = true;
+      _chosenZone = zone;
+      _keeperZone = keeper;
+      _isGoal = goal;
+    });
+
+    Future.delayed(const Duration(milliseconds: 1100), () {
+      if (!mounted) return;
+      if (goal) {
+        HapticFeedback.heavyImpact();
+      } else {
+        HapticFeedback.vibrate();
+      }
+      widget.onResult(goal);
+    });
+  }
+
+  double _zoneToAlignmentX(int? zone) {
+    switch (zone) {
+      case 0:
+        return -0.72;
+      case 2:
+        return 0.72;
+      case 1:
+      default:
+        return 0.0;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: const Color(0xFF071F12),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(
+          color: const Color(0xFF22C55E).withValues(alpha: 0.6),
+          width: 1.5,
+        ),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            _isGoal == null
+                ? '⚽ CHOISIS OÙ TIRER !'
+                : (_isGoal! ? '🥅 BUUUUUT !' : '🧤 ARRÊTÉ !'),
+            style: TextStyle(
+              color: _isGoal == null
+                  ? Colors.white
+                  : (_isGoal! ? const Color(0xFF4ADE80) : const Color(0xFFF87171)),
+              fontSize: 20,
+              fontWeight: FontWeight.w900,
+              letterSpacing: 1.1,
+            ),
+          ),
+          const SizedBox(height: 16),
+          AspectRatio(
+            aspectRatio: 16 / 9,
+            child: Container(
+              decoration: BoxDecoration(
+                color: const Color(0xFF14532D),
+                borderRadius: BorderRadius.circular(14),
+                border: const Border(
+                  top: BorderSide(color: Colors.white, width: 6),
+                  left: BorderSide(color: Colors.white, width: 6),
+                  right: BorderSide(color: Colors.white, width: 6),
+                ),
+              ),
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: CustomPaint(painter: _NetPainter()),
+                  ),
+                  Row(
+                    children: List.generate(3, (index) {
+                      final isSelected = _chosenZone == index;
+                      return Expanded(
+                        child: GestureDetector(
+                          onTap: () => _shoot(index),
+                          child: Container(
+                            margin: const EdgeInsets.all(6),
+                            decoration: BoxDecoration(
+                              color: isSelected
+                                  ? (_isGoal == true
+                                      ? Colors.green.withValues(alpha: 0.25)
+                                      : Colors.red.withValues(alpha: 0.25))
+                                  : Colors.white.withValues(alpha: _hasShot ? 0.0 : 0.06),
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(
+                                color: Colors.white.withValues(alpha: _hasShot ? 0.0 : 0.2),
+                              ),
+                            ),
+                            child: Center(
+                              child: !_hasShot
+                                  ? const Icon(
+                                      Icons.my_location_rounded,
+                                      color: Colors.white54,
+                                      size: 28,
+                                    )
+                                  : const SizedBox.shrink(),
+                            ),
+                          ),
+                        ),
+                      );
+                    }),
+                  ),
+                  AnimatedAlign(
+                    duration: const Duration(milliseconds: 350),
+                    curve: Curves.easeOutCubic,
+                    alignment: Alignment(_zoneToAlignmentX(_keeperZone), 0.35),
+                    child: const Text('🧤', style: TextStyle(fontSize: 44)),
+                  ),
+                  AnimatedAlign(
+                    duration: const Duration(milliseconds: 320),
+                    curve: Curves.easeOutQuart,
+                    alignment: _hasShot
+                        ? Alignment(_zoneToAlignmentX(_chosenZone), -0.15)
+                        : const Alignment(0.0, 0.95),
+                    child: AnimatedScale(
+                      duration: const Duration(milliseconds: 320),
+                      scale: _hasShot ? 0.72 : 1.0,
+                      child: const Text('⚽', style: TextStyle(fontSize: 34)),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            _isGoal == null
+                ? 'Appuie à gauche, au centre ou à droite.'
+                : (_isGoal!
+                    ? 'Le gardien a plongé du mauvais côté : place au défi !'
+                    : 'Le gardien l’a stoppé ! Tu prends le gage.'),
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: Colors.white.withValues(alpha: 0.78),
+              fontSize: 13,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _NetPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = Colors.white.withValues(alpha: 0.14)
+      ..strokeWidth = 1;
+
+    const step = 20.0;
+    for (double x = step; x < size.width; x += step) {
+      canvas.drawLine(Offset(x, 0), Offset(x, size.height), paint);
+    }
+    for (double y = step; y < size.height; y += step) {
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+// ==========================================
+// 5. BOUTON 3D STYLE FIESTABOX
 // ==========================================
 class _SeasonButton3D extends StatefulWidget {
   final String label;

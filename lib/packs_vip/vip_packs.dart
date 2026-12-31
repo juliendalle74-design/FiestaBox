@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../season_theme.dart';
 import '../saisons/season_event_game.dart';
 
@@ -6,7 +6,7 @@ import '../saisons/season_event_game.dart';
 // MODÈLE & LISTE DES PACKS D'AMBIANCE (VIP)
 // =======================================================
 class VipPackConfig {
-  final String key; // Doit correspondre à la clé dans data/packs_vip.json
+  final String key; // Doit correspondre au nom du fichier dans data/packs_vip/<key>.json
   final String name;
   final String subtitle;
   final String icon;
@@ -132,8 +132,6 @@ const List<VipPackConfig> kVipPacks = [
 // PAGE DÉDIÉE : PACKS D'AMBIANCE (VIP)
 // =======================================================
 class VipPacksPage extends StatefulWidget {
-  static const String _packsJsonUrl =
-      'https://raw.githubusercontent.com/juliendalle74-design/FiestaBox/refs/heads/main/data/packs_vip.json';
   static const String _backgroundAsset = 'assets/images/packs/vip_bg.png';
 
   final SeasonConfig season;
@@ -172,7 +170,6 @@ class _VipPacksPageState extends State<VipPacksPage> {
         MaterialPageRoute(
           builder: (_) => SeasonEventSetupScreen(
             season: pack.toSeasonConfig(),
-            jsonUrl: VipPacksPage._packsJsonUrl,
           ),
         ),
       );

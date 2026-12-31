@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'fiesta_mix/fiesta_mix_manager.dart';
 import 'game_stats_service.dart';
 import 'player_avatar.dart';
